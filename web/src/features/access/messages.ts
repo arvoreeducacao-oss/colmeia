@@ -343,6 +343,18 @@ export const messages = {
     retryGranted: 'Tentar liberar {system} de {name} de novo',
     retryRevoked: 'Tentar retirar {system} de {name} de novo',
     failed: 'Não deu para salvar. Tente de novo.',
+    invite: {
+      title: 'Antes de convidar {name}',
+      text: {
+        zero: '',
+        one: 'Há 1 conta sem pessoa em {system}, e ela pode já ser desta pessoa. Nesse caso, ligue a conta a ela em vez de mandar outro convite.',
+        other:
+          'Há {count} contas sem pessoa em {system}, e uma delas pode já ser desta pessoa. Nesse caso, ligue a conta a ela em vez de mandar outro convite.',
+      },
+      see: 'Ver as contas sem pessoa',
+      confirm: 'Convidar',
+      cancel: 'Cancelar',
+    },
   },
   note: {
     joining: 'chega {date}',

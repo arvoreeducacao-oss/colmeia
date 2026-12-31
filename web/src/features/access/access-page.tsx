@@ -11,13 +11,14 @@ import {
   WarningCircle,
 } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { prefersReducedMotion } from '../../ui/ai.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { byNumber, byText, DataTable, dataColumns, TableEmpty } from '../../ui/data-table.js'
 import { Dialog } from '../../ui/dialog.js'
 import { FilterBar } from '../../ui/filter-bar.js'
@@ -35,6 +36,7 @@ import {
   loadExecutor,
 } from './api.js'
 import {
+  checkBeforeInvite,
   filterPeople,
   isFiltering,
   isRead,
@@ -53,7 +55,7 @@ import {
   type Todo,
   todos,
 } from './board-view.js'
-import { DecisionView, ReviewLeftovers, unregisteredPath } from './decision.js'
+import { DecisionView, ReviewLeftovers, systemsPath, unregisteredPath } from './decision.js'
 import { ExecutorPanel } from './executor-panel.js'
 import { SystemIcon } from './icons.js'
 import { messages } from './messages.js'
@@ -261,15 +263,18 @@ function TaskButton({
   row,
   system,
   state,
+  unclaimed,
   onDone,
 }: {
   row: AccessRow
   system: System
   state: 'add' | 'remove'
+  unclaimed: number
   onDone: () => void
 }) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [asking, setAsking] = useState(false)
   const taskId = row.tasks[system.id]
   const taskState = row.taskStates[system.id]
   const running = busy || taskState?.state === 'running'
@@ -302,6 +307,7 @@ function TaskButton({
       </span>
     )
   const done = async () => {
+    setAsking(false)
     setBusy(true)
     setFailed(false)
     try {
@@ -314,19 +320,42 @@ function TaskButton({
     }
   }
   const reason = errored ? (taskState?.error ?? null) : null
+  const asks = state === 'add' && unclaimed > 0
+  const button = (
+    <button
+      type="button"
+      className={`ac-pill ac-task is-${state}${running ? ' is-running' : ''}${errored ? ' is-error' : ''}`}
+      title={label}
+      aria-label={label}
+      disabled={running}
+      onClick={asks ? undefined : () => void done()}
+    >
+      <ButtonIcon aria-hidden="true" weight="fill" />
+      {system.name}
+    </button>
+  )
+  const invite = messages.table.invite
   return (
     <>
-      <button
-        type="button"
-        className={`ac-pill ac-task is-${state}${running ? ' is-running' : ''}${errored ? ' is-error' : ''}`}
-        title={label}
-        aria-label={label}
-        disabled={running}
-        onClick={() => void done()}
-      >
-        <ButtonIcon aria-hidden="true" weight="fill" />
-        {system.name}
-      </button>
+      {asks ? (
+        <ConfirmPopover
+          open={asking}
+          onOpenChange={setAsking}
+          trigger={button}
+          title={interpolate(invite.title, params)}
+          text={interpolate(plural(unclaimed, invite.text), params)}
+          aside={
+            <Link className="ac-invite-see" to={`${systemsPath}/${encodeURIComponent(system.id)}`}>
+              {invite.see}
+            </Link>
+          }
+          confirmLabel={invite.confirm}
+          cancelLabel={invite.cancel}
+          onConfirm={() => void done()}
+        />
+      ) : (
+        button
+      )}
       {reason || failed ? (
         <span className="ac-error" role="alert">
           {reason ?? messages.table.failed}
@@ -346,7 +375,14 @@ export function accessColumns(board: AccessBoard, onDone: () => void) {
     return (
       <span className="ac-pills">
         {systems.map((system) => (
-          <TaskButton key={system.id} row={row} system={system} state={state} onDone={onDone} />
+          <TaskButton
+            key={system.id}
+            row={row}
+            system={system}
+            state={state}
+            unclaimed={checkBeforeInvite(board, system.id)}
+            onDone={onDone}
+          />
         ))}
       </span>
     )

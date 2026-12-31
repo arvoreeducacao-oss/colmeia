@@ -1,5 +1,5 @@
 import { Popover } from 'radix-ui'
-import { type ReactElement, useId, useRef } from 'react'
+import { type ReactElement, type ReactNode, useId, useRef } from 'react'
 import { Button } from './button.js'
 
 export function ConfirmPopover({
@@ -26,7 +26,7 @@ export function ConfirmPopover({
   cancelLabel: string
   busy?: boolean
   error?: string | null
-  aside?: string
+  aside?: ReactNode
   tone?: 'danger'
   align?: 'start' | 'end'
   onConfirm: () => void

@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { renderSignedIn } from '../../app/test-render.js'
+import { interpolate, plural } from '../../i18n/format.js'
 import { fixtureSession } from '../../session/fixture-session.js'
 import type { Session } from '../../session/session.js'
 import { AccessBoardView, peopleSectionId, SetupPanels, type SetupStart, showPeople } from './access-page.js'
@@ -10,6 +11,7 @@ import type { AccessBoard } from './api.js'
 import { noFilter, type PeopleFilter } from './board-view.js'
 import { boardExample, boardWithLeavers } from './example-data.js'
 import { feature } from './feature.js'
+import { messages } from './messages.js'
 import { PackageEditor } from './package-editor.js'
 
 const render = (board: AccessBoard = boardWithLeavers, filter: PeopleFilter = noFilter) =>
@@ -58,6 +60,25 @@ describe('access page', () => {
     expect(html).not.toContain('disabled=""')
     const employee: Session = { ...fixtureSession, roles: ['employee'] }
     expect(renderSignedIn('/access', employee, [feature])).not.toContain('href="/access"')
+  })
+
+  it('asks before an invite when an account without a person may already be theirs', () => {
+    const [row] = boardExample.people.filter((item) => Object.values(item.cells).includes('add'))
+    const systemId = Object.entries(row?.cells ?? {}).find(([, cell]) => cell === 'add')?.[0] ?? ''
+    const [reading] = boardExample.reading
+    const board = (checkBeforeInvite: number): AccessBoard => ({
+      ...boardExample,
+      people: boardExample.people.map((item) =>
+        item.id === row?.id ? { ...item, tasks: { ...item.tasks, [systemId]: 'task-1' } } : item,
+      ),
+      reading: reading ? [{ ...reading, id: systemId, checkBeforeInvite }] : [],
+    })
+    const asked = (html: string) => table(html).split('aria-haspopup="dialog" aria-expanded="false"').length
+    const everyone = { ...noFilter, lane: 'all' as const }
+    expect(asked(render(board(2), everyone))).toBeGreaterThan(asked(render(board(0), everyone)))
+    expect(interpolate(plural(2, messages.table.invite.text), { system: 'GitHub' })).toBe(
+      'Há 2 contas sem pessoa em GitHub, e uma delas pode já ser desta pessoa. Nesse caso, ligue a conta a ela em vez de mandar outro convite.',
+    )
   })
 
   it('adds a system and shows who holds each one', () => {

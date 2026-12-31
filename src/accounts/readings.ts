@@ -5,6 +5,7 @@ import {
   isKnownSystem,
   type KnownSystemId,
   type LinkedAccount,
+  ownLoginSystemIds,
   PartialReading,
   personalAccountSystemIds,
   ReadingUnavailable,
@@ -57,6 +58,7 @@ export type ReadSystemView = {
   holders: ReadonlySet<string>
   heldAs: ReadonlyMap<string, HeldAccount[]>
   strays: Stray[]
+  unclaimed: number
   linked: LinkView[]
 }
 
@@ -332,7 +334,15 @@ export class AccountReadings {
         partial: reading.partial === true,
       }
       if (!reading.accounts)
-        return { ...base, accounts: 0, holders: new Set<string>(), heldAs: new Map(), strays: [], linked: [] }
+        return {
+          ...base,
+          accounts: 0,
+          holders: new Set<string>(),
+          heldAs: new Map(),
+          strays: [],
+          unclaimed: 0,
+          linked: [],
+        }
       const { holders, strays, shared, how } = matchIn(reading.systemId, people, reading.accounts, links)
       return {
         ...base,
@@ -345,6 +355,10 @@ export class AccountReadings {
           ]),
         ),
         strays: strays.map(strayOf(ownDomains)).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR')),
+        unclaimed: ownLoginSystemIds.has(reading.systemId)
+          ? strays.filter((account) => !account.emails.some((email) => ownDomains.has(domainOf(email))))
+              .length
+          : 0,
         linked: [
           ...[...holders].flatMap(([personId, accounts]) =>
             accounts
