@@ -1,13 +1,5 @@
-import { type FormEvent, useCallback, useId, useMemo, useState } from 'react'
-import { localClock, localDate } from '../../../../src/admission/time.js'
-import {
-  type BookingRefusal,
-  type BookRoomRequest,
-  type RoomBooking,
-  type RoomSlot,
-  withoutSlot,
-} from '../../../../src/org/room-booking.js'
-import { useResource } from '../../api/use-resource.js'
+import { type FormEvent, useId } from 'react'
+import type { RoomBooking, RoomSlot } from '../../../../src/org/room-booking.js'
 import { interpolate } from '../../i18n/format.js'
 import { WorkingLine } from '../../shell/brand-mark.js'
 import { Button } from '../../ui/button.js'
@@ -17,22 +9,8 @@ import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
 import { Input } from '../../ui/input.js'
 import { TimeInput } from '../../ui/time-input.js'
 import { messages } from './messages.js'
-import {
-  type BookingForm,
-  busyText,
-  clockRange,
-  dayStrip,
-  firstConflict,
-  formLength,
-  formOf,
-  formSlot,
-  lastBookableDate,
-  mergeSlots,
-  moveStart,
-  nextFreeStart,
-  suggestedForm,
-  timeProblem,
-} from './room-agenda.js'
+import { busyText, dayStrip } from './room-agenda.js'
+import { useBookingForm } from './use-booking-form.js'
 import { type Rooms, refusalText } from './use-rooms.js'
 
 const text = messages.office.booking.form
@@ -87,7 +65,7 @@ function DayAgenda({
   )
 }
 
-function SubjectField({
+export function SubjectField({
   value,
   error,
   onChange,
@@ -124,91 +102,34 @@ export function RoomBookingForm({
   rooms: Rooms
   onClose: () => void
 }) {
-  const { roomId, booking } = target
-  const timeZone = rooms.agendas?.timeZone ?? 'America/Sao_Paulo'
-  const known = rooms.agendas?.rooms.find((agenda) => agenda.roomId === roomId)
-  const [form, setForm] = useState<BookingForm>(() =>
-    booking ? formOf(booking, timeZone) : suggestedForm(known, rooms.now, timeZone),
-  )
-  const [length, setLength] = useState(() => formLength(form))
-  const [tried, setTried] = useState(false)
-  const [refusal, setRefusal] = useState<BookingRefusal | 'failed' | null>(null)
-  const timesId = useId()
-  const { loadDay } = rooms
+  const { booking } = target
+  const booked = useBookingForm({ roomId: target.roomId, booking, rooms })
+  const { form, timeZone, slot, busy, reading, conflict, nextClock, timeError, refusal, change } = booked
   const { date } = form
-  const today = localDate(rooms.now, timeZone)
-  const last = lastBookableDate(rooms.now, timeZone)
-  const inReach = date !== null && date >= today && date <= last
-  const load = useCallback(
-    async (signal: AbortSignal) => {
-      void refusal
-      if (!date || !inReach) return null
-      const day = await loadDay(signal, date)
-      return { date, busy: day.rooms.find((agenda) => agenda.roomId === roomId)?.busy ?? null }
-    },
-    [loadDay, date, inReach, roomId, refusal],
-  )
-  const day = useResource(load)
-  const own = useMemo(
-    () => (booking ? { startsAt: booking.startsAt, endsAt: booking.endsAt } : undefined),
-    [booking],
-  )
-  const reading = day.status === 'loading' || (day.status === 'ready' && day.data?.date !== date)
-  const loaded = day.status === 'ready' && day.data?.date === date ? day.data : null
-  const busy = loaded?.busy ? (own ? withoutSlot(loaded.busy, own) : mergeSlots(loaded.busy)) : null
-  const slot = formSlot(form, timeZone)
-  const problem = timeProblem(form, timeZone, rooms.now, own)
-  const conflict = slot && busy && !problem ? firstConflict(busy, slot) : null
-  const next = slot && busy && conflict ? nextFreeStart(busy, slot) : null
-  const nextClock =
-    next && localDate(new Date(next), timeZone) === date ? localClock(new Date(next), timeZone) : null
-  const timeError = conflict
-    ? interpolate(text.conflict, { range: clockRange(conflict, timeZone) })
-    : tried && problem
-      ? text.problems[problem]
-      : null
-  const change = (patch: Partial<BookingForm>) => {
-    setRefusal(null)
-    setForm((current) => ({ ...current, ...patch }))
-  }
-  const startAt = (from: string | null) => change(moveStart(form, from, length))
-  const endAt = (to: string | null) => {
-    setLength(formLength({ from: form.from, to }) ?? length)
-    change({ to })
-  }
+  const timesId = useId()
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
-    setTried(true)
-    const title = form.title.trim()
-    if (!title || !slot || problem || conflict || rooms.busy) return
-    const request: BookRoomRequest = { title, ...slot }
-    const outcome = booking ? await rooms.change(booking, request) : await rooms.book(roomId, request)
-    if (outcome.status === 'booked') onClose()
-    else setRefusal(outcome.status)
+    if (await booked.submit()) onClose()
   }
 
   return (
     <form className="room-form" noValidate onSubmit={(event) => void submit(event)}>
-      <SubjectField
-        value={form.title}
-        error={tried && !form.title.trim() ? text.subjectMissing : undefined}
-        onChange={(title) => change({ title })}
-      />
+      <SubjectField value={form.title} error={booked.titleError} onChange={(title) => change({ title })} />
       <DatePicker
         label={text.date}
         display="long"
         value={date}
-        min={today}
-        max={last}
-        today={today}
-        error={tried && !date ? text.dateMissing : undefined}
+        min={booked.today}
+        max={booked.last}
+        today={booked.today}
+        error={booked.dateError}
         onChange={(value) => change({ date: value })}
       />
       <fieldset className="room-times" aria-describedby={timeError ? timesId : undefined}>
         <legend className="e-visually-hidden">{text.times}</legend>
-        <TimeInput label={text.from} value={form.from} step={15} onChange={startAt} />
-        <TimeInput label={text.to} value={form.to} step={15} onChange={endAt} />
+        <TimeInput label={text.from} value={form.from} step={15} onChange={booked.startAt} />
+        <TimeInput label={text.to} value={form.to} step={15} onChange={booked.endAt} />
       </fieldset>
       <div className="room-form-status" role="status">
         {timeError ? (
@@ -218,11 +139,11 @@ export function RoomBookingForm({
         ) : null}
       </div>
       {nextClock ? (
-        <Button size="sm" className="room-next" onClick={() => startAt(nextClock)}>
+        <Button size="sm" className="room-next" onClick={() => booked.startAt(nextClock)}>
           {interpolate(text.useNext, { time: nextClock })}
         </Button>
       ) : null}
-      <section className="room-agenda" aria-label={text.agenda} aria-busy={day.status === 'loading'}>
+      <section className="room-agenda" aria-label={text.agenda} aria-busy={reading}>
         <h3 className="e-label">{text.agenda}</h3>
         {date && busy ? (
           <DayAgenda busy={busy} chosen={slot} conflict={conflict !== null} date={date} timeZone={timeZone} />

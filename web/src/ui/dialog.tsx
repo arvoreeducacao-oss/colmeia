@@ -96,6 +96,7 @@ export type DialogProps = {
   children: ReactNode
   side?: DialogSide
   className?: string
+  returnTo?: () => Focusable | null
 }
 
 export function DialogFrame({
@@ -105,7 +106,8 @@ export function DialogFrame({
   side,
   className,
   onCloseAutoFocus,
-}: Omit<DialogProps, 'open' | 'onClose'> & Pick<ComponentProps<typeof DialogSurface>, 'onCloseAutoFocus'>) {
+}: Omit<DialogProps, 'open' | 'onClose' | 'returnTo'> &
+  Pick<ComponentProps<typeof DialogSurface>, 'onCloseAutoFocus'>) {
   return (
     <DialogSurface
       side={side}
@@ -122,7 +124,7 @@ export function DialogFrame({
   )
 }
 
-export function Dialog({ open, onClose, ...frame }: DialogProps) {
+export function Dialog({ open, onClose, returnTo, ...frame }: DialogProps) {
   const opener = useRef<Focusable | null>(null)
 
   useLayoutEffect(() => {
@@ -141,7 +143,7 @@ export function Dialog({ open, onClose, ...frame }: DialogProps) {
           {...frame}
           onCloseAutoFocus={(event) => {
             event.preventDefault()
-            focusBack(opener.current)
+            focusBack(returnTo?.() ?? opener.current)
             opener.current = null
           }}
         />

@@ -208,10 +208,18 @@ describe('office page', () => {
   })
 
   it('has a place of its own in the Eu menu, without the editor of the plan', () => {
-    expect(feature.nav).toContainEqual({ slot: 'my_office', to: '/me/office' })
+    expect(feature.nav).toContainEqual(expect.objectContaining({ slot: 'my_office', to: '/me/office' }))
     expect(renderSignedIn('/me/office', fixtureSession, [feature])).toContain(
       'aria-current="page" href="/me/office"',
     )
+  })
+
+  it('keeps the pages made for a phone out of the computer', () => {
+    for (const path of ['/me/office/search', '/me/office/rooms/favo/new', '/me/office/bookings/abc/edit']) {
+      const html = renderSignedIn(path, fixtureSession, [feature])
+      expect(html).toContain('class="app-top"')
+      expect(html).not.toContain('class="pho')
+    }
   })
 
   it('is in the menu at Escritório e salas', () => {

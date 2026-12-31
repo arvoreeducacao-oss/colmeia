@@ -4,16 +4,21 @@ import {
   type BookingForm,
   busyText,
   canExtend,
+  dayColumn,
   dayStrip,
+  endClocks,
   firstConflict,
   formLength,
   formSlot,
   keepMove,
   moveStart,
+  nearBookingDays,
   nextFreeStart,
   quickChoices,
   roomState,
   roomStateLabel,
+  sheetChoices,
+  startClocks,
   suggestedForm,
   timeProblem,
   whenLabel,
@@ -212,5 +217,83 @@ describe('the day in words and in the strip', () => {
     expect(usual.busy[0]?.left).toBeCloseTo(50)
     const late = dayStrip([], slot('22:00', '23:00'), '2026-12-15', zone)
     expect((late.chosen?.left ?? 0) + (late.chosen?.width ?? 0)).toBeCloseTo(100)
+  })
+})
+
+describe('booking from a phone', () => {
+  const choicesAt = (time: string, busy: RoomSlot[]) =>
+    sheetChoices(roomState({ busy }, at(time)), at(time)).map(({ minutes, slot: { endsAt } }) => [
+      minutes,
+      endsAt,
+    ])
+  const until = (time: string) => at(time).toISOString()
+
+  it('also offers the room up to the next booking', () => {
+    expect(choicesAt('10:00', [slot('11:35', '12:00')])).toEqual([
+      [15, until('10:15')],
+      [30, until('10:30')],
+      [60, until('11:00')],
+      [null, until('11:35')],
+    ])
+  })
+
+  it('does not repeat a choice, nor offer one that is longer than a booking can be', () => {
+    expect(choicesAt('10:00', [slot('10:30', '11:00')])).toEqual([
+      [15, until('10:15')],
+      [30, until('10:30')],
+    ])
+    expect(choicesAt('10:00', [slot('10:10', '11:00')])).toEqual([[null, until('10:10')]])
+    expect(choicesAt('10:00', [slot('15:00', '16:00')])).toHaveLength(3)
+    expect(choicesAt('10:00', [])).toHaveLength(3)
+    expect(choicesAt('10:00', [slot('09:00', '11:00')])).toEqual([])
+  })
+
+  it('draws the day in a column of working hours, and stretches it for an early or a late booking', () => {
+    const usual = dayColumn([slot('11:00', '12:30')], slot('14:00', '14:30'), '2026-12-15', zone)
+    expect(usual.hours).toEqual([9, 10, 11, 12, 13, 14, 15, 16, 17, 18])
+    expect(usual.minutes).toBe(540)
+    expect(usual.busy).toEqual([{ startsAt: until('11:00'), from: 120, minutes: 90 }])
+    expect(usual.chosen).toEqual({ startsAt: until('14:00'), from: 300, minutes: 30 })
+    const long = dayColumn([slot('07:30', '08:00')], slot('19:00', '19:15'), '2026-12-15', zone)
+    expect([long.hours[0], long.hours.at(-1)]).toEqual([7, 20])
+    expect(dayColumn([slot('10:00', '11:00', '2026-12-14')], null, '2026-12-15', zone).busy).toEqual([])
+  })
+
+  it('puts today, tomorrow and the next working days one touch away', () => {
+    expect(nearBookingDays('2026-12-15', '2027-01-15')).toEqual([
+      '2026-12-15',
+      '2026-12-16',
+      '2026-12-17',
+      '2026-12-18',
+    ])
+    expect(nearBookingDays('2026-12-17', '2027-01-17')).toEqual([
+      '2026-12-17',
+      '2026-12-18',
+      '2026-12-21',
+      '2026-12-22',
+    ])
+    expect(nearBookingDays('2026-12-15', '2026-12-16')).toEqual(['2026-12-15', '2026-12-16'])
+  })
+
+  it('lists only the times that can still be booked', () => {
+    const now = at('10:20')
+    const starts = startClocks({ date: '2026-12-15', current: '14:00', now, timeZone: zone })
+    expect(starts.slice(0, 2)).toEqual(['10:15', '10:30'])
+    expect(starts.at(-1)).toBe('23:45')
+    expect(startClocks({ date: '2026-12-16', current: null, now, timeZone: zone })[0]).toBe('00:00')
+  })
+
+  it('keeps in the list a time that is not on the quarter of an hour', () => {
+    const now = at('10:00')
+    const starts = startClocks({ date: '2026-12-15', current: '09:20', now, timeZone: zone })
+    expect(starts.slice(0, 2)).toEqual(['09:20', '10:00'])
+    expect(endClocks('10:00', '10:50').slice(0, 5)).toEqual(['10:15', '10:30', '10:45', '10:50', '11:00'])
+  })
+
+  it('ends a booking after it starts, at most four hours later', () => {
+    const ends = endClocks('10:05', null)
+    expect([ends[0], ends.at(-1)]).toEqual(['10:15', '14:00'])
+    expect(endClocks('23:30', null)).toEqual(['23:45'])
+    expect(endClocks(null, null)[0]).toBe('00:00')
   })
 })

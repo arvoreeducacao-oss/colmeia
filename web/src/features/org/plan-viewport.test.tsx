@@ -8,14 +8,16 @@ import {
   anchoredScroll,
   clampZoom,
   fitInside,
-  settleMs,
-  zoomAt,
+  fitsSnug,
   fitZoom,
   maxZoom,
   minZoom,
   PlanViewport,
+  settleMs,
   stepZoom,
   wheelZoom,
+  wholeFloorZoom,
+  zoomAt,
   zoomPercent,
 } from './plan-viewport.js'
 
@@ -128,5 +130,36 @@ describe('plan viewport', () => {
     expect(draggable).toContain('class="plan-viewport" style="--plan-flex:1 1 auto"')
     expect(draggable).toContain('class="office-plan" style="cursor:grab;user-select:none"')
     expect(html).toContain('<div class="plan-viewport"><section')
+  })
+})
+
+describe('the plan on a phone', () => {
+  const compact = (center: { x: number; y: number } | null = null) =>
+    renderToStaticMarkup(
+      <PlanViewport label="Planta do andar" pannable compact={{ width: 640, ratio: 0.5, center }}>
+        <FloorPlan floor={floor} selection={null} />
+      </PlanViewport>,
+    )
+
+  it('is as wide as its names need, and the screen scrolls over it', () => {
+    expect(compact()).toContain('style="--plan-width:640px;--plan-ratio:0.5000"')
+    expect(compact()).toContain('style="width:calc(max(100%, var(--plan-width)) * 1)"')
+  })
+
+  it('has fingers in place of the zoom buttons', () => {
+    expect(compact()).not.toContain('plan-zoom-tools')
+    expect(compact()).not.toContain('plan-zoom-switch')
+  })
+
+  it('stays still when it almost fits the screen', () => {
+    expect(fitsSnug(358, 378)).toBe(true)
+    expect(fitsSnug(358, 640)).toBe(false)
+    expect(fitsSnug(0, 640)).toBe(false)
+  })
+
+  it('shows the whole floor at the zoom that fits it, never past the readable one', () => {
+    expect(wholeFloorZoom(358, 640)).toBe(0.55)
+    expect(wholeFloorZoom(700, 640)).toBe(fitZoom)
+    expect(wholeFloorZoom(0, 640)).toBe(fitZoom)
   })
 })

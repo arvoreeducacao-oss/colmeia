@@ -17,7 +17,8 @@ async function createDevApi(): Promise<Hono<AuthEnv>> {
       import('../../../../src/org/room-holds.js'),
     ])
   const { exampleOrg, examplePeopleIds } = people
-  const fromNow = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString()
+  const thisMinute = Math.floor(Date.now() / 60_000)
+  const fromNow = (minutes: number) => new Date((thisMinute + minutes) * 60_000).toISOString()
   const roomCalendar = calendar.inMemoryRoomCalendar({
     [office.exampleRoomCalendarId(3, 1)]: [{ startsAt: fromNow(-20), endsAt: fromNow(40) }],
     [office.exampleRoomCalendarId(4, 3)]: [{ startsAt: fromNow(200), endsAt: fromNow(230) }],

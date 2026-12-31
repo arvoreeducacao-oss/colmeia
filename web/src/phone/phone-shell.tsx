@@ -1,7 +1,7 @@
-import { CaretLeft } from '@phosphor-icons/react'
+import { CaretLeft, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
-import { Link, Outlet, ScrollRestoration, useLocation, useNavigate, useNavigationType } from 'react-router'
-import type { Feature } from '../app/feature.js'
+import { Link, Outlet, ScrollRestoration, useLocation, useMatches, useNavigationType } from 'react-router'
+import type { Feature, RouteHandle } from '../app/feature.js'
 import { interpolate, longDate, todayIn } from '../i18n/format.js'
 import { displayName } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
@@ -16,6 +16,7 @@ import { appBar, haptic } from './app-bridge.js'
 import { accountRoute, type Destination, destinationsOf, type Place, placeAt } from './destinations.js'
 import { useDocumentTitle, useKeyboardOpen, usePhoneDocument } from './document-frame.js'
 import { PhoneFrameContext } from './frame.js'
+import { useGoBack } from './go-back.js'
 import { phoneMessages } from './messages.js'
 import { PhoneBar } from './phone-bar.js'
 import { PhoneNoticeHost } from './phone-notice.js'
@@ -75,12 +76,24 @@ function RootTabs({ destination, item }: { destination: Destination; item: NavIt
   )
 }
 
+function FindLink({ item }: { item: NavItem }) {
+  if (!item.find) return null
+  return (
+    <Link to={item.find.to} className="phn-find" aria-label={item.find.label}>
+      <span>
+        <MagnifyingGlass weight="bold" aria-hidden="true" />
+      </span>
+    </Link>
+  )
+}
+
 function RootHeader({ place }: { place: Extract<Place, { kind: 'today' | 'root' }> }) {
   return (
     <header className="phn-head">
       {place.kind === 'today' ? <p className="phn-date">{longDate(todayIn())}</p> : null}
       <div className="phn-head-line">
         <h1>{place.kind === 'today' ? phoneMessages.titles.today : place.destination.title}</h1>
+        {place.kind === 'root' ? <FindLink item={place.item} /> : null}
         <AccountLink />
       </div>
       {place.kind === 'root' ? <RootTabs destination={place.destination} item={place.item} /> : null}
@@ -89,17 +102,21 @@ function RootHeader({ place }: { place: Extract<Place, { kind: 'today' | 'root' 
 }
 
 function InnerHeader({ title, parent }: { title: string; parent: string }) {
-  const navigate = useNavigate()
-  const goBack = () => {
-    haptic('tap')
-    const entry = window.history.state as { idx?: number } | null
-    if ((entry?.idx ?? 0) > 0) navigate(-1)
-    else navigate(parent, { replace: true })
-  }
+  const goBack = useGoBack(parent)
+  const closes = useMatches().some(({ handle }) => (handle as RouteHandle | undefined)?.closes)
+  const Icon = closes ? X : CaretLeft
   return (
     <header className="phn-bar">
-      <button type="button" className="phn-glass" aria-label={phoneMessages.back} onClick={goBack}>
-        <CaretLeft weight="bold" aria-hidden="true" />
+      <button
+        type="button"
+        className="phn-glass"
+        aria-label={closes ? phoneMessages.close : phoneMessages.back}
+        onClick={() => {
+          haptic('tap')
+          goBack()
+        }}
+      >
+        <Icon weight="bold" aria-hidden="true" />
       </button>
       <h1 className="phn-bar-title">{title}</h1>
     </header>

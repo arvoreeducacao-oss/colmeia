@@ -133,7 +133,7 @@ export function PhoneAskForm({
         label={form.kind}
         hideLabel
         look="plain"
-        className="tq-seg is-wide"
+        className="phn-seg is-wide"
         options={[
           { value: 'vacation', label: form.vacation },
           { value: 'day_off', label: form.dayOff },
@@ -141,7 +141,7 @@ export function PhoneAskForm({
         value={kind}
         onChange={choose}
       />
-      <div className="tq-month">
+      <div className="phn-month">
         <CalendarPanel
           marks={vacation ? range : { start: range.start, end: range.end }}
           initial={month}
@@ -166,7 +166,7 @@ export function PhoneAskForm({
               label={form.sellDays}
               hideLabel
               look="plain"
-              className="tq-seg"
+              className="phn-seg"
               required
               options={[
                 { value: 'no', label: form.sellNo },

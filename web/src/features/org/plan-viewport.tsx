@@ -1,4 +1,4 @@
-import { ArrowsOutLineHorizontal, Minus, Plus } from '@phosphor-icons/react'
+import { ArrowsIn, ArrowsOut, ArrowsOutLineHorizontal, Minus, Plus } from '@phosphor-icons/react'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -12,6 +12,7 @@ import {
 } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { messages } from './messages.js'
+import { phoneOfficeMessages } from './phone-office-messages.js'
 
 const text = messages.office.zoom
 
@@ -74,6 +75,24 @@ function panStyle(pannable: boolean, panning: boolean): CSSProperties | undefine
   return { cursor: panning ? 'grabbing' : 'grab', userSelect: 'none' }
 }
 
+export type CompactPlan = { width: number; ratio: number; center: Point | null }
+
+const farZoom = 0.85
+const snugShare = 1.15
+
+export function fitsSnug(available: number, readable: number): boolean {
+  return available > 0 && readable <= available * snugShare
+}
+
+export function wholeFloorZoom(available: number, readable: number): number {
+  if (available <= 0 || readable <= available) return fitZoom
+  return Math.floor((available / readable) * 100) / 100
+}
+
+function compactStyle({ width, ratio }: CompactPlan, snug: boolean): CSSProperties {
+  return { '--plan-width': snug ? '0px' : `${width}px`, '--plan-ratio': ratio.toFixed(4) } as CSSProperties
+}
+
 function distance(points: Point[]): number {
   const [a, b] = points
   if (!a || !b) return 0
@@ -91,17 +110,21 @@ export function PlanViewport({
   overlay,
   fill = false,
   pannable = false,
+  compact,
   children,
 }: {
   label: string
   overlay?: ReactNode
   fill?: boolean
   pannable?: boolean
+  compact?: CompactPlan
   children: ReactNode
 }) {
   const [zoom, setZoom] = useState(fitZoom)
   const [fit, setFit] = useState(fitZoom)
   const [panning, setPanning] = useState(false)
+  const [least, setLeast] = useState(fitZoom)
+  const [snug, setSnug] = useState(false)
   const scroller = useRef<HTMLElement>(null)
   const content = useRef<HTMLDivElement>(null)
   const current = useRef(zoom)
@@ -165,6 +188,38 @@ export function PlanViewport({
     current.current = next
     setZoom(next)
   }, [fill])
+
+  const isCompact = compact !== undefined
+  const readable = compact?.width ?? 0
+  const centerX = compact?.center?.x
+  const centerY = compact?.center?.y
+  const placed = useRef(false)
+
+  useLayoutEffect(() => {
+    const element = scroller.current
+    if (!isCompact || !element) return
+    const measure = () => {
+      const fits = fitsSnug(element.clientWidth, readable)
+      setSnug(fits)
+      setLeast(fits ? fitZoom : wholeFloorZoom(element.clientWidth, readable))
+    }
+    measure()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    observer?.observe(element)
+    return () => observer?.disconnect()
+  }, [isCompact, readable])
+
+  useLayoutEffect(() => {
+    const element = scroller.current
+    if (centerX === undefined || centerY === undefined || !element) return
+    const behavior = placed.current && !reducedMotion() ? 'smooth' : 'instant'
+    placed.current = true
+    element.scrollTo({
+      left: centerX * element.scrollWidth - element.clientWidth / 2,
+      top: centerY * element.scrollHeight - element.clientHeight / 2,
+      behavior,
+    })
+  }, [centerX, centerY])
 
   useEffect(() => {
     const element = scroller.current
@@ -233,7 +288,8 @@ export function PlanViewport({
     const start = pinch.current
     const points = [...touches.current.values()]
     if (!start || points.length !== 2 || start.distance === 0) return
-    zoomTo(clampZoom((start.zoom * distance(points)) / start.distance), midpoint(points))
+    const wanted = clampZoom((start.zoom * distance(points)) / start.distance)
+    zoomTo(isCompact ? Math.max(least, wanted) : wanted, midpoint(points))
   }
 
   const onPointerEnd = (event: PointerEvent<HTMLElement>) => {
@@ -261,7 +317,7 @@ export function PlanViewport({
   return (
     <div
       className={overlay ? 'plan-viewport has-overlay' : 'plan-viewport'}
-      style={fill ? fillStyle : undefined}
+      style={compact ? compactStyle(compact, snug) : fill ? fillStyle : undefined}
     >
       <section
         ref={scroller}
@@ -282,44 +338,80 @@ export function PlanViewport({
           event.stopPropagation()
         }}
       >
-        <div ref={content} className="plan-zoom" style={{ width: `${zoom * 100}%` }}>
+        <div
+          ref={content}
+          className="plan-zoom"
+          data-far={isCompact && zoom < farZoom ? '' : undefined}
+          style={{ width: isCompact ? `calc(max(100%, var(--plan-width)) * ${zoom})` : `${zoom * 100}%` }}
+        >
           {children}
         </div>
       </section>
       {overlay}
-      <fieldset className="plan-zoom-tools">
-        <legend className="e-visually-hidden">{text.label}</legend>
-        <button
-          type="button"
-          aria-label={text.out}
-          title={text.out}
-          disabled={zoom <= minZoom}
-          onClick={() => zoomTo(stepZoom(zoom, -1))}
-        >
-          <Minus aria-hidden="true" />
-        </button>
-        <output className="plan-zoom-level" aria-live="polite">
-          {zoomPercent(zoom)}
-        </output>
-        <button
-          type="button"
-          aria-label={text.in}
-          title={text.in}
-          disabled={zoom >= maxZoom}
-          onClick={() => zoomTo(stepZoom(zoom, 1))}
-        >
-          <Plus aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          aria-label={text.fit}
-          title={text.fit}
-          disabled={zoom === fit}
-          onClick={() => settleTo(fit)}
-        >
-          <ArrowsOutLineHorizontal aria-hidden="true" />
-        </button>
-      </fieldset>
+      {isCompact ? (
+        <ZoomSwitch zoom={zoom} least={least} onChange={settleTo} />
+      ) : (
+        <fieldset className="plan-zoom-tools">
+          <legend className="e-visually-hidden">{text.label}</legend>
+          <button
+            type="button"
+            aria-label={text.out}
+            title={text.out}
+            disabled={zoom <= minZoom}
+            onClick={() => zoomTo(stepZoom(zoom, -1))}
+          >
+            <Minus aria-hidden="true" />
+          </button>
+          <output className="plan-zoom-level" aria-live="polite">
+            {zoomPercent(zoom)}
+          </output>
+          <button
+            type="button"
+            aria-label={text.in}
+            title={text.in}
+            disabled={zoom >= maxZoom}
+            onClick={() => zoomTo(stepZoom(zoom, 1))}
+          >
+            <Plus aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label={text.fit}
+            title={text.fit}
+            disabled={zoom === fit}
+            onClick={() => settleTo(fit)}
+          >
+            <ArrowsOutLineHorizontal aria-hidden="true" />
+          </button>
+        </fieldset>
+      )}
     </div>
+  )
+}
+
+function ZoomSwitch({
+  zoom,
+  least,
+  onChange,
+}: {
+  zoom: number
+  least: number
+  onChange: (zoom: number) => void
+}) {
+  if (least === fitZoom && zoom === fitZoom) return null
+  const whole = zoom <= least
+  const label = whole ? phoneOfficeMessages.near : phoneOfficeMessages.whole
+  const Icon = whole ? ArrowsOut : ArrowsIn
+  return (
+    <button
+      type="button"
+      className="plan-zoom-switch"
+      aria-label={label}
+      onClick={() => onChange(whole ? fitZoom : least)}
+    >
+      <span>
+        <Icon weight="bold" aria-hidden="true" />
+      </span>
+    </button>
   )
 }
