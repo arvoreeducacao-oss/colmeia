@@ -48,7 +48,7 @@ const withLinked = (systemId: string, linked: Reading['linked']): AccessBoard =>
       : row,
   ),
   reading: boardWithLeavers.reading.map((item) =>
-    item.id === systemId ? { ...item, strays: [], linked } : item,
+    item.id === systemId ? { ...item, state: 'ok' as const, strays: [], linked } : item,
   ),
 })
 
