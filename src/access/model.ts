@@ -29,7 +29,7 @@ export type AccountLink = {
   id: string
   systemId: string
   accountId: string
-  personId: string
+  personId: string | null
   linkedBy: string
   linkedAt: string
 }

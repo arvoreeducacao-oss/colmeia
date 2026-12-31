@@ -224,6 +224,22 @@ describe.skipIf(!testDatabaseUrl)('postgres access repository', () => {
     ])
   })
 
+  it('keeps an account a team shares without a person', async () => {
+    const shared = {
+      id: '00000000-0000-4000-9500-000000000003',
+      systemId: 'chat',
+      accountId: 'shared-1',
+      personId: null,
+      linkedBy: people.peopleTeam,
+      linkedAt: '2026-12-22T12:00:00.000Z',
+    }
+    expect(await repository.saveAccountLink(shared)).toBe(true)
+    expect(await repository.saveAccountLink({ ...shared, personId: people.analyst })).toBe(false)
+    expect((await repository.listAccountLinks()).find((link) => link.accountId === 'shared-1')).toEqual(
+      shared,
+    )
+  })
+
   it('reads the pending and granted access of a person from the tables', async () => {
     await repository.saveGrant(grant('4', { systemId: 'chat' }))
     await repository.saveTask(task('5', { systemId: 'mail' }))
