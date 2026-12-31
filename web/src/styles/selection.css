@@ -1,0 +1,127 @@
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  a,
+  button,
+  summary,
+  img,
+  svg,
+  [role="button"],
+  [role="option"],
+  [role="menuitem"],
+  [role="tab"] {
+    -webkit-touch-callout: none;
+  }
+
+  dd,
+  q,
+  blockquote,
+  pre,
+  code,
+  output,
+  a[href^="mailto:"],
+  a[href^="tel:"],
+  .e-copyable,
+  .cp,
+  .ac-account,
+  .ac-sys-account-title,
+  .ac-sys-account-detail,
+  .adm-email-text,
+  .adm-handoff-body,
+  .adm-message-marks,
+  .as-bubble,
+  .as-question,
+  .cl-theme p,
+  .cs-summary,
+  .dv-action-detail,
+  .dv-action-title,
+  .dv-goal-title,
+  .dv-goal-why,
+  .dv-mentor-reason,
+  .eb-excerpt,
+  .eb-letter,
+  .eb-text,
+  .fb-clearer,
+  .fb-read-text,
+  .hh-activities,
+  .hh-doc,
+  .hh-notes,
+  .jo-reading,
+  .jr-message-text,
+  .ld-agreements,
+  .ld-check-note,
+  .ld-suggestion,
+  .lr-verdict-answer,
+  .ls-message-text,
+  .ls-report-text,
+  .mm-note-text p,
+  .of-talk-asked,
+  .of-talk-notes p,
+  .pb-answer,
+  .pf-mine-text,
+  .pf-read p,
+  .pf-self-said p,
+  .po-answer-text,
+  .po-examples,
+  .po-policy-section,
+  .pp-record-text,
+  .pp-timeline p,
+  .pq-message-text,
+  .pr-comment p,
+  .pr-message-text,
+  .pr-text,
+  .pr-why-text,
+  .rc-ai-request-prompt,
+  .rc-answer,
+  .rc-call-notes,
+  .rc-closure-feedback,
+  .rc-closure-reason,
+  .rc-coding-summary,
+  .rc-contact-offer,
+  .rc-decision-brief-text,
+  .rc-defense-answer p,
+  .rc-fb-reason,
+  .rc-guidance-body,
+  .rc-insider-value,
+  .rc-interview-summary,
+  .rc-live-remark-text,
+  .rc-msg,
+  .rc-msg-link,
+  .rc-outreach-fixed,
+  .rc-req-ai,
+  .rc-review-other-comment,
+  .rc-rj-criterion-note,
+  .rc-rj-reason,
+  .rc-saved-answer-text,
+  .rc-share-apply,
+  .rc-share-text,
+  .rc-signal-text,
+  .rc-transcript,
+  .rc-turn-answer,
+  .rc-verdict-note,
+  .rc-writing-case,
+  .ref-referral p,
+  .sv-text p,
+  .sv-themes,
+  .tp-guide-past p {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  :is(button, summary, [role="button"], [role="option"], [role="menuitem"], [role="tab"]) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}

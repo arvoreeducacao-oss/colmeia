@@ -63,7 +63,7 @@ export function PeopleTable({
             <tr key={person.applicationId}>
               <td className="hh-who">
                 <b>{person.name ?? messages.file.noName}</b>
-                {across && person.email ? <p className="e-muted">{person.email}</p> : null}
+                {across && person.email ? <p className="e-muted e-copyable">{person.email}</p> : null}
               </td>
               {across ? (
                 <>
