@@ -17,6 +17,7 @@ import { BarSlotContext } from './bar-slot.js'
 import { accountRoute, type Destination, destinationsOf, type Place, placeAt } from './destinations.js'
 import { useDocumentTitle, useKeyboardOpen, usePhoneDocument } from './document-frame.js'
 import { PhoneFrameContext } from './frame.js'
+import { useFreshVersion } from './fresh-version.js'
 import { useGoBack } from './go-back.js'
 import { phoneMessages } from './messages.js'
 import { PhoneBar } from './phone-bar.js'
@@ -187,6 +188,7 @@ export function PhoneShell({
   const bar = barred ? (inApp ? 'app' : 'page') : 'none'
   usePhoneDocument(bar)
   useOpenedTap(place.kind === 'inner')
+  useFreshVersion(useRouteHandle().closes)
 
   const title = place.kind === 'inner' ? (place.item?.label ?? documentTitle) : ''
 

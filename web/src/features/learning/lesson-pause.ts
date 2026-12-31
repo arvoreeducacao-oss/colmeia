@@ -1,3 +1,4 @@
+import { holdReload, releaseReload } from '../../app/reload-hold.js'
 import type { LessonView } from './api.js'
 import type { LessonFlow } from './lesson-flow.js'
 
@@ -7,6 +8,7 @@ const keyOf = (view: LessonView) => `${view.track.id}/${view.lesson.id}`
 
 export function pauseLesson(view: LessonView, flow: LessonFlow): void {
   paused.set(keyOf(view), flow)
+  holdReload(keyOf(view))
 }
 
 export function pausedLesson(view: LessonView): LessonFlow | undefined {
@@ -17,4 +19,5 @@ export function pausedLesson(view: LessonView): LessonFlow | undefined {
 
 export function forgetLesson(view: LessonView): void {
   paused.delete(keyOf(view))
+  releaseReload(keyOf(view))
 }

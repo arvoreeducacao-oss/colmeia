@@ -4,10 +4,14 @@ import { type AppBar, type AppBarContent, appBar, onAppBarTap } from './app-brid
 const coverSelector =
   ':scope > :is([role="dialog"], [role="alertdialog"], [data-radix-popper-content-wrapper])'
 
+export function isCovered(body: Pick<ParentNode, 'querySelector'>): boolean {
+  return body.querySelector(coverSelector) !== null
+}
+
 export function useCovered(): boolean {
   const [covered, setCovered] = useState(false)
   useEffect(() => {
-    const look = () => setCovered(document.body.querySelector(coverSelector) !== null)
+    const look = () => setCovered(isCovered(document.body))
     const observer = new MutationObserver(look)
     observer.observe(document.body, { childList: true })
     look()
