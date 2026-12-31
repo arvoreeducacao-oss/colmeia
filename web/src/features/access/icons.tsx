@@ -1,0 +1,57 @@
+import {
+  AppStoreLogo,
+  Bug,
+  ChartBar,
+  ChartLineUp,
+  Cloud,
+  Database,
+  FigmaLogo,
+  Flower,
+  GithubLogo,
+  GoogleLogo,
+  GooglePlayLogo,
+  Handshake,
+  type Icon,
+  Kanban,
+  Key,
+  Lock,
+  PencilSimple,
+  Phone,
+  Pulse,
+  Rocket,
+  ShieldCheck,
+  SlackLogo,
+  Sliders,
+  Tree,
+} from '@phosphor-icons/react'
+
+const icons: Record<string, Icon> = {
+  'app-store': AppStoreLogo,
+  bug: Bug,
+  'chart-bar': ChartBar,
+  'chart-line-up': ChartLineUp,
+  cloud: Cloud,
+  database: Database,
+  'figma-logo': FigmaLogo,
+  flower: Flower,
+  'github-logo': GithubLogo,
+  'google-logo': GoogleLogo,
+  'google-play': GooglePlayLogo,
+  handshake: Handshake,
+  kanban: Kanban,
+  key: Key,
+  lock: Lock,
+  pencil: PencilSimple,
+  phone: Phone,
+  pulse: Pulse,
+  rocket: Rocket,
+  'shield-check': ShieldCheck,
+  'slack-logo': SlackLogo,
+  sliders: Sliders,
+  tree: Tree,
+}
+
+export function SystemIcon({ icon }: { icon: string | null }) {
+  const Component = (icon && icons[icon]) || Key
+  return <Component aria-hidden="true" className="ac-sys-icon" />
+}

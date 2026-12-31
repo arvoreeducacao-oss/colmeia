@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR" data-cera-palette="indigo" data-cera-temper="precise">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colmeia</title>
+    <link rel="icon" href="/assets/favicon.svg?v=line" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-32.png?v=straw-hive" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=straw-hive" />
+    <meta name="theme-color" content="#26326B" />
+    <script>
+      ;(() => {
+        const system = matchMedia('(prefers-color-scheme: dark)')
+        const publicPage = /^\/careers(\/|$)/.test(location.pathname)
+        const show = (dark) => {
+          document.documentElement.dataset.theme = dark && !publicPage ? 'dark' : 'light'
+        }
+        const follow = () => show(system.matches)
+        follow()
+        system.addEventListener('change', follow)
+        addEventListener('beforeprint', () => show(false))
+        addEventListener('afterprint', follow)
+      })()
+    </script>
+    <script>
+      addEventListener(
+        'error',
+        (event) => {
+          var target = event.target
+          var tag = target && target.tagName
+          var src =
+            tag === 'SCRIPT' ? target.src : tag === 'LINK' && target.rel === 'stylesheet' ? target.href : ''
+          if (!src || src.indexOf('/assets/') < 0) return
+          var root = document.getElementById('root')
+          if (root && root.childElementCount > 0) return
+          var notice = document.getElementById('boot-stale')
+          if (notice) notice.hidden = false
+        },
+        true,
+      )
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div
+      id="boot-stale"
+      role="status"
+      hidden
+      style="max-width: 420px; margin: 20vh auto; padding: 0 24px; font: 15px/1.5 system-ui, sans-serif; color: CanvasText"
+    >
+      <p>Saiu uma versão nova da Colmeia. Recarregue a página para continuar.</p>
+      <button
+        type="button"
+        style="height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #26326b; color: #fff; font: 500 14px system-ui, sans-serif; cursor: pointer"
+        onclick="sessionStorage.setItem('colmeia-reload-reason', 'chunk_recovery'); location.reload()"
+      >
+        Recarregar
+      </button>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

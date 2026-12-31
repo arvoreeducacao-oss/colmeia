@@ -1,0 +1,67 @@
+import type { CoreStore } from '../core/store.js'
+import type { Pool } from '../db/pool.js'
+import { ReadAudit } from '../security/audit.js'
+import type { FieldVault } from '../security/vault.js'
+import { createListeningApi } from './api.js'
+import { E2eStore } from './e2e-store.js'
+import { ListeningKeys } from './keys.js'
+import { createNotifier } from './notify.js'
+import { createListeningPage } from './page.js'
+import { RecipientRequests } from './recipient-requests.js'
+import { ListeningService, type ListeningSlack, type RecipientRoles } from './service.js'
+import { createListeningSlackHandler } from './slack.js'
+import { ListeningStore } from './store.js'
+
+export type ListeningModuleDeps = {
+  pool: Pool
+  core: CoreStore
+  vault: FieldVault
+  roles: RecipientRoles
+  slack?: ListeningSlack | null
+  baseUrl: string
+  now?: () => Date
+  timeZone?: string
+  reporterCost?: { m: number; t: number; p: number }
+}
+
+export function createListeningModule(deps: ListeningModuleDeps) {
+  const e2e = new E2eStore(deps.pool)
+  const keys = new ListeningKeys({
+    store: e2e,
+    core: deps.core,
+    roles: deps.roles,
+    vault: deps.vault,
+    notify: createNotifier(deps.slack?.direct),
+    baseUrl: deps.baseUrl,
+    reporterCost: deps.reporterCost,
+  })
+  const audit = new ReadAudit(deps.pool)
+  const service = new ListeningService({
+    store: new ListeningStore(deps.pool),
+    requests: new RecipientRequests(deps.pool),
+    e2e,
+    keys,
+    core: deps.core,
+    vault: deps.vault,
+    audit,
+    roles: deps.roles,
+    slack: deps.slack,
+    baseUrl: deps.baseUrl,
+    now: deps.now,
+    timeZone: deps.timeZone,
+  })
+  const routes = createListeningApi(service, keys)
+  return {
+    service,
+    keys,
+    routes,
+    publicRoutes: createListeningPage(service),
+    slackHandler: () => createListeningSlackHandler(service),
+    start: () => {
+      service.startCleaner()
+      service.startConverter()
+    },
+  }
+}
+
+export type ListeningModule = ReturnType<typeof createListeningModule>

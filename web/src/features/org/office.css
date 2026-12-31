@@ -1,0 +1,1415 @@
+:root {
+  --plan-wall: color-mix(in srgb, var(--ink) 85%, var(--card));
+  --plan-line: color-mix(in srgb, var(--faint) 45%, var(--card));
+  --plan-line-strong: color-mix(in srgb, var(--faint) 70%, var(--card));
+  --plan-glass: color-mix(in srgb, var(--mark) 45%, var(--card));
+  --o3-ground: var(--card);
+  --o3-slab: color-mix(in srgb, var(--line) 55%, var(--canvas));
+  --o3-wall: color-mix(in srgb, var(--faint) 20%, var(--card));
+  --o3-line: var(--plan-line);
+  --o3-solid: var(--card);
+  --o3-chair: var(--cera-empty);
+  --o3-free: var(--card);
+  --o3-taken: var(--sel);
+  --o3-reserved: var(--cera-empty);
+  --o3-screen: color-mix(in srgb, var(--ink) 66%, var(--card));
+  --o3-person: color-mix(in srgb, var(--mark) 42%, var(--card));
+}
+
+:root[data-theme="dark"] {
+  --plan-wall: color-mix(in srgb, var(--ink) 45%, var(--card));
+  --o3-ground: color-mix(in srgb, var(--ink) 17%, var(--card));
+  --o3-slab: color-mix(in srgb, var(--ink) 11%, var(--card));
+  --o3-wall: color-mix(in srgb, var(--ink) 24%, var(--card));
+  --o3-line: color-mix(in srgb, var(--ink) 48%, var(--card));
+  --o3-solid: color-mix(in srgb, var(--ink) 30%, var(--card));
+  --o3-chair: color-mix(in srgb, var(--ink) 40%, var(--card));
+  --o3-free: color-mix(in srgb, var(--ink) 36%, var(--card));
+  --o3-taken: color-mix(in srgb, var(--mark) 44%, var(--card));
+  --o3-reserved: color-mix(in srgb, var(--ink) 20%, var(--card));
+  --o3-screen: color-mix(in srgb, var(--ink) 72%, var(--card));
+  --o3-person: color-mix(in srgb, var(--mark) 66%, var(--card));
+}
+
+.office {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: "main side";
+}
+
+.office-main {
+  grid-area: main;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.plan-viewport {
+  position: relative;
+  flex: var(--plan-flex, 0 1 auto);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.office-plan {
+  flex: var(--plan-flex, 0 1 auto);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 10px 10px 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.office-plan:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+.plan-zoom {
+  flex: none;
+  margin: auto;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font);
+}
+
+.plan-zoom-tools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.plan-zoom-tools button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.plan-zoom-tools button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+
+.plan-zoom-tools button:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 1px;
+}
+
+.plan-zoom-tools button:hover:not(:disabled) {
+  background: var(--line-2);
+}
+
+.plan-zoom-level {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.office-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.office-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.office-key {
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--plan-line);
+  background: var(--card);
+}
+
+.office-key.is-taken {
+  background: var(--sel);
+}
+
+.office-key.is-reserved {
+  border-style: dashed;
+  background: var(--canvas);
+}
+
+.office-key.is-selected {
+  border: 2px solid var(--mark);
+}
+
+.office-key.is-mine {
+  border-color: var(--mark);
+  background: var(--mark);
+}
+
+.office-legend.is-scene .office-key {
+  background: var(--o3-free);
+}
+
+.office-legend.is-scene .office-key.is-taken {
+  background: var(--o3-taken);
+}
+
+.office-legend.is-scene .office-key.is-reserved {
+  border-style: solid;
+  background: var(--o3-reserved);
+}
+
+.office-legend.is-scene .office-key.is-mine {
+  background: var(--mark);
+}
+
+.office-legend.is-scene .office-key.is-selected {
+  background: none;
+}
+
+.office-side {
+  grid-area: side;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-left: 1px solid var(--line);
+  background: var(--canvas);
+}
+
+.office-side > * {
+  flex: none;
+}
+
+.office-search {
+  flex: none;
+  order: 0;
+  width: 100%;
+  height: 36px;
+}
+
+.office-h {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.office-h span {
+  margin-left: auto;
+  font-weight: 450;
+}
+
+.office-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.office-list li + li {
+  border-top: 1px solid var(--line-2);
+}
+
+.office-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.office-item {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.office-item:hover {
+  background: var(--canvas);
+}
+
+.office-item[aria-pressed="true"] {
+  background: var(--sel);
+}
+
+.office-item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.office-go {
+  flex: none;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--line-2);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.office-go:hover {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.office-go:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.office-item-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.office-item-text b {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.office-item-text small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.office-room-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.office-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.plan-wall {
+  fill: var(--hover);
+  stroke: var(--plan-wall);
+  stroke-width: 6;
+}
+
+.plan-window line {
+  stroke: var(--plan-glass);
+  stroke-width: 6;
+}
+
+.plan-room-box {
+  fill: var(--card);
+  stroke: var(--plan-wall);
+  stroke-width: 3;
+}
+
+.plan-room.is-selected .plan-room-box {
+  fill: var(--sel);
+  stroke: var(--mark);
+  stroke-width: 5;
+}
+
+.plan-furniture,
+.plan-chair {
+  fill: var(--card);
+  stroke: var(--plan-line);
+  stroke-width: 1.2;
+}
+
+.plan-chair {
+  stroke: var(--cera-empty);
+}
+
+.plan-room-name {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.plan-small {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.plan-fixture {
+  fill: var(--card);
+  stroke: var(--plan-line-strong);
+}
+
+.plan-mark {
+  stroke: var(--plan-line);
+}
+
+.plan-hatch {
+  stroke: var(--cera-empty);
+  stroke-width: 2;
+}
+
+.plan-desk-curve {
+  fill: none;
+  stroke: var(--plan-line-strong);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.plan-booth {
+  fill: var(--card);
+  stroke: var(--plan-wall);
+  stroke-width: 2;
+}
+
+.plan-kitchen {
+  fill: var(--canvas);
+  stroke: var(--plan-wall);
+  stroke-width: 3;
+}
+
+.plan-kitchen-name {
+  font-size: 13px;
+}
+
+.plan-island {
+  font-size: 12px;
+  font-weight: 550;
+  fill: var(--muted);
+}
+
+.plan-desk-box {
+  fill: var(--card);
+  stroke: var(--plan-line);
+  stroke-width: 1.2;
+}
+
+.plan-desk.is-reserved .plan-desk-box {
+  stroke-dasharray: 4 3;
+  fill: var(--canvas);
+}
+
+.plan-entrance {
+  fill: var(--sel);
+  stroke: var(--plan-glass);
+  stroke-width: 1.2;
+}
+
+.plan-entrance-name {
+  font-weight: 550;
+  fill: var(--ink-2);
+}
+
+.plan-area {
+  fill: var(--canvas);
+  stroke: var(--plan-line);
+  stroke-dasharray: 6 4;
+}
+
+.plan-desk.is-selected .plan-desk-box {
+  stroke: var(--mark);
+  stroke-width: 2.5;
+}
+
+.plan-desk-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  fill: var(--muted);
+}
+
+.plan-face {
+  fill: var(--sel);
+}
+
+.plan-initials {
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--mark);
+}
+
+.plan-pill rect {
+  fill: var(--mark);
+}
+
+.plan-pill text {
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--mark-ink);
+}
+
+.plan-desk.is-mine .plan-desk-box {
+  stroke: var(--mark);
+  stroke-width: 1.6;
+}
+
+.plan-desk.is-mine .plan-face {
+  fill: var(--mark);
+}
+
+.plan-desk.is-mine .plan-initials {
+  fill: var(--mark-ink);
+}
+
+.plan-pick-desk {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.plan-pick-desk:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.plan-pick-desk:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.plan-pick-desk[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.plan-tip {
+  position: fixed;
+  z-index: 60;
+  max-width: 260px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.35;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.plan-viewport.has-overlay .office-plan {
+  padding-bottom: 200px;
+}
+
+.desk-card {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  width: min(340px, calc(100% - 180px));
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 12px 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
+}
+
+.desk-card-head {
+  align-self: stretch;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.desk-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.desk-card-title h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.desk-card-title p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.desk-card-close,
+.desk-toast-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.desk-card-close:hover,
+.desk-toast-close:hover {
+  background: var(--line-2);
+  color: var(--ink);
+}
+
+.desk-card-close:focus-visible,
+.desk-toast-close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.desk-card-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.desk-card-dot {
+  width: 12px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1px solid var(--plan-line);
+  background: var(--card);
+}
+
+.desk-card.is-mine .desk-card-dot {
+  border-color: var(--mark);
+  background: var(--mark);
+}
+
+.desk-card.is-reserved .desk-card-dot,
+.desk-card.is-arriving .desk-card-dot {
+  border-style: dashed;
+  background: var(--canvas);
+}
+
+.desk-card-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.desk-card-link {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--mark);
+}
+
+.desk-card-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.desk-card [aria-disabled="true"],
+.office-mine [aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.office-mine {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.office-mine-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.office-mine-desk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.office-mine-desk svg {
+  color: var(--mark);
+}
+
+.office-mine-box .office-note {
+  margin: 0;
+}
+
+.office-mine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.desk-card-title h2:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.office-free {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.office-free-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.office-free-group legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--ink-2);
+}
+
+.office-free-desk {
+  min-width: 40px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--plan-line);
+  border-radius: 6px;
+  background: var(--card);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.office-free-desk:hover {
+  background: var(--canvas);
+}
+
+.office-free-desk[aria-pressed="true"] {
+  border: 2px solid var(--mark);
+  background: var(--sel);
+}
+
+.office-free-desk:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.desk-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 50;
+  width: min(560px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.desk-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  font-size: 13px;
+  color: var(--ink);
+  pointer-events: auto;
+}
+
+.desk-toast > svg {
+  flex: none;
+  font-size: 18px;
+}
+
+.desk-toast.is-success > svg {
+  color: var(--st-ok);
+}
+
+.desk-toast.is-error {
+  border-color: var(--st-risk);
+}
+
+.desk-toast.is-error > svg {
+  color: var(--st-risk-ink);
+}
+
+.desk-toast p {
+  flex: 1;
+  margin: 0;
+}
+
+.plan-room.is-busy .plan-room-box {
+  fill: var(--sel);
+}
+
+.plan-room.is-busy .plan-room-state {
+  font-weight: 550;
+  fill: var(--ink-2);
+}
+
+.plan-pick-room {
+  border-radius: 0;
+}
+
+.room-card.is-free .desk-card-dot,
+.room-card.is-busy .desk-card-dot,
+.room-card.is-mine .desk-card-dot {
+  width: 9px;
+  border-radius: 50%;
+}
+
+.room-card.is-free .desk-card-dot {
+  border-color: var(--st-ok);
+  background: var(--st-ok);
+}
+
+.room-card.is-busy .desk-card-dot {
+  border-color: var(--st-risk);
+  background: var(--st-risk);
+}
+
+.room-holders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room-holders li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.room-holders li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.room-holders a {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-holders a:hover {
+  text-decoration: underline;
+}
+
+.room-holders a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.room-holders small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.plan-room .plan-holder {
+  font-weight: 550;
+  fill: var(--ink);
+}
+
+.office-opening {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 13px;
+  color: var(--ink-2);
+  transform: translateX(-50%);
+}
+
+.office-opening .working-line {
+  color: var(--mark);
+}
+
+.room-card-actions,
+.room-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-card-actions {
+  column-gap: 14px;
+}
+
+.room-quick {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.room-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.room-booking {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.room-booking-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.room-booking-main b {
+  font-weight: 550;
+}
+
+.room-booking-main:hover b {
+  text-decoration: underline;
+}
+
+.room-booking-main:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.room-booking-main small {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-booking-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.room-booking-note.is-declined {
+  color: var(--st-risk-ink);
+}
+
+.room-booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.room-booking-actions .desk-card-link {
+  margin-left: 6px;
+}
+
+.e-dialog-center.room-dialog {
+  --dialog-width: 480px;
+}
+
+.room-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.room-times {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.room-form-status {
+  margin-top: -10px;
+}
+
+.room-form-status p {
+  margin: 0;
+}
+
+.room-next {
+  align-self: flex-start;
+  margin-top: -8px;
+}
+
+.room-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+}
+
+.room-agenda h3 {
+  margin: 0;
+}
+
+.room-day-line {
+  position: relative;
+  height: 32px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--canvas);
+}
+
+.room-day-line i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.room-day-busy {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--cera-empty);
+}
+
+.room-day-chosen {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  min-width: 4px;
+  border-radius: 5px;
+  background: var(--mark);
+}
+
+.room-day-chosen.is-conflict {
+  background: var(--st-risk);
+}
+
+.room-day-hours {
+  position: relative;
+  height: 16px;
+  margin: 4px 1px 0;
+}
+
+.room-day-hours small {
+  position: absolute;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transform: translateX(-50%);
+}
+
+.room-day-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.room-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.room-form [aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.office-3d-frame {
+  flex: 1 1 auto;
+}
+
+.office-3d {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  cursor: grab;
+  user-select: none;
+}
+
+.office-3d:active {
+  cursor: grabbing;
+}
+
+.office-3d:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 2px;
+}
+
+.office-3d-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.o3-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.o3-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.o3-label > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.o3-room {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.o3-room.is-held {
+  align-items: center;
+  padding-left: 4px;
+}
+
+.o3-room small {
+  display: none;
+  font-size: 11px;
+  font-weight: 450;
+  color: var(--muted);
+}
+
+.o3-room.is-selected {
+  border-color: var(--mark);
+  background: var(--sel);
+}
+
+.o3-island,
+.o3-zone {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.o3-island {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.o3-desk {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--mark);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mark-ink);
+}
+
+.o3-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.o3-person .e-ini {
+  background: var(--sel);
+  border-color: var(--card);
+  color: var(--mark);
+}
+
+.o3-person.is-mine .e-ini {
+  background: var(--mark);
+  color: var(--mark-ink);
+}
+
+.o3-person.is-mine .e-ini,
+.o3-person.is-selected .e-ini {
+  box-shadow: 0 0 0 2px var(--mark);
+}
+
+.o3-name {
+  display: none;
+  order: -1;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.is-far .o3-person:not(.is-mine, .is-selected) {
+  display: none;
+}
+
+.is-near .o3-room small {
+  display: inline;
+}
+
+.is-near .o3-name,
+.o3-person.is-selected .o3-name {
+  display: block;
+}
+
+.is-crowded .o3-person:not(.is-selected) .o3-name {
+  display: none;
+}
+
+.office-hint {
+  margin-left: auto;
+}
+
+.office-hint span + span {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .office-hint span {
+    display: none;
+  }
+
+  .office-hint span + span {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .desk-card {
+    left: 8px;
+    right: 8px;
+    bottom: 56px;
+    width: auto;
+    min-width: 0;
+  }
+
+  .plan-viewport.has-overlay .office-plan {
+    padding-bottom: 250px;
+  }
+
+  .desk-card-title h2:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  .office-free {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .office-free-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 10px 12px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .office-free-group legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--ink-2);
+  }
+
+  .office-free-desk {
+    min-width: 40px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--plan-line);
+    border-radius: 6px;
+    background: var(--card);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .office-free-desk:hover {
+    background: var(--canvas);
+  }
+
+  .office-free-desk[aria-pressed="true"] {
+    border: 2px solid var(--mark);
+    background: var(--sel);
+  }
+
+  .office-free-desk:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .desk-toast-region {
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .office {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .office-side {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+  }
+
+  .office-main {
+    padding: 16px;
+  }
+
+  .plan-viewport,
+  .office-plan {
+    flex: none;
+  }
+
+  .office-plan {
+    max-height: 70vh;
+  }
+
+  .office-3d {
+    flex: none;
+    height: min(62vh, 400px);
+  }
+
+  .office-hint {
+    margin-left: 0;
+  }
+}

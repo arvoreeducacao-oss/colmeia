@@ -1,0 +1,87 @@
+{
+  "name": "colmeia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open people operations for teams with AI agents: hiring, onboarding, people records and leadership development.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@10.26.0",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "directory:push": "tsx src/directory/push-now.ts",
+    "web:dev": "vite",
+    "build": "vite build && vite build --config vite.candidate.config.ts",
+    "lint": "biome lint src web candidate sandbox",
+    "test": "vitest run",
+    "boot:check": "tsx src/boot-check/run.ts",
+    "candidate:dev": "vite --config vite.candidate.config.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@aws-sdk/client-ecs": "3.1188.0",
+    "@aws-sdk/client-identitystore": "3.1188.0",
+    "@aws-sdk/client-kms": "3.1188.0",
+    "@aws-sdk/client-lambda": "3.1188.0",
+    "@aws-sdk/client-s3": "3.1188.0",
+    "@aws-sdk/client-sts": "3.1188.0",
+    "@aws-sdk/s3-request-presigner": "3.1188.0",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@hono/node-server": "^2.1.11",
+    "@hpke/core": "^1.10.1",
+    "@hpke/dhkem-x25519": "^1.8.1",
+    "@noble/curves": "^2.5.1",
+    "@noble/hashes": "^2.5.1",
+    "cmdk": "1.1.1",
+    "hono": "^4.13.23",
+    "mustache": "4.2.0",
+    "pg": "^8.23.1",
+    "radix-ui": "1.8.4",
+    "sanitize-html": "2.18.2",
+    "tsx": "^4.23.15",
+    "ws": "8.23.4",
+    "zod": "^4.6.7"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "esbuild"
+    ],
+    "overrides": {
+      "dompurify@>=3.4.0 <3.5.0": "3.5.0"
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@dnd-kit/core": "6.3.1",
+    "@dnd-kit/sortable": "10.0.0",
+    "@dnd-kit/utilities": "3.2.2",
+    "@elevenlabs/client": "1.35.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tanstack/react-table": "9.3.1",
+    "@types/mustache": "4.2.6",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/sanitize-html": "2.16.2",
+    "@types/three": "0.187.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "@xyflow/react": "13.1.0",
+    "asciinema-player": "3.19.0",
+    "monaco-editor": "0.58.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.4",
+    "three": "0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

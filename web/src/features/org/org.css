@@ -1,0 +1,407 @@
+:root {
+  --org-area-fill: var(--ink);
+  --org-area-hover: var(--ink-2);
+  --org-area-ink: var(--card);
+}
+
+:root[data-theme="dark"] {
+  --org-area-fill: var(--cera-empty);
+  --org-area-hover: color-mix(in srgb, var(--cera-empty) 85%, var(--ink));
+  --org-area-ink: var(--ink);
+}
+
+.org-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  width: 240px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--muted);
+}
+
+.org-search:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.org-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.org-search input::placeholder {
+  color: var(--muted);
+}
+
+.org-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.org-stage .react-flow {
+  flex: 1;
+  cursor: grab;
+}
+.org-stage .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+.org-stage .react-flow__node {
+  cursor: inherit;
+}
+.org-stage .react-flow__edge-path {
+  stroke: var(--cera-empty);
+  stroke-width: 1;
+}
+.org-handle.react-flow__handle {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  pointer-events: none;
+}
+.org-flow-node {
+  pointer-events: auto;
+  cursor: grab;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.org-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: opacity 0.15s;
+}
+.org-node-text {
+  min-width: 0;
+}
+.org-flow-node > .org-node {
+  width: 100%;
+  height: 60px;
+  flex: none;
+}
+.org-link {
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.org-link:hover {
+  border-color: var(--muted);
+}
+.org-link:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.org-area-card:has(.org-area-open:hover) {
+  border-color: var(--muted);
+}
+.org-area.org-area-card:has(.org-area-open:hover) {
+  border-color: var(--org-area-fill);
+  background: var(--org-area-hover);
+}
+.org-area-open {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.org-area-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.org-area-open:focus-visible {
+  outline: none;
+}
+.org-area-card:has(.org-area-open:focus-visible) {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.org-area-card.is-picked {
+  background: var(--sel);
+}
+.org-area.org-area-card.is-picked {
+  background: var(--org-area-fill);
+  border-color: var(--org-area-fill);
+  outline: 3px solid var(--focus-edge);
+  outline-offset: 2px;
+}
+.org-lead-link {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+  text-decoration: none;
+}
+.org-lead-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.org-lead-link:focus-visible {
+  outline: none;
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.org-node b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 540;
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.org-node small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.org-area {
+  background: var(--org-area-fill);
+  border-color: var(--org-area-fill);
+  color: var(--org-area-ink);
+  padding-right: 34px;
+}
+.org-area small {
+  color: color-mix(in srgb, var(--org-area-ink) 72%, transparent);
+}
+.org-area .e-ini {
+  background: color-mix(in srgb, var(--org-area-ink) 12%, transparent);
+  border-color: color-mix(in srgb, var(--org-area-ink) 20%, transparent);
+  color: var(--org-area-ink);
+}
+.org-count {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--org-area-ink) 72%, transparent);
+}
+.org-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  margin-left: 12px;
+  padding: 0 9px 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-tag);
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-toggle:hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+.org-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.org-toggle svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+}
+.org-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.org-badge {
+  position: absolute;
+  left: 10px;
+  top: -10px;
+  padding: 1px 7px;
+  border-radius: var(--r-tag);
+  background: var(--person);
+  color: var(--person-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.org-node.is-match {
+  box-shadow: 0 0 0 2px var(--mark);
+}
+.org-node.is-dim {
+  opacity: 0.35;
+}
+.org-branch-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.org-stage .org-zoom {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgb(28 29 34 / 0.08);
+}
+.org-stage .org-map.react-flow__panel {
+  margin: 0 16px 68px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.org-stage .org-map .org-map-node {
+  fill: var(--muted);
+}
+
+.org-stage .org-zoom.react-flow__panel {
+  margin: 16px;
+}
+.org-stage .org-zoom .react-flow__controls-button {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.org-stage .org-zoom .react-flow__controls-button {
+  width: 32px;
+  padding: 0;
+}
+.org-stage .org-zoom .react-flow__controls-button svg {
+  max-width: 12px;
+  max-height: 12px;
+  fill: currentColor;
+}
+.org-stage .org-zoom .react-flow__controls-button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.org-stage .org-zoom .react-flow__controls-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.org-stage .org-zoom .react-flow__controls-button:hover:not(:disabled) {
+  background: var(--line-2);
+}
+.org-zoom-level {
+  min-width: 42px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.org-stage .react-flow__attribution {
+  background: transparent;
+  font-size: 9px;
+}
+.org-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.org-list ul ul {
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.org-list-area {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.org-list-area span {
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.org-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-height: 36px;
+  padding: 4px 0;
+}
+
+.org-row-name {
+  font-weight: 520;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.org-row-name:hover {
+  text-decoration: underline;
+}
+
+.org-row-name:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .org-search {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  .org-canvas {
+    padding: 20px 12px 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-node {
+    transition: none;
+  }
+}
