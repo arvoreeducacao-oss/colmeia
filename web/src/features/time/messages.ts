@@ -209,6 +209,7 @@ export const messages = {
     overdue: 'venceu em {date}',
     remaining: { zero: '0 dias', one: '{count} dia', other: '{count} dias' },
     decisionFailed: 'Não deu para salvar a decisão. Tente de novo.',
+    notPending: 'Este pedido não espera mais decisão.',
     today: {
       topic: { vacation: 'pedido de férias', day_off: 'pedido de folga' },
       title: { vacation: 'Férias de {name}', day_off: 'Folga de {name}' },
@@ -230,7 +231,6 @@ export const messages = {
       undoLate: 'O tempo para desfazer acabou, e a decisão já vale.',
       failed: 'Não deu para salvar a decisão.',
       retry: 'Tentar de novo',
-      alreadyDecided: 'Este pedido não espera mais decisão.',
       declineTitle: 'Recusar o pedido de {name}',
       reason: 'Motivo (opcional)',
       reasonHint: '{name} lê este texto em Férias e folgas.',

@@ -159,6 +159,9 @@ export class TimeOffRequestError extends Error {
   }
 }
 
+export const notPending = (error: unknown) =>
+  error instanceof TimeOffRequestError && error.failure.error === 'not_pending'
+
 async function send(path: string, method: 'POST' | 'PUT', payload?: unknown, fetcher: typeof fetch = fetch) {
   const response = await fetcher(`${timeApi}${path}`, {
     method,

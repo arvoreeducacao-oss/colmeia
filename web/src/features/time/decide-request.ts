@@ -2,7 +2,7 @@ import { announceChange } from '../../api/use-resource.js'
 import { interpolate } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { type PhoneNotice, usePhoneNotice } from '../../phone/frame.js'
-import { approveTimeOff, declineTimeOff, type PendingCard, TimeOffRequestError, undoTimeOff } from './api.js'
+import { approveTimeOff, declineTimeOff, notPending, type PendingCard, undoTimeOff } from './api.js'
 import { markDecided, markWaiting } from './decided-requests.js'
 import { messages } from './messages.js'
 
@@ -19,9 +19,6 @@ export type DecisionDeps = {
 }
 
 export const firstName = (name: string) => name.split(' ')[0] ?? name
-
-const notPending = (error: unknown) =>
-  error instanceof TimeOffRequestError && error.failure.error === 'not_pending'
 
 async function undoDecision(asked: Asked, { notify, fetcher }: DecisionDeps): Promise<void> {
   try {
@@ -48,7 +45,7 @@ export async function decideRequest(asked: Asked, answer: RequestAnswer, deps: D
   } catch (error) {
     haptic('wrong')
     if (notPending(error)) {
-      notify({ tone: 'risk', text: t.alreadyDecided })
+      notify({ tone: 'risk', text: messages.timeOff.notPending })
       announceChange()
       return
     }

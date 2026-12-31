@@ -9,7 +9,7 @@ import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { StatusDot } from '../../ui/status-dot.js'
-import { approveTimeOff, type Board, declineTimeOff, type PendingCard } from './api.js'
+import { approveTimeOff, type Board, declineTimeOff, notPending, type PendingCard } from './api.js'
 import {
   type AwayDay,
   awayDays,
@@ -281,16 +281,16 @@ export function PendingRequest({
   lead?: boolean
 }) {
   const [busy, setBusy] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [problem, setProblem] = useState<string>()
   const decide = async (decision: Decision) => {
     setBusy(true)
-    setFailed(false)
+    setProblem(undefined)
     try {
       if (decision.type === 'decline') await declineTimeOff(card.id)
       else await approveTimeOff(card.id, decision.dates)
       onDecided()
-    } catch {
-      setFailed(true)
+    } catch (error) {
+      setProblem(notPending(error) ? t.notPending : t.decisionFailed)
     } finally {
       setBusy(false)
     }
@@ -334,9 +334,9 @@ export function PendingRequest({
           ))}
         </div>
       ) : null}
-      {failed ? (
+      {problem ? (
         <p className="tf-error" role="alert">
-          {t.decisionFailed}
+          {problem}
         </p>
       ) : null}
     </article>

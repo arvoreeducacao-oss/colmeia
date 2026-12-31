@@ -12,7 +12,7 @@ import { HelpTip } from '../../ui/help-tip.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
-import { type Board, cancelTimeOff, loadBoard, loadMine, type MyTimeOff } from './api.js'
+import { type Board, cancelTimeOff, loadBoard, loadMine, type MyTimeOff, notPending } from './api.js'
 import { dayMonth, numericDate, rangeLabel, todayIn } from './format.js'
 import { messages } from './messages.js'
 import { canSeeCompanyBoard } from './people-time-off-page.js'
@@ -78,14 +78,14 @@ function MyBalance({ mine }: { mine: MyTimeOff }) {
 }
 
 export function MyRequests({ mine, onChanged }: { mine: MyTimeOff; onChanged: () => void }) {
-  const [failed, setFailed] = useState(false)
+  const [problem, setProblem] = useState<string>()
   const cancel = async (id: string) => {
-    setFailed(false)
+    setProblem(undefined)
     try {
       await cancelTimeOff(id)
       onChanged()
-    } catch {
-      setFailed(true)
+    } catch (error) {
+      setProblem(notPending(error) ? messages.timeOff.notPending : messages.timeOff.decisionFailed)
     }
   }
   return (
@@ -121,9 +121,9 @@ export function MyRequests({ mine, onChanged }: { mine: MyTimeOff; onChanged: ()
             ))}
           </ul>
         )}
-        {failed ? (
+        {problem ? (
           <p className="tf-error" role="alert">
-            {messages.timeOff.decisionFailed}
+            {problem}
           </p>
         ) : null}
       </section>
