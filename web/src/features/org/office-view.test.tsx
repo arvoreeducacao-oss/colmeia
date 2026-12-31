@@ -96,11 +96,18 @@ describe('labels over the floor', () => {
   })
 
   it('moves the name above or below the face when the sides are too far', () => {
-    const near = { frame: 400, reach: 20 }
-    const moved = clearOf({ x: 100, y: 100 }, size, [face], near)
-    expect(moved).toEqual({ x: 100, y: 120 })
+    expect(clearOf({ x: 100, y: 100 }, size, [face], { frame: 400, reach: 20 })).toEqual({ x: 100, y: 120 })
+  })
+
+  it('never moves onto a name already placed, which would hide it', () => {
+    const spot = { x: 100, y: 100 }
     const below = labelBox({ x: 100, y: 122 }, size)
-    expect(clearOf({ x: 100, y: 100 }, size, [face], { ...near, names: [below] })).not.toEqual(moved)
+    const moved = clearOf(spot, size, [face], { frame: 400, reach: 20, names: [below] })
+    expect(moved).toEqual({ x: 100, y: 80 })
+    const left = labelBox({ x: 40, y: 100 }, size)
+    expect(clearOf(spot, size, [face], { names: [left] })).toEqual({ x: 142, y: 100 })
+    const all = labelBox({ x: 100, y: 400 }, { width: 900, height: 900 })
+    expect(clearOf(spot, size, [face], { names: [all] })).toEqual(spot)
   })
 
   it('leaves the name where the faces cover it the least when nothing is free', () => {

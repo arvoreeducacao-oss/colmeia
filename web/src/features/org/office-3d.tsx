@@ -72,22 +72,22 @@ export function clearOf(
   }: { frame?: number; reach?: number; names?: readonly LabelBox[] } = {},
 ): { x: number; y: number } {
   const { width, height } = size ?? { width: 0, height: 0 }
-  const allowed = ({ x, y }: { x: number; y: number }) => {
+  const open = ({ x, y }: { x: number; y: number }) => {
     const box = labelBox({ x, y }, size)
-    return Math.abs(x - spot.x) <= reach && (frame === Infinity || (box.left >= 0 && box.right <= frame))
+    const inside = frame === Number.POSITIVE_INFINITY || (box.left >= 0 && box.right <= frame)
+    return inside && Math.abs(x - spot.x) <= reach && !names.some((name) => overlaps(box, name))
   }
-  const beside = slides.map((slide) => ({ x: spot.x + slide * width, y: spot.y })).filter(allowed)
-  const free = beside.find((option) => covered(labelBox(option, size), faces) === 0)
+  const cost = (option: { x: number; y: number }) => covered(labelBox(option, size), faces)
+  const beside = slides.map((slide) => ({ x: spot.x + slide * width, y: spot.y })).filter(open)
+  const free = beside.find((option) => cost(option) === 0)
   if (free) return free
+  const far = ({ x, y }: { x: number; y: number }) => Math.hypot(x - spot.x, y - spot.y)
   const around = nudges
     .map(({ x, y }) => ({ x: spot.x + x * width, y: spot.y + y * height }))
-    .filter(allowed)
-    .toSorted((a, b) => Math.hypot(a.x - spot.x, a.y - spot.y) - Math.hypot(b.x - spot.x, b.y - spot.y))
-  const taken = [...faces, ...names]
-  const [best] = [spot, ...around]
-    .map((option) => ({ x: option.x, y: option.y, cost: covered(labelBox(option, size), taken) }))
-    .toSorted((a, b) => a.cost - b.cost)
-  return best ? { x: best.x, y: best.y } : { x: spot.x, y: spot.y }
+    .filter(open)
+    .toSorted((a, b) => far(a) - far(b))
+  const [best] = [...beside, ...around].toSorted((a, b) => cost(a) - cost(b))
+  return best ?? { x: spot.x, y: spot.y }
 }
 
 type Tip = { text: string; x: number; y: number }
