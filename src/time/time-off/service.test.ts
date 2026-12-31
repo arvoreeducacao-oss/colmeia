@@ -433,14 +433,20 @@ describe('a decision that can be undone', () => {
     expect(JSON.stringify(await service.ofPerson(manager, request.personId))).not.toContain('Fechamento')
   })
 
-  it('still tells the person when the timeline fails, and reports the failure', async () => {
+  it('still tells the person when the timeline fails, and writes the line on the next round', async () => {
     const { service, timeline, told, request, pass } = await undoable()
+    const append = timeline.appendEvent
     timeline.appendEvent = async () => {
       throw new Error('timeline is down')
     }
     await service.decide(manager, request.id, { approve: true, undo: true })
     pass(8)
     await expect(service.settleDecisions()).rejects.toThrow('timeline is down')
+    expect(told).toHaveLength(1)
+    timeline.appendEvent = append
+    await service.settleDecisions()
+    await service.settleDecisions()
+    expect(timeline.events.map((event) => event.id)).toEqual([request.id])
     expect(told).toHaveLength(1)
   })
 })

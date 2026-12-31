@@ -220,6 +220,7 @@ const payrollItem = (
 export class TimeOffService {
   private readonly now: () => Date
   private readonly newId: () => string
+  private readonly unwritten = new Map<string, TimeOff>()
 
   constructor(private readonly deps: TimeOffDeps) {
     this.now = deps.now ?? (() => new Date())
@@ -397,18 +398,29 @@ export class TimeOffService {
 
   async settleDecisions(): Promise<number> {
     const due = await this.deps.repository.settleHeld(this.now().toISOString())
-    const failures: unknown[] = []
-    for (const { timeOff, hasReason } of due) {
-      if (timeOff.status === 'approved') {
-        await this.appendApproved(timeOff).catch((error: unknown) => failures.push(error))
-      }
-      await this.tellDecided(timeOff, hasReason)
+    for (const { timeOff } of due) {
+      if (timeOff.status === 'approved') this.unwritten.set(timeOff.id, timeOff)
     }
+    const failures = await this.writeApproved()
+    for (const { timeOff, hasReason } of due) await this.tellDecided(timeOff, hasReason)
     if (failures.length) {
       const [first] = failures
       throw new AggregateError(failures, first instanceof Error ? first.message : 'unknown error')
     }
     return due.length
+  }
+
+  private async writeApproved(): Promise<unknown[]> {
+    const failures: unknown[] = []
+    for (const timeOff of [...this.unwritten.values()]) {
+      try {
+        await this.appendApproved(timeOff)
+        this.unwritten.delete(timeOff.id)
+      } catch (error) {
+        failures.push(error)
+      }
+    }
+    return failures
   }
 
   private async tellDecided(timeOff: TimeOff, hasReason: boolean) {
