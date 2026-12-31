@@ -44,7 +44,7 @@ type LinkRow = {
   id: string
   system_id: string
   account_id: string
-  person_id: string
+  person_id: string | null
   linked_by: string
   linked_at: Date
 }
