@@ -172,6 +172,16 @@ describe('time off notice', () => {
     ])
   })
 
+  it('shows the reason of a decline as plain text', async () => {
+    const { direct, decided } = setup({ roles: true })
+    await decided(
+      decision({ status: 'declined', reason: 'Semana de folha & <!channel>.\n\nConsegue em fevereiro?' }),
+    )
+    expect(direct.sent.map((item) => item.text)).toEqual([
+      'Seu pedido de férias de 05/01 a 19/01 não foi aprovado.\n> Semana de folha &amp; &lt;!channel&gt;.\n> Consegue em fevereiro?\nPeça outras datas em <https://people.example.com/me/time-off|Férias e folgas>.',
+    ])
+  })
+
   it('goes out when someone asks the time module for time off', async () => {
     const { direct, notify } = setup()
     const time = createTimeModule({

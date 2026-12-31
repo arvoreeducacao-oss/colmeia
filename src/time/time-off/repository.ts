@@ -1,9 +1,17 @@
-import type { AccrualPeriod, TimeOff } from './rules.js'
+import type { Reader } from '../../security/audit.js'
+import { type AccrualPeriod, type HeldDecision, settled, type TimeOff, withoutHold } from './rules.js'
 
 export type SentTimeOff = { timeOff: TimeOff; sentAt: string; sentBy: string | null }
 
 export type TimeOffRepository = {
-  save(timeOff: TimeOff): Promise<void>
+  save(timeOff: TimeOff, declineReason?: string | null): Promise<void>
+  hold(timeOff: TimeOff, held: HeldDecision, declineReason: string | null): Promise<TimeOff | undefined>
+  undoHold(id: string, by: string, now: string): Promise<TimeOff | undefined>
+  settleHeld(now: string): Promise<TimeOff[]>
+  declineReasons(
+    reader: Reader,
+    requests: readonly Pick<TimeOff, 'id' | 'personId'>[],
+  ): Promise<Map<string, string>>
   get(id: string): Promise<TimeOff | undefined>
   listForPeople(personIds: readonly string[]): Promise<TimeOff[]>
   listApprovedBetween(from: string, to: string): Promise<TimeOff[]>
@@ -20,13 +28,56 @@ export type TimeOffRepository = {
 export class InMemoryTimeOffRepository implements TimeOffRepository {
   private readonly items = new Map<string, TimeOff>()
   private readonly minimums = new Map<string, number>()
+  private readonly reasons = new Map<string, string>()
   readonly sent = new Map<string, { at: string; by: string }>()
   readonly holidays = new Set<string>()
   readonly accruals: AccrualPeriod[] = []
   readonly contractTypes = new Map<string, string | null>()
 
-  async save(timeOff: TimeOff): Promise<void> {
-    this.items.set(timeOff.id, { ...timeOff })
+  async save(timeOff: TimeOff, declineReason: string | null = null): Promise<void> {
+    this.items.set(timeOff.id, withoutHold(timeOff))
+    this.keepReason(timeOff.id, declineReason)
+  }
+
+  private keepReason(id: string, reason: string | null) {
+    if (reason === null) this.reasons.delete(id)
+    else this.reasons.set(id, reason)
+  }
+
+  async hold(timeOff: TimeOff, held: HeldDecision, declineReason: string | null) {
+    const current = this.items.get(timeOff.id)
+    if (current?.status !== 'pending' || current.held) return undefined
+    this.items.set(timeOff.id, { ...current, held })
+    this.keepReason(timeOff.id, declineReason)
+    return this.get(timeOff.id)
+  }
+
+  async undoHold(id: string, by: string, now: string) {
+    const current = this.items.get(id)
+    if (current?.status !== 'pending' || current.held?.by !== by || current.held.until <= now)
+      return undefined
+    await this.save(current)
+    return this.get(id)
+  }
+
+  async settleHeld(now: string): Promise<TimeOff[]> {
+    const due = [...this.items.values()].filter(
+      (item) => item.status === 'pending' && item.held && item.held.until <= now,
+    )
+    return due.map((item) => {
+      const done = settled(item, now)
+      this.items.set(item.id, done)
+      return { ...done }
+    })
+  }
+
+  async declineReasons(_reader: Reader, requests: readonly Pick<TimeOff, 'id' | 'personId'>[]) {
+    return new Map(
+      requests.flatMap(({ id }) => {
+        const reason = this.items.get(id)?.status === 'declined' ? this.reasons.get(id) : undefined
+        return reason === undefined ? [] : [[id, reason] as const]
+      }),
+    )
   }
 
   async get(id: string): Promise<TimeOff | undefined> {

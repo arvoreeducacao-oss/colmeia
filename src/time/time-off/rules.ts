@@ -3,6 +3,14 @@ import { addDays, eachDate, weekday } from '../clock.js'
 export type TimeOffKind = 'vacation' | 'day_off'
 export type TimeOffStatus = 'pending' | 'approved' | 'declined' | 'cancelled'
 
+export type HeldDecision = {
+  decision: 'approved' | 'declined'
+  by: string
+  until: string
+  startDate: string | null
+  endDate: string | null
+}
+
 export type TimeOff = {
   id: string
   personId: string
@@ -20,6 +28,25 @@ export type TimeOff = {
   thirteenthAdvance?: boolean | null
   accrualPeriodId?: string | null
   soldDays?: number | null
+  held?: HeldDecision
+}
+
+export function withoutHold(timeOff: TimeOff): Omit<TimeOff, 'held'> {
+  const { held: _, ...request } = timeOff
+  return request
+}
+
+export function settled(timeOff: TimeOff, now: string): TimeOff {
+  const { held, ...request } = timeOff
+  if (!held) return request
+  return {
+    ...request,
+    status: held.decision,
+    startDate: held.startDate ?? request.startDate,
+    endDate: held.endDate ?? request.endDate,
+    decidedBy: held.by,
+    decidedAt: now,
+  }
 }
 
 export type VacationAnswers = { sellDays: boolean; thirteenthAdvance: boolean }

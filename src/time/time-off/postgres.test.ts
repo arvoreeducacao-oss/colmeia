@@ -5,9 +5,9 @@ import type { Pool } from '../../db/pool.js'
 import { openTestDatabase, testDatabaseUrl } from '../../db/test-database.js'
 import { createTestVault } from '../../security/testing.js'
 import { testPerson } from '../testing.js'
-import { createPostgresTimeOffRepository } from './postgres.js'
+import { createPostgresTimeOffRepository, declineReasonField } from './postgres.js'
 import type { TimeOffRepository } from './repository.js'
-import type { TimeOff } from './rules.js'
+import type { DateRange, HeldDecision, TimeOff } from './rules.js'
 
 const team = '00000000-0000-4000-8100-000000000001'
 
@@ -40,12 +40,13 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
     const db = await openTestDatabase()
     close = db.close
     pool = db.pool
-    const core = new CoreStore(db.pool, await createTestVault(db.pool))
+    const vault = await createTestVault(db.pool)
+    const core = new CoreStore(db.pool, vault)
     await core.upsertTeam({ id: team, name: 'Time Exemplo', parentId: null, leadId: null })
     await core.upsertPerson(testPerson(people.manager, 'Carla Teste', null))
     await core.upsertPerson(testPerson(people.analyst, 'Davi Teste', people.manager))
     await core.upsertPerson(testPerson(people.peer, 'Eva Teste', people.manager))
-    repository = createPostgresTimeOffRepository(db.pool)
+    repository = createPostgresTimeOffRepository(db.pool, vault)
   })
 
   afterAll(async () => {
@@ -191,6 +192,76 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
     )
     await expect(set("sealed_decline_reason = 'x'")).rejects.toThrow('decline_sealed')
     await set(`${held}, held_start_date = '2027-06-08', held_end_date = '2027-06-11'`)
-    expect(await repository.get(pending.id)).toEqual(pending)
+    expect(await repository.get(pending.id)).toMatchObject({
+      status: 'pending',
+      held: { decision: 'approved', by: people.manager, startDate: '2027-06-08', endDate: '2027-06-11' },
+    })
+  })
+
+  const until = '2026-12-16T10:00:08.000Z'
+  const heldBy = (decision: 'approved' | 'declined', dates: DateRange | null = null): HeldDecision => ({
+    decision,
+    by: people.manager,
+    until,
+    startDate: dates?.startDate ?? null,
+    endDate: dates?.endDate ?? null,
+  })
+
+  it('holds one decision at a time, undoes it in time and settles it once', async () => {
+    const pending = request('91', { startDate: '2027-07-05', endDate: '2027-07-09' })
+    await repository.save(pending)
+    const dates = { startDate: '2027-07-12', endDate: '2027-07-16' }
+    const waiting = await repository.hold(pending, heldBy('approved', dates), null)
+    expect(waiting).toEqual({ ...pending, held: heldBy('approved', dates) })
+    expect(await repository.hold(pending, heldBy('declined'), null)).toBeUndefined()
+    expect(await repository.undoHold(pending.id, people.peer, '2026-12-16T10:00:00.000Z')).toBeUndefined()
+    expect(await repository.undoHold(pending.id, people.manager, until)).toBeUndefined()
+    expect(await repository.undoHold(pending.id, people.manager, '2026-12-16T10:00:07.000Z')).toEqual(pending)
+    await repository.hold(pending, heldBy('approved', dates), null)
+    const settled = await repository.settleHeld(until)
+    expect(settled.find((item) => item.id === pending.id)).toEqual({
+      ...pending,
+      ...dates,
+      status: 'approved',
+      decidedBy: people.manager,
+      decidedAt: until,
+    })
+    expect(await repository.settleHeld(until)).toEqual([])
+    expect(await repository.undoHold('not-an-id', people.manager, until)).toBeUndefined()
+  })
+
+  it('leaves the decisions whose time did not run out', async () => {
+    const pending = request('92', { startDate: '2027-08-02', endDate: '2027-08-06' })
+    await repository.save(pending)
+    await repository.hold(pending, heldBy('approved'), null)
+    expect(await repository.settleHeld('2026-12-16T10:00:07.000Z')).toEqual([])
+    await repository.save({ ...pending, status: 'cancelled' })
+    expect(await repository.settleHeld(until)).toEqual([])
+    expect((await repository.get(pending.id))?.status).toBe('cancelled')
+  })
+
+  it('seals the reason of a decline, opens it only once declined and audits who read it', async () => {
+    const pending = request('93', { startDate: '2027-09-06', endDate: '2027-09-10' })
+    await repository.save(pending)
+    const reader = { personId: people.analyst, purpose: 'time_off' }
+    await repository.hold(pending, heldBy('declined'), 'Fechamento da folha')
+    expect(await repository.declineReasons(reader, [pending])).toEqual(new Map())
+    await repository.settleHeld(until)
+    expect(await repository.declineReasons(reader, [pending])).toEqual(
+      new Map([[pending.id, 'Fechamento da folha']]),
+    )
+    const { rows } = await pool.query(
+      `SELECT count(*)::int AS reads FROM read_audit WHERE viewer_id = $1 AND field = $2`,
+      [people.analyst, declineReasonField],
+    )
+    expect(rows).toEqual([{ reads: 1 }])
+    const raw = await pool.query<{ sealed: Buffer }>(
+      'SELECT sealed_decline_reason AS sealed FROM time_off_requests WHERE id = $1',
+      [pending.id],
+    )
+    expect(raw.rows[0]?.sealed.toString('utf8')).not.toContain('Fechamento')
+    const now = request('94', { startDate: '2027-10-04', endDate: '2027-10-08', status: 'declined' })
+    await repository.save(now, 'Semana de entrega')
+    expect(await repository.declineReasons(reader, [now])).toEqual(new Map([[now.id, 'Semana de entrega']]))
   })
 })

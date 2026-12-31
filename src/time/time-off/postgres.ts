@@ -1,6 +1,7 @@
 import type { Pool } from '../../db/pool.js'
+import { envelopeKeyId, type FieldVault, type SealedRef } from '../../security/vault.js'
 import type { TimeOffRepository } from './repository.js'
-import type { AccrualPeriod, TimeOff } from './rules.js'
+import type { AccrualPeriod, HeldDecision, TimeOff } from './rules.js'
 
 type TimeOffRow = {
   id: string
@@ -19,6 +20,11 @@ type TimeOffRow = {
   thirteenth_advance: boolean | null
   accrual_period_id: string | null
   sold_days: number | null
+  held_decision: HeldDecision['decision'] | null
+  held_by: string | null
+  held_until: Date | null
+  held_start_date: string | null
+  held_end_date: string | null
 }
 
 type AccrualRow = {
@@ -34,6 +40,26 @@ type AccrualRow = {
 }
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export const declineReasonField = 'time_off_decline_reason'
+
+const declineReasonRef = (request: Pick<TimeOff, 'id' | 'personId'>): SealedRef => ({
+  subject: { kind: 'person', id: request.personId },
+  field: declineReasonField,
+  tier: 'personal',
+  scope: request.id,
+})
+
+const heldOf = (row: TimeOffRow): HeldDecision | undefined =>
+  row.held_decision && row.held_by && row.held_until
+    ? {
+        decision: row.held_decision,
+        by: row.held_by,
+        until: row.held_until.toISOString(),
+        startDate: row.held_start_date,
+        endDate: row.held_end_date,
+      }
+    : undefined
 
 const toTimeOff = (row: TimeOffRow): TimeOff => ({
   id: row.id,
@@ -52,16 +78,27 @@ const toTimeOff = (row: TimeOffRow): TimeOff => ({
   thirteenthAdvance: row.thirteenth_advance,
   accrualPeriodId: row.accrual_period_id,
   soldDays: row.sold_days,
+  held: heldOf(row),
 })
 
-export function createPostgresTimeOffRepository(pool: Pool): TimeOffRepository {
+const clearHold =
+  'held_decision = NULL, held_by = NULL, held_until = NULL, held_start_date = NULL, held_end_date = NULL'
+
+export function createPostgresTimeOffRepository(pool: Pool, vault: FieldVault): TimeOffRepository {
+  const sealReason = async (request: Pick<TimeOff, 'id' | 'personId'>, reason: string | null) => {
+    if (reason === null) return { keyId: null, sealed: null }
+    const sealed = await vault.sealBytes(declineReasonRef(request), reason)
+    return { keyId: envelopeKeyId(sealed), sealed }
+  }
+
   return {
-    async save(item) {
+    async save(item, declineReason = null) {
+      const reason = await sealReason(item, declineReason)
       await pool.query(
         `INSERT INTO time_off_requests (id, person_id, kind, status, start_date, end_date, requested_start_date,
            requested_end_date, requested_by, requested_at, decided_by, decided_at, sell_days, thirteenth_advance,
-           accrual_period_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+           accrual_period_id, decline_key_id, sealed_decline_reason)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
          ON CONFLICT (id) DO UPDATE
          SET person_id = EXCLUDED.person_id, kind = EXCLUDED.kind, status = EXCLUDED.status,
              start_date = EXCLUDED.start_date, end_date = EXCLUDED.end_date,
@@ -70,7 +107,9 @@ export function createPostgresTimeOffRepository(pool: Pool): TimeOffRepository {
              requested_at = EXCLUDED.requested_at, decided_by = EXCLUDED.decided_by,
              decided_at = EXCLUDED.decided_at, sell_days = EXCLUDED.sell_days,
              thirteenth_advance = EXCLUDED.thirteenth_advance,
-             accrual_period_id = COALESCE(EXCLUDED.accrual_period_id, time_off_requests.accrual_period_id)`,
+             accrual_period_id = COALESCE(EXCLUDED.accrual_period_id, time_off_requests.accrual_period_id),
+             decline_key_id = EXCLUDED.decline_key_id, sealed_decline_reason = EXCLUDED.sealed_decline_reason,
+             ${clearHold}`,
         [
           item.id,
           item.personId,
@@ -87,7 +126,81 @@ export function createPostgresTimeOffRepository(pool: Pool): TimeOffRepository {
           item.sellDays ?? null,
           item.thirteenthAdvance ?? null,
           item.accrualPeriodId ?? null,
+          reason.keyId,
+          reason.sealed,
         ],
+      )
+    },
+
+    async hold(item, held, declineReason) {
+      if (!uuidPattern.test(item.id)) return undefined
+      const reason = await sealReason(item, declineReason)
+      const { rows } = await pool.query<TimeOffRow>(
+        `UPDATE time_off_requests
+         SET held_decision = $2, held_by = $3, held_until = $4, held_start_date = $5, held_end_date = $6,
+             decline_key_id = $7, sealed_decline_reason = $8
+         WHERE id = $1 AND status = 'pending' AND held_decision IS NULL
+         RETURNING *`,
+        [
+          item.id,
+          held.decision,
+          held.by,
+          held.until,
+          held.startDate,
+          held.endDate,
+          reason.keyId,
+          reason.sealed,
+        ],
+      )
+      return rows[0] ? toTimeOff(rows[0]) : undefined
+    },
+
+    async undoHold(id, by, now) {
+      if (!uuidPattern.test(id)) return undefined
+      const { rows } = await pool.query<TimeOffRow>(
+        `UPDATE time_off_requests
+         SET ${clearHold}, decline_key_id = NULL, sealed_decline_reason = NULL
+         WHERE id = $1 AND held_by = $2 AND held_until > $3 AND status = 'pending'
+         RETURNING *`,
+        [id, by, now],
+      )
+      return rows[0] ? toTimeOff(rows[0]) : undefined
+    },
+
+    async settleHeld(now) {
+      const { rows } = await pool.query<TimeOffRow>(
+        `UPDATE time_off_requests
+         SET status = held_decision, decided_by = held_by, decided_at = $1,
+             start_date = COALESCE(held_start_date, start_date), end_date = COALESCE(held_end_date, end_date),
+             ${clearHold}
+         WHERE held_until <= $1 AND status = 'pending'
+         RETURNING *`,
+        [now],
+      )
+      return rows.map(toTimeOff)
+    },
+
+    async declineReasons(reader, requests) {
+      const asked = requests.filter(({ id }) => uuidPattern.test(id))
+      if (asked.length === 0) return new Map()
+      const { rows } = await pool.query<{ id: string; person_id: string; sealed: Buffer }>(
+        `SELECT id, person_id, sealed_decline_reason AS sealed FROM time_off_requests
+         WHERE id = ANY($1::uuid[]) AND status = 'declined' AND sealed_decline_reason IS NOT NULL`,
+        [asked.map(({ id }) => id)],
+      )
+      if (rows.length === 0) return new Map()
+      const reasons = await vault.read(
+        reader,
+        rows.map((row) => ({
+          ...declineReasonRef({ id: row.id, personId: row.person_id }),
+          sealed: row.sealed,
+        })),
+      )
+      return new Map(
+        rows.flatMap((row, index) => {
+          const reason = reasons[index]
+          return reason == null ? [] : [[row.id, reason] as const]
+        }),
       )
     },
 
