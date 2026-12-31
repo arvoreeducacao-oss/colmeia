@@ -29,8 +29,9 @@ async function undoDecision(asked: Asked, { notify, fetcher }: DecisionDeps): Pr
     markWaiting(asked.id)
     haptic('done')
   } catch (error) {
-    haptic('wrong')
-    notify({ tone: 'risk', text: notPending(error) ? t.undoLate : t.undoFailed })
+    const late = notPending(error)
+    haptic(late ? 'tap' : 'wrong')
+    notify(late ? { tone: 'idle', text: t.undoLate } : { tone: 'risk', text: t.undoFailed })
   }
   announceChange()
 }

@@ -137,13 +137,13 @@ describe('deciding from Hoje', () => {
     await decideRequest(fittingCard, { type: 'approve' }, deps)
     notices[0]?.action?.run()
     await vi.waitFor(() => expect(notices).toHaveLength(2))
-    expect(notices[1]).toEqual({ tone: 'risk', text: 'O tempo para desfazer acabou.' })
+    expect(notices[1]).toEqual({ tone: 'idle', text: 'O tempo para desfazer acabou, e a decisão já vale.' })
   })
 
   it('says who reads the reason', () => {
     const html = renderToStaticMarkup(<DeclineForm name="Joana" onDecline={() => undefined} />)
     expect(html).toContain('Motivo (opcional)')
-    expect(html).toContain('Joana lê este texto junto com a resposta.')
+    expect(html).toContain('Joana lê este texto em Férias e folgas.')
     expect(html).toContain('maxLength="500"')
   })
 })
