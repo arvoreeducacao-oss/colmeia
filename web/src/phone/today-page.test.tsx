@@ -91,7 +91,7 @@ describe('Hoje', () => {
 
   it('has the shape of the day while it loads and one way out when it fails', () => {
     const loading = show([{ section: 'own', read: { status: 'loading' } }])
-    expect(loading).toContain('role="status">Abrindo Hoje</p>')
+    expect(loading).toContain('aria-busy="true"><span class="e-visually-hidden">Abrindo Hoje</span>')
     expect(loading).toContain('phn-bones')
     const failed = show([{ section: 'own', read: { status: 'error' } }])
     expect(failed).toContain('Não conseguimos abrir o seu dia')

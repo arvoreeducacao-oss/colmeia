@@ -122,10 +122,8 @@ function BoneRow({ photo, widths }: { photo: boolean; widths: [string, string] }
 
 export function TodayBones({ leads }: { leads: boolean }) {
   return (
-    <div className="phn-today">
-      <p className="e-visually-hidden" role="status">
-        {text.loading}
-      </p>
+    <div className="phn-today" role="status" aria-live="polite" aria-busy="true">
+      <span className="e-visually-hidden">{text.loading}</span>
       <div className="phn-bones" aria-hidden="true">
         <div className="phn-summary">
           <Bone width={leads ? '54%' : '62%'} height={14} />

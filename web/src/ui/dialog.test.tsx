@@ -70,7 +70,7 @@ describe('dialog size', () => {
     expect(base).toContain('max-height: calc(100dvh - 16px);')
     expect(base).not.toContain('height: 100dvh;')
     expect(rule('.e-dialog-center')).toContain('width: min(var(--dialog-width, 520px), calc(100vw - 16px));')
-    expect(rule('.e-dialog-right')).toContain('inset: 8px 8px auto auto;')
+    expect(rule('.e-dialog-right')).toContain('inset: calc(8px + var(--inset-top)) 8px auto auto;')
     expect(rule('.e-dialog-right')).toContain('height: auto;')
   })
 })
