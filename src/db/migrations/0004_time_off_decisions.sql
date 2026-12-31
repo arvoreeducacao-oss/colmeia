@@ -13,7 +13,7 @@ ALTER TABLE time_off_requests
     ),
     ADD CONSTRAINT time_off_requests_held_dates_check CHECK (
         (held_start_date IS NULL) = (held_end_date IS NULL)
-        AND (held_start_date IS NULL OR (held_decision = 'approved' AND held_start_date <= held_end_date))
+        AND (held_start_date IS NULL OR (held_decision IS NOT NULL AND held_decision = 'approved' AND held_start_date <= held_end_date))
     );
 
 CREATE INDEX time_off_requests_held_idx ON time_off_requests (held_until) WHERE held_until IS NOT NULL;

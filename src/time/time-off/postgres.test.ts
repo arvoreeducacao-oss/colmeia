@@ -186,6 +186,9 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
         `${held.replace('approved', 'declined')}, held_start_date = '2027-06-08', held_end_date = '2027-06-11'`,
       ),
     ).rejects.toThrow('held_dates_check')
+    await expect(set("held_start_date = '2027-06-08', held_end_date = '2027-06-11'")).rejects.toThrow(
+      'held_dates_check',
+    )
     await expect(set("sealed_decline_reason = 'x'")).rejects.toThrow('decline_sealed')
     await set(`${held}, held_start_date = '2027-06-08', held_end_date = '2027-06-11'`)
     expect(await repository.get(pending.id)).toEqual(pending)
