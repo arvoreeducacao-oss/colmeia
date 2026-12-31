@@ -51,7 +51,19 @@ export const roomsApi: RoomsApi = {
   release: releaseBooking,
 }
 
-export type RoomsNotice = { tone: 'success' | 'error'; message: string }
+export type RoomsDone = {
+  act: 'booked' | 'changed' | 'released'
+  booking: RoomBooking
+  before: RoomBooking | null
+}
+export type RoomsNotice = { tone: 'success' | 'error'; message: string; done?: RoomsDone }
+
+export type RoomsMemory = {
+  data: { agendas: RoomAgendas; mine: RoomBooking[] } | null
+  moves: RecentMove[]
+}
+
+export const emptyRooms = (): RoomsMemory => ({ data: null, moves: [] })
 
 export type Rooms = {
   status: 'off' | 'loading' | 'ready' | 'failed'
@@ -80,27 +92,38 @@ function bookedText(booking: RoomBooking, now: Date, timeZone: string): string {
   return interpolate(message, { room: booking.roomName, when: whenLabel(booking, now, timeZone) })
 }
 
-export function useRooms(enabled: boolean, api: RoomsApi = roomsApi): Rooms {
-  const [data, setData] = useState<{ agendas: RoomAgendas; mine: RoomBooking[] } | null>(null)
+export function useRooms(
+  enabled: boolean,
+  api: RoomsApi = roomsApi,
+  { memory: kept, tell }: { memory?: RoomsMemory; tell?: (notice: RoomsNotice) => void } = {},
+): Rooms {
+  const [memory] = useState(() => kept ?? emptyRooms())
+  const [data, setData] = useState(memory.data)
   const [failed, setFailed] = useState(false)
   const [now, setNow] = useState(() => new Date())
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<RoomsNotice | null>(null)
   const [round, setRound] = useState(0)
   const working = useRef(false)
-  const moves = useRef<RecentMove[]>([])
   const refresh = useCallback(() => setRound((current) => current + 1), [])
   const loadDay = useCallback<RoomsApi['agendas']>(
-    async (signal, date) => withRecentMoves(await api.agendas(signal, date), moves.current, new Date()),
-    [api],
+    async (signal, date) => withRecentMoves(await api.agendas(signal, date), memory.moves, new Date()),
+    [api, memory],
   )
-  const move = useCallback((roomId: string, freed: RoomSlot | null, taken: RoomSlot | null) => {
-    const at = new Date()
-    moves.current = keepMove(moves.current, { roomId, freed, taken, until: at.getTime() + settleMs }, at)
-    setData(
-      (current) => current && { ...current, agendas: withRecentMoves(current.agendas, moves.current, at) },
-    )
-  }, [])
+  const move = useCallback(
+    (roomId: string, freed: RoomSlot | null, taken: RoomSlot | null) => {
+      const at = new Date()
+      const moves = keepMove(memory.moves, { roomId, freed, taken, until: at.getTime() + settleMs }, at)
+      memory.moves = moves
+      setData((current) => current && { ...current, agendas: withRecentMoves(current.agendas, moves, at) })
+    },
+    [memory],
+  )
+  const say = useCallback((next: RoomsNotice) => (tell ?? setNotice)(next), [tell])
+
+  useEffect(() => {
+    memory.data = data
+  }, [memory, data])
 
   useEffect(() => {
     if (!enabled) return
@@ -141,8 +164,8 @@ export function useRooms(enabled: boolean, api: RoomsApi = roomsApi): Rooms {
 
   const timeZone = data?.agendas.timeZone ?? 'America/Sao_Paulo'
   const announce = useCallback(
-    (status: BookingRefusal | 'failed') => setNotice({ tone: 'error', message: refusalText(status) }),
-    [],
+    (status: BookingRefusal | 'failed') => say({ tone: 'error', message: refusalText(status) }),
+    [say],
   )
   const run = useCallback(
     async <T extends { status: string }>(act: () => Promise<T>): Promise<T | null> => {
@@ -177,11 +200,15 @@ export function useRooms(enabled: boolean, api: RoomsApi = roomsApi): Rooms {
       if (outcome.status === 'booked') {
         keep(outcome.booking)
         move(outcome.booking.roomId, before, outcome.booking)
-        setNotice({ tone: 'success', message: bookedText(outcome.booking, new Date(), timeZone) })
+        say({
+          tone: 'success',
+          message: bookedText(outcome.booking, new Date(), timeZone),
+          done: { act: before ? 'changed' : 'booked', booking: outcome.booking, before },
+        })
       }
       return outcome
     },
-    [keep, move, timeZone],
+    [keep, move, say, timeZone],
   )
 
   const book = useCallback<Rooms['book']>(
@@ -212,11 +239,16 @@ export function useRooms(enabled: boolean, api: RoomsApi = roomsApi): Rooms {
         (current) => current && { ...current, mine: current.mine.filter((other) => other.id !== booking.id) },
       )
       const left = startOfMinute(new Date())
-      move(booking.roomId, { ...booking, startsAt: left > booking.startsAt ? left : booking.startsAt }, null)
-      setNotice({ tone: 'success', message: interpolate(text.done.released, { room: booking.roomName }) })
+      const early = Date.parse(left) < Date.parse(booking.startsAt)
+      move(booking.roomId, { ...booking, startsAt: early ? booking.startsAt : left }, null)
+      say({
+        tone: 'success',
+        message: interpolate(text.done.released, { room: booking.roomName }),
+        done: { act: 'released', booking, before: booking },
+      })
       return true
     },
-    [api, run, move, announce],
+    [api, run, move, say, announce],
   )
 
   const states = useMemo(() => roomStates(data?.agendas ?? null, now), [data, now])

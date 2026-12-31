@@ -13,7 +13,10 @@ export type NavEntry = {
   strongBadge?: boolean
   useVisible?: () => boolean
   opens?: string
+  find?: { to: string; label: string }
 }
+
+export type RouteHandle = { closes?: boolean }
 
 export type Feature = {
   id: string

@@ -13,6 +13,7 @@ import {
   withoutSlot,
 } from '../../../../src/org/room-booking.js'
 import { interpolate } from '../../i18n/format.js'
+import { addDays, weekday } from '../../ui/date.js'
 import { messages } from './messages.js'
 
 const text = messages.office.booking
@@ -133,6 +134,16 @@ export function quickChoices(state: RoomState, now: Date): QuickChoice[] {
   return state.until && room >= minBookingMinutes
     ? [{ minutes: null, slot: { startsAt, endsAt: state.until } }]
     : []
+}
+
+export function sheetChoices(state: RoomState, now: Date): QuickChoice[] {
+  const choices = quickChoices(state, now)
+  if (state.kind !== 'free' || !state.until || choices.some(({ slot }) => slot.endsAt === state.until))
+    return choices
+  const startsAt = startOfMinute(now)
+  const room = (Date.parse(state.until) - Date.parse(startsAt)) / minute
+  if (room < minBookingMinutes || room > maxBookingMinutes) return choices
+  return [...choices, { minutes: null, slot: { startsAt, endsAt: state.until } }]
 }
 
 export function firstConflict(busy: readonly RoomSlot[], slot: RoomSlot): RoomSlot | null {
@@ -304,6 +315,91 @@ export function dayStrip(
   for (let hour = Math.ceil(from / 120) * 120; hour < to; hour += 120)
     hours.push({ label: interpolate(text.form.hour, { hour: hour / 60 }), left: left(hour) })
   return { hours, busy: spans.map(block), chosen: picked && block(picked) }
+}
+
+const columnFrom = 9 * 60
+const columnTo = 18 * 60
+
+export type ColumnBlock = { startsAt: string; from: number; minutes: number }
+export type DayColumn = { hours: number[]; minutes: number; busy: ColumnBlock[]; chosen: ColumnBlock | null }
+
+export function dayColumn(
+  busy: readonly RoomSlot[],
+  chosen: RoomSlot | null,
+  date: string,
+  timeZone: string,
+): DayColumn {
+  const midnight = zonedTime(date, '00:00', timeZone).getTime()
+  const inDay = (iso: string) => Math.min(24 * 60, Math.max(0, (Date.parse(iso) - midnight) / minute))
+  const span = (slot: RoomSlot) => ({
+    startsAt: slot.startsAt,
+    from: inDay(slot.startsAt),
+    to: inDay(slot.endsAt),
+  })
+  const spans = mergeSlots(busy)
+    .map(span)
+    .filter(({ from, to }) => to > from)
+  const picked = chosen && Date.parse(chosen.endsAt) > Date.parse(chosen.startsAt) ? span(chosen) : null
+  const all = picked ? [...spans, picked] : spans
+  const from = Math.floor(Math.min(columnFrom, ...all.map((slot) => slot.from)) / 60) * 60
+  const to = Math.ceil(Math.max(columnTo, ...all.map((slot) => slot.to)) / 60) * 60
+  const block = (slot: ReturnType<typeof span>): ColumnBlock => ({
+    startsAt: slot.startsAt,
+    from: slot.from - from,
+    minutes: slot.to - slot.from,
+  })
+  return {
+    hours: Array.from({ length: (to - from) / 60 + 1 }, (_, index) => from / 60 + index),
+    minutes: to - from,
+    busy: spans.map(block),
+    chosen: picked && block(picked),
+  }
+}
+
+const nearDays = 4
+
+export function nearBookingDays(today: string, last: string): string[] {
+  const days = [today, addDays(today, 1)]
+  for (let day = addDays(today, 2); days.length < nearDays; day = addDays(day, 1)) {
+    if (weekday(day) !== 0 && weekday(day) !== 6) days.push(day)
+  }
+  return days.filter((day) => day <= last)
+}
+
+const gridMinutes = 15
+
+const clocks = (from: number, to: number) =>
+  Array.from({ length: Math.max(0, Math.floor((to - from) / gridMinutes) + 1) }, (_, index) =>
+    clockOf(from + index * gridMinutes),
+  )
+
+const withClock = (times: string[], current: string | null) =>
+  current && !times.includes(current) ? [...times, current].sort() : times
+
+export function startClocks({
+  date,
+  current,
+  now,
+  timeZone,
+}: {
+  date: string | null
+  current: string | null
+  now: Date
+  timeZone: string
+}): string[] {
+  const today = date === localDate(now, timeZone)
+  const first = today
+    ? minutesOf(localClock(new Date(now.getTime() - lateStartMinutes * minute), timeZone))
+    : 0
+  return withClock(clocks(Math.ceil(first / gridMinutes) * gridMinutes, dayEnd), current)
+}
+
+export function endClocks(from: string | null, current: string | null): string[] {
+  if (!from) return withClock(clocks(0, dayEnd), current)
+  const start = minutesOf(from)
+  const last = Math.min(dayEnd, start + maxBookingMinutes)
+  const first = (Math.floor(start / gridMinutes) + 1) * gridMinutes
+  return withClock(clocks(first, last), current)
 }
 
 const listFormat = new Intl.ListFormat('pt-BR', { type: 'conjunction' })

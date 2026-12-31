@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { exampleOrg, examplePeopleIds } from '../../../../src/org/fixtures.js'
 import { buildOfficeMap } from '../../../../src/org/office.js'
-import { exampleOfficePlan } from '../../../../src/org/office-fixtures.js'
+import { exampleDeskId, exampleOfficePlan } from '../../../../src/org/office-fixtures.js'
 import { layoutPlan } from '../../../../src/org/plan.js'
 import type { RoomBooking } from '../../../../src/org/room-booking.js'
 import { freeRooms, officeItems } from './today.js'
@@ -44,6 +44,8 @@ describe('the office in Hoje', () => {
     ])
     expect(items[1]).toMatchObject({ title: 'Favo', detail: `até 15:30, ${room.floor}` })
     expect(items[2]?.detail).toMatch(/^Mesa .+, .+ andar$/)
+    expect(items[1]?.to).toBe('/me/office?booking=later')
+    expect(items[2]?.to).toBe(`/me/office?desk=${exampleDeskId(4, 25)}`)
   })
 
   it('still shows the rooms when the map did not open, and no desk to someone without one', () => {

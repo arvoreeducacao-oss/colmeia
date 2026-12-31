@@ -22,12 +22,13 @@ export type MyDesk = {
 export type MyDeskDeps = {
   save?: (deskId: string | null) => Promise<MyDeskOutcome>
   load?: (signal: AbortSignal) => Promise<OfficeMap>
+  tell?: (notice: MyDeskNotice) => void
 }
 
 export function useMyDesk(
   initial: OfficeMap,
   viewer: OfficeViewer | undefined,
-  { save = saveMyDesk, load = loadOfficeMap }: MyDeskDeps = {},
+  { save = saveMyDesk, load = loadOfficeMap, tell }: MyDeskDeps = {},
 ): MyDesk {
   const [map, setMap] = useState(initial)
   const [pending, setPending] = useState<{ deskId: string | null } | null>(null)
@@ -42,6 +43,12 @@ export function useMyDesk(
       alive.current = false
     }
   }, [])
+
+  useEffect(() => {
+    if (busy.current) return
+    confirmed.current = initial
+    setMap(initial)
+  }, [initial])
 
   const choose = useCallback(
     (deskId: string | null) => {
@@ -59,13 +66,14 @@ export function useMyDesk(
       }).then((result) => {
         busy.current = false
         confirmed.current = result.map
+        tell?.(result.notice)
         if (!alive.current) return
         setMap(result.map)
-        setNotice(result.notice)
+        if (!tell) setNotice(result.notice)
         setPending(null)
       })
     },
-    [viewer, save, load],
+    [viewer, save, load, tell],
   )
 
   const dismiss = useCallback(() => setNotice(null), [])

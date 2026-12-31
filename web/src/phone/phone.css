@@ -83,6 +83,26 @@
   font-weight: 650;
 }
 
+.phn-find {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-bottom: -2px;
+  border-radius: 50%;
+}
+
+.phn-find > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tile);
+  font-size: 18px;
+}
+
 .phn-tabs {
   display: flex;
   height: 44px;
@@ -899,6 +919,114 @@ nav > .phn-menu:first-child {
   width: 23px;
   height: 23px;
   color: var(--ink-2);
+}
+
+:root[data-frame="phone"] .e-option {
+  font-size: var(--cera-text-15);
+}
+
+.e-radios.phn-seg {
+  display: grid;
+  flex: none;
+  grid-auto-flow: column;
+  gap: 0;
+  padding: 4px;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--track);
+}
+
+.phn-seg.is-wide {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.phn-seg > .e-toggle {
+  position: relative;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--cera-radius);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  font-weight: 550;
+  text-align: center;
+}
+
+.phn-seg > .e-toggle.is-on {
+  background: var(--track-on);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.phn-month {
+  min-height: 334px;
+  margin: 8px -6px 0;
+}
+
+.phn-month .e-cal-head {
+  gap: 0;
+  margin: 0;
+}
+
+.phn-month .e-cal-title {
+  order: -1;
+  margin-right: auto;
+  padding-left: 6px;
+  font-size: var(--cera-text-16);
+}
+
+.phn-month .e-cal-nav {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--cera-text-18);
+}
+
+.phn-month .e-cal-grid {
+  border-spacing: 0;
+}
+
+.phn-month .e-cal-weekday {
+  padding: 2px 0 6px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.phn-month .e-cal-day {
+  height: 44px;
+  background: none;
+  font-size: var(--cera-text-16);
+  font-weight: 550;
+}
+
+.phn-month .e-cal-day > span {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.phn-month .e-cal-day.in-range {
+  background: linear-gradient(var(--range), var(--range)) center / 100% 38px no-repeat;
+}
+
+.phn-month .e-cal-day.is-start.in-range {
+  background-position: 100% 50%;
+  background-size: 50% 38px;
+}
+
+.phn-month .e-cal-day.is-end.in-range {
+  background-position: 0 50%;
+  background-size: 50% 38px;
+}
+
+.phn-month .e-cal-day.is-start.is-end {
+  background: none;
+}
+
+.phn-month .e-cal-day.is-disabled {
+  font-weight: 450;
 }
 
 .phn-sheet-text {

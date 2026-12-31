@@ -10,11 +10,11 @@ import { useSession } from '../../session/session-context.js'
 import { loadOfficeMap } from './load-office-map.js'
 import { messages } from './messages.js'
 import { myDeskPlace } from './my-desk.js'
+import { officeRoute, sheetPath } from './office-sheet.js'
 import { isRunning, roomState } from './room-agenda.js'
 import { loadMyBookings, loadRoomAgendas } from './rooms-api.js'
 
 const t = messages.today
-const route = '/me/office'
 const timeZone = 'America/Sao_Paulo'
 
 export type OfficeDay = { bookings: RoomBooking[]; map: OfficeMap | null }
@@ -45,7 +45,7 @@ export function officeItems({ bookings, map }: OfficeDay, personId: string, now 
         id: `booking-${booking.id}`,
         title: booking.roomName,
         detail: floor ? interpolate(t.untilOn, { time, floor: floor.name }) : interpolate(t.until, { time }),
-        to: route,
+        to: sheetPath({ kind: 'booking', id: booking.id }),
         at: { label: isRunning(booking, now) ? t.now : localClock(new Date(booking.startsAt), timeZone) },
       }
     })
@@ -57,7 +57,7 @@ export function officeItems({ bookings, map }: OfficeDay, personId: string, now 
       id: 'desk',
       title: t.desk,
       detail: interpolate(t.deskAt, { label: place.desk.label, floor: place.floor.name }),
-      to: route,
+      to: sheetPath({ kind: 'desk', id: place.desk.id }),
       at: { label: t.day, quiet: true },
     },
   ]
@@ -89,6 +89,6 @@ export const askRoom: AskEntry = {
     const resource = useResource(load)
     if (resource.status === 'loading') return 'loading'
     const free = resource.status === 'ready' ? freeRooms(resource.data) : null
-    return free === null ? { to: route } : { to: route, detail: plural(free, t.free) }
+    return free === null ? { to: officeRoute } : { to: officeRoute, detail: plural(free, t.free) }
   },
 }

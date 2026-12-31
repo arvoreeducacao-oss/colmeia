@@ -1,6 +1,7 @@
 export const phoneMessages = {
   bar: 'Menu principal',
   back: 'Voltar',
+  close: 'Fechar',
   opening: 'Abrindo a Colmeia',
   account: 'Conta de {name}',
   waiting: { zero: '', one: '1 espera você', other: '{count} esperam você' },
