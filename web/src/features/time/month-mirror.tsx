@@ -242,7 +242,7 @@ export function AdjustmentList({
           <li key={item.id} className="ck-adj">
             <div className="ck-adj-text">
               <p className="ck-adj-title">{adjustmentLine(item)}</p>
-              <p className="ck-muted">“{item.reason}”</p>
+              <p className="ck-muted e-copyable">“{item.reason}”</p>
             </div>
             <span className="ck-status">
               <StatusDot status={statusDot[item.status]} />

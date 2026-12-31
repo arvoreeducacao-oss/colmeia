@@ -20,3 +20,10 @@ This file adds web rules to the root `AGENTS.md`. Read both before you change `w
 - Load data with `ResourceView` (`web/src/ui/resource-view.tsx`) and pick the skeleton `shape` closest to the screen: `table`, `cards`, `chart`, `person`, `plan`, `detail`, `form` or `shell`.
 - Never show a bare loading text. `web/src/ui/skeleton.test.tsx` fails when a `role="status"` element shows only a loading message.
 - A new screen that no shape fits gets a new shape in `web/src/ui/skeleton.tsx`, with the real sizes of the screen, so nothing jumps when the data arrives.
+
+## Text selection on a phone
+
+- On a touch screen nothing can be selected by default, as in a native app. `web/src/styles/selection.css` holds the whole rule, once. A computer with a mouse keeps the default of the browser.
+- Text that a person copies stays selectable: a policy, a written answer, a message, a transcript, an e-mail, a phone number, a code. `dd`, `q`, `blockquote`, `pre`, `code`, `output`, `mailto:` and `tel:` links already are. Give any other content of a new screen the class `e-copyable`.
+- Never give `e-copyable` to a title, a button, a row of a list or a bar.
+- Text fields are always selectable. Without that, an iPhone does not place the cursor or offer to paste.

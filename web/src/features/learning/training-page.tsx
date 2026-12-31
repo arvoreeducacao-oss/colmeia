@@ -187,7 +187,7 @@ function Row({
                 {person.name}
               </Link>
             )}
-            <span className="e-muted">{person.email}</span>
+            <span className="e-muted e-copyable">{person.email}</span>
           </span>
         </span>
       </td>

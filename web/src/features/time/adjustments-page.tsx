@@ -43,7 +43,7 @@ export function PendingItem({
         <p className="ck-eyebrow">{t.eyebrow}</p>
         <p className="ck-pending-title">{interpolate(t.item, { name: item.personName })}</p>
         <p className="ck-pending-detail">{adjustmentDetail(item)}</p>
-        <p className="ck-muted">“{item.reason}”</p>
+        <p className="ck-muted e-copyable">“{item.reason}”</p>
         <p className="ck-muted e-num">
           {item.dayPunches.length
             ? interpolate(t.dayPunches, { times: item.dayPunches.join(' · ') })

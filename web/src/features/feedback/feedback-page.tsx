@@ -55,7 +55,7 @@ function WaitingRow({
       <div className="fb-waiting-text">
         <b>{name}</b>
         <small>{capitalized(whenText(item))}</small>
-        <p>{excerpt(item)}</p>
+        <p className="e-copyable">{excerpt(item)}</p>
         {problem ? (
           <p className="fb-problem" role="alert">
             <WarningCircle aria-hidden="true" />

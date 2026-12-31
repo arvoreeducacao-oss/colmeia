@@ -259,7 +259,7 @@ export function ExitTalkView({
         <aside className="adm-email-side">
           {asked ? (
             <SideSection title={t.asked}>
-              {asked.reason ? <p>{asked.reason}</p> : null}
+              {asked.reason ? <p className="e-copyable">{asked.reason}</p> : null}
               {asked.comment ? <p className="of-talk-asked">{asked.comment}</p> : null}
               {asked.reason || asked.comment ? null : <p>{t.askedNothing}</p>}
             </SideSection>
