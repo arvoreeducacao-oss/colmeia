@@ -479,6 +479,14 @@
   line-height: 20px;
 }
 
+.phn-partial > span {
+  padding: 8px 0;
+}
+
+.phn-partial > .e-btn {
+  flex: none;
+}
+
 .phn-lead {
   margin: 16px 16px 0;
   padding: 16px;
@@ -839,6 +847,18 @@ nav > .phn-menu:first-child {
   font-size: var(--cera-text-20);
   line-height: 26px;
   letter-spacing: -0.01em;
+}
+
+:root[data-frame="phone"] .e-dialog-head:has(.e-dialog-description) {
+  align-items: flex-start;
+  padding-top: 10px;
+}
+
+:root[data-frame="phone"] .e-dialog-description {
+  margin: 8px 0 4px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+  color: var(--ink-2);
 }
 
 :root[data-frame="phone"] .e-dialog-close {

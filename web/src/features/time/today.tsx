@@ -4,10 +4,10 @@ import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../..
 import { interpolate, plural } from '../../i18n/format.js'
 import { leadsSomeone } from '../../session/session.js'
 import { type Board, loadBoard, loadMine, type MyTimeOff, type PendingCard } from './api.js'
+import { askTimeOffRoute } from './asking.js'
 import { useDecidedRequests } from './decided-requests.js'
 import { dayMonth, rangeLabel, todayIn } from './format.js'
 import { messages } from './messages.js'
-import { askTimeOffRoute } from './my-time-off-page.js'
 import { TodayRequest } from './today-request.js'
 
 const t = messages.timeOff.today

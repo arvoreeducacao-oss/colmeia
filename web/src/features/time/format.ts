@@ -1,4 +1,5 @@
 import { formatCalendarDate } from '../../i18n/format.js'
+import { messages as dateMessages } from '../../ui/messages.js'
 
 export { longDate, todayIn } from '../../i18n/format.js'
 
@@ -30,6 +31,14 @@ export function dayNumber(date: string): string {
 
 export function weekdayIndex(date: string): number {
   return new Date(`${date}T12:00:00Z`).getUTCDay()
+}
+
+export function weekdayName(date: string): string {
+  return dateMessages.date.weekdays[weekdayIndex(date)] ?? ''
+}
+
+export function capital(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
 export function monthLabel(month: string): string {
@@ -78,6 +87,12 @@ export function rangeLabel(from: string, to: string): string {
   if (from === to) return dayMonth(from)
   const ends = rangeEnds(from, to)
   return `${ends.from} a ${ends.to}`
+}
+
+export function longRange(from: string, to: string): string {
+  if (from === to) return dayAndMonth(from)
+  const start = from.slice(0, 7) === to.slice(0, 7) ? dayNumber(from) : dayAndMonth(from)
+  return `${start} a ${dayAndMonth(to)}`
 }
 
 export function daysBetween(from: string, to: string): number {

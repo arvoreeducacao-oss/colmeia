@@ -151,39 +151,36 @@ export type CalendarDialogProps = {
   onClose: (returnFocus: boolean) => void
 }
 
-const dialogSize = { width: 296, preferredHeight: 360 }
-
-export function CalendarDialog({
-  label,
-  anchor,
-  inside,
+export function CalendarPanel({
   marks,
   initial,
   today,
   bounds,
   range = false,
-  status,
+  ready = true,
+  takeFocus = false,
   onPick,
-  onClose,
-}: CalendarDialogProps) {
+}: {
+  marks: DateRange
+  initial: string
+  today: string
+  bounds: Bounds
+  range?: boolean
+  ready?: boolean
+  takeFocus?: boolean
+  onPick: (day: string) => void
+}) {
   const headingId = useId()
-  const keysId = useId()
   const [focused, setFocused] = useState(() => clampDate(initial, bounds))
   const [preview, setPreview] = useState<string | null>(null)
-  const dialog = useRef<HTMLDivElement>(null)
   const grid = useRef<HTMLDivElement>(null)
-  const moveFocus = useRef(true)
-  const placement = useAnchoredPopup(true, anchor, dialogSize)
-
-  useOutsidePointer(true, [dialog, ...inside], () => onClose(false))
-
-  const placed = placement !== null
+  const moveFocus = useRef(takeFocus)
 
   useLayoutEffect(() => {
-    if (!placed || !moveFocus.current) return
+    if (!ready || !moveFocus.current) return
     moveFocus.current = false
     grid.current?.querySelector<HTMLElement>(`[data-date="${focused}"]`)?.focus()
-  }, [focused, placed])
+  }, [focused, ready])
 
   const goTo = (day: string, focus: boolean) => {
     moveFocus.current = focus
@@ -211,41 +208,11 @@ export function CalendarDialog({
     if (range) setPreview(clampDate(next, bounds))
   }
 
-  const onDialogKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') {
-      event.preventDefault()
-      event.stopPropagation()
-      onClose(true)
-      return
-    }
-    if (event.key !== 'Tab' || !dialog.current) return
-    const stops = [...dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]), [tabindex="0"]')]
-    const first = stops[0]
-    const last = stops[stops.length - 1]
-    if (!first || !last) return
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault()
-      last.focus()
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault()
-      first.focus()
-    }
-  }
-
   const previous = addMonths(focused, -1)
   const next = addMonths(focused, 1)
 
   return (
-    <div
-      ref={dialog}
-      role="dialog"
-      aria-modal="true"
-      aria-label={label}
-      aria-describedby={keysId}
-      className="e-pop e-cal"
-      style={placementStyle(placement)}
-      onKeyDown={onDialogKey}
-    >
+    <>
       <div className="e-cal-head">
         <button
           type="button"
@@ -284,6 +251,73 @@ export function CalendarDialog({
           onKeyDown={onGridKey}
         />
       </div>
+    </>
+  )
+}
+
+const dialogSize = { width: 296, preferredHeight: 360 }
+
+export function CalendarDialog({
+  label,
+  anchor,
+  inside,
+  marks,
+  initial,
+  today,
+  bounds,
+  range = false,
+  status,
+  onPick,
+  onClose,
+}: CalendarDialogProps) {
+  const keysId = useId()
+  const dialog = useRef<HTMLDivElement>(null)
+  const placement = useAnchoredPopup(true, anchor, dialogSize)
+
+  useOutsidePointer(true, [dialog, ...inside], () => onClose(false))
+
+  const onDialogKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      onClose(true)
+      return
+    }
+    if (event.key !== 'Tab' || !dialog.current) return
+    const stops = [...dialog.current.querySelectorAll<HTMLElement>('button:not([disabled]), [tabindex="0"]')]
+    const first = stops[0]
+    const last = stops[stops.length - 1]
+    if (!first || !last) return
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  return (
+    <div
+      ref={dialog}
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      aria-describedby={keysId}
+      className="e-pop e-cal"
+      style={placementStyle(placement)}
+      onKeyDown={onDialogKey}
+    >
+      <CalendarPanel
+        marks={marks}
+        initial={initial}
+        today={today}
+        bounds={bounds}
+        range={range}
+        ready={placement !== null}
+        takeFocus
+        onPick={onPick}
+      />
       {status === undefined ? null : (
         <p className="e-cal-status" aria-live="polite">
           {status}

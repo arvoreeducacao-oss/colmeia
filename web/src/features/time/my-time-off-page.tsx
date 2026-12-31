@@ -1,7 +1,8 @@
 import { Plus } from '@phosphor-icons/react'
-import { useEffect, useState } from 'react'
-import { Navigate, useSearchParams } from 'react-router'
+import { useState } from 'react'
+import { Navigate } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { leadsSomeone, type Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { messages as shellMessages } from '../../shell/messages.js'
@@ -13,9 +14,12 @@ import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { type Board, cancelTimeOff, loadBoard, loadMine, type MyTimeOff, notPending } from './api.js'
-import { dayMonth, numericDate, rangeLabel, todayIn } from './format.js'
+import { useAsking } from './asking.js'
+import { balanceHelp, hasEstimatedDays, periodNote } from './balance.js'
+import { rangeLabel, todayIn } from './format.js'
 import { messages } from './messages.js'
 import { canSeeCompanyBoard } from './people-time-off-page.js'
+import { PhoneTimeOffPage } from './phone-time-off.js'
 import {
   BalancesDue,
   BoardPanel,
@@ -27,30 +31,6 @@ import { TimeOffDialog } from './time-off-form.js'
 import { useReloadable } from './use-reloadable.js'
 
 const t = messages.mine
-
-type Period = MyTimeOff['periods'][number]
-
-function periodNote(period: Period, today: string): string {
-  if (period.inProgress) return interpolate(t.acquiring, { date: dayMonth(period.acquiredTo) })
-  if (period.deadline === null) {
-    return interpolate(t.period, {
-      from: numericDate(period.acquiredFrom),
-      to: numericDate(period.acquiredTo),
-    })
-  }
-  if (period.deadline < today) return interpolate(t.overdue, { date: numericDate(period.deadline) })
-  const deadline = interpolate(t.toTake, { date: dayMonth(period.deadline) })
-  if (period.remainingDays === 0 || !period.preferredBy || period.preferredBy >= today) return deadline
-  return `${deadline} · ${interpolate(t.preferred, { date: dayMonth(period.preferredBy) })}`
-}
-
-export const hasEstimatedDays = (periods: readonly Period[]) =>
-  periods.some((period) => period.estimated && period.remainingDays > 0)
-
-export function balanceHelp(periods: readonly Period[]): string {
-  const base = periods.some((period) => period.deadline !== null) ? t.balanceHelp : t.balanceHelpNoDeadline
-  return periods.some((period) => period.estimated) ? `${base} ${t.balanceHelpEstimated}` : base
-}
 
 function MyBalance({ mine }: { mine: MyTimeOff }) {
   const today = todayIn()
@@ -186,27 +166,7 @@ export function MyTeam({
   )
 }
 
-export const askTimeOffRoute = '/me/time-off?ask=1'
-
-function useAsking(): [boolean, (asking: boolean) => void] {
-  const [asking, setAsking] = useState(false)
-  const [params, setParams] = useSearchParams()
-  const called = params.has('ask')
-  useEffect(() => {
-    if (!called) return
-    setAsking(true)
-    setParams(
-      (current) => {
-        current.delete('ask')
-        return current
-      },
-      { replace: true },
-    )
-  }, [called, setParams])
-  return [asking, setAsking]
-}
-
-export function MyTimeOffPage() {
+function DesktopTimeOffPage() {
   const session = useSession()
   const leads = leadsSomeone(session)
   const [asking, setAsking] = useAsking()
@@ -265,6 +225,10 @@ export function MyTimeOffPage() {
       />
     </>
   )
+}
+
+export function MyTimeOffPage() {
+  return usePhone() ? <PhoneTimeOffPage /> : <DesktopTimeOffPage />
 }
 
 export const timeOffOutsideTeam = (session: Session) =>

@@ -10,10 +10,12 @@ import { CompanyClockPage } from './company-clock-page.js'
 import { MonthMirrorPage } from './month-mirror.js'
 import { MyTimeOffPage, TeamTimeOffPage } from './my-time-off-page.js'
 import { canSeeCompanyBoard, PeopleTimeOffPage } from './people-time-off-page.js'
+import { TeamCalendarPage } from './phone-team-calendar.js'
 import { TimeClockPage } from './time-clock-page.js'
 import { askTimeOff, teamRequestsToday } from './today.js'
 import './time.css'
 import './today-request.css'
+import './phone-time-off.css'
 
 function useTeamTimeOffBadge(): number | undefined {
   const load = useCallback((signal: AbortSignal) => loadBoard({ scope: 'mine' })(signal), [])
@@ -28,6 +30,7 @@ export const feature: Feature = {
     { path: 'me/time-clock', element: <TimeClockPage /> },
     { path: 'me/time-clock/month', element: <MonthMirrorPage /> },
     { path: 'me/time-off', element: <MyTimeOffPage /> },
+    { path: 'me/time-off/calendar', element: <TeamCalendarPage /> },
     { path: 'me/team/time-off', element: <TeamTimeOffPage /> },
     { path: 'time-off', element: <PeopleTimeOffPage /> },
     { path: 'time-clock', element: <CompanyClockPage /> },
