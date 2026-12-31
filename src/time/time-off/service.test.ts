@@ -383,6 +383,32 @@ describe('a decision that can be undone', () => {
     expect(told).toEqual([])
   })
 
+  it('keeps one answer when the request is decided and withdrawn at the same moment', async () => {
+    const { service, repository, told, request, pass } = await undoable()
+    await service.decide(manager, request.id, { approve: true, undo: true })
+    pass(8)
+    const read = repository.get.bind(repository)
+    repository.get = async (id) => {
+      const found = await read(id)
+      repository.get = read
+      await service.settleDecisions()
+      return found
+    }
+    expect(await code(service.cancel(analyst, request.id))).toBe('not_pending')
+    expect(told.map((decision) => decision.status)).toEqual(['approved'])
+    expect((await service.mine(analyst)).requests[0]?.status).toBe('approved')
+  })
+
+  it('counts only the first of two answers given at the same moment', async () => {
+    const { service, told, request } = await undoable()
+    const answers = await Promise.allSettled([
+      service.decide(manager, request.id, { approve: true }),
+      service.decide(peopleTeam, request.id, { approve: false, reason: 'Fechamento da folha' }),
+    ])
+    expect(answers.map((answer) => answer.status).sort()).toEqual(['fulfilled', 'rejected'])
+    expect(told).toHaveLength(1)
+  })
+
   it('gives the reason of a decline to the person only, and never to the notice', async () => {
     const { service, told, request, pass } = await undoable()
     await service.decide(manager, request.id, { approve: false, reason: 'Fechamento da folha', undo: true })

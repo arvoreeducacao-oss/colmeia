@@ -6,7 +6,8 @@ export type SentTimeOff = { timeOff: TimeOff; sentAt: string; sentBy: string | n
 export type SettledTimeOff = { timeOff: TimeOff; hasReason: boolean }
 
 export type TimeOffRepository = {
-  save(timeOff: TimeOff, declineReason?: string | null): Promise<void>
+  save(timeOff: TimeOff): Promise<void>
+  close(timeOff: TimeOff, declineReason?: string | null): Promise<boolean>
   hold(timeOff: TimeOff, held: HeldDecision, declineReason: string | null): Promise<TimeOff | undefined>
   undoHold(id: string, by: string, now: string): Promise<TimeOff | undefined>
   settleHeld(now: string): Promise<SettledTimeOff[]>
@@ -36,9 +37,17 @@ export class InMemoryTimeOffRepository implements TimeOffRepository {
   readonly accruals: AccrualPeriod[] = []
   readonly contractTypes = new Map<string, string | null>()
 
-  async save(timeOff: TimeOff, declineReason: string | null = null): Promise<void> {
+  async save(timeOff: TimeOff): Promise<void> {
+    this.items.set(timeOff.id, withoutHold(timeOff))
+    this.reasons.delete(timeOff.id)
+  }
+
+  async close(timeOff: TimeOff, declineReason: string | null = null): Promise<boolean> {
+    const current = this.items.get(timeOff.id)
+    if (current?.status !== 'pending' || (current.held && timeOff.status !== 'cancelled')) return false
     this.items.set(timeOff.id, withoutHold(timeOff))
     this.keepReason(timeOff.id, declineReason)
+    return true
   }
 
   private keepReason(id: string, reason: string | null) {

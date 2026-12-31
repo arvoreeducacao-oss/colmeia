@@ -381,7 +381,7 @@ export class TimeOffService {
       return waiting
     }
     const decided = settled({ ...timeOff, held }, now.toISOString())
-    await this.deps.repository.save(decided, reason)
+    if (!(await this.deps.repository.close(decided, reason))) throw new TimeOffError('not_pending')
     if (decided.status === 'approved') await this.appendApproved(decided)
     await this.tellDecided(decided, reason !== null)
     return decided
@@ -441,7 +441,7 @@ export class TimeOffService {
       status: 'cancelled',
       decidedAt: this.now().toISOString(),
     }
-    await this.deps.repository.save(cancelled)
+    if (!(await this.deps.repository.close(cancelled))) throw new TimeOffError('not_pending')
     return cancelled
   }
 

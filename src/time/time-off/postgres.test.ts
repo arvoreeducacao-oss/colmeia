@@ -240,8 +240,10 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
     await repository.save(pending)
     await repository.hold(pending, heldBy('approved'), null)
     expect(await repository.settleHeld('2026-12-16T10:00:07.000Z')).toEqual([])
-    await repository.save({ ...pending, status: 'cancelled' })
+    expect(await repository.close({ ...pending, status: 'approved' })).toBe(false)
+    expect(await repository.close({ ...pending, status: 'cancelled' })).toBe(true)
     expect(await repository.settleHeld(until)).toEqual([])
+    expect(await repository.close({ ...pending, status: 'approved' })).toBe(false)
     expect((await repository.get(pending.id))?.status).toBe('cancelled')
   })
 
@@ -267,8 +269,9 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
       [pending.id],
     )
     expect(raw.rows[0]?.sealed.toString('utf8')).not.toContain('Fechamento')
-    const now = request('94', { startDate: '2027-10-04', endDate: '2027-10-08', status: 'declined' })
-    await repository.save(now, 'Semana de entrega')
+    const now = request('94', { startDate: '2027-10-04', endDate: '2027-10-08' })
+    await repository.save(now)
+    expect(await repository.close({ ...now, status: 'declined' }, 'Semana de entrega')).toBe(true)
     expect(await repository.declineReasons(reader, [now])).toEqual(new Map([[now.id, 'Semana de entrega']]))
   })
 })

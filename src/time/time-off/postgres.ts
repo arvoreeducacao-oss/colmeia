@@ -92,13 +92,12 @@ export function createPostgresTimeOffRepository(pool: Pool, vault: FieldVault): 
   }
 
   return {
-    async save(item, declineReason = null) {
-      const reason = await sealReason(item, declineReason)
+    async save(item) {
       await pool.query(
         `INSERT INTO time_off_requests (id, person_id, kind, status, start_date, end_date, requested_start_date,
            requested_end_date, requested_by, requested_at, decided_by, decided_at, sell_days, thirteenth_advance,
-           accrual_period_id, decline_key_id, sealed_decline_reason)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+           accrual_period_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
          ON CONFLICT (id) DO UPDATE
          SET person_id = EXCLUDED.person_id, kind = EXCLUDED.kind, status = EXCLUDED.status,
              start_date = EXCLUDED.start_date, end_date = EXCLUDED.end_date,
@@ -108,7 +107,7 @@ export function createPostgresTimeOffRepository(pool: Pool, vault: FieldVault): 
              decided_at = EXCLUDED.decided_at, sell_days = EXCLUDED.sell_days,
              thirteenth_advance = EXCLUDED.thirteenth_advance,
              accrual_period_id = COALESCE(EXCLUDED.accrual_period_id, time_off_requests.accrual_period_id),
-             decline_key_id = EXCLUDED.decline_key_id, sealed_decline_reason = EXCLUDED.sealed_decline_reason,
+             decline_key_id = NULL, sealed_decline_reason = NULL,
              ${clearHold}`,
         [
           item.id,
@@ -126,10 +125,31 @@ export function createPostgresTimeOffRepository(pool: Pool, vault: FieldVault): 
           item.sellDays ?? null,
           item.thirteenthAdvance ?? null,
           item.accrualPeriodId ?? null,
-          reason.keyId,
-          reason.sealed,
         ],
       )
+    },
+
+    async close(item, declineReason = null) {
+      if (!uuidPattern.test(item.id)) return false
+      const reason = await sealReason(item, declineReason)
+      const { rowCount } = await pool.query(
+        `UPDATE time_off_requests
+         SET status = $2, start_date = $3, end_date = $4, decided_by = $5, decided_at = $6,
+             decline_key_id = $7, sealed_decline_reason = $8, ${clearHold}
+         WHERE id = $1 AND status = 'pending' AND ($9::boolean OR held_decision IS NULL)`,
+        [
+          item.id,
+          item.status,
+          item.startDate,
+          item.endDate,
+          item.decidedBy,
+          item.decidedAt,
+          reason.keyId,
+          reason.sealed,
+          item.status === 'cancelled',
+        ],
+      )
+      return rowCount === 1
     },
 
     async hold(item, held, declineReason) {
