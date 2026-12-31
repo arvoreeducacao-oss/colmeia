@@ -34,7 +34,7 @@ const v = visitsMessages
 
 export type ProofFilter = 'all' | TrainingStage
 
-const filters: ProofFilter[] = ['all', 'done', 'in_progress', 'not_started']
+export const filters: ProofFilter[] = ['all', 'done', 'in_progress', 'not_started']
 const stages: TrainingStage[] = ['done', 'in_progress', 'not_started']
 
 export const peopleRoute = (trackId: string) => `/tracks/${encodeURIComponent(trackId)}/people`

@@ -7,7 +7,7 @@ import { followUps } from './feedback.js'
 import { messages } from './messages.js'
 import { plainText, RichText, withKeys } from './rich-text.js'
 
-type Bubble = { from: 'you' | 'helper'; text: Rich }
+export type Bubble = { from: 'you' | 'helper'; text: Rich }
 
 export function hintThread(question: Question): Bubble[] {
   return [

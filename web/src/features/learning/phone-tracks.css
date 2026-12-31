@@ -1,0 +1,1644 @@
+.tk-wrap {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.tk-bar {
+  display: block;
+  overflow: hidden;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--tile);
+}
+
+.tk-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--mark);
+  transition: width var(--cera-dur-slow) var(--cera-ease-out);
+}
+
+.tk-lead > .phn-lead-title {
+  overflow-wrap: anywhere;
+}
+
+.tk-lead > .tk-bar {
+  margin: 12px 0 14px;
+  background: var(--line);
+}
+
+.phn-row .tk-bar {
+  margin-top: 8px;
+}
+
+.tk-streak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 0;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+}
+
+.tk-streak > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--st-warn);
+}
+
+.tk-streak > b {
+  font-weight: 600;
+}
+
+.tk-none {
+  padding: 40px 16px 8px;
+}
+
+.tk-none h2 {
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.tk-none p {
+  margin-top: 4px;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+  color: var(--ink-2);
+}
+
+.tk-none .e-btn {
+  min-height: 46px;
+  margin-top: 16px;
+  font-size: var(--cera-text-15);
+}
+
+.tk-tabs {
+  padding-bottom: 4px;
+}
+
+.tk-due {
+  padding-top: 8px;
+}
+
+.tk-finished {
+  display: flex;
+  gap: 12px;
+}
+
+.tk-finished > svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--st-ok);
+}
+
+.tk-finished h2 {
+  font-size: var(--cera-text-18);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.tk-finished p {
+  margin-top: 2px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+.tk-unit-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 8px;
+}
+
+.tk-unit + .tk-unit > .tk-unit-head {
+  padding-top: 26px;
+}
+
+.tk-unit-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.tk-unit-head p {
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-unit-head h2 {
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.tk-unit-head > .e-btn {
+  flex: none;
+  min-height: 44px;
+}
+
+.phn-bones .tk-unit-head > div {
+  display: grid;
+  gap: 8px;
+}
+
+.tk-stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 74px;
+  padding: 6px 16px;
+  color: var(--ink);
+}
+
+.tk-stops > li + li > .tk-stop::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 43px;
+  width: 2px;
+  height: 30px;
+  background: var(--line);
+}
+
+.tk-stop-disc,
+.phn-bones .tk-disc-bone {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.tk-stop-disc {
+  background: var(--tile);
+  box-shadow: 0 4px 0 var(--line);
+  color: var(--muted);
+}
+
+.tk-stop-disc > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tk-stop.is-done > .tk-stop-disc,
+.tk-stop.is-open > .tk-stop-disc {
+  background: var(--ink);
+  box-shadow: 0 4px 0 var(--muted);
+  color: var(--card);
+}
+
+.tk-stop.is-now > .tk-stop-disc {
+  background: var(--person);
+  box-shadow:
+    0 0 0 5px var(--card),
+    0 0 0 8px var(--mark);
+  color: var(--person-ink);
+}
+
+.tk-stop:is(a):active > .tk-stop-disc {
+  translate: 0 2px;
+}
+
+.tk-stop-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tk-stop-title {
+  display: block;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.tk-stop.is-locked .tk-stop-title {
+  font-weight: 550;
+  color: var(--ink-2);
+}
+
+.tk-stop-facts {
+  display: block;
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-stop-facts::first-letter {
+  text-transform: uppercase;
+}
+
+.tk-stop-start {
+  flex: none;
+  min-height: 44px;
+  border-color: var(--person-edge);
+  background: var(--person);
+  color: var(--person-ink);
+}
+
+.tk-tips {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.tk-tips dt {
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.tk-tips dd {
+  margin: 2px 0 0;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+  color: var(--ink-2);
+}
+
+.tk-lock {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.tk-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 4px 16px 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.tk-numbers > li {
+  padding: 13px 0 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tk-numbers > li:nth-child(even) {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.tk-numbers > li:nth-child(odd):last-child {
+  grid-column: 1 / -1;
+}
+
+.tk-numbers b {
+  display: block;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-numbers span {
+  display: block;
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-results {
+  margin-top: 28px;
+}
+
+.tk-text {
+  padding: 0 16px;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+  color: var(--ink-2);
+}
+
+.tk-gained {
+  flex: none;
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  color: var(--st-ok-ink);
+}
+
+.tk-links {
+  margin-top: 24px;
+}
+
+.tk-links .phn-row-detail {
+  text-wrap: pretty;
+}
+
+.tk-free-locked .phn-row-title {
+  font-weight: 550;
+  color: var(--ink-2);
+}
+
+.tk-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: var(--cera-text-13);
+  color: var(--ink-2);
+}
+
+.tk-lesson {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--inset-top) - 56px - var(--phn-foot) - 22px);
+}
+
+.tk-stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-head {
+  padding: 8px 16px 0;
+}
+
+.tk-topic {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+.tk-topic > svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
+.tk-prompt {
+  margin-top: 6px;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.tk-prompt:focus,
+.tk-end-title:focus {
+  outline: none;
+}
+
+.tk-text-line,
+.tk-scale {
+  margin-top: 6px;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+  color: var(--ink-2);
+}
+
+.tk-card {
+  padding: 14px 16px 0;
+}
+
+.tk-card > .lr-msgcard {
+  border: 0;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--canvas);
+  box-shadow: none;
+}
+
+.tk-card :is(.lr-mail-head, .lr-chat-head) {
+  margin: 0 16px;
+  padding: 14px 0;
+  border-color: var(--line);
+  background: none;
+}
+
+.tk-card :is(.lr-mail-name, .lr-mail-text, .lr-call-line) {
+  font-size: var(--cera-text-16);
+}
+
+.tk-card :is(.lr-mail-text, .lr-call-line) {
+  line-height: 23px;
+}
+
+.tk-card .lr-mail-address {
+  color: var(--ink-2);
+}
+
+.tk-card .lr-mail-time,
+.tk-card .lr-mail-link {
+  font-family: inherit;
+  color: var(--ink-2);
+}
+
+.tk-card .lr-mail-body {
+  gap: 12px;
+}
+
+.tk-card .lr-mail-button {
+  border-radius: var(--cera-radius);
+  background: var(--tile);
+  color: var(--ink);
+}
+
+.tk-card .lr-attach {
+  border-radius: var(--cera-radius);
+  background: var(--card);
+}
+
+.tk-card button.lr-attach {
+  min-height: 44px;
+}
+
+.tk-card .lr-attach-on {
+  background: var(--sel);
+}
+
+.tk-card .lr-attach-danger {
+  background: var(--st-risk-wash);
+}
+
+.tk-card .lr-attach-safe {
+  background: var(--st-ok-wash);
+}
+
+.tk-card .lr-call-said {
+  font-size: var(--cera-text-13);
+  font-weight: 450;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+
+.tk-card .lr-call-line {
+  padding-left: 0;
+  font-style: normal;
+  color: var(--ink);
+}
+
+.tk-chat-who,
+.tk-chat-time {
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-chat-who > b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tk-chat-notice {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--cera-radius);
+  background: var(--st-warn-wash);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--st-warn-ink);
+}
+
+.tk-chat > .tk-thread {
+  margin-top: 8px;
+}
+
+.tk-chat .tk-said {
+  gap: 4px;
+}
+
+.tk-card .lr-zone {
+  position: relative;
+  padding: 3px 5px;
+}
+
+.tk-card .lr-zone::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
+}
+
+.tk-hint {
+  padding: 14px 16px 0;
+}
+
+.tk-hint > .e-btn {
+  min-height: 44px;
+}
+
+.tk-hint-more {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.tk-hint-more h3 {
+  font-size: var(--cera-text-15);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tk-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-said {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.tk-said.is-mine {
+  align-items: flex-end;
+}
+
+.tk-said-by {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--cera-text-13);
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-bubble {
+  max-width: min(300px, 88%);
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--canvas);
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.tk-said.is-mine > .tk-bubble {
+  background: var(--person);
+  color: var(--person-ink);
+}
+
+.tk-options,
+.e-radios.tk-options {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 16px 0;
+  border: 0;
+}
+
+.tk-option.e-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--cera-radius);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--cera-empty);
+  color: var(--ink);
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+  text-align: left;
+  white-space: normal;
+  opacity: 1;
+}
+
+.tk-option.e-toggle > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tk-option.e-toggle.is-on {
+  background: var(--sel);
+  box-shadow: inset 0 0 0 2px var(--mark);
+}
+
+.tk-option.e-toggle.is-right {
+  background: var(--st-ok-wash);
+  box-shadow: inset 0 0 0 2px var(--st-ok);
+}
+
+.tk-option.e-toggle.is-wrong {
+  background: var(--st-risk-wash);
+  box-shadow: inset 0 0 0 2px var(--st-risk);
+}
+
+.tk-option.e-toggle.is-past {
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+}
+
+.tk-dot,
+.tk-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--muted);
+}
+
+.tk-dot {
+  border-radius: 50%;
+}
+
+.tk-box {
+  border-radius: var(--cera-radius);
+}
+
+.is-on > .tk-dot {
+  border: 7px solid var(--mark);
+}
+
+.is-on > .tk-box {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: var(--mark-ink);
+}
+
+.tk-box > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tk-option:is(.is-right, .is-wrong) > .tk-dot {
+  border: 0;
+}
+
+.tk-dot > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.tk-option.is-right > .tk-dot {
+  color: var(--st-ok);
+}
+
+.tk-option.is-wrong > .tk-dot {
+  color: var(--st-risk);
+}
+
+.tk-item.e-toggle {
+  align-items: flex-start;
+  padding: 12px 14px;
+}
+
+.tk-item-from {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tk-item-from > b {
+  min-width: 0;
+  font-weight: 600;
+}
+
+.tk-item-from > span {
+  flex: none;
+  font-size: var(--cera-text-13);
+  font-weight: 450;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-item-detail {
+  display: block;
+  font-size: var(--cera-text-13);
+  font-weight: 450;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-item-preview {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--cera-text-15);
+  font-weight: 450;
+  line-height: 21px;
+}
+
+.tk-item-verdict {
+  display: block;
+  margin-top: 8px;
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tk-item-verdict > .lr-pin {
+  margin-left: 0;
+}
+
+.tk-foot {
+  position: sticky;
+  bottom: calc(var(--phn-foot) + 22px);
+  z-index: 2;
+  isolation: isolate;
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding: 24px 16px 0;
+}
+
+.tk-foot::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-22px - var(--phn-foot));
+  z-index: -1;
+  background: linear-gradient(transparent, var(--card) 24px);
+  pointer-events: none;
+}
+
+.tk-foot > .e-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: var(--cera-text-15);
+}
+
+.tk-foot-note {
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.tk-foot-problem {
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+  color: var(--st-risk-ink);
+}
+
+.e-radios.tk-judge {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tk-judge > .tk-option.e-toggle {
+  justify-content: center;
+  gap: 8px;
+}
+
+.tk-judge > .tk-option > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.tk-answer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin-top: auto;
+  margin-bottom: calc(-22px - var(--phn-foot));
+}
+
+.tk-verdict {
+  margin-top: 24px;
+  padding: 16px 16px calc(var(--phn-foot) + 22px);
+  border-radius: var(--cera-radius-sheet) var(--cera-radius-sheet) 0 0;
+  background: linear-gradient(var(--st-ok-wash), var(--st-ok-wash)), var(--card);
+}
+
+.tk-verdict.is-wrong {
+  background: linear-gradient(var(--st-risk-wash), var(--st-risk-wash)), var(--card);
+}
+
+.tk-verdict-text {
+  overflow-y: auto;
+  max-height: 56dvh;
+  overscroll-behavior: contain;
+}
+
+.tk-verdict h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--cera-text-18);
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--st-ok-ink);
+}
+
+.tk-verdict.is-wrong h3 {
+  color: var(--st-risk-ink);
+}
+
+.tk-verdict h3 > svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+}
+
+.tk-verdict p {
+  margin-top: 8px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.tk-verdict-answer {
+  font-weight: 600;
+}
+
+.tk-verdict > .e-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  font-size: var(--cera-text-15);
+}
+
+.tk-clues {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-clues > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.tk-clues .lr-pin {
+  flex: none;
+  margin: 1px 0 0;
+}
+
+.tk-run {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 3px;
+}
+
+.tk-run > .tk-bar {
+  flex: 1;
+}
+
+.tk-run-count {
+  flex: none;
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.tk-run-lives {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  font-size: var(--cera-text-16);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-run-lives > svg {
+  width: 20px;
+  height: 20px;
+  color: var(--st-risk);
+}
+
+.tk-video {
+  padding: 8px 16px 6px;
+}
+
+.tk-video .lr-video-box {
+  border-radius: var(--cera-radius-sheet);
+}
+
+.tk-video .lr-video-box:has(.lr-video-failed) {
+  background: var(--canvas);
+}
+
+.tk-video .lr-video-trouble {
+  margin-top: 8px;
+}
+
+.tk-material > svg:first-child {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-2);
+}
+
+.tk-materials {
+  --row-inset: 48px;
+}
+
+.tk-anywhere {
+  overflow-wrap: anywhere;
+}
+
+.tk-reading {
+  padding-top: 10px;
+}
+
+.tk-confirm {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tk-confirm > .e-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: var(--cera-text-16);
+  line-height: 22px;
+  text-align: left;
+}
+
+.tk-confirm .e-check-box {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--cera-radius);
+  font-size: 15px;
+}
+
+.tk-survey {
+  display: grid;
+  gap: 22px;
+  padding: 22px 16px 0;
+}
+
+.e-radios.tk-score {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tk-score > .e-radios-label {
+  grid-column: 1 / -1;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.tk-score-option.e-toggle {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cera-radius);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--cera-empty);
+  color: var(--ink);
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+}
+
+.tk-score-option.e-toggle.is-on {
+  background: var(--mark);
+  box-shadow: none;
+  color: var(--mark-ink);
+}
+
+.tk-survey .sv-open .e-label {
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.tk-end {
+  display: grid;
+  justify-items: center;
+  padding: 72px 24px 0;
+  text-align: center;
+}
+
+.tk-end-mark {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 6px 0 var(--muted);
+  color: var(--card);
+}
+
+.tk-end-mark > svg {
+  width: 40px;
+  height: 40px;
+}
+
+.tk-end-title {
+  margin-top: 26px;
+  font-size: var(--cera-text-32);
+  font-weight: 650;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.tk-end > p {
+  margin-top: 4px;
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.tk-end > .tk-end-heart {
+  width: 72px;
+  height: 72px;
+  color: var(--st-risk);
+}
+
+.phn-bones.tk-end {
+  gap: 18px;
+}
+
+.phn-bones .tk-end-bone {
+  width: 88px;
+  height: 82px;
+  border-radius: 50%;
+}
+
+.tk-review.e-btn {
+  align-self: center;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: var(--cera-text-15);
+}
+
+.tk-review-item + .tk-review-item {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.tk-review-item h3 {
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.phn-bones.tk-lesson-bones {
+  display: grid;
+  gap: 10px;
+  padding: 10px 16px 0;
+}
+
+.phn-bones .tk-card-bone {
+  width: 100%;
+  height: 268px;
+  margin-top: 8px;
+  border-radius: var(--cera-radius-sheet);
+}
+
+.tk-agent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.tk-agent > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sel);
+  color: var(--mark);
+}
+
+.tk-agent svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tk-agent h2 {
+  font-size: var(--cera-text-18);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.tk-agent p {
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-assistant > .tk-thread {
+  padding: 0 16px;
+}
+
+.tk-thinking {
+  display: grid;
+  gap: 9px;
+  min-width: 216px;
+}
+
+.tk-signals {
+  max-width: 300px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.tk-signals summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tk-signals summary::-webkit-details-marker {
+  display: none;
+}
+
+.tk-signals summary > svg {
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+}
+
+.tk-signals[open] summary > svg {
+  rotate: 90deg;
+}
+
+.tk-signals ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 6px 18px;
+  list-style: disc;
+}
+
+.tk-reported {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--st-ok-ink);
+}
+
+.tk-reported > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.phn-row.tk-press {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tk-privacy {
+  padding: 16px 16px 0;
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-thread-end {
+  height: 1px;
+  margin-bottom: max(0px, calc(var(--phone-keyboard, 0px) - var(--phn-foot)));
+  scroll-margin-bottom: calc(max(var(--phn-foot), var(--phone-keyboard, 0px)) + 96px);
+}
+
+.tk-asking {
+  bottom: calc(max(var(--phn-foot), var(--phone-keyboard, 0px)) + 22px);
+}
+
+.tk-ask {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 52px;
+  padding: 3px 3px 3px 17px;
+  border: 1px solid var(--cera-empty);
+  border-radius: 26px;
+  background: var(--card);
+}
+
+.tk-ask:focus-within {
+  border-color: var(--focus);
+}
+
+.tk-ask > textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 131px;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+  resize: none;
+}
+
+.tk-ask > textarea::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.tk-ask > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--person) content-box;
+  color: var(--person-ink);
+  cursor: pointer;
+}
+
+.tk-ask > button > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tk-ask > button:disabled {
+  background-color: var(--tile);
+  color: var(--muted);
+  cursor: default;
+}
+
+.tk-cert {
+  padding-top: 8px;
+}
+
+.tk-cert > .lr-cert {
+  align-items: flex-start;
+  gap: 0;
+  width: auto;
+  margin: 0 16px;
+  padding: 28px 22px;
+  border: 0;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--canvas);
+  box-shadow: none;
+  text-align: left;
+}
+
+.tk-cert .lr-cert-brand {
+  color: var(--ink-2);
+}
+
+.tk-cert .lr-cert-mark {
+  color: var(--mark);
+}
+
+.tk-cert .lr-cert-kicker {
+  margin-top: 24px;
+  font-size: var(--cera-text-14);
+  font-weight: 450;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-2);
+}
+
+.tk-cert .lr-cert-name {
+  margin-top: 4px;
+  font-size: 26px;
+  line-height: 32px;
+  overflow-wrap: anywhere;
+}
+
+.tk-cert .lr-cert-text {
+  margin-top: 8px;
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+}
+
+.tk-cert .lr-cert-units {
+  gap: 0;
+  max-width: none;
+  margin-top: 16px;
+}
+
+.tk-cert .lr-cert-units li {
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  font-size: var(--cera-text-15);
+  line-height: 20px;
+}
+
+.tk-cert .lr-cert-units li + li {
+  border-top: 1px solid var(--line);
+}
+
+.tk-cert .lr-cert-unit-n {
+  background: var(--tile);
+  color: var(--ink);
+}
+
+.tk-cert .lr-cert-tag {
+  flex: none;
+  font-size: var(--cera-text-12);
+}
+
+.tk-cert .lr-cert-foot {
+  display: grid;
+  justify-content: start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tk-cert .lr-cert-foot dt {
+  font-size: var(--cera-text-13);
+  color: var(--ink-2);
+}
+
+.tk-cert .lr-cert-foot dd {
+  font-size: var(--cera-text-15);
+  overflow-wrap: anywhere;
+}
+
+.tk-cert-bones {
+  padding: 8px 16px 0;
+}
+
+.phn-bones.tk-cert-bones .sk-bone {
+  width: 100%;
+  height: 440px;
+  border-radius: var(--cera-radius-sheet);
+}
+
+.tk-watches {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.tk-watch {
+  padding: 10px 0 14px;
+}
+
+.tk-watch + .tk-watch {
+  border-top: 1px solid var(--line);
+}
+
+.phn-bones .tk-watch {
+  display: grid;
+  gap: 9px;
+}
+
+.tk-watch h3 {
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.tk-watch p {
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-watch > .tk-watch-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.tk-watch-line > b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tk-watch > .tk-bar {
+  margin-top: 6px;
+}
+
+.tk-proof {
+  padding: 2px 16px 0;
+}
+
+.tk-proof h2 {
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.tk-proof p {
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+  color: var(--ink-2);
+}
+
+.tk-proof .phn-help {
+  display: inline-grid;
+  margin: -12px -8px;
+  vertical-align: middle;
+}
+
+.phn-bones .tk-proof {
+  display: grid;
+  gap: 10px;
+}
+
+.tk-chips,
+.e-radios.tk-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 14px 0 6px;
+  padding: 2px 16px;
+  scrollbar-width: none;
+}
+
+.tk-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.tk-chips > .e-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--cera-radius);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--cera-text-14);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.tk-chips > .e-toggle.is-on {
+  border-color: var(--person);
+  background: var(--person);
+  color: var(--person-ink);
+}
+
+.tk-amount {
+  flex: none;
+  font-size: var(--cera-text-13);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.tk-amount:last-child {
+  margin-right: 26px;
+}
+
+.tk-nobody {
+  padding-block: 18px;
+}
+
+.tk-find {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-left: 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--cera-radius);
+  background: var(--canvas);
+}
+
+.tk-find:focus-within {
+  border-color: var(--focus);
+}
+
+.tk-find > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-2);
+}
+
+.tk-find > input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 10px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--cera-text-16);
+  appearance: none;
+}
+
+.tk-find > input::placeholder {
+  color: var(--ink-2);
+}
+
+.tk-find > input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.tk-find > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@media print {
+  .tk-cert > .lr-cert {
+    margin: 0;
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tk-verdict {
+    animation: tk-verdict-in var(--cera-dur-base) var(--cera-ease-out);
+  }
+
+  .tk-end-mark {
+    animation: tk-mark-land var(--cera-dur-slow) var(--cera-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-bar > i {
+    transition: none;
+  }
+}
+
+@keyframes tk-verdict-in {
+  from {
+    translate: 0 24px;
+    opacity: 0;
+  }
+}
+
+@keyframes tk-mark-land {
+  from {
+    scale: 0.7;
+    opacity: 0;
+  }
+}

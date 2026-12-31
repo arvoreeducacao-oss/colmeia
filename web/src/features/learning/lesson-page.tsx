@@ -12,7 +12,7 @@ import {
   X,
   XCircle,
 } from '@phosphor-icons/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
 import { useResource } from '../../api/use-resource.js'
@@ -24,32 +24,16 @@ import { EmptyState } from '../../ui/empty-state.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import {
   type Answer,
-  checkAnswer,
-  completeLesson,
   type Framing,
   type LessonDone,
   type LessonView,
   loadLesson,
   type Question,
-  type SurveyValues,
 } from './api.js'
 import { myCertificateRoute } from './certificate-page.js'
 import { endText, feedbackTitle, rightAnswerText, toneOf, wordsFor } from './feedback.js'
 import { HintPanel } from './hint-panel.js'
-import {
-  advance,
-  answeredCount,
-  currentQuestion,
-  firstTryPercent,
-  hasSelection,
-  isFinished,
-  isOutOfLives,
-  judge,
-  type LessonFlow,
-  pickByDigit,
-  select,
-  startFlow,
-} from './lesson-flow.js'
+import { answeredCount, firstTryPercent, hasSelection, type LessonFlow, pickByDigit } from './lesson-flow.js'
 import { messages } from './messages.js'
 import { assistantRoute, lessonRoute, trackRoute } from './my-tracks-page.js'
 import { markedText, QuestionView } from './question-view.js'
@@ -57,7 +41,7 @@ import { ReadingLesson } from './reading-lesson.js'
 import { Pin } from './rich-text.js'
 import { SurveyAnswered, SurveyLesson } from './survey-lesson.js'
 import { surveyMessages } from './survey-messages.js'
-import { useVisit } from './use-visit.js'
+import { type Saving, useLessonRun } from './use-lesson-run.js'
 import { VideoLesson } from './video-lesson.js'
 
 function ClueList({ question }: { question: Question }) {
@@ -253,74 +237,25 @@ function OutOfLives({ backTo, onRetry }: { backTo: string; onRetry: () => void }
 
 const ownKeys = 'a, summary, input, textarea, .lr-top, .lr-stage button:not([role="radio"])'
 
-type Saving =
-  { status: 'idle' } | { status: 'saving' } | { status: 'failed' } | { status: 'done'; done: LessonDone }
-
-const fresh = (view: LessonView) =>
-  startFlow(
-    view.lesson.questions.map((item) => item.id),
-    view.lives,
-  )
-
 export function LessonRunner({
   view,
   initial,
-  initialSaving = { status: 'idle' },
+  initialSaving,
 }: {
   view: LessonView
   initial?: LessonFlow
   initialSaving?: Saving
 }) {
-  const [flow, setFlow] = useState(() => initial ?? fresh(view))
-  const [busy, setBusy] = useState(false)
-  const [checkFailed, setCheckFailed] = useState(false)
-  const [saving, setSaving] = useState<Saving>(initialSaving)
-  const [turn, setTurn] = useState(0)
-  const [confirmed, setConfirmed] = useState<string[]>([])
-  const [survey, setSurvey] = useState<SurveyValues>({})
+  const run = useLessonRun(view, { initial, initialSaving })
+  const { flow, asked, question, checked, correct, out, busy, checkFailed, saving, turn } = run
+  const { onSelect, onCheck, onNext } = run
   const stage = useRef<HTMLDivElement>(null)
-  const questionId = currentQuestion(flow)
-  const asked = view.lesson.questions.find((item) => item.id === questionId)
-  const question = flow.verdict?.question ?? asked
-  const checked = flow.verdict !== null
   const framing = view.unit.framing
-
-  useVisit(view.track.id, view.lesson.id, saving.status === 'idle')
 
   useEffect(() => {
     if (turn > 0) stage.current?.querySelector<HTMLElement>('.lr-prompt')?.focus()
   }, [turn])
 
-  const save = (answers: Record<string, Answer>, values = survey) => {
-    setSaving({ status: 'saving' })
-    completeLesson(view.track.id, view.lesson.id, answers, confirmed, values, flow.firstTry.length).then(
-      (done) => setSaving({ status: 'done', done }),
-      () => setSaving({ status: 'failed' }),
-    )
-  }
-
-  const onSelect = (selection: Answer) => setFlow((current) => select(current, selection))
-
-  const onCheck = () => {
-    if (busy || !asked || !hasSelection(asked, flow.selection)) return
-    setBusy(true)
-    setCheckFailed(false)
-    checkAnswer(view.track.id, view.lesson.id, asked.id, flow.selection)
-      .then(
-        (verdict) => setFlow((current) => judge(current, verdict)),
-        () => setCheckFailed(true),
-      )
-      .finally(() => setBusy(false))
-  }
-
-  const onNext = () => {
-    const next = advance(flow)
-    setFlow(next)
-    setTurn((current) => current + 1)
-    if (isFinished(next)) save(next.answers)
-  }
-
-  const out = isOutOfLives(flow)
   const keys = useRef<(event: KeyboardEvent) => void>(() => {})
   keys.current = (event) => {
     if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return
@@ -344,20 +279,15 @@ export function LessonRunner({
     return () => window.removeEventListener('keydown', listen)
   }, [])
 
-  const onRetry = () => {
-    setFlow(fresh(view))
-    setTurn((current) => current + 1)
-  }
-
   if (saving.status === 'done') return <Finished view={view} done={saving.done} flow={flow} />
   if (saving.status === 'idle' && view.lesson.video) {
     return (
       <VideoLesson
         view={view}
         video={view.lesson.video}
-        confirmed={confirmed}
-        onConfirm={setConfirmed}
-        onFinish={() => save({})}
+        confirmed={run.confirmed}
+        onConfirm={run.onConfirm}
+        onFinish={run.onFinish}
       />
     )
   }
@@ -367,7 +297,7 @@ export function LessonRunner({
         view={view}
         url={view.lesson.material.url}
         backTo={trackRoute(view.track.id)}
-        onFinish={() => save({})}
+        onFinish={run.onFinish}
       />
     )
   }
@@ -379,11 +309,8 @@ export function LessonRunner({
         view={view}
         questions={view.lesson.survey.questions}
         backTo={backTo}
-        initial={survey}
-        onFinish={(values) => {
-          setSurvey(values)
-          save({}, values)
-        }}
+        initial={run.survey}
+        onFinish={run.onFinishSurvey}
       />
     )
   }
@@ -395,7 +322,7 @@ export function LessonRunner({
             <p className="lr-finished-text" role="alert">
               {view.lesson.survey ? surveyMessages.lesson.saveError : messages.lesson.saveError}
             </p>
-            <Button variant="primary" onClick={() => save(flow.answers)}>
+            <Button variant="primary" onClick={run.onRetrySave}>
               {messages.lesson.retrySave}
             </Button>
           </>
@@ -408,10 +335,9 @@ export function LessonRunner({
     )
   }
 
-  if (out) return <OutOfLives backTo={trackRoute(view.track.id)} onRetry={onRetry} />
+  if (out) return <OutOfLives backTo={trackRoute(view.track.id)} onRetry={run.onRetry} />
 
   const answered = answeredCount(flow)
-  const correct = flow.verdict?.correct ?? false
   const footLook = checked ? (correct ? 'lr-foot lr-foot-right' : 'lr-foot lr-foot-wrong') : 'lr-foot'
   return (
     <div className="lr-run">

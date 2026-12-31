@@ -30,7 +30,9 @@ export function kindName(kind: LessonKind): string {
     : buildMessages.kinds.lesson
 }
 
-export function itemFacts(item: { kind: LessonKind; minutes: number | null; required: boolean }): string {
+type ItemFacts = { kind: LessonKind; minutes: number | null; required: boolean }
+
+export function itemFactList(item: ItemFacts): string[] {
   return [
     kindName(item.kind),
     item.minutes === null ? null : plural(item.minutes, messages.minutes),
@@ -39,7 +41,7 @@ export function itemFacts(item: { kind: LessonKind; minutes: number | null; requ
         ? buildMessages.requiredTrack
         : buildMessages.required
       : null,
-  ]
-    .filter(Boolean)
-    .join(' · ')
+  ].filter((fact) => fact !== null)
 }
+
+export const itemFacts = (item: ItemFacts): string => itemFactList(item).join(' · ')

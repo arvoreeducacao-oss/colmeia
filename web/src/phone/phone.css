@@ -179,7 +179,21 @@
   line-height: 22px;
 }
 
-.phn:has(.phn-main :is(.e-model-title, .lr-band-title, .phn-own-name)) .phn-bar-title {
+.phn-bar-slot:empty {
+  display: none;
+}
+
+.phn-bar-slot:has(.phn-bar-fill) {
+  flex: 1;
+  min-width: 0;
+}
+
+.phn-bar:has(.phn-bar-slot > *) {
+  padding-right: 13px;
+}
+
+.phn-bar:has(.phn-bar-fill) .phn-bar-title,
+.phn:has(.phn-main :is(.e-model-title, .phn-own-title, .phn-own-name)) .phn-bar-title {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -558,6 +572,26 @@
   line-height: 22px;
 }
 
+.phn-help {
+  display: grid;
+  flex: none;
+  align-self: center;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -8px -12px -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.phn-help svg {
+  width: 18px;
+  height: 18px;
+}
+
 .phn-group-count {
   font-size: var(--cera-text-14);
   font-weight: 500;
@@ -595,7 +629,7 @@
   background: var(--line);
 }
 
-a.phn-row:active,
+:is(a, button).phn-row:active,
 .phn-menu-row:active {
   background: var(--line-2);
 }
@@ -1033,6 +1067,11 @@ nav > .phn-menu:first-child {
   font-size: var(--cera-text-15);
   line-height: 21px;
   color: var(--ink-2);
+}
+
+.phn-sheet-lines {
+  display: grid;
+  gap: 10px;
 }
 
 .phn-sheet-actions {

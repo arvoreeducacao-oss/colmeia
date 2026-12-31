@@ -11,12 +11,12 @@ import { surveyMessages } from './survey-messages.js'
 import './survey.css'
 
 const t = surveyMessages.lesson
-const scale = ['1', '2', '3', '4', '5'] as const
+export const scale = ['1', '2', '3', '4', '5'] as const
 
 export const missingScores = (questions: readonly SurveyQuestion[], values: SurveyValues) =>
   questions.filter((question) => question.kind === 'score' && typeof values[question.id] !== 'number').length
 
-function OpenQuestion({
+export function OpenQuestion({
   question,
   value,
   onChange,
