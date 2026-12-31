@@ -304,7 +304,7 @@ describe('a decision that can be undone', () => {
         id: request.id,
         status: 'approved',
         decidedBy: people.manager,
-        reason: null,
+        hasReason: false,
       }),
     ])
     expect(timeline.events).toHaveLength(1)
@@ -383,7 +383,7 @@ describe('a decision that can be undone', () => {
     expect(told).toEqual([])
   })
 
-  it('gives the reason of a decline to the person only, when it settles or right away', async () => {
+  it('gives the reason of a decline to the person only, and never to the notice', async () => {
     const { service, told, request, pass } = await undoable()
     await service.decide(manager, request.id, { approve: false, reason: 'Fechamento da folha', undo: true })
     expect((await service.mine(analyst)).requests[0]).toMatchObject({
@@ -398,7 +398,8 @@ describe('a decision that can be undone', () => {
       endDate: '2027-02-10',
     })
     await service.decide(manager, again.id, { approve: false, reason: 'Semana de entrega' })
-    expect(told.map((decision) => decision.reason)).toEqual(['Fechamento da folha', 'Semana de entrega'])
+    expect(told.map((decision) => decision.hasReason)).toEqual([true, true])
+    expect(JSON.stringify(told)).not.toMatch(/Fechamento|Semana/)
     expect((await service.mine(analyst)).requests.map((item) => item.declineReason)).toEqual([
       'Semana de entrega',
       'Fechamento da folha',

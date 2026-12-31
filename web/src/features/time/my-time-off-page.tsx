@@ -111,6 +111,12 @@ export function MyRequests({ mine, onChanged }: { mine: MyTimeOff; onChanged: ()
                     {t.cancel}
                   </Button>
                 ) : null}
+                {request.declineReason ? (
+                  <p className="tm-reason">
+                    <span className="e-muted">{t.reason}</span>{' '}
+                    <span className="e-copyable">{request.declineReason}</span>
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>

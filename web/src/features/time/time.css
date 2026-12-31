@@ -847,6 +847,13 @@
   margin-right: auto;
 }
 
+.tm-reason {
+  flex-basis: 100%;
+  max-width: 72ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .tm-team {
   display: flex;
   flex-direction: column;
@@ -887,6 +894,10 @@
   .tm-row > button {
     grid-column: 2;
     justify-self: end;
+  }
+
+  .tm-reason {
+    grid-column: 1 / -1;
   }
 }
 

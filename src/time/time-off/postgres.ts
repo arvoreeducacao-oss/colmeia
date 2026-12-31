@@ -168,16 +168,16 @@ export function createPostgresTimeOffRepository(pool: Pool, vault: FieldVault): 
     },
 
     async settleHeld(now) {
-      const { rows } = await pool.query<TimeOffRow>(
+      const { rows } = await pool.query<TimeOffRow & { has_reason: boolean }>(
         `UPDATE time_off_requests
          SET status = held_decision, decided_by = held_by, decided_at = $1,
              start_date = COALESCE(held_start_date, start_date), end_date = COALESCE(held_end_date, end_date),
              ${clearHold}
          WHERE held_until <= $1 AND status = 'pending'
-         RETURNING *`,
+         RETURNING *, sealed_decline_reason IS NOT NULL AS has_reason`,
         [now],
       )
-      return rows.map(toTimeOff)
+      return rows.map((row) => ({ timeOff: toTimeOff(row), hasReason: row.has_reason }))
     },
 
     async declineReasons(reader, requests) {

@@ -3,11 +3,13 @@ import { type AccrualPeriod, type HeldDecision, settled, type TimeOff, withoutHo
 
 export type SentTimeOff = { timeOff: TimeOff; sentAt: string; sentBy: string | null }
 
+export type SettledTimeOff = { timeOff: TimeOff; hasReason: boolean }
+
 export type TimeOffRepository = {
   save(timeOff: TimeOff, declineReason?: string | null): Promise<void>
   hold(timeOff: TimeOff, held: HeldDecision, declineReason: string | null): Promise<TimeOff | undefined>
   undoHold(id: string, by: string, now: string): Promise<TimeOff | undefined>
-  settleHeld(now: string): Promise<TimeOff[]>
+  settleHeld(now: string): Promise<SettledTimeOff[]>
   declineReasons(
     reader: Reader,
     requests: readonly Pick<TimeOff, 'id' | 'personId'>[],
@@ -60,14 +62,14 @@ export class InMemoryTimeOffRepository implements TimeOffRepository {
     return this.get(id)
   }
 
-  async settleHeld(now: string): Promise<TimeOff[]> {
+  async settleHeld(now: string): Promise<SettledTimeOff[]> {
     const due = [...this.items.values()].filter(
       (item) => item.status === 'pending' && item.held && item.held.until <= now,
     )
     return due.map((item) => {
       const done = settled(item, now)
       this.items.set(item.id, done)
-      return { ...done }
+      return { timeOff: { ...done }, hasReason: this.reasons.has(item.id) }
     })
   }
 

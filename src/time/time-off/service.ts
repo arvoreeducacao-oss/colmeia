@@ -85,7 +85,7 @@ export type TimeOffDecided = TimeOffRequested & {
   requestedStartDate: string
   requestedEndDate: string
   decidedBy: string
-  reason: string | null
+  hasReason: boolean
 }
 
 export type Decision = (
@@ -383,7 +383,7 @@ export class TimeOffService {
     const decided = settled({ ...timeOff, held }, now.toISOString())
     await this.deps.repository.save(decided, reason)
     if (decided.status === 'approved') await this.appendApproved(decided)
-    await this.tellDecided(decided, reason)
+    await this.tellDecided(decided, reason !== null)
     return decided
   }
 
@@ -398,17 +398,11 @@ export class TimeOffService {
   async settleDecisions(): Promise<number> {
     const due = await this.deps.repository.settleHeld(this.now().toISOString())
     const failures: unknown[] = []
-    const reasons = await this.deps.repository
-      .declineReasons({ agent: 'time', purpose: 'time_off_decision' }, due)
-      .catch((error: unknown) => {
-        failures.push(error)
-        return new Map<string, string>()
-      })
-    for (const timeOff of due) {
+    for (const { timeOff, hasReason } of due) {
       if (timeOff.status === 'approved') {
         await this.appendApproved(timeOff).catch((error: unknown) => failures.push(error))
       }
-      await this.tellDecided(timeOff, reasons.get(timeOff.id) ?? null)
+      await this.tellDecided(timeOff, hasReason)
     }
     if (failures.length) {
       const [first] = failures
@@ -417,7 +411,7 @@ export class TimeOffService {
     return due.length
   }
 
-  private async tellDecided(timeOff: TimeOff, reason: string | null) {
+  private async tellDecided(timeOff: TimeOff, hasReason: boolean) {
     if (timeOff.status !== 'approved' && timeOff.status !== 'declined') return
     await this.deps
       .onDecided?.({
@@ -430,7 +424,7 @@ export class TimeOffService {
         requestedStartDate: timeOff.requestedStartDate,
         requestedEndDate: timeOff.requestedEndDate,
         decidedBy: timeOff.decidedBy ?? '',
-        reason,
+        hasReason,
         sellDays: timeOff.sellDays ?? null,
         thirteenthAdvance: timeOff.thirteenthAdvance ?? null,
       })

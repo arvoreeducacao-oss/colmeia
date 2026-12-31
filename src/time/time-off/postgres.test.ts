@@ -218,14 +218,19 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
     expect(await repository.undoHold(pending.id, people.manager, until)).toBeUndefined()
     expect(await repository.undoHold(pending.id, people.manager, '2026-12-16T10:00:07.000Z')).toEqual(pending)
     await repository.hold(pending, heldBy('approved', dates), null)
-    const settled = await repository.settleHeld(until)
-    expect(settled.find((item) => item.id === pending.id)).toEqual({
-      ...pending,
-      ...dates,
-      status: 'approved',
-      decidedBy: people.manager,
-      decidedAt: until,
-    })
+    const settled = await Promise.all([repository.settleHeld(until), repository.settleHeld(until)])
+    expect(settled.flat()).toEqual([
+      {
+        timeOff: {
+          ...pending,
+          ...dates,
+          status: 'approved',
+          decidedBy: people.manager,
+          decidedAt: until,
+        },
+        hasReason: false,
+      },
+    ])
     expect(await repository.settleHeld(until)).toEqual([])
     expect(await repository.undoHold('not-an-id', people.manager, until)).toBeUndefined()
   })
@@ -246,7 +251,9 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
     const reader = { personId: people.analyst, purpose: 'time_off' }
     await repository.hold(pending, heldBy('declined'), 'Fechamento da folha')
     expect(await repository.declineReasons(reader, [pending])).toEqual(new Map())
-    await repository.settleHeld(until)
+    expect(await repository.settleHeld(until)).toEqual([
+      { timeOff: expect.objectContaining({ id: pending.id, status: 'declined' }), hasReason: true },
+    ])
     expect(await repository.declineReasons(reader, [pending])).toEqual(
       new Map([[pending.id, 'Fechamento da folha']]),
     )

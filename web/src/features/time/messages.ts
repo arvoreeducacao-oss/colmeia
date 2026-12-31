@@ -219,6 +219,7 @@ export const messages = {
       declined: 'recusado',
       cancelled: 'cancelado',
     },
+    reason: 'Motivo:',
     cancel: 'Cancelar pedido',
     balance: 'Seu saldo',
     balanceHelpLabel: 'Como o saldo é contado',

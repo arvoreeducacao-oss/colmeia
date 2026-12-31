@@ -18,7 +18,7 @@ export type TimeOffDecided = TimeOffRequested & {
   requestedStartDate: string
   requestedEndDate: string
   decidedBy: string
-  reason?: string | null
+  hasReason?: boolean
 }
 
 export type TimeOffNoticeResult = 'sent' | 'sent_to_people_team' | 'no_leader' | 'unreachable'
@@ -60,15 +60,6 @@ const requestedOf = (decision: TimeOffDecided) =>
     endDate: decision.requestedEndDate,
   })
 
-const quoted = (reason: string) =>
-  reason
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .split(/\s*\n\s*/)
-    .map((line) => `> ${line}`)
-    .join('\n')
-
 export const timeOffText = {
   requested: (person: string, request: TimeOffRequested, url: string) =>
     `${person} pediu ${periodOf(request)}. Aprove ou ajuste o pedido na Colmeia: <${url}|pedidos do seu time>.`,
@@ -79,8 +70,8 @@ export const timeOffText = {
       ? `Seu pedido de ${requestedOf(decision)} foi aprovado com outras datas: ${datesOf(decision)}. Veja em <${url}|Férias e folgas>.`
       : `Seu pedido de ${periodOf(decision)} foi aprovado. Veja em <${url}|Férias e folgas>.`,
   declined: (decision: TimeOffDecided, url: string) =>
-    decision.reason
-      ? `Seu pedido de ${requestedOf(decision)} não foi aprovado.\n${quoted(decision.reason)}\nPeça outras datas em <${url}|Férias e folgas>.`
+    decision.hasReason
+      ? `Seu pedido de ${requestedOf(decision)} não foi aprovado. O motivo está em <${url}|Férias e folgas>.`
       : `Seu pedido de ${requestedOf(decision)} não foi aprovado. Converse com a sua liderança e peça outras datas em <${url}|Férias e folgas>.`,
   payroll: (person: string, decision: TimeOffDecided, url: string) =>
     `Aprovado para ${person}: ${periodOf(decision)}.${answersOf(decision)} O pedido já está na fila da folha: <${url}|férias e ausências>.`,
