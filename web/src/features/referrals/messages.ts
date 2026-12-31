@@ -103,4 +103,8 @@ export const referralMessages = {
     title: 'Indicação de {name}',
     linkedin: 'LinkedIn',
   },
+  ask: {
+    label: 'Indicar alguém',
+    openings: { zero: 'Nenhuma vaga aberta agora', one: '1 vaga aberta', other: '{count} vagas abertas' },
+  },
 } as const

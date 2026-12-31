@@ -58,6 +58,26 @@
   --r-sheet: var(--cera-radius-sheet);
   --font: var(--cera-font);
   --mono: var(--cera-mono);
+  --inset-top: env(safe-area-inset-top, 0px);
+  --inset-bottom: env(safe-area-inset-bottom, 0px);
+  --app-top: calc(52px + var(--inset-top));
+  --glass: rgb(255 255 255 / 0.8);
+  --glass-solid: #eceef3;
+  --glass-on: rgb(27 29 35 / 0.08);
+  --glass-ink: #4a4944;
+  --glass-ink-on: #111113;
+  --glass-edge: rgb(27 29 35 / 0.1);
+  --glass-shine: rgb(255 255 255 / 0.9);
+  --glass-shadow: 0 10px 28px rgb(30 36 60 / 0.18);
+  --count: #111113;
+  --count-ink: #fff;
+  --notice-action: #afc1fe;
+  --sheet: var(--cera-surface);
+  --sheet-scrim: rgb(27 29 35 / 0.42);
+  --grip: #d4d7df;
+  --tile: #eceef3;
+  --track: #eceef3;
+  --track-on: var(--cera-surface);
 }
 
 :root[data-theme="dark"] {
@@ -71,6 +91,23 @@
   --person-edge: color-mix(in srgb, white 16%, var(--cera-action));
   --seal-edge: color-mix(in srgb, white 16%, var(--seal-ground));
   --scrim: rgb(0 0 0 / 0.55);
+  --glass: rgb(46 48 54 / 0.74);
+  --glass-solid: #25272c;
+  --glass-on: rgb(255 255 255 / 0.14);
+  --glass-ink: #c9c9ce;
+  --glass-ink-on: #fff;
+  --glass-edge: rgb(255 255 255 / 0.15);
+  --glass-shine: rgb(255 255 255 / 0.14);
+  --glass-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+  --count: #fff;
+  --count-ink: #111113;
+  --notice-action: #26326b;
+  --sheet: #1f2024;
+  --sheet-scrim: rgb(6 7 9 / 0.62);
+  --grip: #36383f;
+  --tile: #2a2c32;
+  --track: var(--cera-bg);
+  --track-on: #2a2c32;
 }
 
 *,
@@ -97,6 +134,10 @@ h3,
 h4,
 p {
   margin: 0;
+}
+
+#root {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
 }
 
 a {
@@ -300,7 +341,7 @@ kbd,
 }
 
 .app-error {
-  padding: 24px 16px;
+  padding: calc(24px + var(--inset-top)) 16px 24px;
 }
 
 .e-model {

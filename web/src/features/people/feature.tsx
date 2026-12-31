@@ -4,6 +4,7 @@ import { leadsSomeone } from '../../session/session.js'
 import { MyTeamPage } from './my-team-page.js'
 import { PeoplePage } from './people-page.js'
 import { MyDataPage, PersonPage } from './person-page.js'
+import { usePosition } from './position.js'
 
 export const feature: Feature = {
   id: 'people',
@@ -13,6 +14,7 @@ export const feature: Feature = {
     { path: 'me/team', element: <MyTeamPage /> },
     { path: 'me/data', element: <MyDataPage /> },
   ],
+  usePosition,
   nav: [
     { slot: 'people', to: '/people' },
     { slot: 'my_data', to: '/me/data' },

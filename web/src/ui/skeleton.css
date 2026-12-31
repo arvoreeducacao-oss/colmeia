@@ -531,6 +531,7 @@
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr);
   height: 100dvh;
+  padding-top: var(--inset-top);
   background: var(--canvas);
 }
 
@@ -610,13 +611,14 @@
 
   .sk-bones .sk-shell {
     display: block;
+    padding-top: 0;
   }
 
   .sk-bones .sk-shell-side {
     flex-direction: row;
     align-items: center;
-    height: 52px;
-    padding: 0 16px;
+    height: var(--app-top);
+    padding: var(--inset-top) 16px 0;
     border-bottom: 1px solid var(--line);
   }
 
@@ -628,7 +630,7 @@
     margin: 0;
     border: none;
     border-radius: 0;
-    min-height: calc(100dvh - 52px);
+    min-height: calc(100dvh - var(--app-top));
   }
 
   .sk-bones .sk-shell-top {

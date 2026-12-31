@@ -12,6 +12,7 @@ import { MyTracksPage } from './my-tracks-page.js'
 import { PreviewLessonPage, PreviewPage } from './preview-page.js'
 import { SecurityQuestionsPage } from './security-questions-page.js'
 import { SurveyPage } from './survey-page.js'
+import { tracksToday } from './today.js'
 import { TrackEditorPage } from './track-editor-page.js'
 import { canManageTracks, TrackPage, TracksPage } from './tracks-page.js'
 import { TrainingPage } from './training-page.js'
@@ -52,8 +53,9 @@ export const feature: Feature = {
     { path: 'me/tracks/:trackId/time', element: <PersonViewsPage own /> },
     { path: 'me/tracks/:trackId/certificate', element: <CertificatePage /> },
   ],
+  today: [tracksToday],
   nav: [
     { slot: 'tracks', to: '/tracks', visible: canManageTracks },
-    { slot: 'my_tracks', to: '/me/tracks', useBadge: useWaitingTracksBadge },
+    { slot: 'my_tracks', to: '/me/tracks', useBadge: useWaitingTracksBadge, opens: 'track' },
   ],
 }

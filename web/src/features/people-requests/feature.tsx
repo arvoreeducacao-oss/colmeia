@@ -7,6 +7,7 @@ import { loadOwnLinks, type OwnLinks } from '../quick-links/api.js'
 import { linksIn } from '../quick-links/own-links.js'
 import { loadPeopleRequests, type PeopleRequests } from './api.js'
 import { PeopleRequestsPage, waitingOnYou } from './people-requests-page.js'
+import { askPeopleTeam, peopleRequestsToday } from './today.js'
 
 export const showsRequests = (resource: Resource<PeopleRequests>): boolean =>
   resource.status === 'error' || (resource.status === 'ready' && resource.data.board !== null)
@@ -29,5 +30,7 @@ function useWaitingBadge(): number | undefined {
 export const feature: Feature = {
   id: 'people-requests',
   routes: [{ path: 'me/requests', element: <PeopleRequestsPage /> }],
+  today: [peopleRequestsToday],
+  ask: [askPeopleTeam],
   nav: [{ slot: 'my_requests', to: '/me/requests', useVisible: useHasRequests, useBadge: useWaitingBadge }],
 }

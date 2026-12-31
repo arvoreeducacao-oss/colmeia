@@ -1,6 +1,6 @@
 import { Plus } from '@phosphor-icons/react'
-import { useState } from 'react'
-import { Navigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Navigate, useSearchParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
 import { leadsSomeone, type Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
@@ -12,7 +12,7 @@ import { HelpTip } from '../../ui/help-tip.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
-import { type Board, cancelTimeOff, loadBoard, loadMine, type MyTimeOff } from './api.js'
+import { type Board, cancelTimeOff, loadBoard, loadMine, type MyTimeOff, notPending } from './api.js'
 import { dayMonth, numericDate, rangeLabel, todayIn } from './format.js'
 import { messages } from './messages.js'
 import { canSeeCompanyBoard } from './people-time-off-page.js'
@@ -78,14 +78,14 @@ function MyBalance({ mine }: { mine: MyTimeOff }) {
 }
 
 export function MyRequests({ mine, onChanged }: { mine: MyTimeOff; onChanged: () => void }) {
-  const [failed, setFailed] = useState(false)
+  const [problem, setProblem] = useState<string>()
   const cancel = async (id: string) => {
-    setFailed(false)
+    setProblem(undefined)
     try {
       await cancelTimeOff(id)
       onChanged()
-    } catch {
-      setFailed(true)
+    } catch (error) {
+      setProblem(notPending(error) ? messages.timeOff.notPending : messages.timeOff.decisionFailed)
     }
   }
   return (
@@ -121,9 +121,9 @@ export function MyRequests({ mine, onChanged }: { mine: MyTimeOff; onChanged: ()
             ))}
           </ul>
         )}
-        {failed ? (
+        {problem ? (
           <p className="tf-error" role="alert">
-            {messages.timeOff.decisionFailed}
+            {problem}
           </p>
         ) : null}
       </section>
@@ -186,10 +186,30 @@ export function MyTeam({
   )
 }
 
+export const askTimeOffRoute = '/me/time-off?ask=1'
+
+function useAsking(): [boolean, (asking: boolean) => void] {
+  const [asking, setAsking] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const called = params.has('ask')
+  useEffect(() => {
+    if (!called) return
+    setAsking(true)
+    setParams(
+      (current) => {
+        current.delete('ask')
+        return current
+      },
+      { replace: true },
+    )
+  }, [called, setParams])
+  return [asking, setAsking]
+}
+
 export function MyTimeOffPage() {
   const session = useSession()
   const leads = leadsSomeone(session)
-  const [asking, setAsking] = useState(false)
+  const [asking, setAsking] = useAsking()
   const mine = useReloadable(() => loadMine)
   const board = useReloadable(() => loadBoard({ scope: 'mine' }))
   const today = todayIn()

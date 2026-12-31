@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { RouteObject } from 'react-router'
 import type { Session } from '../session/session.js'
 import type { NavSlot } from '../shell/nav.js'
+import type { AskEntry, TodayEntry } from './phone-entries.js'
 
 export type NavEntry = {
   slot: NavSlot
@@ -11,6 +12,7 @@ export type NavEntry = {
   useBadge?: () => number | undefined
   strongBadge?: boolean
   useVisible?: () => boolean
+  opens?: string
 }
 
 export type Feature = {
@@ -20,4 +22,7 @@ export type Feature = {
   nav?: NavEntry[]
   homeNotice?: ComponentType
   homeRedirect?: (search: string) => string | null
+  today?: readonly TodayEntry[]
+  ask?: readonly AskEntry[]
+  usePosition?: () => string | undefined
 }

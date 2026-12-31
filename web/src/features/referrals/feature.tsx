@@ -1,5 +1,6 @@
 import './referrals.css'
 import type { Feature } from '../../app/feature.js'
+import { askReferral } from './ask.js'
 import { MyReferralsPage } from './my-referrals-page.js'
 
 export const feature: Feature = {
@@ -8,5 +9,6 @@ export const feature: Feature = {
     { path: 'me/referrals', element: <MyReferralsPage /> },
     { path: 'me/referrals/new', element: <MyReferralsPage /> },
   ],
+  ask: [askReferral],
   nav: [{ slot: 'my_referrals', to: '/me/referrals' }],
 }

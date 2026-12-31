@@ -348,4 +348,21 @@ export const performanceMessages = {
       text: 'Quando um ciclo pedir a sua autoavaliação, ou o time de Gente fechar a sua avaliação, ela aparece aqui.',
     },
   },
+  today: {
+    own: {
+      topic: 'Falta a sua autoavaliação',
+      title: 'Autoavaliação',
+      detail: '{cycle}, até {date}',
+      due: 'O prazo é {date}.',
+      draft: 'O rascunho da IA já está pronto para você revisar.',
+      action: 'Fazer a autoavaliação',
+    },
+    sign: {
+      topic: 'avaliação para assinar',
+      title: 'Avaliação de {name}',
+      due: 'Assinar até {date}',
+      text: '{cycle}. Assinar até {date}.',
+      action: 'Abrir a avaliação',
+    },
+  },
 }

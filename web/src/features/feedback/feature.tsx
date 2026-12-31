@@ -3,6 +3,7 @@ import type { Feature } from '../../app/feature.js'
 import { loadWaiting } from './api.js'
 import { FeedbackItemPage } from './feedback-item-page.js'
 import { FeedbackPage } from './feedback-page.js'
+import { askFeedback, feedbackToday } from './today.js'
 import './feedback.css'
 
 function useWaitingBadge(): number | undefined {
@@ -16,5 +17,7 @@ export const feature: Feature = {
     { path: 'me/feedback', element: <FeedbackPage /> },
     { path: 'me/feedback/:feedbackId', element: <FeedbackItemPage /> },
   ],
+  today: [feedbackToday],
+  ask: [askFeedback],
   nav: [{ slot: 'my_feedback', to: '/me/feedback', useBadge: useWaitingBadge, strongBadge: true }],
 }

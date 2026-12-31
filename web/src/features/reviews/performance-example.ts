@@ -287,7 +287,7 @@ export function exampleReviewsToSign(): ReviewToSign[] {
     person: person('caetano', 'Analista de Gente', '2025-02-03'),
     reviewer: brief('marta'),
   }
-  return [{ cycleId: openCycle.id, row }]
+  return [{ cycleId: openCycle.id, cycleName: openCycle.name, signBy: openCycle.signBy, row }]
 }
 
 export const exampleModel = () => starterModel

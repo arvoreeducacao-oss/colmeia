@@ -3001,4 +3001,5 @@ export const messages = {
     reject: 'A IA sugere não seguir',
     unsure: 'A IA não tem certeza',
   },
+  askOpening: { label: 'Pedir vaga', detail: 'A IA monta a vaga com você' },
 }

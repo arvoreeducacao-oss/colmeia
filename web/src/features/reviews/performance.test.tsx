@@ -162,6 +162,8 @@ describe('performance review screens', () => {
     const [one, two] = exampleCycle(openCycle.id, fixtureSession).reviews
     const rows = [one, two].map((row, index) => ({
       cycleId: openCycle.id,
+      cycleName: openCycle.name,
+      signBy: openCycle.signBy,
       row: { ...(row as NonNullable<typeof row>), id: index === 0 ? 'first' : 'second' },
     }))
     const pending = pendingByCycle(rows)

@@ -5,6 +5,7 @@ import type { Feature } from '../../app/feature.js'
 import { MyOfficePage, OfficePage } from './office-page.js'
 import { OrgChartPage } from './org-chart-page.js'
 import { PlanEditorPage } from './plan-editor-page.js'
+import { askRoom, officeToday } from './today.js'
 
 export const feature: Feature = {
   id: 'org',
@@ -14,6 +15,8 @@ export const feature: Feature = {
     { path: 'office/plan', element: <PlanEditorPage /> },
     { path: 'me/office', element: <MyOfficePage /> },
   ],
+  today: [officeToday],
+  ask: [askRoom],
   nav: [
     { slot: 'org_chart', to: '/org-chart' },
     { slot: 'office', to: '/office' },

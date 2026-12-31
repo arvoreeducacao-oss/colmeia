@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { NewVersionBar } from '../shell/shell.js'
+import { NewVersionBar } from '../shell/notices.js'
 import { buildOf, isStale, noteServerBuild } from './build.js'
 
 describe('new version of the app', () => {

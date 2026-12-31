@@ -1,13 +1,12 @@
 import { List, X } from '@phosphor-icons/react'
 import { useEffect, useMemo, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
-import { useStaleBuild } from '../app/build.js'
 import type { Feature } from '../app/feature.js'
-import { reloadForNewVersion } from '../app/reload-record.js'
+import { homeRoute, phoneMode } from '../phone/destinations.js'
+import { PhoneShell } from '../phone/phone-shell.js'
+import { usePhone } from '../phone/use-phone.js'
 import { signOut } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
-import { signInHref, useSessionEnded } from '../session/session-end.js'
-import { Button } from '../ui/button.js'
 import { BrandMark } from './brand-mark.js'
 import { messages } from './messages.js'
 import {
@@ -22,6 +21,7 @@ import {
 } from './nav.js'
 import { NavProvider } from './nav-context.js'
 import { NavCountsProvider } from './nav-counts.js'
+import { HomeNotices, NewVersionNotice, SessionEndedNotice } from './notices.js'
 import { Sidebar } from './sidebar.js'
 
 const sidebarId = 'colmeia-sidebar'
@@ -35,12 +35,15 @@ export function Shell({ features }: { features: readonly Feature[] }) {
   const [chosenMode, setChosenMode] = useState<NavMode>(active?.mode ?? defaultMode(session))
   const [menuOpen, setMenuOpen] = useState(false)
   const mode = active?.mode ?? chosenMode
+  const phone = usePhone()
+  const onPhone = phone && phoneMode(nav, pathname, chosenMode) === 'me'
   const counted = useMemo(() => [...new Set([...navItems(nav, mode), ...accountItems(nav)])], [nav, mode])
   const landing = availableModes(session).some((candidate) => modeHome(nav, candidate) === pathname)
 
   useEffect(() => {
-    if (active) setChosenMode(active.mode)
-  }, [active])
+    if (onPhone) setChosenMode('me')
+    else if (active) setChosenMode(active.mode)
+  }, [active, onPhone])
 
   useEffect(() => {
     if (pathname) setMenuOpen(false)
@@ -57,12 +60,20 @@ export function Shell({ features }: { features: readonly Feature[] }) {
 
   const changeMode = (next: NavMode) => {
     setChosenMode(next)
-    const home = modeHome(nav, next)
+    const home = phone && next === 'me' ? homeRoute : modeHome(nav, next)
     if (home) navigate(home)
   }
 
   const leave = () => {
     signOut().finally(() => window.location.assign('/sign-in'))
+  }
+
+  if (onPhone) {
+    return (
+      <NavProvider nav={nav}>
+        <PhoneShell features={features} nav={nav} onSignOut={leave} />
+      </NavProvider>
+    )
   }
 
   return (
@@ -114,39 +125,4 @@ export function Shell({ features }: { features: readonly Feature[] }) {
       </NavCountsProvider>
     </NavProvider>
   )
-}
-
-export function NewVersionBar() {
-  return (
-    <div className="app-new-version" role="status">
-      <span>{messages.newVersion.text}</span>
-      <Button variant="primary" size="sm" onClick={() => reloadForNewVersion()}>
-        {messages.newVersion.reload}
-      </Button>
-    </div>
-  )
-}
-
-export function SessionEndedBar({ href }: { href: string }) {
-  return (
-    <div className="app-new-version" role="alert">
-      <span>{messages.sessionEnded.text}</span>
-      <a className="e-btn e-btn-primary e-btn-sm" href={href}>
-        {messages.sessionEnded.signIn}
-      </a>
-    </div>
-  )
-}
-
-function SessionEndedNotice() {
-  const location = useLocation()
-  return useSessionEnded() ? <SessionEndedBar href={signInHref(location)} /> : null
-}
-
-function NewVersionNotice() {
-  return useStaleBuild() ? <NewVersionBar /> : null
-}
-
-export function HomeNotices({ features }: { features: readonly Feature[] }) {
-  return features.map(({ id, homeNotice: Notice }) => (Notice ? <Notice key={id} /> : null))
 }

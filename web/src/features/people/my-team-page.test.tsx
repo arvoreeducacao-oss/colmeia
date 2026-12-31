@@ -190,17 +190,14 @@ describe('team actions', () => {
   })
 
   it('keeps only reviews waiting for the leader signature', () => {
-    const [{ row, cycleId }] = exampleReviewsToSign() as [ReturnType<typeof exampleReviewsToSign>[number]]
+    const [review] = exampleReviewsToSign() as [ReturnType<typeof exampleReviewsToSign>[number]]
     const actions = buildTeamActions({
       pending: [],
-      reviews: [
-        { cycleId, row: { ...row, status: 'signed' } },
-        { cycleId, row },
-      ],
+      reviews: [{ ...review, row: { ...review.row, status: 'signed' } }, review],
       periods: [],
     })
     const caetano = actions[id('caetano')]
-    expect(caetano?.review).toEqual({ cycleId, reviewId: row.id })
+    expect(caetano?.review).toEqual({ cycleId: review.cycleId, reviewId: review.row.id })
   })
 
   it('tells overdue, waiting and running probation apart and uses the decision date', () => {

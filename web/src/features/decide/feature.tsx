@@ -1,6 +1,7 @@
 import type { Feature } from '../../app/feature.js'
 import { hasPeopleOpsAccess } from '../../session/session.js'
 import { DecidePage, useDecisions } from './decide-page.js'
+import { decideToday } from './today.js'
 import './decide.css'
 
 function useDecisionsBadge(): number | undefined {
@@ -11,6 +12,7 @@ function useDecisionsBadge(): number | undefined {
 export const feature: Feature = {
   id: 'decide',
   routes: [{ path: 'decide', element: <DecidePage /> }],
+  today: [decideToday],
   nav: [
     {
       slot: 'decide',

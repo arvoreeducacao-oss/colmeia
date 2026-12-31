@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { SessionEndedBar } from '../shell/shell.js'
+import { SessionEndedBar } from '../shell/notices.js'
 import { signInHref, signInPageFor } from './session-end.js'
 
 describe('the end of a session', () => {

@@ -29,6 +29,27 @@ export function formatCalendarDate(value: string, style: 'short' | 'long' = 'sho
   return new Intl.DateTimeFormat('pt-BR', options).format(date).replace('.', '')
 }
 
+export function todayIn(timeZone = 'America/Sao_Paulo', now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone,
+  }).format(now)
+}
+
+export function longDate(date: string): string {
+  const text = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  })
+    .format(new Date(`${date}T12:00:00Z`))
+    .replace('-feira', '')
+  return text.charAt(0).toLocaleUpperCase('pt-BR') + text.slice(1)
+}
+
 export function initials(name: string): string {
   const parts = name
     .replace(/\([^)]*\)/g, ' ')

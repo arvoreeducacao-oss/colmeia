@@ -262,4 +262,11 @@ export const probationMessages = {
     cancelled: 'Cancelado: {reason}',
     failure: 'Não conseguimos cancelar. Tente de novo.',
   },
+  today: {
+    topic: 'decisão da experiência',
+    title: 'Experiência de {name}',
+    due: 'Decidir até {date}',
+    text: 'Decida se {name} continua. O prazo é {date}.',
+    action: 'Abrir a experiência',
+  },
 }
