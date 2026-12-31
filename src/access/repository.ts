@@ -2,6 +2,8 @@ import type {
   AccessPackage,
   AccessSystem,
   AccessTask,
+  AccountLink,
+  AccountUnlink,
   Grant,
   Outsider,
   OwnPackage,
@@ -27,7 +29,13 @@ export type AccessRepository = {
   listOutsiders(): Promise<Outsider[]>
   saveOutsider(outsider: Outsider): Promise<void>
   deleteOutsider(email: string): Promise<void>
+  listAccountLinks(): Promise<AccountLink[]>
+  saveAccountLink(link: AccountLink): Promise<boolean>
+  endAccountLink(unlink: AccountUnlink): Promise<boolean>
 }
+
+const accountKey = (link: { systemId: string; accountId: string }) =>
+  JSON.stringify([link.systemId, link.accountId])
 
 export class InMemoryAccessRepository implements AccessRepository {
   private readonly systems = new Map<string, AccessSystem>()
@@ -37,6 +45,7 @@ export class InMemoryAccessRepository implements AccessRepository {
   private readonly tasks = new Map<string, AccessTask>()
   private readonly approvals = new Map<string, RevocationApproval>()
   private readonly outsiders = new Map<string, Outsider>()
+  private readonly links = new Map<string, AccountLink>()
 
   async listSystems() {
     return [...this.systems.values()]
@@ -115,5 +124,20 @@ export class InMemoryAccessRepository implements AccessRepository {
 
   async deleteOutsider(email: string) {
     this.outsiders.delete(email)
+  }
+
+  async listAccountLinks() {
+    return [...this.links.values()]
+  }
+
+  async saveAccountLink(link: AccountLink) {
+    const key = accountKey(link)
+    if (this.links.has(key)) return false
+    this.links.set(key, { ...link })
+    return true
+  }
+
+  async endAccountLink(unlink: AccountUnlink) {
+    return this.links.delete(accountKey(unlink))
   }
 }

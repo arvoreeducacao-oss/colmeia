@@ -3,6 +3,7 @@ import type {
   AccessPackage,
   AccessSystem,
   AccessTask,
+  AccountLink,
   Grant,
   Outsider,
   OwnPackage,
@@ -37,6 +38,15 @@ type TaskRow = {
   created_at: Date
   closed_at: Date | null
   closed_by: string | null
+}
+
+type LinkRow = {
+  id: string
+  system_id: string
+  account_id: string
+  person_id: string
+  linked_by: string
+  linked_at: Date
 }
 
 type ApprovalRow = { person_id: string; approved_by: string; approved_at: Date }
@@ -306,6 +316,42 @@ export function createPostgresAccessRepository(pool: Pool): AccessRepository {
 
     async deleteOutsider(email) {
       await pool.query('DELETE FROM access_outsiders WHERE email = $1', [email])
+    },
+
+    async listAccountLinks() {
+      const { rows } = await pool.query<LinkRow>(
+        `SELECT id, system_id, account_id, person_id, linked_by, linked_at
+         FROM access_account_links WHERE unlinked_at IS NULL ORDER BY system_id, account_id`,
+      )
+      return rows.map(
+        (row): AccountLink => ({
+          id: row.id,
+          systemId: row.system_id,
+          accountId: row.account_id,
+          personId: row.person_id,
+          linkedBy: row.linked_by,
+          linkedAt: row.linked_at.toISOString(),
+        }),
+      )
+    },
+
+    async saveAccountLink(link) {
+      const { rowCount } = await pool.query(
+        `INSERT INTO access_account_links (id, system_id, account_id, person_id, linked_by, linked_at)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (system_id, account_id) WHERE unlinked_at IS NULL DO NOTHING`,
+        [link.id, link.systemId, link.accountId, link.personId, link.linkedBy, link.linkedAt],
+      )
+      return rowCount === 1
+    },
+
+    async endAccountLink(unlink) {
+      const { rowCount } = await pool.query(
+        `UPDATE access_account_links SET unlinked_by = $3, unlinked_at = $4
+         WHERE system_id = $1 AND account_id = $2 AND unlinked_at IS NULL`,
+        [unlink.systemId, unlink.accountId, unlink.unlinkedBy, unlink.unlinkedAt],
+      )
+      return rowCount === 1
     },
   }
 }
