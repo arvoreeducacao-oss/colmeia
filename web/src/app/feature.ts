@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { RouteObject } from 'react-router'
+import type { Params, RouteObject } from 'react-router'
 import type { Session } from '../session/session.js'
 import type { NavSlot } from '../shell/nav.js'
 import type { AskEntry, TodayEntry } from './phone-entries.js'
@@ -16,7 +16,7 @@ export type NavEntry = {
   find?: { to: string; label: string }
 }
 
-export type RouteHandle = { closes?: boolean }
+export type RouteHandle = { closes?: boolean; parentOf?: (params: Params<string>) => string }
 
 export type Feature = {
   id: string

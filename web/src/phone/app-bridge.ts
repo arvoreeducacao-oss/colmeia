@@ -25,6 +25,9 @@ export function appBar(from: AppWindow | undefined = appWindow()): AppBar | null
   return bar && bar.version >= oldestAppBar ? bar : null
 }
 
+export const inApp = (from: AppWindow | undefined = appWindow()): boolean =>
+  from?.toolsAppBar !== undefined || from?.toolsAppHaptic !== undefined
+
 export function haptic(kind: Haptic, from: AppWindow | undefined = appWindow()): void {
   try {
     from?.toolsAppHaptic?.(kind)

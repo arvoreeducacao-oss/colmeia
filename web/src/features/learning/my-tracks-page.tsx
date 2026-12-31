@@ -39,7 +39,6 @@ import {
 } from './api.js'
 import { assistantMessages } from './assistant-messages.js'
 import { buildMessages } from './build-messages.js'
-import { markEmailOpened } from './email-board-api.js'
 import { FreeTrack, freeSummary } from './free-track.js'
 import { UnitIcon } from './icons.js'
 import { messages } from './messages.js'
@@ -54,6 +53,7 @@ import {
   withDue,
 } from './track-view.js'
 import { teamRoute } from './training-page.js'
+import { useEmailOpened } from './use-email-opened.js'
 import { myViewsRoute } from './visits-api.js'
 import { visitsMessages } from './visits-messages.js'
 import '../recruiting/my-openings.css'
@@ -64,7 +64,7 @@ type RowState = 'completed' | 'going' | 'fresh'
 
 const rowDots = { completed: 'ok', going: 'warn', fresh: 'idle' } as const
 
-const rowState = (track: TrackPath): RowState =>
+export const rowState = (track: TrackPath): RowState =>
   track.completed ? 'completed' : track.done > 0 ? 'going' : 'fresh'
 
 const longDay = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
@@ -391,7 +391,7 @@ const baitDay = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'America/Sao_Paulo',
 })
 
-const reportPoints = 50
+export const reportPoints = 50
 
 function NumbersBox({ days, numbers }: { days: number; numbers: SecurityNumbers }) {
   const words = messages.mine.numbers
@@ -678,21 +678,9 @@ export function MyTracksLoading() {
 export function MyTracksPage() {
   const resource = useResource(loadMine)
   const team = useResource(loadTeam)
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const requestedId = params.get('track')
-  const emailToken = params.get('email')
-  useEffect(() => {
-    if (!emailToken) return
-    void markEmailOpened(emailToken).catch(() => {})
-    setParams(
-      (current) => {
-        const next = new URLSearchParams(current)
-        next.delete('email')
-        return next
-      },
-      { replace: true },
-    )
-  }, [emailToken, setParams])
+  useEmailOpened()
   const teamTracks = team.status === 'ready' ? team.data : []
   if (!requestedId) {
     return (

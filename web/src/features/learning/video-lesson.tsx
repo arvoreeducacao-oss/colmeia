@@ -39,7 +39,7 @@ export function resumeAt(saved: number, duration: number): number {
   return saved > 0 && saved < duration - nearEndSeconds ? saved : 0
 }
 
-function Player({ view, video }: { view: LessonView; video: LessonVideo }) {
+export function Player({ view, video }: { view: LessonView; video: LessonVideo }) {
   const player = useRef<HTMLVideoElement>(null)
   const [failed, setFailed] = useState(false)
   const key = positionKey(view.track.id, view.lesson.id)
@@ -95,7 +95,7 @@ function Player({ view, video }: { view: LessonView; video: LessonVideo }) {
   )
 }
 
-function LinkedVideo({ title, url }: { title: string; url: string }) {
+export function LinkedVideo({ title, url }: { title: string; url: string }) {
   const embed = embedUrl(url)
   if (!embed) {
     return (

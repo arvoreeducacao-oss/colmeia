@@ -6,13 +6,14 @@ import { interpolate, longDate, todayIn } from '../i18n/format.js'
 import { displayName } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
 import { messages } from '../shell/messages.js'
-import { type Nav, type NavItem, tabLabel } from '../shell/nav.js'
+import { type Nav, type NavItem, navItems, tabLabel } from '../shell/nav.js'
 import { NavCount, NavCountsProvider, useNavCounts } from '../shell/nav-counts.js'
 import { NewVersionNotice, SessionEndedNotice } from '../shell/notices.js'
 import { Avatar } from '../ui/avatar.js'
 import { type FrameTitle, FrameTitleContext } from '../ui/frame-title.js'
 import { useStrip } from '../ui/strip.js'
 import { appBar, haptic } from './app-bridge.js'
+import { BarSlotContext } from './bar-slot.js'
 import { accountRoute, type Destination, destinationsOf, type Place, placeAt } from './destinations.js'
 import { useDocumentTitle, useKeyboardOpen, usePhoneDocument } from './document-frame.js'
 import { PhoneFrameContext } from './frame.js'
@@ -101,9 +102,27 @@ function RootHeader({ place }: { place: Extract<Place, { kind: 'today' | 'root' 
   )
 }
 
-function InnerHeader({ title, parent }: { title: string; parent: string }) {
-  const goBack = useGoBack(parent)
-  const closes = useMatches().some(({ handle }) => (handle as RouteHandle | undefined)?.closes)
+function useRouteHandle(): { closes: boolean; parent?: string } {
+  const matches = useMatches().map(({ handle, params }) => ({
+    ...(handle as RouteHandle | undefined),
+    params,
+  }))
+  const own = matches.findLast(({ parentOf }) => parentOf)
+  return { closes: matches.some(({ closes }) => closes), parent: own?.parentOf?.(own.params) }
+}
+
+function InnerHeader({
+  title,
+  parent,
+  slotRef,
+}: {
+  title: string
+  parent: string
+  slotRef: (slot: HTMLElement | null) => void
+}) {
+  const own = useRouteHandle()
+  const { closes } = own
+  const goBack = useGoBack(own.parent ?? parent)
   const Icon = closes ? X : CaretLeft
   return (
     <header className="phn-bar">
@@ -119,6 +138,7 @@ function InnerHeader({ title, parent }: { title: string; parent: string }) {
         <Icon weight="bold" aria-hidden="true" />
       </button>
       <h1 className="phn-bar-title">{title}</h1>
+      <div className="phn-bar-slot" ref={slotRef} />
     </header>
   )
 }
@@ -152,7 +172,8 @@ export function PhoneShell({
   const trainingOnly = session.trainingOnly === true
   const destinations = useMemo(() => destinationsOf(nav, { trainingOnly }), [nav, trainingOnly])
   const place = placeAt(nav, destinations, { pathname, search })
-  const [getKey] = useState(screenKeys)
+  const [getKey] = useState(() => screenKeys(navItems(nav, 'me').flatMap(({ opens }) => opens ?? [])))
+  const [barSlot, setBarSlot] = useState<HTMLElement | null>(null)
   const [inApp] = useState(() => appBar() !== null)
   const typing = useKeyboardOpen()
   const documentTitle = useDocumentTitle(pathname)
@@ -180,7 +201,7 @@ export function PhoneShell({
               </a>
               <div className="phn-status" aria-hidden="true" />
               {place.kind === 'inner' ? (
-                <InnerHeader title={title} parent={place.parent} />
+                <InnerHeader title={title} parent={place.parent} slotRef={setBarSlot} />
               ) : (
                 <RootHeader place={place} />
               )}
@@ -188,7 +209,9 @@ export function PhoneShell({
                 <SessionEndedNotice />
                 <NewVersionNotice />
                 <FrameTitleContext.Provider value={frameTitleOf(place, title)}>
-                  <Outlet key={pathname} />
+                  <BarSlotContext.Provider value={barSlot}>
+                    <Outlet key={pathname} />
+                  </BarSlotContext.Provider>
                 </FrameTitleContext.Provider>
               </main>
               <PhoneBar kind={bar} destinations={destinations} active={active} />

@@ -29,14 +29,17 @@ type Props = {
   framing: Framing
 }
 
-const channelIcons: Record<string, Icon> = {
+export const channelIcons: Record<string, Icon> = {
   email: EnvelopeSimple,
   call: Phone,
   sms: ChatText,
   whatsapp: ChatsCircle,
 }
 
-function eyebrow(question: Question, framing: Framing): { icon: Icon; label: string; challenge: boolean } {
+export function eyebrow(
+  question: Question,
+  framing: Framing,
+): { icon: Icon; label: string; challenge: boolean } {
   const { eyebrow: labels } = messages.lesson
   switch (question.kind) {
     case 'judge':
@@ -112,7 +115,7 @@ function itemLook(item: InboxItem, on: boolean, checked: boolean): string {
   return on ? `lr-inbox-row lr-inbox-on${marked}` : 'lr-inbox-row'
 }
 
-function itemVerdict(item: InboxItem, on: boolean, framing: Framing): string {
+export function itemVerdict(item: InboxItem, on: boolean, framing: Framing): string {
   const words = wordsFor(framing)
   if (item.scam) return on ? words.riskyMarked : words.riskyMissed
   return on ? messages.lesson.inbox.safeMarked : messages.lesson.inbox.safe

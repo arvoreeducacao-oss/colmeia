@@ -1,7 +1,6 @@
 import { CaretDown, Headset, SealCheck } from '@phosphor-icons/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { useParams } from 'react-router'
-import { ApiError } from '../../api/fetch-json.js'
 import { interpolate } from '../../i18n/format.js'
 import { displayName } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
@@ -10,15 +9,11 @@ import { Button } from '../../ui/button.js'
 import { Composer } from '../../ui/composer.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { loadMine } from './api.js'
-import { type AssistantAnswer, askAssistant } from './assistant-api.js'
+import type { AssistantAnswer } from './assistant-api.js'
 import { assistantMessages as t } from './assistant-messages.js'
 import { MyTracksBack, SecuritySide, SecurityTabs } from './my-tracks-page.js'
+import { type AssistantTurn, longestQuestion, useAssistant } from './use-assistant.js'
 import './assistant.css'
-
-export type AssistantTurn =
-  { id: number; from: 'you'; text: string } | { id: number; from: 'agent'; answer: AssistantAnswer }
-
-const maxLength = 8000
 
 function Answer({ answer }: { answer: AssistantAnswer }) {
   return (
@@ -79,19 +74,12 @@ export function AssistantThread({
   )
 }
 
-const failure = (error: unknown): AssistantAnswer => ({
-  reply: error instanceof ApiError && error.status === 429 ? t.tooMany : t.failed,
-  verdict: null,
-  signals: [],
-  reported: false,
-})
-
 export function AssistantPage() {
   const { trackId = '' } = useParams()
-  const [turns, setTurns] = useState<AssistantTurn[]>([])
-  const [text, setText] = useState('')
-  const [busy, setBusy] = useState(false)
   const { resource: mine, reload } = useReloadable(() => loadMine)
+  const { turns, text, setText, busy, ask } = useAssistant((answer) => {
+    if (answer.reported) reload()
+  })
   const end = useRef<HTMLDivElement>(null)
   const name = displayName(useSession()).trim().split(/\s+/)[0] ?? ''
   useEffect(() => {
@@ -101,21 +89,6 @@ export function AssistantPage() {
   useEffect(() => {
     if (length > 0) end.current?.scrollIntoView({ block: 'end' })
   }, [length])
-
-  const ask = (raw: string) => {
-    const question = raw.trim()
-    if (!question || busy) return
-    setBusy(true)
-    setText('')
-    setTurns((current) => [...current, { id: current.length, from: 'you', text: question }])
-    askAssistant(question)
-      .catch(failure)
-      .then((answer) => {
-        setTurns((current) => [...current, { id: current.length, from: 'agent', answer }])
-        if (answer.reported) reload()
-      })
-      .finally(() => setBusy(false))
-  }
 
   const ready = mine.status === 'ready' ? mine.data : null
   return (
@@ -152,7 +125,7 @@ export function AssistantPage() {
               sendLabel={t.send}
               placeholder={t.placeholder}
               hint={t.hint}
-              maxLength={maxLength}
+              maxLength={longestQuestion}
               busy={busy}
             />
             <p className="as-privacy">{t.privacy}</p>

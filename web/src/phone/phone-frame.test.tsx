@@ -49,10 +49,18 @@ describe('the gestures of the frame', () => {
 
   it('keeps the scroll of a screen when only its search changes', () => {
     const keyOf = screenKeys()
-    expect(keyOf({ pathname: '/me/office', key: 'a' })).toBe('a')
-    expect(keyOf({ pathname: '/me/office', key: 'b' })).toBe('a')
-    expect(keyOf({ pathname: '/me/team', key: 'c' })).toBe('c')
-    expect(keyOf({ pathname: '/me/office', key: 'a' })).toBe('a')
+    expect(keyOf({ pathname: '/me/office', search: '', key: 'a' })).toBe('a')
+    expect(keyOf({ pathname: '/me/office', search: '?floor=2', key: 'b' })).toBe('a')
+    expect(keyOf({ pathname: '/me/team', search: '', key: 'c' })).toBe('c')
+    expect(keyOf({ pathname: '/me/office', search: '', key: 'a' })).toBe('a')
+  })
+
+  it('starts an item the search opens at its own top', () => {
+    const keyOf = screenKeys(['track'])
+    expect(keyOf({ pathname: '/me/tracks', search: '', key: 'a' })).toBe('a')
+    expect(keyOf({ pathname: '/me/tracks', search: '?track=security', key: 'b' })).toBe('b')
+    expect(keyOf({ pathname: '/me/tracks', search: '?track=security&from=today', key: 'c' })).toBe('b')
+    expect(keyOf({ pathname: '/me/tracks', search: '', key: 'a' })).toBe('a')
   })
 })
 
