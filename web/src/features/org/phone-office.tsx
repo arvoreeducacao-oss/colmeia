@@ -303,10 +303,12 @@ export function PhoneOfficeScreen({ map, viewer, desk, rooms, memory }: PhoneOff
   const sheetId = sheet?.id ?? null
   const targetId = target?.selection.id ?? null
 
-  if (target && targetId !== followed) {
+  if (targetId !== followed) {
     setFollowed(targetId)
-    setFloorId(target.floorId)
-    setMarked(null)
+    if (target) {
+      setFloorId(target.floorId)
+      setMarked(null)
+    }
   }
 
   useEffect(() => {
