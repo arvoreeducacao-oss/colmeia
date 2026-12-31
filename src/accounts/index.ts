@@ -40,7 +40,12 @@ import {
   googleServiceRemover,
   hubspotRemover,
 } from './removers.js'
-import { type AccountRemover, createAccountRevoker, type RevokerPeople } from './revoker.js'
+import {
+  type AccountLinks,
+  type AccountRemover,
+  createAccountRevoker,
+  type RevokerPeople,
+} from './revoker.js'
 import { createSlackReader } from './slack.js'
 import {
   type AccountReader,
@@ -132,6 +137,7 @@ export function executorsOf(
   fetcher: typeof fetch = fetch,
   recoveryEmail?: RecoveryEmail,
   service?: ExecutorServiceClient,
+  links?: AccountLinks,
 ): AccessExecutor[] {
   const executors: AccessExecutor[] = config.company.flatMap(({ id, executor }) =>
     executor ? [createAdminsExecutor(id, executor, fetcher)] : [],
@@ -141,7 +147,7 @@ export function executorsOf(
     googleCreate && google && recoveryEmail ? googleCreator(google, { recoveryEmail, fetcher }) : null
   if (people)
     for (const remover of removersOf(config, fetcher, service)) {
-      const executor = createAccountRevoker(remover, people)
+      const executor = createAccountRevoker(remover, people, links)
       executors.push(executor.systemId === 'google' && creator ? { ...executor, grant: creator } : executor)
     }
   if (config.executorMode !== 'on') return executors
@@ -159,24 +165,34 @@ const knownWith = async (people: RevokerPeople, person: Person) => {
   return everyone.some((item) => item.id === person.id) ? everyone : [...everyone, person]
 }
 
-export function personalAccountIdsFrom(readings: AccountReadings, people: RevokerPeople) {
+const noLinks: AccountLinks = async () => []
+
+export function personalAccountIdsFrom(
+  readings: AccountReadings,
+  people: RevokerPeople,
+  links: AccountLinks = noLinks,
+) {
   return async (systemId: string, person: Person): Promise<string[]> => {
     if (!personalAccountSystemIds.has(systemId)) return []
     const known = await knownWith(people, person)
-    return readings.accountsOf(systemId, known, person.id).map((account) => account.id)
+    return readings.accountsOf(systemId, known, person.id, await links()).map((account) => account.id)
   }
 }
 
-export function doubtFrom(readings: AccountReadings, people: RevokerPeople) {
+export function doubtFrom(readings: AccountReadings, people: RevokerPeople, links: AccountLinks = noLinks) {
   return async (systemId: string, person: Person): Promise<string | null> =>
-    readings.doubtOf(systemId, await knownWith(people, person), person.id)
+    readings.doubtOf(systemId, await knownWith(people, person), person.id, await links())
 }
 
-export function githubLoginFrom(readings: AccountReadings, people: RevokerPeople) {
+export function githubLoginFrom(
+  readings: AccountReadings,
+  people: RevokerPeople,
+  links: AccountLinks = noLinks,
+) {
   return async (person: Person): Promise<string | null> => {
     const known = await knownWith(people, person)
     const logins = readings
-      .accountsOf('github', known, person.id)
+      .accountsOf('github', known, person.id, await links())
       .flatMap((account) => (account.login ? [account.login] : []))
     return logins.length === 1 ? (logins[0] ?? null) : null
   }
@@ -185,6 +201,7 @@ export function githubLoginFrom(readings: AccountReadings, people: RevokerPeople
 export function createAccountsModule(deps: {
   config: AccountsConfig
   people?: RevokerPeople
+  links?: AccountLinks
   readers?: AccountReader[]
   executors?: AccessExecutor[]
   executorService?: ExecutorServiceClient
@@ -219,12 +236,14 @@ export function createAccountsModule(deps: {
         : null,
   })
   const own =
-    deps.executors ?? executorsOf(deps.config, deps.people ?? null, fetch, deps.recoveryEmail, service)
+    deps.executors ??
+    executorsOf(deps.config, deps.people ?? null, fetch, deps.recoveryEmail, service, deps.links)
   const executors = [...own]
   const people = deps.people
-  const githubLogin = people ? githubLoginFrom(readings, people) : async () => null
-  const accountIds = people ? personalAccountIdsFrom(readings, people) : async () => []
-  const doubt = people ? doubtFrom(readings, people) : async () => null
+  const { links } = deps
+  const githubLogin = people ? githubLoginFrom(readings, people, links) : async () => null
+  const accountIds = people ? personalAccountIdsFrom(readings, people, links) : async () => []
+  const doubt = people ? doubtFrom(readings, people, links) : async () => null
   const listeners: ReadListener[] = []
   const now = deps.now ?? (() => new Date())
   let ready = mode !== 'on' || !people

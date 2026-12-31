@@ -55,6 +55,8 @@ export type ExternalAccount = {
   onlyInExtraOrg?: boolean
 }
 
+export type LinkedAccount = { systemId: string; accountId: string; personId: string }
+
 export type AccountReader = {
   systemId: string
   read(): Promise<ExternalAccount[]>

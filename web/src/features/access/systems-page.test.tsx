@@ -1,17 +1,18 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import type { AccessBoard } from './api.js'
+import type { AccessBoard, Reading } from './api.js'
 import { leftDate } from './decision.js'
 import { boardExample, boardWithLeavers } from './example-data.js'
 import { heroPeople, leftoverEntries, leftoverPeopleRows } from './leftovers-view.js'
-import { SystemView } from './system-page.js'
+import { ownerLine, SystemView } from './system-page.js'
 import { latestLine, SystemsView } from './systems-page.js'
 import {
   filterAccounts,
   filterCounts,
   filterSystems,
   kindCounts,
+  ownerOptions,
   readingSummary,
   systemAccounts,
   systemRows,
@@ -33,9 +34,22 @@ const renderSystem = (systemId: string, board: AccessBoard = boardWithLeavers) =
         backTo="/access/systems?filter=strays"
         readState="idle"
         onRead={() => {}}
+        onChanged={() => {}}
       />
     </MemoryRouter>,
   )
+
+const withLinked = (systemId: string, linked: Reading['linked']): AccessBoard => ({
+  ...boardWithLeavers,
+  people: boardWithLeavers.people.map((row) =>
+    linked.some((link) => link.personId === row.id)
+      ? { ...row, cells: { ...row.cells, [systemId]: 'has' as const } }
+      : row,
+  ),
+  reading: boardWithLeavers.reading.map((item) =>
+    item.id === systemId ? { ...item, strays: [], linked } : item,
+  ),
+})
 
 describe('systems view', () => {
   it('counts accounts with and without a person, and puts the systems with a problem last', () => {
@@ -120,6 +134,50 @@ describe('systems view', () => {
     expect(html).toContain('lara.m@exemplo.com.br')
   })
 
+  it('offers a field to choose the person only on an account without one', () => {
+    const html = renderSystem('google')
+    expect(html).toContain('Escolha de quem é cada conta.')
+    expect(html).toContain('aria-label="De quem é a conta lara.m@exemplo.com.br"')
+    expect(html.match(/De quem é a conta/g)).toHaveLength(3)
+    expect(renderSystem('slack', withLinked('slack', []))).not.toContain('De quem é a conta')
+  })
+
+  it('shows who linked an account, when, and how to undo it', () => {
+    const [first] = boardWithLeavers.people
+    const link = {
+      accountId: 'account-9',
+      label: 'bt-dev',
+      personId: first?.id ?? '',
+      by: 'Lia Fontes',
+      at: '2026-12-15T15:00:00.000Z',
+    }
+    const board = withLinked('slack', [link])
+    const [account, ...others] = systemAccounts(board, 'slack').filter((item) => item.links.length > 0)
+    expect(others).toEqual([])
+    expect(account).toMatchObject({ stray: false, accountId: null, links: [{ label: 'bt-dev' }] })
+    expect(filterAccounts(systemAccounts(board, 'slack'), 'all', 'any', 'BT-DEV')).toEqual([account])
+    const html = renderSystem('slack', board)
+    expect(html).toContain('bt-dev, ligada por Lia Fontes em 15/12/2026')
+    expect(html).toContain('aria-label="Desfazer a ligação da conta bt-dev"')
+    expect(ownerLine({ ...link, by: null })).toBe('bt-dev, ligada em 15/12/2026')
+  })
+
+  it('lists everyone to choose from, with the position and who already left', () => {
+    const options = ownerOptions(boardWithLeavers)
+    expect(options).toHaveLength(boardWithLeavers.people.length)
+    expect(options.map((option) => option.label)).toEqual(
+      [...options.map((option) => option.label)].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    )
+    const left = boardWithLeavers.people.filter((row) => row.status === 'offboarded').map((row) => row.id)
+    expect(left.length).toBeGreaterThan(0)
+    expect(
+      options
+        .filter((option) => option.label.endsWith('(saiu)'))
+        .map((option) => option.value)
+        .sort(),
+    ).toEqual(left.sort())
+  })
+
   it('explains a failed reading and offers to read again', () => {
     const failed = systemRows(boardExample).find((row) => row.state === 'failed')
     const html = renderSystem(failed?.id ?? '', boardExample)
@@ -153,6 +211,29 @@ describe('leftovers view', () => {
       ['Tomás Ribas', ['Metabase']],
     ])
     expect(heroPeople(entries, 2).map((person) => person.name)).toEqual(['Renata Albuquerque', 'Tomás Ribas'])
+  })
+
+  it('puts an account linked by hand with the exact ones, but never calls it an e-mail match', () => {
+    const [entry] = boardWithLeavers.leftovers.accounts
+    const board = {
+      ...boardWithLeavers,
+      leftovers: {
+        ...boardWithLeavers.leftovers,
+        accounts: [
+          {
+            personId: entry?.personId ?? '',
+            systemId: 'google',
+            held: [
+              { account: 'namesake', by: 'name' as const },
+              { account: 'bt-dev', by: 'link' as const },
+            ],
+          },
+        ],
+      },
+    }
+    const entries = leftoverEntries(board)
+    expect(entries.map((item) => [item.account, item.by])).toEqual([['bt-dev', 'link']])
+    expect(leftoverPeopleRows(entries).map((person) => person.by)).toEqual(['link'])
   })
 
   it('skips an account whose person is gone and dates an old exit with the year', () => {

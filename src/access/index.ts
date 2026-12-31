@@ -1,7 +1,7 @@
 import type { Hono } from 'hono'
 import type { AuthEnv } from '../auth/middleware.js'
 import type { Pool } from '../db/pool.js'
-import type { AccessSystem, PersonAccess } from './model.js'
+import type { AccessSystem, AccountLink, PersonAccess } from './model.js'
 
 export type { PendingAccessItem, PersonAccess, PersonAccessItem } from './model.js'
 export type { AccessExecutor } from './ports.js'
@@ -60,6 +60,7 @@ export type AccessModule = {
   runArrivalGrants(personId: string): Promise<RevocationRun>
   closeSignedUp(systemIds: readonly string[]): Promise<number>
   registerSystems(systems: readonly AccessSystem[]): Promise<number>
+  accountLinks(): Promise<AccountLink[]>
   listen(changes: PersonChanges): void
 }
 
@@ -94,6 +95,7 @@ export function createAccessModule(deps: AccessModuleDeps): AccessModule {
     runArrivalGrants: (personId) => service.runArrivalGrants(personId),
     closeSignedUp: (systemIds) => service.closeSignedUp(systemIds),
     registerSystems: (systems) => service.registerSystems(systems),
+    accountLinks: () => service.accountLinks(),
     listen(changes) {
       const onChange = (person: Parameters<AccessService['reconcile']>[0]) => {
         service.reconcile(person).catch((error: unknown) => log('access reconcile failed', error))

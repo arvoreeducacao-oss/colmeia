@@ -4,7 +4,7 @@ import type { ExternalAccount } from './types.js'
 export type MatchedPerson = Pick<Person, 'id' | 'name' | 'preferredName' | 'workEmail'> &
   Partial<Pick<Person, 'status'>>
 
-export type MatchKind = 'email' | 'alias' | 'name' | 'login'
+export type MatchKind = 'link' | 'email' | 'alias' | 'name' | 'login'
 
 export type AccountMatch = {
   holders: Map<string, ExternalAccount[]>
@@ -46,7 +46,11 @@ const aliasWords = (email: string) =>
 export function matchAccounts(
   people: readonly MatchedPerson[],
   accounts: readonly ExternalAccount[],
-  options: { namesOverOwnEmails?: boolean; shortNames?: boolean } = {},
+  options: {
+    namesOverOwnEmails?: boolean
+    shortNames?: boolean
+    linked?: ReadonlyMap<string, string>
+  } = {},
 ): AccountMatch {
   const byEmail = uniqueIndex(people.map((person) => [person.workEmail.toLowerCase(), person.id]))
   const byName = uniqueIndex(
@@ -90,10 +94,21 @@ export function matchAccounts(
   const holders = new Map<string, ExternalAccount[]>()
   const strays: ExternalAccount[] = []
   const how = new Map<ExternalAccount, MatchKind>()
+  const known = new Set(people.map((person) => person.id))
+  const hold = (account: ExternalAccount, id: string, kind: MatchKind) => {
+    const personId = settle(id)
+    how.set(account, kind)
+    holders.set(personId, [...(holders.get(personId) ?? []), account])
+  }
   for (const account of accounts) {
     if (!account.active) continue
     const ownEmails = account.emails.filter((email) => ownDomains.has(domainOf(email)))
     const byWorkEmail = account.emails.map((email) => byEmail.get(email.toLowerCase())).find(Boolean)
+    const owner = options.linked?.get(account.id)
+    if (!byWorkEmail && owner && known.has(owner)) {
+      hold(account, owner, 'link')
+      continue
+    }
     const alias = byWorkEmail ? undefined : ownEmails.map(byAlias).find(Boolean)
     const named =
       byWorkEmail || alias || (ownEmails.length > 0 && !options.namesOverOwnEmails) || !account.name
@@ -114,9 +129,7 @@ export function matchAccounts(
       strays.push(account)
       continue
     }
-    const personId = settle(found[0])
-    how.set(account, found[1])
-    holders.set(personId, [...(holders.get(personId) ?? []), account])
+    hold(account, found[0], found[1])
   }
   return { holders, strays, how }
 }

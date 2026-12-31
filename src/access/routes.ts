@@ -32,6 +32,11 @@ const registrationBody = z.object({
   seniorityId: z.uuid().nullable().default(null),
 })
 const outsideBody = z.object({ email: z.email().max(254), outside: z.boolean() })
+const linkBody = z.object({
+  systemId: id,
+  accountId: z.string().min(1).max(300),
+  personId: z.uuid().nullable(),
+})
 const leftoversBody = z.object({ taskIds: z.array(z.string().min(1)).max(500).optional() })
 
 const statusByCode: Record<AccessErrorCode, 403 | 404 | 409 | 422 | 502> = {
@@ -43,6 +48,7 @@ const statusByCode: Record<AccessErrorCode, 403 | 404 | 409 | 422 | 502> = {
   unknown_position: 422,
   unknown_seniority: 422,
   unknown_team: 422,
+  already_linked: 409,
   executor_failed: 502,
 }
 
@@ -91,6 +97,15 @@ export function createAccessRoutes(service: AccessService): Hono<AuthEnv> {
     const input = await body(c, outsideBody)
     if (!input) return c.json({ error: 'invalid_body' }, 400)
     await service.setOutside(c.get('viewer'), input.email, input.outside)
+    return c.body(null, 204)
+  })
+
+  app.put('/links', async (c) => {
+    const input = await body(c, linkBody)
+    if (!input) return c.json({ error: 'invalid_body' }, 400)
+    const { systemId, accountId, personId } = input
+    if (personId) await service.linkAccount(c.get('viewer'), { systemId, accountId, personId })
+    else await service.unlinkAccount(c.get('viewer'), { systemId, accountId })
     return c.body(null, 204)
   })
 

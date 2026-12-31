@@ -716,6 +716,35 @@ describe('accounts module with the executor service', () => {
     })
   })
 
+  it('orders the removal of a GitHub account someone linked to the person', async () => {
+    const reader = {
+      systemId: 'github',
+      read: async () => [{ id: '101', emails: [], name: null, login: 'bt-dev', active: true }],
+    }
+    const revokeWith = async (links: { systemId: string; accountId: string; personId: string }[]) => {
+      const { client, orders } = scripted([{ outcome: 'done', detail: null }])
+      const module = createAccountsModule({
+        config: base,
+        people: peopleOf([leaver, arriving]),
+        links: async () => links,
+        readers: [reader],
+        executors: [],
+        executorService: { ...client, systems: async () => [system('github')] },
+        log: () => undefined,
+      })
+      module.start()?.stop()
+      await vi.waitFor(() => expect(module.executorsReady()).toBe(true))
+      await vi.waitFor(() => expect(module.readings.view([]).some((item) => item.state === 'ok')).toBe(true))
+      const answer = await module.executors[0]?.revoke(leaver, {} as never)
+      return { answer, orders }
+    }
+    const linked = await revokeWith([{ systemId: 'github', accountId: '101', personId: leaver.id }])
+    expect(linked.answer).toEqual({ outcome: 'removed' })
+    expect(linked.orders[0]).toMatchObject({ system: 'github', githubLogin: 'bt-dev' })
+    const loose = await revokeWith([])
+    expect(loose.orders[0]).toMatchObject({ system: 'github', githubLogin: null })
+  })
+
   it('loads the systems, keeps the same executor list and tells the listeners', async () => {
     const own = [{ systemId: 'aws', revoke: async () => ({ outcome: 'absent' as const }) }]
     const module = createAccountsModule({

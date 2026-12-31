@@ -805,10 +805,41 @@
   color: var(--muted);
 }
 
+.ac-sys-account-owner {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+
+.ac-sys-account-link {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ac-sys-owner-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ac-sys-owner-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
 @media (min-width: 900px) {
   .ac-sys-account {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 120px;
-    align-items: baseline;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px 240px;
+    align-items: center;
   }
 
   .ac-sys-account-detail {
@@ -817,7 +848,16 @@
 
   .ac-sys-account-kind {
     grid-column: 3;
-    text-align: right;
+  }
+
+  .ac-sys-account-owner {
+    grid-column: 4;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .ac-sys-account-link {
+    grid-column: 2 / -1;
   }
 }
 

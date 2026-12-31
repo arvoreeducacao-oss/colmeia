@@ -68,7 +68,8 @@ describe('account readings', () => {
       state: 'ok',
       readAt: '2026-12-15T15:00:00.000Z',
       accounts: 2,
-      strays: [{ label: 'contato@example.com', name: 'Contato', kind: 'service' }],
+      strays: [{ id: 'g2', label: 'contato@example.com', name: 'Contato', kind: 'service' }],
+      linked: [],
     })
     expect([...(google?.holders ?? [])]).toEqual(['p1'])
     expect([...(google?.heldAs ?? [])]).toEqual([['p1', [{ account: expect.any(String), by: 'email' }]]])
@@ -259,5 +260,62 @@ describe('account readings', () => {
     const view = new Map(readings.view(known).map((item) => [item.id, item]))
     expect(view.get('app-store-connect')?.strays).toEqual([])
     expect(view.get('metabase')?.strays).toHaveLength(1)
+  })
+
+  it('gives a linked account to its person in every read system and lists the link', async () => {
+    const loose = (id: string): ExternalAccount => ({
+      id,
+      emails: [],
+      name: null,
+      login: `${id}-login`,
+      active: true,
+    })
+    const systemIds = ['github', 'dokploy', 'clickhouse', 'mysql', 'app-store-connect'] as const
+    const readings = new AccountReadings({
+      readers: systemIds.map((systemId) => ({ systemId, read: async () => [loose('a1'), loose('a2')] })),
+    })
+    await readings.refresh()
+    for (const systemId of systemIds) {
+      const links = [{ systemId, accountId: 'a1', personId: 'p1' }]
+      const view = readings.view(people, links).find((item) => item.id === systemId)
+      expect([...(view?.holders ?? [])]).toEqual(['p1'])
+      expect(view?.heldAs.get('p1')).toEqual([{ account: 'a1-login', by: 'link' }])
+      expect(view?.linked).toEqual([{ accountId: 'a1', label: 'a1-login', personId: 'p1' }])
+      expect(view?.strays.map((stray) => stray.id)).toEqual(['a2'])
+      expect(readings.accountsOf(systemId, people, 'p1', links).map((item) => item.id)).toEqual(['a1'])
+      expect(readings.accountsOf(systemId, people, 'p1')).toEqual([])
+      const other = readings.view(people, links).filter((item) => item.id !== systemId)
+      expect(other.flatMap((item) => item.linked)).toEqual([])
+    }
+  })
+
+  it('asks for a removal by hand when the linked account is out of reach of the service', async () => {
+    const loose = (id: string): ExternalAccount => ({
+      id,
+      emails: [],
+      name: null,
+      login: `${id}-login`,
+      active: true,
+    })
+    const readings = new AccountReadings({
+      readers: ['github', 'dokploy', 'app-store-connect'].map((systemId) => ({
+        systemId,
+        read: async () => [loose('a1'), loose('a2')],
+      })),
+    })
+    await readings.refresh()
+    const linksOf = (systemId: string, ...accountIds: string[]) =>
+      accountIds.map((accountId) => ({ systemId, accountId, personId: 'p1' }))
+    const doubt = (systemId: string, ...accountIds: string[]) =>
+      readings.doubtOf(systemId, people, 'p1', linksOf(systemId, ...accountIds))
+    expect(doubt('dokploy', 'a1')).toBe(
+      'Esta pessoa tem conta no Dokploy que a Colmeia não remove sozinha: a1-login. Remova à mão.',
+    )
+    expect(doubt('dokploy')).toBeNull()
+    expect(doubt('github', 'a1')).toBeNull()
+    expect(doubt('github', 'a1', 'a2')).toBe(
+      'Esta pessoa tem mais de uma conta no GitHub: a1-login, a2-login. Confira e remova à mão.',
+    )
+    expect(doubt('app-store-connect', 'a1')).toBeNull()
   })
 })

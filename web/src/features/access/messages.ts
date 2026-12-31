@@ -124,7 +124,7 @@ export const messages = {
   decision: {
     undated: 'sem data',
     also: 'Também para fazer',
-    how: { email: 'E-mail de trabalho', name: 'Só pelo nome' },
+    how: { email: 'E-mail de trabalho', link: 'Ligada à mão', name: 'Só pelo nome' },
     columns: {
       person: 'Pessoa',
       left: 'Saiu em',
@@ -284,6 +284,19 @@ export const messages = {
       count: '{shown} de {total}',
       more: 'Ver mais',
       none: 'Nenhuma conta aqui.',
+      owner: {
+        hint: 'Escolha de quem é cada conta. Quando a pessoa sair da empresa, a Colmeia cobra a remoção dessa conta.',
+        label: 'De quem é a conta {account}',
+        placeholder: 'Escolher pessoa',
+        left: '{name} (saiu)',
+        linked: 'A conta {account} agora é de {person}.',
+        undone: 'A conta {account} voltou para a lista sem pessoa.',
+        by: '{account}, ligada por {by} em {date}',
+        on: '{account}, ligada em {date}',
+        undo: 'Desfazer',
+        undoNamed: 'Desfazer a ligação da conta {account}',
+        failed: 'Não deu para salvar. Confira a lista e tente de novo.',
+      },
       problemTitle: 'A leitura não trouxe as contas',
       retry: 'Ler de novo',
     },

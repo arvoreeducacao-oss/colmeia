@@ -93,6 +93,30 @@ describe('account revoker', () => {
     expect(removed).toEqual([])
   })
 
+  it('removes the account someone linked to the person, and never one linked to a colleague', async () => {
+    const removed: string[] = []
+    const linkedTo = (personId: string) => async () => [
+      { systemId: 'cloudflare', accountId: 'l1', personId },
+      { systemId: 'github', accountId: 'x1', personId: ana.id },
+    ]
+    const remover = {
+      reader: readerOf([
+        account('l1', ['anap@personal.test'], { name: 'Ana Prado' }),
+        account('x1', ['someone@personal.test']),
+      ]),
+      remove: async (item: ExternalAccount) => {
+        removed.push(item.id)
+        return 'removed' as const
+      },
+    }
+    const linkedToBia = createAccountRevoker(remover, people, linkedTo(bia.id))
+    expect(await linkedToBia.revoke(ana, grant)).toEqual({ outcome: 'absent' })
+    expect(removed).toEqual([])
+    const linkedToAna = createAccountRevoker(remover, people, linkedTo(ana.id))
+    expect(await linkedToAna.revoke(ana, grant)).toEqual({ outcome: 'removed' })
+    expect(removed).toEqual(['l1'])
+  })
+
   it('never says the account is gone after a partial reading', async () => {
     const removed: string[] = []
     const remover = (accounts: ExternalAccount[]) => ({

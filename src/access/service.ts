@@ -5,6 +5,7 @@ import {
   type AccessPackage,
   type AccessSystem,
   type AccessTask,
+  type AccountLink,
   type CellState,
   cellState,
   followPackageEdit,
@@ -26,6 +27,7 @@ import {
   type AccountReadingSource,
   DAILY_LIMIT,
   ExecutorFailure,
+  type MatchedBy,
   type PeopleRegistry,
   type ReadSystem,
   type TimelineWriter,
@@ -42,6 +44,7 @@ export type AccessErrorCode =
   | 'unknown_position'
   | 'unknown_seniority'
   | 'unknown_team'
+  | 'already_linked'
   | 'executor_failed'
 
 export class AccessError extends Error {
@@ -89,6 +92,21 @@ export type PersonNote =
   | { kind: 'joining'; date: string }
   | { kind: 'moved'; fromPositionId: string | null; toPositionId: string | null }
 
+const boardLinks = (
+  systemId: string,
+  linked: NonNullable<ReadSystem['linked']>,
+  links: readonly AccountLink[],
+  everyone: readonly Person[],
+): BoardLink[] =>
+  linked.flatMap(({ accountId, label, personId }) => {
+    const link = links.find((item) => item.systemId === systemId && item.accountId === accountId)
+    if (!link) return []
+    const author = everyone.find((person) => person.id === link.linkedBy)
+    return [
+      { accountId, label, personId, by: author?.preferredName ?? author?.name ?? null, at: link.linkedAt },
+    ]
+  })
+
 type NamedItem = PackageItem & { name: string }
 
 export type AccessBoardRow = {
@@ -115,7 +133,17 @@ export type Registration = {
   seniorityId?: string | null
 }
 
-export type BoardReading = Omit<ReadSystem, 'holders' | 'heldAs' | 'partial'>
+export type BoardLink = {
+  accountId: string
+  label: string
+  personId: string
+  by: string | null
+  at: string
+}
+
+export type BoardReading = Omit<ReadSystem, 'holders' | 'heldAs' | 'partial' | 'linked'> & {
+  linked: BoardLink[]
+}
 
 export type AccessBoard = {
   systems: AccessSystem[]
@@ -134,7 +162,7 @@ export type AccessBoard = {
     accounts: {
       personId: string
       systemId: string
-      held: { account: string; by: 'email' | 'alias' | 'name' | 'login' }[]
+      held: { account: string; by: MatchedBy }[]
     }[]
   }
   pendingGrants: number
@@ -199,9 +227,18 @@ export class AccessService {
     return next
   }
 
-  private liveReadings(people: readonly Person[]): { all: ReadSystem[]; live: LiveReading[] } {
-    const all = this.deps.readings?.view(people) ?? []
-    return { all, live: all.filter((reading) => reading.readAt !== null) }
+  private async liveReadings(
+    people: readonly Person[],
+  ): Promise<{ all: ReadSystem[]; live: LiveReading[]; links: AccountLink[] }> {
+    const { readings } = this.deps
+    if (!readings) return { all: [], live: [], links: [] }
+    const links = await this.accountLinks()
+    const all = readings.view(people, links)
+    return { all, live: all.filter((reading) => reading.readAt !== null), links }
+  }
+
+  accountLinks(): Promise<AccountLink[]> {
+    return this.deps.repository.listAccountLinks()
   }
 
   private async systemsWithReadings(): Promise<AccessSystem[]> {
@@ -509,7 +546,7 @@ export class AccessService {
       (task) => task.action === 'grant' && task.state !== 'running' && systemIds.includes(task.systemId),
     )
     if (waiting.length === 0) return 0
-    const live = this.liveReadings(await this.deps.people.listPeople()).live
+    const { live } = await this.liveReadings(await this.deps.people.listPeople())
     let closed = 0
     for (const task of waiting) {
       const reading = live.find((item) => item.id === task.systemId)
@@ -553,7 +590,8 @@ export class AccessService {
       repository.listTasks({ personId, status: 'dismissed' }),
       this.deps.people.listPeople(),
     ])
-    const access = personAccessOf(personId, systems, grants, openTasks, this.liveReadings(everyone).live)
+    const { live } = await this.liveReadings(everyone)
+    const access = personAccessOf(personId, systems, grants, openTasks, live)
     const kept = keptPairs(dismissedTasks, everyone)
     const revoking = new Set(
       openTasks.filter((task) => task.action === 'revoke').map((task) => task.systemId),
@@ -580,7 +618,7 @@ export class AccessService {
     ])
     const statuses = new Map(asSeenBy(viewer, everyone).map((person) => [person.id, person.status]))
     const kept = keptPairs(dismissedTasks, everyone)
-    const readings = this.liveReadings(everyone)
+    const readings = await this.liveReadings(everyone)
     const live = new Map(readings.live.map((reading) => [reading.id, reading]))
     const readSystems = readings.live
       .filter((reading) => !systems.some((system) => system.id === reading.id))
@@ -671,9 +709,12 @@ export class AccessService {
     return {
       systems: sortedSystems,
       reading: readings.all.map(
-        ({ holders: _holders, heldAs: _heldAs, partial: _partial, ...reading }) => reading,
+        ({ holders: _holders, heldAs: _heldAs, partial: _partial, linked = [], ...reading }) => ({
+          ...reading,
+          linked: boardLinks(reading.id, linked, readings.links, everyone),
+        }),
       ),
-      unregistered: await this.unregisteredAmong(everyone),
+      unregistered: await this.unregisteredAmong(everyone, readings.links),
       positions: positions.map((position) => ({
         id: position.id,
         title: positionLabel(position),
@@ -693,8 +734,11 @@ export class AccessService {
     }
   }
 
-  private async unregisteredAmong(everyone: readonly Person[]): Promise<UnregisteredPerson[]> {
-    const accounts = this.deps.readings?.unregistered?.(everyone) ?? []
+  private async unregisteredAmong(
+    everyone: readonly Person[],
+    links: readonly AccountLink[],
+  ): Promise<UnregisteredPerson[]> {
+    const accounts = this.deps.readings?.unregistered?.(everyone, links) ?? []
     if (accounts.length === 0) return []
     const outside = new Set((await this.deps.repository.listOutsiders()).map((item) => item.email))
     return accounts.map((account) => ({ ...account, outside: outside.has(account.email) }))
@@ -702,7 +746,8 @@ export class AccessService {
 
   private async unregisteredAccount(email: string) {
     const everyone = await this.deps.people.listPeople()
-    const account = this.deps.readings?.unregistered?.(everyone).find((item) => item.email === email)
+    const links = await this.accountLinks()
+    const account = this.deps.readings?.unregistered?.(everyone, links).find((item) => item.email === email)
     if (!account) throw new AccessError('not_found')
     return { account, everyone }
   }
@@ -764,6 +809,38 @@ export class AccessService {
       markedBy: viewer.personId,
       markedAt: this.now().toISOString(),
     })
+  }
+
+  async linkAccount(
+    viewer: Viewer,
+    input: { systemId: string; accountId: string; personId: string },
+  ): Promise<void> {
+    this.guard(viewer)
+    const { systemId, accountId, personId } = input
+    const everyone = await this.deps.people.listPeople()
+    if (!everyone.some((person) => person.id === personId)) throw new AccessError('unknown_person')
+    const { all } = await this.liveReadings(everyone)
+    const reading = all.find((item) => item.id === systemId)
+    if (!reading?.strays.some((stray) => stray.id === accountId)) throw new AccessError('not_found')
+    const saved = await this.deps.repository.saveAccountLink({
+      id: this.newId(),
+      systemId,
+      accountId,
+      personId,
+      linkedBy: viewer.personId,
+      linkedAt: this.now().toISOString(),
+    })
+    if (!saved) throw new AccessError('already_linked')
+  }
+
+  async unlinkAccount(viewer: Viewer, input: { systemId: string; accountId: string }): Promise<void> {
+    this.guard(viewer)
+    const ended = await this.deps.repository.endAccountLink({
+      ...input,
+      unlinkedBy: viewer.personId,
+      unlinkedAt: this.now().toISOString(),
+    })
+    if (!ended) throw new AccessError('not_found')
   }
 
   async completeTask(viewer: Viewer, taskId: string): Promise<AccessTask> {

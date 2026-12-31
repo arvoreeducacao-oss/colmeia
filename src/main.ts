@@ -347,6 +347,7 @@ const time = createTimeModule({
 const accounts = createAccountsModule({
   config: accountsConfig,
   people: core,
+  links: () => access.accountLinks(),
   recoveryEmail: (personId) =>
     core.readFieldAsAgent('access', personId, 'personal_email', 'google_account_recovery'),
 })

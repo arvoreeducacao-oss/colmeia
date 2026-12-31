@@ -44,6 +44,25 @@ describe('matchAccounts', () => {
     expect(result.strays).toHaveLength(2)
   })
 
+  it('gives a linked account to the person someone chose, when no work e-mail says otherwise', () => {
+    const loose = account({ id: 'a1', login: 'bt-dev' })
+    const named = account({ id: 'a2', login: 'ap', name: 'Ana Prado' })
+    const byEmail = account({ id: 'a3', emails: ['lia@example.com'] })
+    const gone = account({ id: 'a4', login: 'nobody' })
+    const linked = new Map([
+      ['a1', 'p1'],
+      ['a2', 'p1'],
+      ['a3', 'p1'],
+      ['a4', 'missing'],
+    ])
+    const result = matchAccounts(people, [loose, named, byEmail, gone], { linked })
+    expect(result.holders.get('p1')).toEqual([loose, named])
+    expect(result.holders.get('p3')).toEqual([byEmail])
+    expect(result.strays).toEqual([gone])
+    expect([loose, named, byEmail].map((item) => result.how.get(item))).toEqual(['link', 'link', 'email'])
+    expect(matchAccounts(people, [loose]).strays).toEqual([loose])
+  })
+
   it('skips accounts that are suspended or deleted', () => {
     const result = matchAccounts(people, [account({ emails: ['lia@example.com'], active: false })])
     expect(result.holders.size).toBe(0)
