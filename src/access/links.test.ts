@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { AccountReadings } from '../accounts/readings.js'
 import type { ExternalAccount } from '../accounts/types.js'
 import { createAccessModule } from './index.js'
+import type { AccessExecutor } from './ports.js'
 import type { AccessBoard } from './service.js'
 import {
   asViewer,
@@ -23,7 +24,7 @@ const account = (id: string, extra: Partial<ExternalAccount> = {}): ExternalAcco
   ...extra,
 })
 
-async function setup() {
+async function setup(executors: AccessExecutor[] = []) {
   const people = memoryPeople([
     person(ids.peopleLead, 'Lia Fontes', { preferredName: 'Lia' }),
     person(ids.bruno, 'Bruno Tavares', { positionId: positions[0]?.id ?? null }),
@@ -48,6 +49,7 @@ async function setup() {
     people,
     timeline: memoryTimeline(),
     readings,
+    executors,
     now: () => new Date('2026-12-15T15:00:00.000Z'),
     log: () => {},
   })
@@ -113,6 +115,22 @@ describe('account links', () => {
     expect(await access.accountLinks()).toMatchObject([{ accountId: '101', personId: null }])
     expect(await link({ systemId: 'github', accountId: '101', owner: null })).toBe(204)
     expect(await access.accountLinks()).toEqual([])
+  })
+
+  it('counts the accounts to check before an invite, only where the Colmeia invites and people bring a login', async () => {
+    const inviter = (systemId: string): AccessExecutor => ({
+      systemId,
+      grant: async () => ({ outcome: 'created', accountRef: 'ref' }),
+      revoke: async () => ({ outcome: 'absent' }),
+    })
+    const countsOf = async (ctx: Awaited<ReturnType<typeof setup>>) =>
+      Object.fromEntries((await ctx.board()).reading.map((item) => [item.id, item.checkBeforeInvite]))
+    expect(await countsOf(await setup())).toMatchObject({ github: 0, dokploy: 0 })
+    const inviting = await setup([inviter('github'), inviter('dokploy')])
+    expect(await countsOf(inviting)).toMatchObject({ github: 2, dokploy: 0 })
+    await inviting.link({ systemId: 'github', accountId: '101', owner: ids.bruno })
+    await inviting.link({ systemId: 'github', accountId: '102', owner: 'team' })
+    expect(await countsOf(inviting)).toMatchObject({ github: 0 })
   })
 
   it('undoes a link once and lets the account go to someone else', async () => {

@@ -219,6 +219,12 @@
   cursor: pointer;
 }
 
+.ac-invite-see {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .ac-task:hover {
   background: var(--sel);
 }

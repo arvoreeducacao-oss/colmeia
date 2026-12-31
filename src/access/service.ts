@@ -141,7 +141,8 @@ export type BoardLink = {
   at: string
 }
 
-export type BoardReading = Omit<ReadSystem, 'holders' | 'heldAs' | 'partial' | 'linked'> & {
+export type BoardReading = Omit<ReadSystem, 'holders' | 'heldAs' | 'partial' | 'linked' | 'unclaimed'> & {
+  checkBeforeInvite: number
   linked: BoardLink[]
 }
 
@@ -711,8 +712,16 @@ export class AccessService {
     return {
       systems: sortedSystems,
       reading: readings.all.map(
-        ({ holders: _holders, heldAs: _heldAs, partial: _partial, linked = [], ...reading }) => ({
+        ({
+          holders: _holders,
+          heldAs: _heldAs,
+          partial: _partial,
+          unclaimed = 0,
+          linked = [],
+          ...reading
+        }) => ({
           ...reading,
+          checkBeforeInvite: this.executorFor(reading.id)?.grant ? unclaimed : 0,
           linked: boardLinks(reading.id, linked, readings.links, everyone),
         }),
       ),

@@ -42,6 +42,8 @@ export const isKnownSystem = (id: string): id is KnownSystemId =>
 
 export const personalAccountSystemIds: ReadonlySet<string> = new Set<KnownSystemId>(['app-store-connect'])
 
+export const ownLoginSystemIds: ReadonlySet<string> = new Set<KnownSystemId>(['github', 'app-store-connect'])
+
 export type ExternalAccount = {
   id: string
   emails: string[]

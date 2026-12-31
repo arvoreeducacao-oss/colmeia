@@ -306,6 +306,10 @@ export function leftoverPeople(board: AccessBoard): PersonSystems[] {
   )
 }
 
+export function checkBeforeInvite(board: AccessBoard, systemId: string): number {
+  return board.reading.find((item) => item.id === systemId)?.checkBeforeInvite ?? 0
+}
+
 export function grantPeople(board: AccessBoard): PersonSystems[] {
   return bySystems(
     board,

@@ -39,6 +39,7 @@ const reading = z.object({
       kind: z.enum(['company', 'outside', 'service']).default('company'),
     }),
   ),
+  checkBeforeInvite: z.number().default(0),
   linked: z
     .array(
       z.object({

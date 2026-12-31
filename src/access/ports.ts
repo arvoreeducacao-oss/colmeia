@@ -39,6 +39,7 @@ export type ReadSystem = {
   holders: ReadonlySet<string>
   heldAs?: ReadonlyMap<string, { account: string; by: MatchedBy }[]>
   strays: { id: string; label: string; name: string | null; kind: 'company' | 'outside' | 'service' }[]
+  unclaimed?: number
   linked?: { accountId: string; label: string; personId: string | null }[]
 }
 

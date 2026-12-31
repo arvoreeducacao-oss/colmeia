@@ -219,6 +219,7 @@ export const boardExample: AccessBoard = {
         { id: 'account-2', label: 'financeiro@exemplo.com.br', name: 'Financeiro', kind: 'company' },
         { id: 'account-3', label: 'lara.m@exemplo.com.br', name: 'Lara Moura', kind: 'company' },
       ],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -230,6 +231,7 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 0,
       strays: [],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -241,6 +243,7 @@ export const boardExample: AccessBoard = {
       reason: 'A Colmeia não tem a credencial para ler AWS.',
       accounts: 0,
       strays: [],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -255,6 +258,7 @@ export const boardExample: AccessBoard = {
         { id: 'account-4', label: 'parceira@agencia.test', name: 'Parceira da agência', kind: 'outside' },
         { id: 'account-5', label: 'consultor@mail.test', name: 'Consultor externo', kind: 'outside' },
       ],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -272,6 +276,7 @@ export const boardExample: AccessBoard = {
         { id: 'account-9', label: 'leitura@rede-dois.test', name: 'Leitura', kind: 'outside' },
         { id: 'account-10', label: 'relatorios@exemplo.com.br', name: 'Relatórios', kind: 'company' },
       ],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -287,6 +292,7 @@ export const boardExample: AccessBoard = {
         { id: 'account-12', label: 'etl_reader', name: null, kind: 'service' },
         { id: 'account-13', label: 'metabase_reader', name: null, kind: 'service' },
       ],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -298,6 +304,7 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 0,
       strays: [],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -309,6 +316,7 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 5,
       strays: [{ id: 'account-14', label: 'vpn.parceiro', name: null, kind: 'service' }],
+      checkBeforeInvite: 0,
       linked: [],
     },
     {
@@ -320,6 +328,7 @@ export const boardExample: AccessBoard = {
       reason: 'O serviço de acessos não tem a credencial do App Store Connect.',
       accounts: 0,
       strays: [],
+      checkBeforeInvite: 0,
       linked: [],
     },
   ],
