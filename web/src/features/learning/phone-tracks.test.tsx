@@ -139,7 +139,7 @@ describe('the tracks on the phone', () => {
 describe('a lesson on the phone', () => {
   it('asks scam or safe, with the message, the hint and the hearts', () => {
     const html = run()
-    expect(html).toContain('tabIndex="-1">Chegou esse e-mail no seu trabalho. Dá para confiar?</h2>')
+    expect(html).toContain('tabindex="-1">Chegou esse e-mail no seu trabalho. Dá para confiar?</h2>')
     expect(html).toContain('aria-valuemax="4"')
     expect(html).toContain('aria-label="5 corações"')
     expect(html).toContain('Pedir uma dica')
@@ -383,9 +383,15 @@ describe('what hangs from a track on the phone', () => {
 })
 
 describe('the tracks in the phone frame', () => {
-  it('opens every page of the tracks in the shape it will have, without the bar', () => {
+  it('keeps the bar on the list of tracks, which is a tab for who does not lead', () => {
+    const html = open('/me/tracks')
+    expect(html).toContain('data-place="root" data-bar="page"')
+    expect(html).toContain('phn-bones')
+    expect(html).not.toContain('class="lr-')
+  })
+
+  it('opens every page inside the tracks in the shape it will have, without the bar', () => {
     for (const path of [
-      '/me/tracks',
       '/me/tracks?track=security',
       '/me/tracks/security/lessons/email-link',
       '/me/tracks/security/time',
