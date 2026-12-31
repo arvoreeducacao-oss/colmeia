@@ -726,10 +726,8 @@ export class TimeOffService {
   async mine(
     viewer: Viewer,
   ): Promise<{ requests: OwnTimeOff[]; periods: VacationPeriod[]; vacationNoticeDays: number }> {
-    const { requests, periods } = await this.summary(viewer.personId)
-    const names = new Map(
-      (await this.deps.people.listPeople()).map((person) => [person.id, displayName(person)]),
-    )
+    const { requests, periods, everyone } = await this.summary(viewer.personId)
+    const names = new Map(everyone.map((person) => [person.id, displayName(person)]))
     const reasons = await this.deps.repository.declineReasons(
       { personId: viewer.personId, purpose: 'time_off' },
       requests.filter((item) => item.status === 'declined'),
@@ -770,14 +768,18 @@ export class TimeOffService {
     }
   }
 
-  private async summary(personId: string): Promise<{ requests: TimeOff[]; periods: VacationPeriod[] }> {
+  private async summary(
+    personId: string,
+  ): Promise<{ requests: TimeOff[]; periods: VacationPeriod[]; everyone: Person[] }> {
     const requests = await this.deps.repository.listForPeople([personId])
-    const person = (await this.deps.people.listPeople()).find((p) => p.id === personId)
+    const everyone = await this.deps.people.listPeople()
+    const person = everyone.find((p) => p.id === personId)
     const taken = requests.filter((item) => item.kind === 'vacation' && item.status === 'approved')
     const accruals = await this.deps.repository.listAccrualPeriods([personId])
     const contractType = (await this.deps.repository.listContractTypes([personId])).get(personId)
     const today = this.today()
     return {
+      everyone,
       requests: requests
         .filter((item) => item.status === 'pending' || item.endDate >= addDays(today, -365))
         .sort((a, b) => b.startDate.localeCompare(a.startDate)),
