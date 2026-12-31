@@ -144,7 +144,8 @@ export const fittingCard: PendingCard = {
   estimatedBalance: false,
 }
 
-const dates = boardDates('2026-12-14', 28, ['2026-12-25', '2027-01-01'])
+const holidaysExample = ['2026-12-25', '2027-01-01']
+const dates = boardDates('2026-12-14', 28, holidaysExample)
 
 export const boardExample: Board = {
   scope: 'team',
@@ -230,6 +231,19 @@ export const boardExample: Board = {
   stats: { approvedInWindow: 1, pendingToDecide: 2, balancesDueSoon: 2, teamSize: 4 },
   imported: false,
 }
+
+export function boardExampleOf(query: { scope: Board['scope']; from?: string; days?: number }): Board {
+  if (!query.from) return { ...boardExample, scope: query.scope }
+  const shown = boardDates(query.from, query.days ?? 28, holidaysExample)
+  return {
+    ...boardExample,
+    scope: query.scope,
+    from: query.from,
+    to: shown.at(-1)?.date ?? query.from,
+    dates: shown,
+  }
+}
+
 export const emptyBoardExample: Board = {
   ...boardExample,
   people: boardExample.people.map((person) => ({ ...person, items: [] })),
@@ -258,6 +272,11 @@ export const mineExample: MyTimeOff = {
       endDate: '2027-01-22',
       requestedStartDate: '2027-01-11',
       requestedEndDate: '2027-01-22',
+      requestedAt: '2026-12-09T13:20:00.000Z',
+      decidedByName: null,
+      declineReason: null,
+      sellDays: false,
+      thirteenthAdvance: false,
     },
     {
       id: 'example-declined',
@@ -268,7 +287,11 @@ export const mineExample: MyTimeOff = {
       endDate: '2026-12-30',
       requestedStartDate: '2026-12-21',
       requestedEndDate: '2026-12-30',
+      requestedAt: '2026-11-18T12:05:00.000Z',
+      decidedByName: 'Rita Sales',
       declineReason: 'O time já tem duas pessoas fora nesses dias. Consegue em janeiro?',
+      sellDays: false,
+      thirteenthAdvance: true,
     },
     {
       id: 'example-day-off',
@@ -279,6 +302,11 @@ export const mineExample: MyTimeOff = {
       endDate: '2026-11-20',
       requestedStartDate: '2026-11-20',
       requestedEndDate: '2026-11-20',
+      requestedAt: '2026-11-03T17:40:00.000Z',
+      decidedByName: 'Rita Sales',
+      declineReason: null,
+      sellDays: null,
+      thirteenthAdvance: null,
     },
   ],
   periods: [

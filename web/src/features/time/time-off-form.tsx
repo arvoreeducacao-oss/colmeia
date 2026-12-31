@@ -6,7 +6,8 @@ import { DateRangePicker } from '../../ui/date-picker.js'
 import { Dialog } from '../../ui/dialog.js'
 import { HelpTip } from '../../ui/help-tip.js'
 import { RadioGroup } from '../../ui/radio-group.js'
-import { askTimeOff, type TimeOffKind, TimeOffRequestError } from './api.js'
+import type { TimeOffKind } from './api.js'
+import { useAskTimeOff } from './asking.js'
 import { messages } from './messages.js'
 import { failureMessage } from './pending.js'
 
@@ -34,8 +35,8 @@ export function TimeOffForm({
   const earliest = vacation ? shiftDays(today, noticeDays) : today
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
-  const [sending, setSending] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const { sending, failure, send } = useAskTimeOff(onSent)
+  const error = failure && (failure === 'unreachable' ? t.errors.unknown : failureMessage(failure))
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -43,25 +44,12 @@ export function TimeOffForm({
       setSellError(true)
       return
     }
-    setSending(true)
-    setError(null)
-    try {
-      await askTimeOff({
-        kind,
-        startDate,
-        endDate: kind === 'day_off' && !endDate ? startDate : endDate,
-        ...(vacation ? { sellDays: sell === 'yes', thirteenthAdvance: advance } : {}),
-      })
-      onSent()
-    } catch (failure) {
-      setError(
-        failure instanceof TimeOffRequestError
-          ? failureMessage(failure.failure)
-          : messages.form.errors.unknown,
-      )
-    } finally {
-      setSending(false)
-    }
+    await send({
+      kind,
+      startDate,
+      endDate: kind === 'day_off' && !endDate ? startDate : endDate,
+      ...(vacation ? { sellDays: sell === 'yes', thirteenthAdvance: advance } : {}),
+    })
   }
 
   return (

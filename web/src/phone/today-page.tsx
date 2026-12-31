@@ -1,4 +1,4 @@
-import { CaretRight, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId } from 'react'
 import { Link } from 'react-router'
 import type { TodayItem } from '../app/phone-entries.js'
@@ -12,6 +12,7 @@ import { StatusDot } from '../ui/status-dot.js'
 import { useToday } from './frame.js'
 import { phoneMessages } from './messages.js'
 import { summaryOf, type Today, topicOf } from './today.js'
+import { PhoneTrouble } from './trouble.js'
 
 const text = phoneMessages.today
 
@@ -164,20 +165,9 @@ export function TodayBones({ leads }: { leads: boolean }) {
   )
 }
 
-function Trouble({ onRetry }: { onRetry: () => void }) {
-  return (
-    <section className="phn-trouble" role="alert">
-      <WarningCircle weight="bold" aria-hidden="true" />
-      <h2>{text.error.title}</h2>
-      <p>{text.error.text}</p>
-      <Button onClick={onRetry}>{text.error.retry}</Button>
-    </section>
-  )
-}
-
 export function TodayView({ today, leads }: { today: Today; leads: boolean }): ReactNode {
   if (today.status === 'loading') return <TodayBones leads={leads} />
-  if (today.status === 'error') return <Trouble onRetry={today.retry} />
+  if (today.status === 'error') return <PhoneTrouble {...text.error} onRetry={today.retry} />
   const summary = summaryOf(today, leads)
   return (
     <div className="phn-today">

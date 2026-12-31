@@ -474,8 +474,6 @@
     "TS2322": 1
   },
   "web/src/features/time/pages.test.tsx": {
-    "TS2322": 4,
-    "TS2719": 2,
     "TS2741": 1
   },
   "web/src/features/time/payroll-panel.test.tsx": {

@@ -5,9 +5,10 @@ import { exampleOrg } from '../../../../src/org/fixtures.js'
 import { renderSignedIn } from '../../app/test-render.js'
 import { fixtureSession } from '../../session/fixture-session.js'
 import type { Session } from '../../session/session.js'
+import { hasEstimatedDays, type Period } from './balance.js'
 import { boardExample, emptyBoardExample, mineExample } from './example-data.js'
 import { feature } from './feature.js'
-import { hasEstimatedDays, MyRequests, MyTeam, teamStatus, timeOffOutsideTeam } from './my-time-off-page.js'
+import { MyRequests, MyTeam, teamStatus, timeOffOutsideTeam } from './my-time-off-page.js'
 import { boardQuery, canExport, canSeeCompanyBoard, teamOptions } from './people-time-off-page.js'
 import { TimeOffForm } from './time-off-form.js'
 
@@ -138,7 +139,7 @@ describe('time pages', () => {
   })
 
   it('marks an estimated balance and keeps the labor deadline of an employee', () => {
-    const [first, current] = mineExample.periods
+    const [first, current] = mineExample.periods as [Period, Period]
     const estimated = { ...mineExample, periods: [{ ...first, estimated: true }, current] }
     const html = renderToStaticMarkup(<MyRequests mine={estimated} onChanged={() => {}} />)
     expect(html).toContain('<span class="e-chip e-chip-line">estimado</span>')
@@ -149,14 +150,14 @@ describe('time pages', () => {
   })
 
   it('warns on the request only when an estimated period still has days', () => {
-    const [first, current] = mineExample.periods
+    const [first, current] = mineExample.periods as [Period, Period]
     expect(hasEstimatedDays(mineExample.periods)).toBe(false)
     expect(hasEstimatedDays([{ ...first, estimated: true, remainingDays: 0 }, current])).toBe(false)
     expect(hasEstimatedDays([first, { ...current, estimated: true }])).toBe(true)
   })
 
   it('shows a contractor the balance without deadlines or labor warnings', () => {
-    const [first] = mineExample.periods
+    const [first] = mineExample.periods as [Period]
     const contractor = {
       ...mineExample,
       periods: [{ ...first, deadline: null, preferredBy: null, estimated: true }],

@@ -56,6 +56,8 @@ export const timeOffSchema = z.object({
   requestedEndDate: calendarDate,
   sellDays: z.boolean().nullable().optional(),
   thirteenthAdvance: z.boolean().nullable().optional(),
+  requestedAt: z.string().optional(),
+  decidedByName: z.string().nullable().optional(),
   declineReason: z.string().nullable().optional(),
 })
 export type TimeOffRequest = z.infer<typeof timeOffSchema>
@@ -203,7 +205,7 @@ export const loadBoard = (query: {
   return (signal: AbortSignal) =>
     fetchJsonOr(`${timeApi}/time-off/board?${params}`, boardSchema, {
       signal,
-      fallback: example((data) => ({ ...data.boardExample, scope: query.scope })),
+      fallback: example((data) => data.boardExampleOf(query)),
     })
 }
 
@@ -240,7 +242,8 @@ export const declineTimeOff = (
 export const undoTimeOff = (id: string, fetcher?: typeof fetch) =>
   send(`/time-off/requests/${id}/undo`, 'POST', {}, fetcher)
 
-export const cancelTimeOff = (id: string) => send(`/time-off/requests/${id}/cancel`, 'POST')
+export const cancelTimeOff = (id: string, fetcher?: typeof fetch) =>
+  send(`/time-off/requests/${id}/cancel`, 'POST', undefined, fetcher)
 
 export const exportHref = (from: string, to: string) => `${timeApi}/time-off/export.csv?from=${from}&to=${to}`
 
