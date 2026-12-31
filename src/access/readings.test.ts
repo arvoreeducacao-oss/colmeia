@@ -24,7 +24,7 @@ function reading(
     heldAs: new Map(
       holders.map((holder) => [holder, [{ account: `${holder}@example.com`, by: 'email' as const }]]),
     ),
-    strays: [{ label: 'contato@example.com', name: null, kind: 'company' as const }],
+    strays: [{ id: 'stray-1', label: 'contato@example.com', name: null, kind: 'company' as const }],
     ...overrides,
   }
 }

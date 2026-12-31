@@ -2,10 +2,18 @@ import { keepsAccessOf } from '../access/model.js'
 import { type AccessExecutor, ExecutorFailure } from '../access/ports.js'
 import type { Person } from '../core/types.js'
 import { matchAccounts } from './match.js'
-import { readSystemLabels, unclaimedIn } from './readings.js'
-import { type AccountReader, type ExternalAccount, isKnownSystem, PartialReading } from './types.js'
+import { linkedIn, readSystemLabels, unclaimedIn } from './readings.js'
+import {
+  type AccountReader,
+  type ExternalAccount,
+  isKnownSystem,
+  type LinkedAccount,
+  PartialReading,
+} from './types.js'
 
 export type RevokerPeople = { listPeople(): Promise<Person[]> }
+
+export type AccountLinks = () => Promise<readonly LinkedAccount[]>
 
 export type RemoveOutcome = 'removed' | 'absent'
 
@@ -17,7 +25,11 @@ export type AccountRemover = {
 export const systemName = (systemId: string) =>
   isKnownSystem(systemId) ? readSystemLabels[systemId].name : systemId
 
-export function createAccountRevoker(remover: AccountRemover, people: RevokerPeople): AccessExecutor {
+export function createAccountRevoker(
+  remover: AccountRemover,
+  people: RevokerPeople,
+  links: AccountLinks = async () => [],
+): AccessExecutor {
   const systemId = remover.reader.systemId
   const name = systemName(systemId)
   return {
@@ -48,11 +60,13 @@ export function createAccountRevoker(remover: AccountRemover, people: RevokerPeo
         known.filter((item) => item.id !== leaver.id).map((item) => item.workEmail.toLowerCase()),
       )
       const emailsOf = (account: ExternalAccount) => account.emails.map((email) => email.toLowerCase())
-      const { holders, strays } = matchAccounts(known, accounts)
+      const linked = linkedIn(systemId, await links())
+      const { holders, strays, how } = matchAccounts(known, accounts, { linked })
       const held = holders.get(leaver.id) ?? []
-      const sure = held.filter((account) => emailsOf(account)[0] === workEmail)
+      const sure = held.filter((account) => how.get(account) === 'link' || emailsOf(account)[0] === workEmail)
+      const unlinked = accounts.filter((account) => how.get(account) !== 'link')
       const alike =
-        matchAccounts([leaver], accounts, { namesOverOwnEmails: true }).holders.get(leaver.id) ?? []
+        matchAccounts([leaver], unlinked, { namesOverOwnEmails: true }).holders.get(leaver.id) ?? []
       const doubtful = alike.some(
         (account) =>
           !sure.includes(account) &&

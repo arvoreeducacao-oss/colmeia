@@ -1,6 +1,6 @@
 import type { AccessBoard } from './api.js'
 
-export type MatchedBy = 'email' | 'name'
+export type MatchedBy = 'email' | 'link' | 'name'
 
 export type LeftoverEntry = {
   personId: string
@@ -31,7 +31,8 @@ export function leftoverEntries(board: AccessBoard): LeftoverEntry[] {
     const row = rows.get(item.personId)
     if (!row) return []
     const byEmail = item.held.find((held) => held.by === 'email')
-    const shown = byEmail ?? item.held[0]
+    const linked = item.held.find((held) => held.by === 'link')
+    const shown = byEmail ?? linked ?? item.held[0]
     return [
       {
         personId: row.id,
@@ -40,7 +41,7 @@ export function leftoverEntries(board: AccessBoard): LeftoverEntry[] {
         systemId: item.systemId,
         system: names.get(item.systemId) ?? item.systemId,
         account: shown?.account ?? '',
-        by: byEmail ? 'email' : 'name',
+        by: byEmail ? 'email' : linked ? 'link' : 'name',
       },
     ]
   })
@@ -63,11 +64,11 @@ export function leftoverPeopleRows(entries: readonly LeftoverEntry[]): LeftoverP
       by: entry.by,
     }
     person.systems.push(entry.system)
-    if (entry.by === 'email') person.by = 'email'
+    if (entry.by === 'email' || person.by === 'name') person.by = entry.by
     people.set(entry.personId, person)
   }
   const list = [...people.values()]
-  const exact = list.filter((person) => person.by === 'email').sort(byRecency)
+  const exact = list.filter((person) => person.by !== 'name').sort(byRecency)
   const loose = list.filter((person) => person.by === 'name').sort(byRecency)
   return [...exact, ...loose]
 }
@@ -75,6 +76,6 @@ export function leftoverPeopleRows(entries: readonly LeftoverEntry[]): LeftoverP
 export function heroPeople(entries: readonly LeftoverEntry[], shown = 4): LeftoverPerson[] {
   const people = leftoverPeopleRows(entries)
   const loose = people.filter((person) => person.by === 'name').slice(0, 2)
-  const exact = people.filter((person) => person.by === 'email').slice(0, shown - loose.length)
+  const exact = people.filter((person) => person.by !== 'name').slice(0, shown - loose.length)
   return [...exact, ...loose]
 }

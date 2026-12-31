@@ -215,10 +215,11 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 7,
       strays: [
-        { label: 'contato@exemplo.com.br', name: 'Contato', kind: 'company' },
-        { label: 'financeiro@exemplo.com.br', name: 'Financeiro', kind: 'company' },
-        { label: 'lara.m@exemplo.com.br', name: 'Lara Moura', kind: 'company' },
+        { id: 'account-1', label: 'contato@exemplo.com.br', name: 'Contato', kind: 'company' },
+        { id: 'account-2', label: 'financeiro@exemplo.com.br', name: 'Financeiro', kind: 'company' },
+        { id: 'account-3', label: 'lara.m@exemplo.com.br', name: 'Lara Moura', kind: 'company' },
       ],
+      linked: [],
     },
     {
       id: 'github',
@@ -229,6 +230,7 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 0,
       strays: [],
+      linked: [],
     },
     {
       id: 'aws',
@@ -239,6 +241,7 @@ export const boardExample: AccessBoard = {
       reason: 'A Colmeia não tem a credencial para ler AWS.',
       accounts: 0,
       strays: [],
+      linked: [],
     },
     {
       id: 'slack',
@@ -249,9 +252,10 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 6,
       strays: [
-        { label: 'parceira@agencia.test', name: 'Parceira da agência', kind: 'outside' },
-        { label: 'consultor@mail.test', name: 'Consultor externo', kind: 'outside' },
+        { id: 'account-4', label: 'parceira@agencia.test', name: 'Parceira da agência', kind: 'outside' },
+        { id: 'account-5', label: 'consultor@mail.test', name: 'Consultor externo', kind: 'outside' },
       ],
+      linked: [],
     },
     {
       id: 'metabase',
@@ -262,12 +266,13 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 9,
       strays: [
-        { label: 'coordenacao@escola-um.test', name: 'Coordenação', kind: 'outside' },
-        { label: 'diretoria@escola-um.test', name: 'Diretoria', kind: 'outside' },
-        { label: 'secretaria@rede-dois.test', name: 'Secretaria', kind: 'outside' },
-        { label: 'leitura@rede-dois.test', name: 'Leitura', kind: 'outside' },
-        { label: 'relatorios@exemplo.com.br', name: 'Relatórios', kind: 'company' },
+        { id: 'account-6', label: 'coordenacao@escola-um.test', name: 'Coordenação', kind: 'outside' },
+        { id: 'account-7', label: 'diretoria@escola-um.test', name: 'Diretoria', kind: 'outside' },
+        { id: 'account-8', label: 'secretaria@rede-dois.test', name: 'Secretaria', kind: 'outside' },
+        { id: 'account-9', label: 'leitura@rede-dois.test', name: 'Leitura', kind: 'outside' },
+        { id: 'account-10', label: 'relatorios@exemplo.com.br', name: 'Relatórios', kind: 'company' },
       ],
+      linked: [],
     },
     {
       id: 'mysql',
@@ -278,10 +283,11 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 5,
       strays: [
-        { label: 'api_service', name: null, kind: 'service' },
-        { label: 'etl_reader', name: null, kind: 'service' },
-        { label: 'metabase_reader', name: null, kind: 'service' },
+        { id: 'account-11', label: 'api_service', name: null, kind: 'service' },
+        { id: 'account-12', label: 'etl_reader', name: null, kind: 'service' },
+        { id: 'account-13', label: 'metabase_reader', name: null, kind: 'service' },
       ],
+      linked: [],
     },
     {
       id: 'glitchtip',
@@ -292,6 +298,7 @@ export const boardExample: AccessBoard = {
       reason: null,
       accounts: 0,
       strays: [],
+      linked: [],
     },
     {
       id: 'pritunl',
@@ -301,7 +308,8 @@ export const boardExample: AccessBoard = {
       readAt: '2026-12-15T14:05:00.000Z',
       reason: null,
       accounts: 5,
-      strays: [{ label: 'vpn.parceiro', name: null, kind: 'service' }],
+      strays: [{ id: 'account-14', label: 'vpn.parceiro', name: null, kind: 'service' }],
+      linked: [],
     },
     {
       id: 'app-store-connect',
@@ -312,8 +320,10 @@ export const boardExample: AccessBoard = {
       reason: 'O serviço de acessos não tem a credencial do App Store Connect.',
       accounts: 0,
       strays: [],
+      linked: [],
     },
   ],
+  former: [{ id: 'p-davi', name: 'Davi Sarmento', positionId: position.data }],
   pendingGrants: 5,
 }
 

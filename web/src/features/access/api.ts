@@ -33,11 +33,23 @@ const reading = z.object({
   accounts: z.number(),
   strays: z.array(
     z.object({
+      id: z.string(),
       label: z.string(),
       name: z.string().nullable(),
       kind: z.enum(['company', 'outside', 'service']).default('company'),
     }),
   ),
+  linked: z
+    .array(
+      z.object({
+        accountId: z.string(),
+        label: z.string(),
+        personId: z.string().nullable(),
+        by: z.string().nullable(),
+        at: z.string(),
+      }),
+    )
+    .default([]),
 })
 export type Reading = z.infer<typeof reading>
 
@@ -75,6 +87,9 @@ export const boardSchema = z.object({
       taskStates: z.record(z.string(), taskState).default({}),
     }),
   ),
+  former: z
+    .array(z.object({ id: z.string(), name: z.string(), positionId: z.string().nullable() }))
+    .default([]),
   leftovers: z.object({
     taskIds: z.array(z.string()),
     people: z.array(
@@ -90,7 +105,7 @@ export const boardSchema = z.object({
           personId: z.string(),
           systemId: z.string(),
           held: z
-            .array(z.object({ account: z.string(), by: z.enum(['email', 'alias', 'name', 'login']) }))
+            .array(z.object({ account: z.string(), by: z.enum(['link', 'email', 'alias', 'name', 'login']) }))
             .default([]),
         }),
       )
@@ -160,6 +175,11 @@ export const registerPerson = (input: RegistrationInput) => post('/unregistered/
 
 export const setOutside = (email: string, outside: boolean) =>
   send('PUT', '/unregistered/outside', { email, outside })
+
+export const teamOwner = 'team'
+
+export const linkAccount = (systemId: string, accountId: string, owner: string | null) =>
+  send('PUT', '/links', { systemId, accountId, owner })
 
 export type SystemInput = { id: string; name: string; icon: string | null }
 

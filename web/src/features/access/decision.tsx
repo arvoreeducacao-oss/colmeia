@@ -21,7 +21,7 @@ export function leftDate(value: string | null, today: Date = new Date()): string
 const howLabel = (by: LeftoverEntry['by']) => messages.decision.how[by]
 
 function How({ by }: { by: LeftoverEntry['by'] }) {
-  if (by === 'email') return <span className="e-muted">{howLabel(by)}</span>
+  if (by !== 'name') return <span className="e-muted">{howLabel(by)}</span>
   return (
     <span className="ac-how is-loose">
       <StatusDot status="warn" />
@@ -73,7 +73,7 @@ export function LeftoversHero({ board, onLane }: { board: AccessBoard; onLane: (
   const entries = leftoverEntries(board)
   const people = new Set(entries.map((entry) => entry.personId)).size
   const exact = entries.filter((entry) => entry.by === 'email').length
-  const loose = entries.length - exact
+  const loose = entries.filter((entry) => entry.by === 'name').length
   const shown = heroPeople(entries)
   const rest = people - shown.length
   return (

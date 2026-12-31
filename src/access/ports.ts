@@ -1,5 +1,5 @@
 import type { Person, Position, Seniority, Team, TimelineEvent } from '../core/types.js'
-import type { Grant } from './model.js'
+import type { AccountLink, Grant } from './model.js'
 
 export type AccessPeopleSource = {
   listPeople(): Promise<Person[]>
@@ -25,6 +25,8 @@ export type PersonChanges = {
   ): unknown
 }
 
+export type MatchedBy = 'link' | 'email' | 'alias' | 'name' | 'login'
+
 export type ReadSystem = {
   id: string
   name: string
@@ -35,8 +37,9 @@ export type ReadSystem = {
   partial?: boolean
   accounts: number
   holders: ReadonlySet<string>
-  heldAs?: ReadonlyMap<string, { account: string; by: 'email' | 'alias' | 'name' | 'login' }[]>
-  strays: { label: string; name: string | null; kind: 'company' | 'outside' | 'service' }[]
+  heldAs?: ReadonlyMap<string, { account: string; by: MatchedBy }[]>
+  strays: { id: string; label: string; name: string | null; kind: 'company' | 'outside' | 'service' }[]
+  linked?: { accountId: string; label: string; personId: string | null }[]
 }
 
 export type UnregisteredAccount = {
@@ -48,8 +51,8 @@ export type UnregisteredAccount = {
 }
 
 export type AccountReadingSource = {
-  view(people: readonly Person[]): ReadSystem[]
-  unregistered?(people: readonly Person[]): UnregisteredAccount[]
+  view(people: readonly Person[], links?: readonly AccountLink[]): ReadSystem[]
+  unregistered?(people: readonly Person[], links?: readonly AccountLink[]): UnregisteredAccount[]
 }
 
 export type AccessExecutor = {

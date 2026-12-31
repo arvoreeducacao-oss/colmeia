@@ -1,5 +1,6 @@
-import { normalize } from '../../i18n/format.js'
-import type { AccessBoard, Reading } from './api.js'
+import { interpolate, normalize } from '../../i18n/format.js'
+import { type AccessBoard, type Reading, teamOwner } from './api.js'
+import { messages } from './messages.js'
 
 export const systemsFilters = ['all', 'strays', 'problem'] as const
 export type SystemsFilter = (typeof systemsFilters)[number]
@@ -81,16 +82,21 @@ export function readingSummary(board: AccessBoard): ReadingSummary {
   return { read: rows.length - problems, total: rows.length, problems, latest: latest ?? null }
 }
 
-export type AccountsTab = 'all' | 'person' | 'stray'
+export type AccountsTab = 'all' | 'person' | 'team' | 'stray'
+export type AccountHolder = Exclude<AccountsTab, 'all'>
 export type StrayKind = Reading['strays'][number]['kind']
 export type KindFilter = 'any' | StrayKind
+
+export type AccountOwner = Reading['linked'][number]
 
 export type SystemAccount = {
   key: string
   title: string
   detail: string | null
-  stray: boolean
+  holder: AccountHolder
   kind: StrayKind | null
+  accountId: string | null
+  links: AccountOwner[]
 }
 
 export function systemAccounts(board: AccessBoard, systemId: string): SystemAccount[] {
@@ -106,23 +112,41 @@ export function systemAccounts(board: AccessBoard, systemId: string): SystemAcco
         key: `person ${row.id}`,
         title: row.name,
         detail: null,
-        stray: false,
+        holder: 'person',
         kind: null,
+        accountId: null,
+        links: reading.linked.filter((link) => link.personId === row.id),
+      }),
+    )
+    .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
+  const team = reading.linked
+    .filter((link) => link.personId === null)
+    .map(
+      (link): SystemAccount => ({
+        key: `team ${link.accountId}`,
+        title: link.label,
+        detail: null,
+        holder: 'team',
+        kind: null,
+        accountId: null,
+        links: [link],
       }),
     )
     .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
   const strays = reading.strays
     .map(
-      (stray, index): SystemAccount => ({
-        key: `stray ${index} ${stray.label}`,
+      (stray): SystemAccount => ({
+        key: `stray ${stray.id}`,
         title: stray.name ?? stray.label,
         detail: stray.name ? stray.label : null,
-        stray: true,
+        holder: 'stray',
         kind: stray.kind,
+        accountId: stray.id,
+        links: [],
       }),
     )
     .sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'))
-  return [...people, ...strays]
+  return [...people, ...team, ...strays]
 }
 
 export function filterAccounts(
@@ -134,10 +158,37 @@ export function filterAccounts(
   const wanted = normalize(query)
   return accounts.filter(
     (account) =>
-      (tab === 'all' || (tab === 'stray') === account.stray) &&
+      (tab === 'all' || tab === account.holder) &&
       (tab !== 'stray' || kind === 'any' || account.kind === kind) &&
-      (wanted === '' || normalize(`${account.title} ${account.detail ?? ''}`).includes(wanted)),
+      (wanted === '' ||
+        normalize(
+          [account.title, account.detail, ...account.links.map((link) => link.label)].join(' '),
+        ).includes(wanted)),
   )
+}
+
+export type OwnerOption = { value: string; label: string; name: string }
+
+export function ownerOptions(board: AccessBoard): OwnerOption[] {
+  const titles = new Map(board.positions.map((position) => [position.id, position.title]))
+  const optionOf = (person: { id: string; name: string; positionId: string | null }, left: boolean) => {
+    const title = person.positionId ? titles.get(person.positionId) : undefined
+    const name = title ? `${person.name}, ${title}` : person.name
+    const label = left ? interpolate(messages.systemsPage.accounts.owner.left, { name }) : name
+    return { value: person.id, label, name: person.name }
+  }
+  const people = [
+    ...board.people.map((row) => optionOf(row, row.status === 'offboarded')),
+    ...board.former.map((person) => optionOf(person, true)),
+  ].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
+  const team = messages.systemsPage.accounts.owner.team
+  return [{ value: teamOwner, label: team, name: team }, ...people]
+}
+
+export function holderCounts(accounts: readonly SystemAccount[]): Record<AccountHolder, number> {
+  const counts: Record<AccountHolder, number> = { person: 0, team: 0, stray: 0 }
+  for (const account of accounts) counts[account.holder] += 1
+  return counts
 }
 
 export function kindCounts(accounts: readonly SystemAccount[]): Record<StrayKind, number> {

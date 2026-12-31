@@ -4,6 +4,7 @@ import {
   type ExternalAccount,
   isKnownSystem,
   type KnownSystemId,
+  type LinkedAccount,
   PartialReading,
   personalAccountSystemIds,
   ReadingUnavailable,
@@ -40,7 +41,9 @@ export const readSystemLabels: Record<KnownSystemId, SystemLabel> = {
 
 export type StrayKind = 'company' | 'outside' | 'service'
 
-export type Stray = { label: string; name: string | null; kind: StrayKind }
+export type Stray = { id: string; label: string; name: string | null; kind: StrayKind }
+
+export type LinkView = { accountId: string; label: string; personId: string | null }
 
 export type ReadSystemView = {
   id: string
@@ -54,6 +57,7 @@ export type ReadSystemView = {
   holders: ReadonlySet<string>
   heldAs: ReadonlyMap<string, HeldAccount[]>
   strays: Stray[]
+  linked: LinkView[]
 }
 
 export type UnregisteredAccount = {
@@ -66,8 +70,46 @@ export type UnregisteredAccount = {
 
 export type HeldAccount = { account: string; by: MatchKind }
 
-const matchIn = (systemId: string, people: readonly MatchedPerson[], accounts: readonly ExternalAccount[]) =>
-  matchAccounts(people, accounts, { shortNames: personalAccountSystemIds.has(systemId) })
+export const linkedIn = (
+  systemId: string,
+  links: readonly LinkedAccount[],
+): ReadonlyMap<string, string | null> =>
+  new Map(links.filter((link) => link.systemId === systemId).map((link) => [link.accountId, link.personId]))
+
+const matchIn = (
+  systemId: string,
+  people: readonly MatchedPerson[],
+  accounts: readonly ExternalAccount[],
+  links: readonly LinkedAccount[],
+) =>
+  matchAccounts(people, accounts, {
+    shortNames: personalAccountSystemIds.has(systemId),
+    linked: linkedIn(systemId, links),
+  })
+
+const linkOf = (account: ExternalAccount, personId: string | null): LinkView => ({
+  accountId: account.id,
+  label: labelOf(account),
+  personId,
+})
+
+const removedByLogin: ReadonlySet<string> = new Set<KnownSystemId>(['github'])
+
+function outOfReachIn(
+  systemId: string,
+  name: string,
+  held: readonly ExternalAccount[],
+  how: ReadonlyMap<ExternalAccount, MatchKind>,
+): string | null {
+  if (personalAccountSystemIds.has(systemId)) return null
+  if (removedByLogin.has(systemId))
+    return held.length > 1
+      ? `Esta pessoa tem mais de uma conta no ${name}: ${held.map(labelOf).join(', ')}. Confira e remova à mão.`
+      : null
+  const missed = held.filter((account) => how.get(account) === 'link').map(labelOf)
+  if (missed.length === 0) return null
+  return `Esta pessoa tem conta no ${name} que a Colmeia não remove sozinha: ${missed.join(', ')}. Remova à mão.`
+}
 
 export function unclaimedIn(name: string, strays: readonly ExternalAccount[]): string | null {
   const unclaimed = strays.filter((account) => account.onlyInExtraOrg).map(labelOf)
@@ -84,6 +126,7 @@ const domainOf = (email: string) => email.toLowerCase().split('@')[1] ?? ''
 const strayOf =
   (ownDomains: ReadonlySet<string>) =>
   (account: ExternalAccount): Stray => ({
+    id: account.id,
     label: labelOf(account),
     name: account.name,
     kind: kindOf(account, ownDomains),
@@ -207,18 +250,30 @@ export class AccountReadings {
     return this.photoIndex.byEmail.get(email.trim().toLowerCase()) ?? null
   }
 
-  accountsOf(systemId: string, people: readonly MatchedPerson[], personId: string): ExternalAccount[] {
+  accountsOf(
+    systemId: string,
+    people: readonly MatchedPerson[],
+    personId: string,
+    links: readonly LinkedAccount[] = [],
+  ): ExternalAccount[] {
     const accounts = this.readings.get(systemId)?.accounts
     if (!accounts) return []
-    return matchIn(systemId, people, accounts).holders.get(personId) ?? []
+    return matchIn(systemId, people, accounts, links).holders.get(personId) ?? []
   }
 
-  doubtOf(systemId: string, people: readonly MatchedPerson[], personId: string): string | null {
+  doubtOf(
+    systemId: string,
+    people: readonly MatchedPerson[],
+    personId: string,
+    links: readonly LinkedAccount[] = [],
+  ): string | null {
     const reading = this.readings.get(systemId)
     if (!reading?.accounts) return null
     if (reading.partial) return reading.reason ?? null
-    const { holders, strays } = matchIn(systemId, people, reading.accounts)
-    return holders.has(personId) ? null : unclaimedIn(this.labelOf(systemId).name, strays)
+    const { holders, strays, how } = matchIn(systemId, people, reading.accounts, links)
+    const { name } = this.labelOf(systemId)
+    const held = holders.get(personId)
+    return held ? outOfReachIn(systemId, name, held, how) : unclaimedIn(name, strays)
   }
 
   current(): SystemReading[] {
@@ -235,9 +290,12 @@ export class AccountReadings {
     )
   }
 
-  unregistered(people: readonly MatchedPerson[]): UnregisteredAccount[] {
+  unregistered(
+    people: readonly MatchedPerson[],
+    links: readonly LinkedAccount[] = [],
+  ): UnregisteredAccount[] {
     const straysOf = (systemId: string) =>
-      matchIn(systemId, people, this.readings.get(systemId)?.accounts ?? []).strays
+      matchIn(systemId, people, this.readings.get(systemId)?.accounts ?? [], links).strays
     const chat = new Map(
       straysOf('slack').flatMap((account) =>
         account.emails.map((email): [string, ExternalAccount] => [email.toLowerCase(), account]),
@@ -261,7 +319,7 @@ export class AccountReadings {
       .sort((a, b) => (a.name ?? a.email).localeCompare(b.name ?? b.email, 'pt-BR'))
   }
 
-  view(people: readonly MatchedPerson[]): ReadSystemView[] {
+  view(people: readonly MatchedPerson[], links: readonly LinkedAccount[] = []): ReadSystemView[] {
     const ownDomains = new Set(people.map((person) => domainOf(person.workEmail)).filter(Boolean))
     return this.current().map((reading) => {
       const labels = this.labelOf(reading.systemId)
@@ -274,8 +332,8 @@ export class AccountReadings {
         partial: reading.partial === true,
       }
       if (!reading.accounts)
-        return { ...base, accounts: 0, holders: new Set<string>(), heldAs: new Map(), strays: [] }
-      const { holders, strays, how } = matchIn(reading.systemId, people, reading.accounts)
+        return { ...base, accounts: 0, holders: new Set<string>(), heldAs: new Map(), strays: [], linked: [] }
+      const { holders, strays, shared, how } = matchIn(reading.systemId, people, reading.accounts, links)
       return {
         ...base,
         accounts: reading.accounts.filter((account) => account.active).length,
@@ -287,6 +345,14 @@ export class AccountReadings {
           ]),
         ),
         strays: strays.map(strayOf(ownDomains)).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR')),
+        linked: [
+          ...[...holders].flatMap(([personId, accounts]) =>
+            accounts
+              .filter((account) => how.get(account) === 'link')
+              .map((account) => linkOf(account, personId)),
+          ),
+          ...shared.map((account) => linkOf(account, null)),
+        ],
       }
     })
   }
