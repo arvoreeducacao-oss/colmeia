@@ -4,9 +4,7 @@
 
 <p align="center"><b>People operations where AI agents run the steps and people approve what matters.</b></p>
 
-<p align="center">
-  <a href="../../releases/download/demo/demo.mp4"><img src="assets/demo-cover.jpg" alt="Watch the Colmeia video" width="720"></a>
-</p>
+https://github.com/user-attachments/assets/4ece18c8-0a64-41bd-b73b-00a84bfad79b
 
 - **Hiring.** Agents write the opening, read the applications and schedule the interviews, and the people team chooses where a person must approve.
 - **Arrivals and exits.** Documents, contract, e-mails, equipment and accesses, prepared in order for the people team to approve.
