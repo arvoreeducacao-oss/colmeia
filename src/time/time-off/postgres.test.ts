@@ -171,4 +171,26 @@ describe.skipIf(!testDatabaseUrl)('postgres time off repository', () => {
     expect(await repository.getTeamMinimum(team)).toBeNull()
     expect(await repository.getTeamMinimum('not-a-team')).toBeNull()
   })
+
+  it('keeps a decision that waits whole, and a reason only with its key', async () => {
+    const pending = request('90', { startDate: '2027-06-07', endDate: '2027-06-11' })
+    await repository.save(pending)
+    const set = (columns: string) =>
+      pool.query(`UPDATE time_off_requests SET ${columns} WHERE id = $1`, [pending.id])
+    const held = `held_decision = 'approved', held_by = '${people.manager}', held_until = now()`
+    await expect(set("held_decision = 'approved'")).rejects.toThrow('time_off_requests_held_check')
+    await expect(set(held.replace('approved', 'cancelled'))).rejects.toThrow('held_decision_check')
+    await expect(set(`${held}, held_start_date = '2027-06-08'`)).rejects.toThrow('held_dates_check')
+    await expect(
+      set(
+        `${held.replace('approved', 'declined')}, held_start_date = '2027-06-08', held_end_date = '2027-06-11'`,
+      ),
+    ).rejects.toThrow('held_dates_check')
+    await expect(set("held_start_date = '2027-06-08', held_end_date = '2027-06-11'")).rejects.toThrow(
+      'held_dates_check',
+    )
+    await expect(set("sealed_decline_reason = 'x'")).rejects.toThrow('decline_sealed')
+    await set(`${held}, held_start_date = '2027-06-08', held_end_date = '2027-06-11'`)
+    expect(await repository.get(pending.id)).toEqual(pending)
+  })
 })
