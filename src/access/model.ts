@@ -25,6 +25,17 @@ export type TaskState = 'open' | 'running' | 'done' | 'error'
 
 export type Outsider = { email: string; markedBy: string; markedAt: string }
 
+export type AccountLink = {
+  id: string
+  systemId: string
+  accountId: string
+  personId: string
+  linkedBy: string
+  linkedAt: string
+}
+
+export type AccountUnlink = { systemId: string; accountId: string; unlinkedBy: string; unlinkedAt: string }
+
 export type RevocationApproval = { personId: string; approvedBy: string; approvedAt: string }
 
 export type TaskReason = 'joined' | 'position_changed' | 'package_changed' | 'offboarded' | 'requested'

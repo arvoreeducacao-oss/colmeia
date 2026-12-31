@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { people } from '../core/fixtures.js'
 import { CoreStore } from '../core/store.js'
+import type { Pool } from '../db/pool.js'
 import { openTestDatabase, testDatabaseUrl } from '../db/test-database.js'
 import { createTestVault } from '../security/testing.js'
 import type { AccessTask, Grant } from './model.js'
@@ -60,10 +61,12 @@ const task = (id: string, overrides: Partial<AccessTask> = {}): AccessTask => ({
 describe.skipIf(!testDatabaseUrl)('postgres access repository', () => {
   let close: () => Promise<void>
   let repository: AccessRepository
+  let pool: Pool
 
   beforeAll(async () => {
     const db = await openTestDatabase()
     close = db.close
+    pool = db.pool
     const core = new CoreStore(db.pool, await createTestVault(db.pool))
     await core.upsertPosition({ id: positions.analyst, title: 'Analista', level: null, track: 'individual' })
     await core.upsertPosition({ id: positions.lead, title: 'Liderança', level: null, track: 'leadership' })
@@ -186,6 +189,39 @@ describe.skipIf(!testDatabaseUrl)('postgres access repository', () => {
     expect(await repository.listOutsiders()).toEqual([outsider])
     await repository.deleteOutsider(outsider.email)
     expect(await repository.listOutsiders()).toEqual([])
+  })
+
+  it('links an account to one person at a time and keeps who linked it and who undid it', async () => {
+    const link = {
+      id: '00000000-0000-4000-9500-000000000001',
+      systemId: 'code',
+      accountId: '4021',
+      personId: people.analyst,
+      linkedBy: people.peopleTeam,
+      linkedAt: '2026-12-22T12:00:00.000Z',
+    }
+    const again = { ...link, id: '00000000-0000-4000-9500-000000000002', personId: people.peopleTeam }
+    const undo = {
+      systemId: link.systemId,
+      accountId: link.accountId,
+      unlinkedBy: people.peopleTeam,
+      unlinkedAt: '2026-12-23T12:00:00.000Z',
+    }
+    expect(await repository.saveAccountLink(link)).toBe(true)
+    expect(await repository.saveAccountLink(again)).toBe(false)
+    expect(await repository.listAccountLinks()).toEqual([link])
+    expect(await repository.endAccountLink(undo)).toBe(true)
+    expect(await repository.endAccountLink(undo)).toBe(false)
+    expect(await repository.listAccountLinks()).toEqual([])
+    expect(await repository.saveAccountLink(again)).toBe(true)
+    expect(await repository.listAccountLinks()).toEqual([again])
+    const { rows } = await pool.query(
+      'SELECT person_id, linked_by, unlinked_by FROM access_account_links ORDER BY id',
+    )
+    expect(rows).toEqual([
+      { person_id: people.analyst, linked_by: people.peopleTeam, unlinked_by: people.peopleTeam },
+      { person_id: people.peopleTeam, linked_by: people.peopleTeam, unlinked_by: null },
+    ])
   })
 
   it('reads the pending and granted access of a person from the tables', async () => {
