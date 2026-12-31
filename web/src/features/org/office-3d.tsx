@@ -34,6 +34,7 @@ const keyTurn = Math.PI / 12
 const namesFrom = 0.95
 const facesFrom = 0.46
 const faceSize = 22
+const faceRing = 4
 const nameLetter = 6.2
 const nameHeight = 16
 
@@ -49,23 +50,44 @@ export function overlaps(a: LabelBox, b: LabelBox): boolean {
   return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 }
 
+function covered(box: LabelBox, others: readonly LabelBox[]): number {
+  return others.reduce((sum, other) => {
+    const width = Math.min(box.right, other.right) - Math.max(box.left, other.left)
+    const height = Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top)
+    return sum + Math.max(0, width) * Math.max(0, height)
+  }, 0)
+}
+
 const slides = [0, -0.7, 0.7]
+const nudges = [-0.7, -0.35, 0, 0.35, 0.7].flatMap((x) => [-1, -0.5, 0.5, 1].map((y) => ({ x, y })))
 
 export function clearOf(
   spot: { x: number; y: number },
   size: Size | undefined,
   faces: readonly LabelBox[],
-  frame = Number.POSITIVE_INFINITY,
-  reach = Number.POSITIVE_INFINITY,
+  {
+    frame = Number.POSITIVE_INFINITY,
+    reach = Number.POSITIVE_INFINITY,
+    names = [],
+  }: { frame?: number; reach?: number; names?: readonly LabelBox[] } = {},
 ): { x: number; y: number } {
-  const options = slides.map((slide) => ({ x: spot.x + slide * (size?.width ?? 0), y: spot.y }))
-  const free = options.find((option) => {
-    const box = labelBox(option, size)
-    if (Math.abs(option.x - spot.x) > reach) return false
-    const inside = frame === Number.POSITIVE_INFINITY || (box.left >= 0 && box.right <= frame)
-    return inside && !faces.some((face) => overlaps(box, face))
-  })
-  return free ?? { x: spot.x, y: spot.y }
+  const { width, height } = size ?? { width: 0, height: 0 }
+  const allowed = ({ x, y }: { x: number; y: number }) => {
+    const box = labelBox({ x, y }, size)
+    return Math.abs(x - spot.x) <= reach && (frame === Infinity || (box.left >= 0 && box.right <= frame))
+  }
+  const beside = slides.map((slide) => ({ x: spot.x + slide * width, y: spot.y })).filter(allowed)
+  const free = beside.find((option) => covered(labelBox(option, size), faces) === 0)
+  if (free) return free
+  const around = nudges
+    .map(({ x, y }) => ({ x: spot.x + x * width, y: spot.y + y * height }))
+    .filter(allowed)
+    .toSorted((a, b) => Math.hypot(a.x - spot.x, a.y - spot.y) - Math.hypot(b.x - spot.x, b.y - spot.y))
+  const taken = [...faces, ...names]
+  const [best] = [spot, ...around]
+    .map((option) => ({ x: option.x, y: option.y, cost: covered(labelBox(option, size), taken) }))
+    .toSorted((a, b) => a.cost - b.cost)
+  return best ? { x: best.x, y: best.y } : { x: spot.x, y: spot.y }
 }
 
 type Tip = { text: string; x: number; y: number }
@@ -207,8 +229,8 @@ export default function Office3D({
         node.style.visibility = 'hidden'
         if (!spot.visible) continue
         put(label.key, node, spot, 200000)
-        if (scale >= facesFrom || label.mine)
-          faces.push(labelBox(spot, { width: faceSize, height: faceSize }))
+        const face = label.mine ? faceSize + faceRing : faceSize
+        if (scale >= facesFrom || label.mine) faces.push(labelBox(spot, { width: face, height: face }))
       }
       if (scale > namesFrom) {
         const called: LabelBox[] = []
@@ -231,7 +253,11 @@ export default function Office3D({
         const size = sizes.current.get(label.key)
         const slid =
           label.kind === 'island'
-            ? clearOf(spot, size, faces, active.frameWidth(), (label.lean?.x ?? 0) * scale)
+            ? clearOf(spot, size, faces, {
+                frame: active.frameWidth(),
+                reach: (label.lean?.x ?? 0) * scale,
+                names: placed,
+              })
             : spot
         const box = labelBox(slid, size)
         node.style.visibility = 'hidden'

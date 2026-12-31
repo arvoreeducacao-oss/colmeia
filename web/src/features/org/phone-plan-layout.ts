@@ -143,9 +143,11 @@ export function deskNear(desks: readonly MapDesk[], { x, y }: Point, reach: numb
 }
 
 export type YouSide = 'right' | 'left' | 'down' | 'up'
-export type YouSpot = { left: string; top: string; side: YouSide }
+export type YouSpot = { left: string; top: string; side: YouSide; shift: number }
 
-const youSize = { width: 44, height: 22, gap: 3 }
+const youSize = { width: 44, height: 22, gap: 3, snug: 1 }
+const youShifts = [0, -8, 8, -14, 14]
+const nameWeight = 4
 
 const overlap = (one: Box, other: Box) =>
   Math.max(0, Math.min(one.x + one.width, other.x + other.width) - Math.max(one.x, other.x)) *
@@ -163,35 +165,47 @@ export function youSpot(
   const rows = islandBox(island?.desks ?? [desk])
   const across = x + width / 2
   const middle = y + height / 2
-  const [wide, tall, gap] = [youSize.width / scale, youSize.height / scale, youSize.gap / scale]
-  const places: { side: YouSide; at: Point; box: Box }[] = [
+  const [wide, tall] = [youSize.width / scale, youSize.height / scale]
+  const [gap, snug] = [youSize.gap / scale, youSize.snug / scale]
+  const places: { side: YouSide; at: Point; box: Box; shift: number }[] = [
     {
       side: 'right',
       at: { x: x + width, y: middle },
       box: { x: x + width + gap, y: middle - tall / 2, width: wide, height: tall },
+      shift: 0,
     },
     {
       side: 'left',
       at: { x, y: middle },
       box: { x: x - gap - wide, y: middle - tall / 2, width: wide, height: tall },
+      shift: 0,
     },
-    {
-      side: 'down',
+    ...youShifts.map((shift) => ({
+      side: 'down' as const,
       at: { x: across, y: rows.y + rows.height },
-      box: { x: across - wide / 2, y: rows.y + rows.height + gap, width: wide, height: tall },
-    },
-    {
-      side: 'up',
+      box: {
+        x: across - wide / 2 + shift / scale,
+        y: rows.y + rows.height + snug,
+        width: wide,
+        height: tall,
+      },
+      shift,
+    })),
+    ...youShifts.map((shift) => ({
+      side: 'up' as const,
       at: { x: across, y },
-      box: { x: across - wide / 2, y: y - gap - tall, width: wide, height: tall },
-    },
+      box: { x: across - wide / 2 + shift / scale, y: y - snug - tall, width: wide, height: tall },
+      shift,
+    })),
   ]
   const taken: Box[] = [
     ...desksOf(floor)
       .filter(({ id }) => id !== desk.id)
       .map(deskBox),
-    ...floor.rooms,
     ...floor.zones,
+  ]
+  const named: Box[] = [
+    ...floor.rooms,
     ...labels.map(({ text, left, top }) => ({
       x: left,
       y: top - (letterHeight + labelLift) / scale,
@@ -199,14 +213,17 @@ export function youSpot(
       height: letterHeight / scale,
     })),
   ]
+  const over = (box: Box, others: readonly Box[]) =>
+    others.reduce((sum, other) => sum + overlap(box, other), 0)
   const cost = (box: Box) =>
-    wide * tall - overlap(box, frame) + taken.reduce((sum, other) => sum + overlap(box, other), 0)
+    Math.round(wide * tall - overlap(box, frame) + over(box, taken) + nameWeight * over(box, named))
   const [best] = places.toSorted((one, other) => cost(one.box) - cost(other.box))
-  const { side, at } = best as (typeof places)[number]
+  const { side, at, shift } = best as (typeof places)[number]
   return {
     left: percent(at.x - frame.x, frame.width),
     top: percent(at.y - frame.y, frame.height),
     side,
+    shift,
   }
 }
 

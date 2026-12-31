@@ -85,17 +85,29 @@ describe('labels over the floor', () => {
     expect(overlaps(label, labelBox({ x: 100, y: 125 }, size))).toBe(false)
   })
 
-  it('slides the name of a team away from a face and stays put when there is no room', () => {
-    const face = labelBox({ x: 100, y: 100 }, { width: 22, height: 22 })
+  const face = labelBox({ x: 100, y: 100 }, { width: 22, height: 22 })
+
+  it('slides the name of a team to the side of a face', () => {
     expect(clearOf({ x: 100, y: 100 }, size, [])).toEqual({ x: 100, y: 100 })
     expect(clearOf({ x: 100, y: 100 }, size, [face])).toEqual({ x: 58, y: 100 })
-    expect(clearOf({ x: 100, y: 100 }, size, [face], 180)).toEqual({ x: 58, y: 100 })
-    expect(
-      clearOf({ x: 40, y: 100 }, size, [labelBox({ x: 40, y: 100 }, { width: 22, height: 22 })], 400),
-    ).toEqual({ x: 82, y: 100 })
-    expect(clearOf({ x: 100, y: 100 }, size, [face], 400, 20)).toEqual({ x: 100, y: 100 })
-    const crowd = labelBox({ x: 100, y: 100 }, { width: 400, height: 22 })
-    expect(clearOf({ x: 100, y: 100 }, size, [crowd])).toEqual({ x: 100, y: 100 })
+    expect(clearOf({ x: 100, y: 100 }, size, [face], { frame: 180 })).toEqual({ x: 58, y: 100 })
+    const edge = labelBox({ x: 40, y: 100 }, { width: 22, height: 22 })
+    expect(clearOf({ x: 40, y: 100 }, size, [edge], { frame: 400 })).toEqual({ x: 82, y: 100 })
+  })
+
+  it('moves the name above or below the face when the sides are too far', () => {
+    const near = { frame: 400, reach: 20 }
+    const moved = clearOf({ x: 100, y: 100 }, size, [face], near)
+    expect(moved).toEqual({ x: 100, y: 120 })
+    const below = labelBox({ x: 100, y: 122 }, size)
+    expect(clearOf({ x: 100, y: 100 }, size, [face], { ...near, names: [below] })).not.toEqual(moved)
+  })
+
+  it('leaves the name where the faces cover it the least when nothing is free', () => {
+    const crowd = labelBox({ x: 100, y: 130 }, { width: 400, height: 60 })
+    expect(clearOf({ x: 100, y: 100 }, size, [crowd])).toEqual({ x: 100, y: 80 })
+    const everywhere = labelBox({ x: 100, y: 400 }, { width: 900, height: 900 })
+    expect(clearOf({ x: 100, y: 100 }, size, [everywhere])).toEqual({ x: 100, y: 100 })
   })
 
   it('takes no room before it is measured', () => {
