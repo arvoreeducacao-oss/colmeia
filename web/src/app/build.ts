@@ -7,6 +7,19 @@ export function buildOf(scriptSrc: string | null | undefined): string | null {
   return found?.[1] ?? null
 }
 
+export function buildIn(html: string): string | null {
+  return html.match(/<script[^>]*\/assets\/index-([\w-]+)\.js"/)?.[1] ?? null
+}
+
+export async function publishedBuild(fetcher: typeof fetch = fetch): Promise<string | null> {
+  try {
+    const page = await fetcher('/', { cache: 'no-store', credentials: 'same-origin' })
+    return page.ok ? buildIn(await page.text()) : null
+  } catch {
+    return null
+  }
+}
+
 export function loadedBuild(): string | null {
   if (typeof document === 'undefined') return null
   const script = document.querySelector<HTMLScriptElement>('script[type="module"][src*="/assets/index-"]')
