@@ -747,7 +747,7 @@
 .cw-toast {
   position: fixed;
   left: 50%;
-  bottom: 76px;
+  bottom: calc(76px + var(--inset-bottom));
   z-index: 10;
   transform: translateX(-50%);
   display: flex;

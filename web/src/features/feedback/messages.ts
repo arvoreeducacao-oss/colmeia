@@ -121,4 +121,11 @@ export const feedbackMessages = {
     missingText: 'Ele pode ter saído da lista ou ser de outra pessoa.',
     back: 'Voltar para Feedback',
   },
+  today: {
+    topic: 'Foi isso mesmo?',
+    detail: 'Cada pessoa só recebe depois do seu ok.',
+    action: 'Ver o feedback',
+    ask: 'Pedir ou dar feedback',
+    askDetail: 'A conversa continua no Slack',
+  },
 }

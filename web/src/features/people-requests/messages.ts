@@ -26,4 +26,12 @@ export const peopleRequestsMessages = {
   what: 'O que pedir aqui',
   empty: 'Nenhum pedido em aberto',
   off: 'Os pedidos ainda não estão ligados',
+  today: {
+    topic: 'Falta a sua resposta',
+    detail: '{id}, espera a sua resposta',
+    text: 'O pedido {id} espera a sua resposta.',
+    action: 'Ver o pedido',
+    ask: 'Fazer um pedido',
+    askDetail: 'Para o time de Gente, abre o formulário',
+  },
 } as const

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { ApiError, fetchJsonOr } from '../../api/fetch-json.js'
+import { type ViewScope, withScope } from '../../app/team-scope.js'
 import type { Session } from '../../session/session.js'
 
 const calendarDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
@@ -137,11 +138,13 @@ const listSchema = z.array(probationSummarySchema)
 const dev = import.meta.env.DEV
 const examples = () => import('./probation-example.js')
 
-export const loadProbationList = (status: ListFilter, session: Session) => (signal: AbortSignal) =>
-  fetchJsonOr(listPath(status), listSchema, {
-    signal,
-    fallback: dev ? async () => (await examples()).exampleList(status, session) : undefined,
-  })
+export const loadProbationList =
+  (status: ListFilter, session: Session, scope: ViewScope = 'all') =>
+  (signal: AbortSignal) =>
+    fetchJsonOr(withScope(listPath(status), scope), listSchema, {
+      signal,
+      fallback: dev ? async () => (await examples()).exampleList(status, session) : undefined,
+    })
 
 export const loadProbationCandidates = (session: Session) => (signal: AbortSignal) =>
   fetchJsonOr(`${probationPath}/candidates`, z.array(probationCandidateSchema), {

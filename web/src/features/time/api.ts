@@ -215,10 +215,27 @@ export const askTimeOff = (input: {
   thirteenthAdvance?: boolean
 }) => send('/time-off/requests', 'POST', input)
 
-export const approveTimeOff = (id: string, dates?: { startDate: string; endDate: string }) =>
-  send(`/time-off/requests/${id}/approve`, 'POST', dates ?? {})
+export const approveTimeOff = (
+  id: string,
+  dates?: { startDate: string; endDate: string },
+  options: { undo?: boolean } = {},
+  fetcher?: typeof fetch,
+) =>
+  send(
+    `/time-off/requests/${id}/approve`,
+    'POST',
+    { ...(dates ? { startDate: dates.startDate, endDate: dates.endDate } : {}), ...options },
+    fetcher,
+  )
 
-export const declineTimeOff = (id: string) => send(`/time-off/requests/${id}/decline`, 'POST')
+export const declineTimeOff = (
+  id: string,
+  options: { reason?: string; undo?: boolean } = {},
+  fetcher?: typeof fetch,
+) => send(`/time-off/requests/${id}/decline`, 'POST', options, fetcher)
+
+export const undoTimeOff = (id: string, fetcher?: typeof fetch) =>
+  send(`/time-off/requests/${id}/undo`, 'POST', {}, fetcher)
 
 export const cancelTimeOff = (id: string) => send(`/time-off/requests/${id}/cancel`, 'POST')
 

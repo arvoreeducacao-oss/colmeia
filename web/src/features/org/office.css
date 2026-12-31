@@ -769,7 +769,7 @@
 .desk-toast-region {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: calc(20px + var(--inset-bottom));
   z-index: 50;
   width: min(560px, calc(100vw - 32px));
   transform: translateX(-50%);

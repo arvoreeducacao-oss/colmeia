@@ -1,5 +1,7 @@
 import { formatCalendarDate } from '../../i18n/format.js'
 
+export { longDate, todayIn } from '../../i18n/format.js'
+
 export function formatClock(minutes: number): string {
   const safe = Math.max(0, Math.floor(minutes))
   return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`
@@ -82,15 +84,6 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000) + 1
 }
 
-export function todayIn(timeZone = 'America/Sao_Paulo', now: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    timeZone,
-  }).format(now)
-}
-
 export function listJoin(items: readonly string[]): string {
   if (items.length <= 1) return items.join('')
   return `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`
@@ -115,18 +108,6 @@ export function formatDurationLong(minutes: number): string {
 export function formatSignedDuration(minutes: number): string {
   if (Math.round(minutes) === 0) return '0'
   return `${minutes > 0 ? '+' : '−'}${formatDuration(minutes)}`
-}
-
-export function longDate(date: string): string {
-  const text = new Intl.DateTimeFormat('pt-BR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'UTC',
-  })
-    .format(new Date(`${date}T12:00:00Z`))
-    .replace('-feira', '')
-  return text.charAt(0).toLocaleUpperCase('pt-BR') + text.slice(1)
 }
 
 export function dayAndMonth(date: string): string {

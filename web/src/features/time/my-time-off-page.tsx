@@ -1,6 +1,6 @@
 import { Plus } from '@phosphor-icons/react'
-import { useState } from 'react'
-import { Navigate } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Navigate, useSearchParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
 import { leadsSomeone, type Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
@@ -186,10 +186,30 @@ export function MyTeam({
   )
 }
 
+export const askTimeOffRoute = '/me/time-off?ask=1'
+
+function useAsking(): [boolean, (asking: boolean) => void] {
+  const [asking, setAsking] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const called = params.has('ask')
+  useEffect(() => {
+    if (!called) return
+    setAsking(true)
+    setParams(
+      (current) => {
+        current.delete('ask')
+        return current
+      },
+      { replace: true },
+    )
+  }, [called, setParams])
+  return [asking, setAsking]
+}
+
 export function MyTimeOffPage() {
   const session = useSession()
   const leads = leadsSomeone(session)
-  const [asking, setAsking] = useState(false)
+  const [asking, setAsking] = useAsking()
   const mine = useReloadable(() => loadMine)
   const board = useReloadable(() => loadBoard({ scope: 'mine' }))
   const today = todayIn()

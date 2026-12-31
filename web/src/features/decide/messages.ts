@@ -322,4 +322,9 @@ export const decideMessages = {
     identified: 'Identificado',
     action: 'Responder',
   },
+  today: {
+    count: { zero: 'Nada para decidir', one: '1 para decidir', other: '{count} para decidir' },
+    clear: 'A caixa está em dia',
+    more: 'Abra a caixa para ver',
+  },
 } as const

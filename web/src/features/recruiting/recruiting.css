@@ -1399,7 +1399,7 @@
 
   .rc-example .e-help-tip {
     position: fixed;
-    top: 52px;
+    top: var(--app-top);
     bottom: auto;
     left: 16px;
     right: 16px;
@@ -8873,7 +8873,7 @@ ol.rc-msg-list {
 
   .rc-text .e-top {
     position: sticky;
-    top: 52px;
+    top: var(--app-top);
     z-index: 10;
     background: var(--card);
   }
@@ -9174,7 +9174,7 @@ ol.rc-msg-list {
   .rc-fb-foot {
     position: sticky;
     bottom: 0;
-    padding: 12px 20px;
+    padding: 12px 20px calc(12px + var(--inset-bottom));
     background: var(--card);
   }
 

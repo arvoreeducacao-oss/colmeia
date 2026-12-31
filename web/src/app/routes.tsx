@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { type RouteObject, redirect } from 'react-router'
+import { AccountPage } from '../phone/account-page.js'
 import { signInPageFor } from '../session/session-end.js'
 import { Home } from '../shell/home.js'
 import { NotFound } from '../shell/not-found.js'
@@ -27,6 +28,7 @@ export function signedInRoutes(
           errorElement: <PageError />,
           children: [
             { index: true, element: <Home features={features} /> },
+            { path: 'me', element: <AccountPage /> },
             ...features.flatMap((feature) => feature.routes),
             { path: '*', element: unknown },
           ],

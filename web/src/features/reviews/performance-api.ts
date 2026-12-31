@@ -259,7 +259,7 @@ export const loadCycle =
       fallback: dev ? async () => (await examples()).exampleCycle(id, session) : undefined,
     })
 
-export type ReviewToSign = { cycleId: string; row: ReviewRow }
+export type ReviewToSign = { cycleId: string; cycleName: string; signBy: string; row: ReviewRow }
 
 async function fetchReviewsToSign(signal: AbortSignal): Promise<ReviewToSign[]> {
   const cycles = await fetchJson(withScope(`${performancePath}/cycles`, 'team'), z.array(cycleSchema), {
@@ -271,7 +271,9 @@ async function fetchReviewsToSign(signal: AbortSignal): Promise<ReviewToSign[]> 
       .map((cycle) => fetchJson(withScope(cyclePath(cycle.id), 'team'), cycleDetailSchema, { signal })),
   )
   return details.flatMap((detail) =>
-    detail.reviews.filter((row) => row.status === 'to_sign').map((row) => ({ cycleId: detail.id, row })),
+    detail.reviews
+      .filter((row) => row.status === 'to_sign')
+      .map((row) => ({ cycleId: detail.id, cycleName: detail.name, signBy: detail.signBy, row })),
   )
 }
 

@@ -11,7 +11,9 @@ import { MonthMirrorPage } from './month-mirror.js'
 import { MyTimeOffPage, TeamTimeOffPage } from './my-time-off-page.js'
 import { canSeeCompanyBoard, PeopleTimeOffPage } from './people-time-off-page.js'
 import { TimeClockPage } from './time-clock-page.js'
+import { askTimeOff, teamRequestsToday } from './today.js'
 import './time.css'
+import './today-request.css'
 
 function useTeamTimeOffBadge(): number | undefined {
   const load = useCallback((signal: AbortSignal) => loadBoard({ scope: 'mine' })(signal), [])
@@ -33,6 +35,8 @@ export const feature: Feature = {
     { path: 'time-clock/adjustments', element: <AdjustmentsPage /> },
     { path: 'settings/time-clock', element: <ClockSettingsPage /> },
   ],
+  today: [teamRequestsToday],
+  ask: [askTimeOff],
   nav: [
     { slot: 'time_off', to: '/time-off', visible: canSeeCompanyBoard },
     { slot: 'company_time_clock', to: '/time-clock', visible: seesCompanyClock },

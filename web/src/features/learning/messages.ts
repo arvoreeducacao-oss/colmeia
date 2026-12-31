@@ -371,4 +371,15 @@ export const messages = {
     },
     open: 'Ver certificado',
   },
+  today: {
+    topic: 'Falta uma trilha obrigatória',
+    detail: {
+      zero: '{track}, nenhuma lição ainda',
+      one: '{track}, {done} de 1 lição feita',
+      other: '{track}, {done} de {count} lições feitas',
+    },
+    due: '{detail}. O prazo é {date}.',
+    noDue: '{detail}.',
+    action: 'Continuar',
+  },
 }

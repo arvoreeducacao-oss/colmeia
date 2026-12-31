@@ -137,4 +137,8 @@ export const policiesMessages = {
     leaders: 'Só lideranças',
     updated: 'Versão {version} · {date}',
   },
+  askAnything: {
+    label: 'Perguntar sobre uma regra',
+    detail: 'A resposta vem das políticas da empresa',
+  },
 }

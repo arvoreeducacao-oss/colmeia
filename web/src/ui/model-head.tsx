@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useFrameTitle } from './frame-title.js'
 
 export function ModelHead({
   eyebrow,
@@ -13,11 +14,13 @@ export function ModelHead({
   actions?: ReactNode
   pending?: boolean
 }) {
+  const shownAbove = useFrameTitle()(title)
   const line = pending ? <i className="sk-bone e-model-summary-bone" aria-hidden="true" /> : summary
+  if (shownAbove && !line && !actions) return null
   return (
     <header className="e-model-head">
-      {eyebrow ? <p className="e-model-eyebrow">{eyebrow}</p> : null}
-      <h2 className="e-model-title">{title}</h2>
+      {eyebrow && !shownAbove ? <p className="e-model-eyebrow">{eyebrow}</p> : null}
+      {shownAbove ? null : <h2 className="e-model-title">{title}</h2>}
       {line || actions ? (
         <div className="e-model-row">
           {line ? <p className="e-model-summary">{line}</p> : <span />}

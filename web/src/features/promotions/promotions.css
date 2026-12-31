@@ -616,7 +616,7 @@
   .pr-foot {
     order: 3;
     margin-top: auto;
-    padding: var(--cera-space-3) var(--cera-space-4);
+    padding: var(--cera-space-3) var(--cera-space-4) calc(var(--cera-space-3) + var(--inset-bottom));
   }
 
   .pr-foot-actions {

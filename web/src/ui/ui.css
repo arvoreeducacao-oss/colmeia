@@ -578,7 +578,7 @@
 
 .e-busy-bar {
   position: fixed;
-  inset: 0 0 auto;
+  inset: var(--inset-top) 0 auto;
   z-index: 50;
   height: 2px;
   overflow: hidden;
@@ -696,14 +696,15 @@
   top: 50%;
   left: 50%;
   width: min(var(--dialog-width, 520px), calc(100vw - 16px));
-  max-height: min(720px, calc(100dvh - 32px));
+  max-height: min(720px, calc(100dvh - 32px - var(--inset-top) - var(--inset-bottom)));
   transform: translate(-50%, -50%);
 }
 
 .e-dialog-right {
-  inset: 8px 8px auto auto;
+  inset: calc(8px + var(--inset-top)) 8px auto auto;
   width: min(480px, calc(100vw - 16px));
   height: auto;
+  max-height: calc(100dvh - 16px - var(--inset-top) - var(--inset-bottom));
   box-shadow: -18px 0 48px rgb(28 29 34 / 0.12);
 }
 

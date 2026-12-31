@@ -1182,7 +1182,7 @@
   justify-content: flex-end;
   gap: 8px;
   margin-top: auto;
-  padding: 12px 0 16px;
+  padding: 12px 0 calc(16px + var(--inset-bottom));
   background: var(--card);
   border-top: 1px solid var(--line);
 }

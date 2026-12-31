@@ -1,6 +1,8 @@
 import { Plant } from '@phosphor-icons/react'
 import { Navigate, useLocation } from 'react-router'
 import type { Feature } from '../app/feature.js'
+import { TodayPage } from '../phone/today-page.js'
+import { usePhone } from '../phone/use-phone.js'
 import { useSession } from '../session/session-context.js'
 import { EmptyState } from '../ui/empty-state.js'
 import { messages } from './messages.js'
@@ -20,8 +22,10 @@ export function Home({ features = [] }: { features?: readonly Feature[] }) {
   const nav = useNav()
   const session = useSession()
   const { search } = useLocation()
+  const phone = usePhone()
   const redirected = homeRedirect(features, search)
   if (redirected) return <Navigate to={redirected} replace />
+  if (phone && !session.trainingOnly) return <TodayPage />
   const home = homePath(nav, session)
   if (home) return <Navigate to={home} replace />
   return (

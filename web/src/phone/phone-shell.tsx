@@ -1,0 +1,185 @@
+import { CaretLeft } from '@phosphor-icons/react'
+import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import { Link, Outlet, ScrollRestoration, useLocation, useNavigate, useNavigationType } from 'react-router'
+import type { Feature } from '../app/feature.js'
+import { interpolate, longDate, todayIn } from '../i18n/format.js'
+import { displayName } from '../session/session.js'
+import { useSession } from '../session/session-context.js'
+import { messages } from '../shell/messages.js'
+import { type Nav, type NavItem, tabLabel } from '../shell/nav.js'
+import { NavCount, NavCountsProvider, useNavCounts } from '../shell/nav-counts.js'
+import { NewVersionNotice, SessionEndedNotice } from '../shell/notices.js'
+import { Avatar } from '../ui/avatar.js'
+import { type FrameTitle, FrameTitleContext } from '../ui/frame-title.js'
+import { useStrip } from '../ui/strip.js'
+import { appBar, haptic } from './app-bridge.js'
+import { accountRoute, type Destination, destinationsOf, type Place, placeAt } from './destinations.js'
+import { useDocumentTitle, useKeyboardOpen, usePhoneDocument } from './document-frame.js'
+import { PhoneFrameContext } from './frame.js'
+import { phoneMessages } from './messages.js'
+import { PhoneBar } from './phone-bar.js'
+import { PhoneNoticeHost } from './phone-notice.js'
+import { screenKeys } from './screen-key.js'
+import { TodayProvider } from './today-provider.js'
+
+function AccountLink() {
+  const session = useSession()
+  return (
+    <Link
+      to={accountRoute}
+      className="phn-account-link"
+      aria-label={interpolate(phoneMessages.account, { name: displayName(session) })}
+    >
+      <Avatar name={session.person.name} personId={session.person.id} />
+    </Link>
+  )
+}
+
+function Tab({ item, current }: { item: NavItem; current: boolean }) {
+  const counts = useNavCounts()
+  return (
+    <Link
+      to={item.to}
+      replace
+      aria-current={current ? 'page' : undefined}
+      onClick={() => {
+        if (!current) haptic('pick')
+      }}
+    >
+      <span>
+        {tabLabel(item)}
+        <NavCount count={counts[item.slot] ?? 0} strong={item.strongBadge} />
+      </span>
+    </Link>
+  )
+}
+
+function GatedTab({ useVisible, ...tab }: { useVisible: () => boolean; item: NavItem; current: boolean }) {
+  return useVisible() ? <Tab {...tab} /> : null
+}
+
+function RootTabs({ destination, item }: { destination: Destination; item: NavItem }) {
+  const strip = useStrip<HTMLElement>(item.slot)
+  if (destination.items.length < 2) return null
+  return (
+    <nav ref={strip} className="phn-tabs" aria-label={destination.title}>
+      {destination.items.map((candidate) => {
+        const tab = { item: candidate, current: candidate === item }
+        return candidate.useVisible ? (
+          <GatedTab key={candidate.slot} useVisible={candidate.useVisible} {...tab} />
+        ) : (
+          <Tab key={candidate.slot} {...tab} />
+        )
+      })}
+    </nav>
+  )
+}
+
+function RootHeader({ place }: { place: Extract<Place, { kind: 'today' | 'root' }> }) {
+  return (
+    <header className="phn-head">
+      {place.kind === 'today' ? <p className="phn-date">{longDate(todayIn())}</p> : null}
+      <div className="phn-head-line">
+        <h1>{place.kind === 'today' ? phoneMessages.titles.today : place.destination.title}</h1>
+        <AccountLink />
+      </div>
+      {place.kind === 'root' ? <RootTabs destination={place.destination} item={place.item} /> : null}
+    </header>
+  )
+}
+
+function InnerHeader({ title, parent }: { title: string; parent: string }) {
+  const navigate = useNavigate()
+  const goBack = () => {
+    haptic('tap')
+    const entry = window.history.state as { idx?: number } | null
+    if ((entry?.idx ?? 0) > 0) navigate(-1)
+    else navigate(parent, { replace: true })
+  }
+  return (
+    <header className="phn-bar">
+      <button type="button" className="phn-glass" aria-label={phoneMessages.back} onClick={goBack}>
+        <CaretLeft weight="bold" aria-hidden="true" />
+      </button>
+      <h1 className="phn-bar-title">{title}</h1>
+    </header>
+  )
+}
+
+export function frameTitleOf(place: Place, title: string): FrameTitle {
+  if (place.kind !== 'inner') return () => true
+  return (shown: ReactNode) => shown === title
+}
+
+function useOpenedTap(inner: boolean) {
+  const { key } = useLocation()
+  const opened = useNavigationType() === 'PUSH' && inner
+  useEffect(() => {
+    if (key && opened) haptic('tap')
+  }, [key, opened])
+}
+
+const noItems: readonly NavItem[] = []
+
+export function PhoneShell({
+  features,
+  nav,
+  onSignOut,
+}: {
+  features: readonly Feature[]
+  nav: Nav
+  onSignOut: () => void
+}) {
+  const session = useSession()
+  const { pathname, search } = useLocation()
+  const trainingOnly = session.trainingOnly === true
+  const destinations = useMemo(() => destinationsOf(nav, { trainingOnly }), [nav, trainingOnly])
+  const place = placeAt(nav, destinations, { pathname, search })
+  const [getKey] = useState(screenKeys)
+  const [inApp] = useState(() => appBar() !== null)
+  const typing = useKeyboardOpen()
+  const documentTitle = useDocumentTitle(pathname)
+  const frame = useMemo(
+    () => ({ features, destinations, signOut: onSignOut }),
+    [features, destinations, onSignOut],
+  )
+
+  const active = place.kind === 'today' ? 'today' : place.kind === 'root' ? place.destination.id : null
+  const barred = active !== null && destinations.length > 1 && !typing
+  const bar = barred ? (inApp ? 'app' : 'page') : 'none'
+  usePhoneDocument(bar)
+  useOpenedTap(place.kind === 'inner')
+
+  const title = place.kind === 'inner' ? (place.item?.label ?? documentTitle) : ''
+
+  return (
+    <PhoneFrameContext.Provider value={frame}>
+      <TodayProvider features={features}>
+        <PhoneNoticeHost>
+          <NavCountsProvider items={place.kind === 'root' ? place.destination.items : noItems}>
+            <div className="phn" data-place={place.kind} data-bar={bar}>
+              <a className="skip-link" href="#content">
+                {messages.skipToContent}
+              </a>
+              <div className="phn-status" aria-hidden="true" />
+              {place.kind === 'inner' ? (
+                <InnerHeader title={title} parent={place.parent} />
+              ) : (
+                <RootHeader place={place} />
+              )}
+              <main id="content" className="main phn-main" tabIndex={-1}>
+                <SessionEndedNotice />
+                <NewVersionNotice />
+                <FrameTitleContext.Provider value={frameTitleOf(place, title)}>
+                  <Outlet key={pathname} />
+                </FrameTitleContext.Provider>
+              </main>
+              <PhoneBar kind={bar} destinations={destinations} active={active} />
+            </div>
+          </NavCountsProvider>
+        </PhoneNoticeHost>
+      </TodayProvider>
+      <ScrollRestoration getKey={getKey} />
+    </PhoneFrameContext.Provider>
+  )
+}

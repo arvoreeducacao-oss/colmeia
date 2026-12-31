@@ -474,4 +474,14 @@ export const messages = {
     removeConfirm: 'Excluir',
     removeCancel: 'Cancelar',
   },
+  today: {
+    until: 'até {time}',
+    untilOn: 'até {time}, {floor}',
+    now: 'Agora',
+    day: 'Hoje',
+    desk: 'Sua mesa',
+    deskAt: 'Mesa {label}, {floor}',
+    ask: 'Reservar uma sala',
+    free: { zero: 'Nenhuma livre agora', one: '1 livre agora', other: '{count} livres agora' },
+  },
 } as const

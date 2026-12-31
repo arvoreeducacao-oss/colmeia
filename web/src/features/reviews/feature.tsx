@@ -13,6 +13,7 @@ import { ProbationPage } from './probation-page.js'
 import { ProbationQuestionsPage } from './probation-questions.js'
 import { SelfReviewNotice } from './self-review-notice.js'
 import { useSelfReviewBadge } from './self-review-pending.js'
+import { probationToday, reviewsToSignToday, selfReviewToday } from './today.js'
 import './performance.css'
 import './reviews.css'
 
@@ -35,6 +36,7 @@ function useReviewsToSignBadge(): number | undefined {
 export const feature: Feature = {
   id: 'reviews',
   homeNotice: SelfReviewNotice,
+  today: [selfReviewToday, reviewsToSignToday, probationToday],
   routes: [
     { path: 'probation', element: <ProbationPage /> },
     { path: 'probation/questions', element: <ProbationQuestionsPage /> },

@@ -3,6 +3,7 @@ import { useCallback } from 'react'
 import type { Feature } from '../../app/feature.js'
 import { followsHiring, leadsSomeone } from '../../session/session.js'
 import { ApplicationPage } from './application-page.js'
+import { askOpening } from './ask-opening.js'
 import { AssessmentsPage } from './assessments-page.js'
 import { CallBoardPage } from './call-board-page.js'
 import { CallExercisesPage } from './call-exercises-page.js'
@@ -99,6 +100,7 @@ export const feature: Feature = {
     { path: 'assessments/coding/prep', element: <PrepKitPage /> },
     { path: 'assessments/coding/environment', element: <CodingEnvironmentPage /> },
   ],
+  ask: [askOpening],
   nav: [
     {
       slot: 'conversations',

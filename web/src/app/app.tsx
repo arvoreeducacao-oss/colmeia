@@ -2,6 +2,8 @@ import { WarningCircle } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { useResource } from '../api/use-resource.js'
+import { opensInFrame, PhoneOpening } from '../phone/opening.js'
+import { usePhone } from '../phone/use-phone.js'
 import type { Session, SessionLoader } from '../session/session.js'
 import { SessionProvider } from '../session/session-context.js'
 import { BrandMark } from '../shell/brand-mark.js'
@@ -31,8 +33,11 @@ function SignedOut({ features }: { features: readonly Feature[] }) {
 
 export function App({ features, loadSession }: { features: readonly Feature[]; loadSession: SessionLoader }) {
   const session = useResource(loadSession)
+  const phone = usePhone()
   if (session.status === 'loading') {
-    if (isPublicPath(window.location.pathname)) return null
+    const { pathname } = window.location
+    if (isPublicPath(pathname)) return null
+    if (phone && opensInFrame(pathname)) return <PhoneOpening pathname={pathname} />
     return (
       <>
         <Skeleton shape="shell" label={messages.loading} />

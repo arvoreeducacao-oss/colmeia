@@ -1,0 +1,94 @@
+import { Door } from '@phosphor-icons/react'
+import { useMemo } from 'react'
+import { localClock, localDate } from '../../../../src/admission/time.js'
+import type { OfficeMap } from '../../../../src/org/office.js'
+import type { RoomAgendas, RoomBooking } from '../../../../src/org/room-booking.js'
+import { useResource } from '../../api/use-resource.js'
+import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../../app/phone-entries.js'
+import { interpolate, plural } from '../../i18n/format.js'
+import { useSession } from '../../session/session-context.js'
+import { loadOfficeMap } from './load-office-map.js'
+import { messages } from './messages.js'
+import { myDeskPlace } from './my-desk.js'
+import { isRunning, roomState } from './room-agenda.js'
+import { loadMyBookings, loadRoomAgendas } from './rooms-api.js'
+
+const t = messages.today
+const route = '/me/office'
+const timeZone = 'America/Sao_Paulo'
+
+export type OfficeDay = { bookings: RoomBooking[]; map: OfficeMap | null }
+
+export async function loadOfficeDay(signal: AbortSignal): Promise<OfficeDay> {
+  const [bookings, map] = await Promise.allSettled([loadMyBookings(signal), loadOfficeMap(signal)])
+  if (bookings.status === 'rejected' && map.status === 'rejected') throw map.reason
+  return {
+    bookings: bookings.status === 'fulfilled' ? bookings.value : [],
+    map: map.status === 'fulfilled' ? map.value : null,
+  }
+}
+
+export function officeItems({ bookings, map }: OfficeDay, personId: string, now = new Date()): TodayItem[] {
+  const today = localDate(now, timeZone)
+  const rooms: TodayItem[] = bookings
+    .filter(
+      ({ answer, startsAt, endsAt }) =>
+        answer !== 'declined' &&
+        localDate(new Date(startsAt), timeZone) === today &&
+        Date.parse(endsAt) > now.getTime(),
+    )
+    .toSorted((left, right) => Date.parse(left.startsAt) - Date.parse(right.startsAt))
+    .map((booking) => {
+      const time = localClock(new Date(booking.endsAt), timeZone)
+      const floor = map?.floors.find(({ rooms: known }) => known.some(({ id }) => id === booking.roomId))
+      return {
+        id: `booking-${booking.id}`,
+        title: booking.roomName,
+        detail: floor ? interpolate(t.untilOn, { time, floor: floor.name }) : interpolate(t.until, { time }),
+        to: route,
+        at: { label: isRunning(booking, now) ? t.now : localClock(new Date(booking.startsAt), timeZone) },
+      }
+    })
+  const place = map ? myDeskPlace(map, personId) : undefined
+  if (!place) return rooms
+  return [
+    ...rooms,
+    {
+      id: 'desk',
+      title: t.desk,
+      detail: interpolate(t.deskAt, { label: place.desk.label, floor: place.floor.name }),
+      to: route,
+      at: { label: t.day, quiet: true },
+    },
+  ]
+}
+
+export const officeToday: TodayEntry = {
+  id: 'office',
+  section: 'office',
+  order: 1,
+  useItems: () => {
+    const { person } = useSession()
+    return readItems(useResource(loadOfficeDay, { live: true }), (day) => officeItems(day, person.id))
+  },
+}
+
+export function freeRooms({ rooms }: Pick<RoomAgendas, 'rooms'>, now = new Date()): number | null {
+  const states = rooms.map((agenda) => roomState(agenda, now).kind)
+  if (states.every((kind) => kind === 'unknown')) return null
+  return states.filter((kind) => kind === 'free').length
+}
+
+export const askRoom: AskEntry = {
+  id: 'room',
+  order: 2,
+  icon: Door,
+  label: t.ask,
+  useTarget: () => {
+    const load = useMemo(() => (signal: AbortSignal) => loadRoomAgendas(signal), [])
+    const resource = useResource(load)
+    if (resource.status === 'loading') return 'loading'
+    const free = resource.status === 'ready' ? freeRooms(resource.data) : null
+    return free === null ? { to: route } : { to: route, detail: plural(free, t.free) }
+  },
+}

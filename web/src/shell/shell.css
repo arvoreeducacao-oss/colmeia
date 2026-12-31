@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: 256px minmax(0, 1fr);
   height: 100dvh;
+  padding-block: var(--inset-top) var(--inset-bottom);
   background: var(--canvas);
 }
 
@@ -71,7 +72,7 @@
 
 .app-opening {
   position: fixed;
-  top: 16px;
+  top: calc(16px + var(--inset-top));
   left: 18px;
   z-index: 1;
 }
@@ -419,6 +420,7 @@
     display: block;
     height: auto;
     min-height: 100dvh;
+    padding-block: 0;
   }
 
   .app-top {
@@ -428,8 +430,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 52px;
-    padding: 0 8px 0 10px;
+    height: var(--app-top);
+    padding: var(--inset-top) 8px 0 10px;
     background: var(--canvas);
     border-bottom: 1px solid var(--line);
   }
@@ -452,6 +454,8 @@
     left: 0;
     z-index: 40;
     width: min(280px, 86vw);
+    padding: calc(12px + var(--inset-top)) 10px calc(12px + var(--inset-bottom))
+      calc(10px + env(safe-area-inset-left, 0px));
     background: var(--canvas);
     border-right: 1px solid var(--line);
     transform: translateX(-100%);
@@ -495,7 +499,8 @@
     margin: 0;
     border: none;
     border-radius: 0;
-    min-height: calc(100dvh - 52px);
+    min-height: calc(100dvh - var(--app-top));
+    padding-bottom: var(--inset-bottom);
     overflow: visible;
   }
 
