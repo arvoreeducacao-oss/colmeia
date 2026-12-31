@@ -48,6 +48,7 @@ export type TimeModule = {
   syncOnce(): Promise<ImportReport | undefined>
   importVacationsOnce(): Promise<VacationImportReport | undefined>
   startSync(): SyncLoop | undefined
+  startDecisions(): SyncLoop
   onTimeOffRequested(listener: (request: TimeOffRequested) => Promise<void>): void
   onTimeOffDecided(listener: (decision: TimeOffDecided) => Promise<void>): void
   timeOff: TimeOffService
@@ -70,6 +71,7 @@ function vacationSourceOf(config: TimeConfig, fetcher?: typeof fetch): VacationS
 }
 
 const receiptField = 'time_clock_receipt'
+const decisionIntervalMs = 5_000
 
 const errorMessage = (error: unknown) => (error instanceof Error ? error.message : 'unknown error')
 
@@ -144,7 +146,7 @@ export function createTimeModule(deps: TimeModuleDeps): TimeModule {
   const decidedListeners: ((decision: TimeOffDecided) => Promise<void>)[] = []
   const timeOffRepository =
     deps.timeOffRepository ??
-    (storage ? createPostgresTimeOffRepository(storage.pool) : new InMemoryTimeOffRepository())
+    (storage ? createPostgresTimeOffRepository(storage.pool, storage.vault) : new InMemoryTimeOffRepository())
   const timeOff = new TimeOffService({
     repository: timeOffRepository,
     leaves: repository,
@@ -203,6 +205,15 @@ export function createTimeModule(deps: TimeModuleDeps): TimeModule {
     },
     onTimeOffDecided(listener) {
       decidedListeners.push(listener)
+    },
+    startDecisions: () => {
+      const loop = startSyncLoop({
+        intervalMs: decisionIntervalMs,
+        run: () => timeOff.settleDecisions(),
+        onError: (error) => log(`time off decisions failed: ${errorMessage(error)}`),
+      })
+      void loop.runNow()
+      return loop
     },
     startSync: () => {
       const loops: SyncLoop[] = []

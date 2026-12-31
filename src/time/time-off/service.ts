@@ -17,18 +17,21 @@ import {
   checkCoverage,
   cltIssues,
   type DateRange,
+  type HeldDecision,
   isContractor,
   isRestDay,
   overlaps,
   payrollVacationPeriods,
   periodToTake,
   presentByDate,
+  settled,
   suggestShift,
   type TimeOff,
   type TimeOffKind,
   type VacationAnswers,
   type VacationPeriod,
   vacationPeriods,
+  withoutHold,
   withoutLaborDeadlines,
 } from './rules.js'
 
@@ -82,6 +85,17 @@ export type TimeOffDecided = TimeOffRequested & {
   requestedStartDate: string
   requestedEndDate: string
   decidedBy: string
+  hasReason: boolean
+}
+
+export type Decision = (
+  | { approve: true; startDate?: string; endDate?: string }
+  | { approve: false; reason?: string }
+) & { undo?: boolean }
+
+export type OwnTimeOff = Omit<TimeOff, 'held'> & {
+  decidedByName: string | null
+  declineReason: string | null
 }
 
 export type BoardScope = 'mine' | 'team' | 'company'
@@ -150,6 +164,7 @@ const backOfficeRoles = timeOffBackOffice
 const maxVacationDays = 30
 const balanceHorizonDays = 90
 const leaveHorizonDays = 365
+const undoWindowMs = 8_000
 
 const displayName = (person: Person) => person.preferredName ?? person.name
 const brDate = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}/${date.slice(0, 4)}`
@@ -205,6 +220,7 @@ const payrollItem = (
 export class TimeOffService {
   private readonly now: () => Date
   private readonly newId: () => string
+  private readonly unwritten = new Map<string, TimeOff>()
 
   constructor(private readonly deps: TimeOffDeps) {
     this.now = deps.now ?? (() => new Date())
@@ -229,11 +245,12 @@ export class TimeOffService {
 
   private async ensureNoOverlap(personId: string, range: DateRange, ignoreId?: string) {
     const existing = await this.deps.repository.listForPeople([personId])
+    const now = this.now().toISOString()
     const clash = existing.some(
       (item) =>
         item.id !== ignoreId &&
         (item.status === 'pending' || item.status === 'approved') &&
-        overlaps(item, range),
+        (overlaps(item, range) || overlaps(settled(item, now), range)),
     )
     if (clash) throw new TimeOffError('overlap')
   }
@@ -318,43 +335,95 @@ export class TimeOffService {
     return hasRole(viewer, ['people_team']) || isLeaderOf(viewer.personId, personId, lines)
   }
 
-  async decide(
-    viewer: Viewer,
-    id: string,
-    decision: { approve: true; startDate?: string; endDate?: string } | { approve: false },
-  ): Promise<TimeOff> {
+  private async toDecide(viewer: Viewer, id: string): Promise<TimeOff> {
     const timeOff = await this.deps.repository.get(id)
     if (!timeOff) throw new TimeOffError('not_found')
     if (!this.canDecide(viewer, timeOff.personId, await this.deps.people.reportingLines())) {
       throw new TimeOffError('forbidden')
     }
-    if (timeOff.status !== 'pending') throw new TimeOffError('not_pending')
-    const decided: TimeOff = { ...timeOff, decidedBy: viewer.personId, decidedAt: this.now().toISOString() }
-    if (!decision.approve) {
-      decided.status = 'declined'
-      await this.deps.repository.save(decided)
-      await this.tellDecided(decided)
-      return decided
+    return timeOff
+  }
+
+  private async approvedRange(timeOff: TimeOff, decision: Decision): Promise<DateRange | null> {
+    if (!decision.approve || !(decision.startDate || decision.endDate)) return null
+    const range = {
+      startDate: decision.startDate ?? timeOff.startDate,
+      endDate: decision.endDate ?? timeOff.endDate,
     }
-    if (decision.startDate || decision.endDate) {
-      const range = {
-        startDate: decision.startDate ?? timeOff.startDate,
-        endDate: decision.endDate ?? timeOff.endDate,
-      }
-      if (range.startDate < this.today()) throw new TimeOffError('in_the_past')
-      await this.validate(timeOff.kind, range)
-      await this.ensureNoOverlap(timeOff.personId, range, timeOff.id)
-      decided.startDate = range.startDate
-      decided.endDate = range.endDate
+    if (range.startDate < this.today()) throw new TimeOffError('in_the_past')
+    await this.validate(timeOff.kind, range)
+    await this.ensureNoOverlap(timeOff.personId, range, timeOff.id)
+    return range
+  }
+
+  private seenBy(viewer: Viewer, items: readonly TimeOff[], lines: ReportingLines): TimeOff[] {
+    const now = this.now().toISOString()
+    return items.map((item) =>
+      this.canDecide(viewer, item.personId, lines) ? settled(item, now) : withoutHold(item),
+    )
+  }
+
+  async decide(viewer: Viewer, id: string, decision: Decision): Promise<TimeOff> {
+    const timeOff = await this.toDecide(viewer, id)
+    if (timeOff.status !== 'pending' || timeOff.held) throw new TimeOffError('not_pending')
+    const range = await this.approvedRange(timeOff, decision)
+    const reason = decision.approve ? null : (decision.reason ?? null)
+    const now = this.now()
+    const held: HeldDecision = {
+      decision: decision.approve ? 'approved' : 'declined',
+      by: viewer.personId,
+      until: new Date(now.getTime() + undoWindowMs).toISOString(),
+      startDate: range?.startDate ?? null,
+      endDate: range?.endDate ?? null,
     }
-    decided.status = 'approved'
-    await this.deps.repository.save(decided)
-    await this.appendApproved(decided)
-    await this.tellDecided(decided)
+    if (decision.undo) {
+      const waiting = await this.deps.repository.hold(timeOff, held, reason)
+      if (!waiting) throw new TimeOffError('not_pending')
+      return waiting
+    }
+    const decided = settled({ ...timeOff, held }, now.toISOString())
+    if (!(await this.deps.repository.close(decided, reason))) throw new TimeOffError('not_pending')
+    if (decided.status === 'approved') await this.appendApproved(decided)
+    await this.tellDecided(decided, reason !== null)
     return decided
   }
 
-  private async tellDecided(timeOff: TimeOff) {
+  async undoDecision(viewer: Viewer, id: string): Promise<TimeOff> {
+    const timeOff = await this.toDecide(viewer, id)
+    if (timeOff.held && timeOff.held.by !== viewer.personId) throw new TimeOffError('forbidden')
+    const undone = await this.deps.repository.undoHold(id, viewer.personId, this.now().toISOString())
+    if (!undone) throw new TimeOffError('not_pending')
+    return undone
+  }
+
+  async settleDecisions(): Promise<number> {
+    const due = await this.deps.repository.settleHeld(this.now().toISOString())
+    for (const { timeOff } of due) {
+      if (timeOff.status === 'approved') this.unwritten.set(timeOff.id, timeOff)
+    }
+    const failures = await this.writeApproved()
+    for (const { timeOff, hasReason } of due) await this.tellDecided(timeOff, hasReason)
+    if (failures.length) {
+      const [first] = failures
+      throw new AggregateError(failures, first instanceof Error ? first.message : 'unknown error')
+    }
+    return due.length
+  }
+
+  private async writeApproved(): Promise<unknown[]> {
+    const failures: unknown[] = []
+    for (const timeOff of [...this.unwritten.values()]) {
+      try {
+        await this.appendApproved(timeOff)
+        this.unwritten.delete(timeOff.id)
+      } catch (error) {
+        failures.push(error)
+      }
+    }
+    return failures
+  }
+
+  private async tellDecided(timeOff: TimeOff, hasReason: boolean) {
     if (timeOff.status !== 'approved' && timeOff.status !== 'declined') return
     await this.deps
       .onDecided?.({
@@ -367,6 +436,7 @@ export class TimeOffService {
         requestedStartDate: timeOff.requestedStartDate,
         requestedEndDate: timeOff.requestedEndDate,
         decidedBy: timeOff.decidedBy ?? '',
+        hasReason,
         sellDays: timeOff.sellDays ?? null,
         thirteenthAdvance: timeOff.thirteenthAdvance ?? null,
       })
@@ -378,8 +448,12 @@ export class TimeOffService {
     if (!timeOff) throw new TimeOffError('not_found')
     if (timeOff.personId !== viewer.personId) throw new TimeOffError('forbidden')
     if (timeOff.status !== 'pending') throw new TimeOffError('not_pending')
-    const cancelled: TimeOff = { ...timeOff, status: 'cancelled', decidedAt: this.now().toISOString() }
-    await this.deps.repository.save(cancelled)
+    const cancelled: TimeOff = {
+      ...withoutHold(timeOff),
+      status: 'cancelled',
+      decidedAt: this.now().toISOString(),
+    }
+    if (!(await this.deps.repository.close(cancelled))) throw new TimeOffError('not_pending')
     return cancelled
   }
 
@@ -494,7 +568,7 @@ export class TimeOffService {
       (person) => activeStatuses.has(person.status) && person.teamId !== null && teamIds.has(person.teamId),
     )
     const relevant = [...new Set([...shown, ...teammates].map((person) => person.id))]
-    const items = await this.deps.repository.listForPeople(relevant)
+    const items = this.seenBy(viewer, await this.deps.repository.listForPeople(relevant), lines)
     const away = await this.awayMap(relevant, items, today)
     const holidays = await this.holidays(addDays(from, -leaveHorizonDays), addDays(to, leaveHorizonDays))
     const minimums = new Map<string, number | null>()
@@ -657,8 +731,22 @@ export class TimeOffService {
 
   async mine(
     viewer: Viewer,
-  ): Promise<{ requests: TimeOff[]; periods: VacationPeriod[]; vacationNoticeDays: number }> {
-    return { ...(await this.summary(viewer.personId)), vacationNoticeDays: this.vacationNoticeDays }
+  ): Promise<{ requests: OwnTimeOff[]; periods: VacationPeriod[]; vacationNoticeDays: number }> {
+    const { requests, periods, everyone } = await this.summary(viewer.personId)
+    const names = new Map(everyone.map((person) => [person.id, displayName(person)]))
+    const reasons = await this.deps.repository.declineReasons(
+      { personId: viewer.personId, purpose: 'time_off' },
+      requests.filter((item) => item.status === 'declined'),
+    )
+    return {
+      requests: requests.map((item) => ({
+        ...withoutHold(item),
+        decidedByName: item.decidedBy ? (names.get(item.decidedBy) ?? null) : null,
+        declineReason: reasons.get(item.id) ?? null,
+      })),
+      periods,
+      vacationNoticeDays: this.vacationNoticeDays,
+    }
   }
 
   async ofPerson(viewer: Viewer, personId: string): Promise<PersonTimeOff> {
@@ -669,7 +757,7 @@ export class TimeOffService {
     return {
       personId,
       periods: periods.filter((period) => !period.inProgress),
-      requests: requests.flatMap((item) =>
+      requests: this.seenBy(viewer, requests, lines).flatMap((item) =>
         item.status === 'pending' || item.status === 'approved'
           ? [
               {
@@ -686,14 +774,18 @@ export class TimeOffService {
     }
   }
 
-  private async summary(personId: string): Promise<{ requests: TimeOff[]; periods: VacationPeriod[] }> {
+  private async summary(
+    personId: string,
+  ): Promise<{ requests: TimeOff[]; periods: VacationPeriod[]; everyone: Person[] }> {
     const requests = await this.deps.repository.listForPeople([personId])
-    const person = (await this.deps.people.listPeople()).find((p) => p.id === personId)
+    const everyone = await this.deps.people.listPeople()
+    const person = everyone.find((p) => p.id === personId)
     const taken = requests.filter((item) => item.kind === 'vacation' && item.status === 'approved')
     const accruals = await this.deps.repository.listAccrualPeriods([personId])
     const contractType = (await this.deps.repository.listContractTypes([personId])).get(personId)
     const today = this.today()
     return {
+      everyone,
       requests: requests
         .filter((item) => item.status === 'pending' || item.endDate >= addDays(today, -365))
         .sort((a, b) => b.startDate.localeCompare(a.startDate)),

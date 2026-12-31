@@ -4,7 +4,7 @@ import type { Viewer } from '../../core/types.js'
 import { InMemoryTimeClockRepository } from '../repository.js'
 import { memoryPeople, memoryTimeline, testPerson } from '../testing.js'
 import { InMemoryTimeOffRepository } from './repository.js'
-import { type TimeOffError, TimeOffService } from './service.js'
+import { type TimeOffDecided, type TimeOffError, TimeOffService } from './service.js'
 
 const sales = '00000000-0000-4000-8000-0000000000b1'
 const design = '00000000-0000-4000-8000-0000000000b2'
@@ -258,6 +258,196 @@ describe('time off requests', () => {
       endDate: '2026-11-21',
     })
     expect(timeline.events[0]?.summary).toBe('Folga aprovada de 20/11/2026 a 21/11/2026')
+  })
+})
+
+describe('a decision that can be undone', () => {
+  const undoable = async (dates = { startDate: '2027-01-04', endDate: '2027-01-08' }) => {
+    let at = new Date('2026-12-15T12:00:00-03:00')
+    const told: TimeOffDecided[] = []
+    const repository = new InMemoryTimeOffRepository()
+    const timeline = memoryTimeline()
+    const service = new TimeOffService({
+      repository,
+      leaves: new InMemoryTimeClockRepository(),
+      people: directory,
+      timeline,
+      timeZone: 'America/Sao_Paulo',
+      extraDaysOff: [],
+      now: () => at,
+      onDecided: async (decision) => {
+        told.push(decision)
+      },
+    })
+    const request = await service.request(analyst, { kind: 'vacation', sellDays: false, ...dates })
+    const pass = (seconds: number) => {
+      at = new Date(at.getTime() + seconds * 1000)
+    }
+    return { service, repository, timeline, told, request, pass }
+  }
+
+  it('waits for the time to run out before it counts and tells the person', async () => {
+    const { service, timeline, told, request, pass } = await undoable()
+    const waiting = await service.decide(manager, request.id, { approve: true, undo: true })
+    expect(waiting).toMatchObject({
+      status: 'pending',
+      held: { decision: 'approved', by: people.manager, until: '2026-12-15T15:00:08.000Z' },
+    })
+    pass(7)
+    expect(await service.settleDecisions()).toBe(0)
+    expect([told, timeline.events]).toEqual([[], []])
+    pass(1)
+    expect(await service.settleDecisions()).toBe(1)
+    expect(await service.settleDecisions()).toBe(0)
+    expect(told).toEqual([
+      expect.objectContaining({
+        id: request.id,
+        status: 'approved',
+        decidedBy: people.manager,
+        hasReason: false,
+      }),
+    ])
+    expect(timeline.events).toHaveLength(1)
+    expect((await service.mine(analyst)).requests[0]).toMatchObject({
+      status: 'approved',
+      decidedByName: 'Carla Teste',
+    })
+  })
+
+  it('goes back to waiting when who decided undoes it, and tells nobody', async () => {
+    const { service, timeline, told, request, pass } = await undoable()
+    await service.decide(manager, request.id, { approve: false, reason: 'Fechamento da folha', undo: true })
+    expect(await code(service.undoDecision(peopleTeam, request.id))).toBe('forbidden')
+    expect(await code(service.undoDecision(peer, request.id))).toBe('forbidden')
+    expect(await service.undoDecision(manager, request.id)).toMatchObject({ status: 'pending' })
+    expect(await code(service.undoDecision(manager, request.id))).toBe('not_pending')
+    pass(60)
+    expect(await service.settleDecisions()).toBe(0)
+    expect([told, timeline.events]).toEqual([[], []])
+    const board = await service.board(manager, { scope: 'mine', from: '2027-01-04', days: 7 })
+    expect(board.pending.map((card) => card.id)).toEqual([request.id])
+  })
+
+  it('refuses to undo after the time and to decide twice', async () => {
+    const { service, request, pass } = await undoable()
+    await service.decide(manager, request.id, { approve: true, undo: true })
+    expect(await code(service.decide(peopleTeam, request.id, { approve: false }))).toBe('not_pending')
+    pass(8)
+    expect(await code(service.undoDecision(manager, request.id))).toBe('not_pending')
+  })
+
+  it('approves on other dates only when it settles, and keeps those dates taken meanwhile', async () => {
+    const { service, request, pass } = await undoable()
+    await service.decide(manager, request.id, {
+      approve: true,
+      startDate: '2027-01-11',
+      endDate: '2027-01-15',
+      undo: true,
+    })
+    const dayOff = { kind: 'day_off' as const, startDate: '2027-01-12', endDate: '2027-01-12' }
+    expect(await code(service.request(analyst, dayOff))).toBe('overlap')
+    expect((await service.mine(analyst)).requests[0]).toMatchObject({ startDate: '2027-01-04' })
+    pass(8)
+    await service.settleDecisions()
+    expect((await service.mine(analyst)).requests[0]).toMatchObject({
+      status: 'approved',
+      startDate: '2027-01-11',
+      endDate: '2027-01-15',
+      requestedStartDate: '2027-01-04',
+    })
+  })
+
+  it('shows the decision at once to who can decide and never to the person', async () => {
+    const { service, request } = await undoable()
+    await service.decide(manager, request.id, { approve: true, undo: true })
+    const board = await service.board(manager, { scope: 'mine', from: '2027-01-04', days: 7 })
+    expect(board.pending).toEqual([])
+    expect(board.stats).toMatchObject({ pendingToDecide: 0, approvedInWindow: 1 })
+    expect((await service.ofPerson(manager, request.personId)).requests[0]?.status).toBe('approved')
+    const seen = [
+      await service.mine(analyst),
+      await service.ofPerson(analyst, request.personId),
+      await service.board(analyst, { scope: 'mine', from: '2027-01-04', days: 7 }),
+    ]
+    expect(JSON.stringify(seen)).not.toMatch(/held|"approved"/)
+    const cancelled = await service.cancel(analyst, request.id)
+    expect(cancelled).not.toHaveProperty('held')
+  })
+
+  it('drops the decision when the person withdraws the request meanwhile', async () => {
+    const { service, told, request, pass } = await undoable()
+    await service.decide(manager, request.id, { approve: true, undo: true })
+    await service.cancel(analyst, request.id)
+    pass(8)
+    expect(await service.settleDecisions()).toBe(0)
+    expect(told).toEqual([])
+  })
+
+  it('keeps one answer when the request is decided and withdrawn at the same moment', async () => {
+    const { service, repository, told, request, pass } = await undoable()
+    await service.decide(manager, request.id, { approve: true, undo: true })
+    pass(8)
+    const read = repository.get.bind(repository)
+    repository.get = async (id) => {
+      const found = await read(id)
+      repository.get = read
+      await service.settleDecisions()
+      return found
+    }
+    expect(await code(service.cancel(analyst, request.id))).toBe('not_pending')
+    expect(told.map((decision) => decision.status)).toEqual(['approved'])
+    expect((await service.mine(analyst)).requests[0]?.status).toBe('approved')
+  })
+
+  it('counts only the first of two answers given at the same moment', async () => {
+    const { service, told, request } = await undoable()
+    const answers = await Promise.allSettled([
+      service.decide(manager, request.id, { approve: true }),
+      service.decide(peopleTeam, request.id, { approve: false, reason: 'Fechamento da folha' }),
+    ])
+    expect(answers.map((answer) => answer.status).sort()).toEqual(['fulfilled', 'rejected'])
+    expect(told).toHaveLength(1)
+  })
+
+  it('gives the reason of a decline to the person only, and never to the notice', async () => {
+    const { service, told, request, pass } = await undoable()
+    await service.decide(manager, request.id, { approve: false, reason: 'Fechamento da folha', undo: true })
+    expect((await service.mine(analyst)).requests[0]).toMatchObject({
+      status: 'pending',
+      declineReason: null,
+    })
+    pass(8)
+    await service.settleDecisions()
+    const again = await service.request(analyst, {
+      kind: 'day_off',
+      startDate: '2027-02-10',
+      endDate: '2027-02-10',
+    })
+    await service.decide(manager, again.id, { approve: false, reason: 'Semana de entrega' })
+    expect(told.map((decision) => decision.hasReason)).toEqual([true, true])
+    expect(JSON.stringify(told)).not.toMatch(/Fechamento|Semana/)
+    expect((await service.mine(analyst)).requests.map((item) => item.declineReason)).toEqual([
+      'Semana de entrega',
+      'Fechamento da folha',
+    ])
+    expect(JSON.stringify(await service.ofPerson(manager, request.personId))).not.toContain('Fechamento')
+  })
+
+  it('still tells the person when the timeline fails, and writes the line on the next round', async () => {
+    const { service, timeline, told, request, pass } = await undoable()
+    const append = timeline.appendEvent
+    timeline.appendEvent = async () => {
+      throw new Error('timeline is down')
+    }
+    await service.decide(manager, request.id, { approve: true, undo: true })
+    pass(8)
+    await expect(service.settleDecisions()).rejects.toThrow('timeline is down')
+    expect(told).toHaveLength(1)
+    timeline.appendEvent = append
+    await service.settleDecisions()
+    await service.settleDecisions()
+    expect(timeline.events.map((event) => event.id)).toEqual([request.id])
+    expect(told).toHaveLength(1)
   })
 })
 

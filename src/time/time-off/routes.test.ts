@@ -51,6 +51,38 @@ describe('time off routes', () => {
     expect(board.people[0].items[0]).toMatchObject({ id, status: 'approved' })
   })
 
+  it('keeps a decline with its reason waiting, lets the leader undo it, and checks the reason', async () => {
+    const routes = createTimeOffRoutes(service())
+    const davi = asViewer(routes, { personId: people.analyst, roles: ['employee'] })
+    const carla = asViewer(routes, { personId: people.manager, roles: ['employee'] })
+    const created = await davi.request(
+      '/requests',
+      json('POST', { kind: 'day_off', startDate: '2027-01-05', endDate: '2027-01-05' }),
+    )
+    const { id } = await created.json()
+    const decline = (payload: unknown) => carla.request(`/requests/${id}/decline`, json('POST', payload))
+    expect((await decline({ reason: '   ' })).status).toBe(400)
+    expect((await decline({ reason: 'a'.repeat(501) })).status).toBe(400)
+    expect(await (await decline({ reason: ' Semana de entrega ', undo: true })).json()).toMatchObject({
+      status: 'pending',
+      held: { decision: 'declined', by: people.manager },
+    })
+    expect((await davi.request(`/requests/${id}/undo`, json('POST'))).status).toBe(403)
+    const undone = await carla.request(`/requests/${id}/undo`, json('POST'))
+    expect(undone.status).toBe(200)
+    expect(await undone.json()).not.toHaveProperty('held')
+    expect((await carla.request(`/requests/${id}/undo`, json('POST'))).status).toBe(409)
+    expect(await (await decline({ reason: ' Semana de entrega ' })).json()).toMatchObject({
+      status: 'declined',
+    })
+    const mine = await (await davi.request('/me')).json()
+    expect(mine.requests[0]).toMatchObject({
+      status: 'declined',
+      declineReason: 'Semana de entrega',
+      decidedByName: 'Carla Teste',
+    })
+  })
+
   it('says whether the vacations of the old tool are imported, on the board and on my time off', async () => {
     const viewer: Viewer = { personId: people.analyst, roles: ['employee'] }
     const off = asViewer(createTimeOffRoutes(service()), viewer)

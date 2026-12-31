@@ -260,6 +260,17 @@ export const mineExample: MyTimeOff = {
       requestedEndDate: '2027-01-22',
     },
     {
+      id: 'example-declined',
+      personId: 'example',
+      kind: 'vacation',
+      status: 'declined',
+      startDate: '2026-12-21',
+      endDate: '2026-12-30',
+      requestedStartDate: '2026-12-21',
+      requestedEndDate: '2026-12-30',
+      declineReason: 'O time já tem duas pessoas fora nesses dias. Consegue em janeiro?',
+    },
+    {
       id: 'example-day-off',
       personId: 'example',
       kind: 'day_off',

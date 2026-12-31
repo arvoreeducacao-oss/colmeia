@@ -12,7 +12,15 @@ const requestBody = rangeBody.extend({
   thirteenthAdvance: z.boolean().optional(),
 })
 const recordBody = rangeBody.extend({ personId: z.uuid() })
-const approveBody = z.object({ startDate: calendarDate.optional(), endDate: calendarDate.optional() })
+const approveBody = z.object({
+  startDate: calendarDate.optional(),
+  endDate: calendarDate.optional(),
+  undo: z.boolean().optional(),
+})
+const declineBody = z.object({
+  reason: z.string().trim().min(1).max(500).optional(),
+  undo: z.boolean().optional(),
+})
 const boardQuery = z.object({
   scope: z.enum(['mine', 'team', 'company']).default('mine'),
   teamId: z.string().min(1).optional(),
@@ -86,7 +94,13 @@ export function createTimeOffRoutes(
   })
 
   app.post('/requests/:id/decline', async (c) => {
-    return c.json(await service.decide(c.get('viewer'), c.req.param('id'), { approve: false }))
+    const input = await body(c, declineBody)
+    if (!input) return c.json({ error: 'invalid_body' }, 400)
+    return c.json(await service.decide(c.get('viewer'), c.req.param('id'), { approve: false, ...input }))
+  })
+
+  app.post('/requests/:id/undo', async (c) => {
+    return c.json(await service.undoDecision(c.get('viewer'), c.req.param('id')))
   })
 
   app.post('/requests/:id/cancel', async (c) => {

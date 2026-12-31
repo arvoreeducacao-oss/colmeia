@@ -56,6 +56,7 @@ export const timeOffSchema = z.object({
   requestedEndDate: calendarDate,
   sellDays: z.boolean().nullable().optional(),
   thirteenthAdvance: z.boolean().nullable().optional(),
+  declineReason: z.string().nullable().optional(),
 })
 export type TimeOffRequest = z.infer<typeof timeOffSchema>
 

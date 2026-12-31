@@ -730,6 +730,7 @@ backgroundLoops.push(
       .catch((error: unknown) => console.error('listening report ledger failed', error))
   },
   () => time.startSync(),
+  () => time.startDecisions(),
   () => learning.startDispatch(),
   () => learning.startReminders(),
   () => reviews.start(),

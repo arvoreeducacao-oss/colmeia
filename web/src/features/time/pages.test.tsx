@@ -106,6 +106,14 @@ describe('time pages', () => {
     expect(html).toContain('até 5/mar')
   })
 
+  it('gives the reason of a decline next to the request, and only there', () => {
+    const html = renderToStaticMarkup(<MyRequests mine={mineExample} onChanged={() => {}} />)
+    expect(html).toContain(
+      'recusado</span><p class="tm-reason"><span class="e-muted">Motivo:</span> <span class="e-copyable">O time já tem duas pessoas fora nesses dias. Consegue em janeiro?</span></p>',
+    )
+    expect(html.match(/tm-reason/g)).toHaveLength(1)
+  })
+
   it('puts my balance and my requests in one card', () => {
     const html = renderToStaticMarkup(<MyRequests mine={mineExample} onChanged={() => {}} />)
     expect(html).toContain('<div class="e-card tm-you">')

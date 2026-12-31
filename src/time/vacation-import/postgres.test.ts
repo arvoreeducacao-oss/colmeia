@@ -139,7 +139,7 @@ describe.skipIf(!testDatabaseUrl)('vacation import into postgres', () => {
 
   it('lets the time off module use the imported holidays and requests', async () => {
     const service = new TimeOffService({
-      repository: createPostgresTimeOffRepository(pool),
+      repository: createPostgresTimeOffRepository(pool, vault),
       leaves: new InMemoryTimeClockRepository(),
       people: core,
       timeline: core,

@@ -18,6 +18,7 @@ export type TimeOffDecided = TimeOffRequested & {
   requestedStartDate: string
   requestedEndDate: string
   decidedBy: string
+  hasReason?: boolean
 }
 
 export type TimeOffNoticeResult = 'sent' | 'sent_to_people_team' | 'no_leader' | 'unreachable'
@@ -69,7 +70,9 @@ export const timeOffText = {
       ? `Seu pedido de ${requestedOf(decision)} foi aprovado com outras datas: ${datesOf(decision)}. Veja em <${url}|Férias e folgas>.`
       : `Seu pedido de ${periodOf(decision)} foi aprovado. Veja em <${url}|Férias e folgas>.`,
   declined: (decision: TimeOffDecided, url: string) =>
-    `Seu pedido de ${requestedOf(decision)} não foi aprovado. Converse com a sua liderança e peça outras datas em <${url}|Férias e folgas>.`,
+    decision.hasReason
+      ? `Seu pedido de ${requestedOf(decision)} não foi aprovado. O motivo está em <${url}|Férias e folgas>.`
+      : `Seu pedido de ${requestedOf(decision)} não foi aprovado. Converse com a sua liderança e peça outras datas em <${url}|Férias e folgas>.`,
   payroll: (person: string, decision: TimeOffDecided, url: string) =>
     `Aprovado para ${person}: ${periodOf(decision)}.${answersOf(decision)} O pedido já está na fila da folha: <${url}|férias e ausências>.`,
 }
