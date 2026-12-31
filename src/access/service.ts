@@ -136,7 +136,7 @@ export type Registration = {
 export type BoardLink = {
   accountId: string
   label: string
-  personId: string
+  personId: string | null
   by: string | null
   at: string
 }
@@ -152,6 +152,7 @@ export type AccessBoard = {
   positions: { id: string; title: string; archived: boolean }[]
   packages: AccessPackage[]
   people: AccessBoardRow[]
+  former: { id: string; name: string; positionId: string | null }[]
   leftovers: {
     taskIds: string[]
     people: {
@@ -669,6 +670,7 @@ export class AccessService {
         }
       })
       .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'pt-BR'))
+    const onBoard = new Set(rows.map((row) => row.id))
     const shownTask = new Set(rows.flatMap((row) => Object.values(row.tasks)))
     const revokes = openTasks.filter(
       (task) => task.action === 'revoke' && task.reason !== 'requested' && shownTask.has(task.id),
@@ -722,6 +724,14 @@ export class AccessService {
       })),
       packages,
       people: rows,
+      former: everyone
+        .filter((person) => !onBoard.has(person.id))
+        .map((person) => ({
+          id: person.id,
+          name: person.preferredName ?? person.name,
+          positionId: person.positionId,
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
       leftovers: {
         taskIds: revokes.map((task) => task.id),
         people: [...leftoverPeople.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
@@ -813,12 +823,13 @@ export class AccessService {
 
   async linkAccount(
     viewer: Viewer,
-    input: { systemId: string; accountId: string; personId: string },
+    input: { systemId: string; accountId: string; personId: string | null },
   ): Promise<void> {
     this.guard(viewer)
     const { systemId, accountId, personId } = input
     const everyone = await this.deps.people.listPeople()
-    if (!everyone.some((person) => person.id === personId)) throw new AccessError('unknown_person')
+    if (personId !== null && !everyone.some((person) => person.id === personId))
+      throw new AccessError('unknown_person')
     const { all } = await this.liveReadings(everyone)
     const reading = all.find((item) => item.id === systemId)
     if (!reading?.strays.some((stray) => stray.id === accountId)) throw new AccessError('not_found')

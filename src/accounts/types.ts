@@ -55,7 +55,7 @@ export type ExternalAccount = {
   onlyInExtraOrg?: boolean
 }
 
-export type LinkedAccount = { systemId: string; accountId: string; personId: string }
+export type LinkedAccount = { systemId: string; accountId: string; personId: string | null }
 
 export type AccountReader = {
   systemId: string

@@ -44,7 +44,7 @@ const reading = z.object({
       z.object({
         accountId: z.string(),
         label: z.string(),
-        personId: z.string(),
+        personId: z.string().nullable(),
         by: z.string().nullable(),
         at: z.string(),
       }),
@@ -87,6 +87,9 @@ export const boardSchema = z.object({
       taskStates: z.record(z.string(), taskState).default({}),
     }),
   ),
+  former: z
+    .array(z.object({ id: z.string(), name: z.string(), positionId: z.string().nullable() }))
+    .default([]),
   leftovers: z.object({
     taskIds: z.array(z.string()),
     people: z.array(
@@ -173,8 +176,10 @@ export const registerPerson = (input: RegistrationInput) => post('/unregistered/
 export const setOutside = (email: string, outside: boolean) =>
   send('PUT', '/unregistered/outside', { email, outside })
 
-export const linkAccount = (systemId: string, accountId: string, personId: string | null) =>
-  send('PUT', '/links', { systemId, accountId, personId })
+export const teamOwner = 'team'
+
+export const linkAccount = (systemId: string, accountId: string, owner: string | null) =>
+  send('PUT', '/links', { systemId, accountId, owner })
 
 export type SystemInput = { id: string; name: string; icon: string | null }
 

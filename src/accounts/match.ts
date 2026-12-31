@@ -9,6 +9,7 @@ export type MatchKind = 'link' | 'email' | 'alias' | 'name' | 'login'
 export type AccountMatch = {
   holders: Map<string, ExternalAccount[]>
   strays: ExternalAccount[]
+  shared: ExternalAccount[]
   how: Map<ExternalAccount, MatchKind>
 }
 
@@ -49,7 +50,7 @@ export function matchAccounts(
   options: {
     namesOverOwnEmails?: boolean
     shortNames?: boolean
-    linked?: ReadonlyMap<string, string>
+    linked?: ReadonlyMap<string, string | null>
   } = {},
 ): AccountMatch {
   const byEmail = uniqueIndex(people.map((person) => [person.workEmail.toLowerCase(), person.id]))
@@ -93,6 +94,7 @@ export function matchAccounts(
     byName.get(fullName(name)) ?? (options.shortNames ? byWords(words(name)) : undefined)
   const holders = new Map<string, ExternalAccount[]>()
   const strays: ExternalAccount[] = []
+  const shared: ExternalAccount[] = []
   const how = new Map<ExternalAccount, MatchKind>()
   const known = new Set(people.map((person) => person.id))
   const hold = (account: ExternalAccount, id: string, kind: MatchKind) => {
@@ -105,6 +107,11 @@ export function matchAccounts(
     const ownEmails = account.emails.filter((email) => ownDomains.has(domainOf(email)))
     const byWorkEmail = account.emails.map((email) => byEmail.get(email.toLowerCase())).find(Boolean)
     const owner = options.linked?.get(account.id)
+    if (!byWorkEmail && owner === null) {
+      how.set(account, 'link')
+      shared.push(account)
+      continue
+    }
     if (!byWorkEmail && owner && known.has(owner)) {
       hold(account, owner, 'link')
       continue
@@ -131,5 +138,5 @@ export function matchAccounts(
     }
     hold(account, found[0], found[1])
   }
-  return { holders, strays, how }
+  return { holders, strays, shared, how }
 }

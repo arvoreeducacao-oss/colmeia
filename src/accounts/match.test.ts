@@ -63,6 +63,19 @@ describe('matchAccounts', () => {
     expect(matchAccounts(people, [loose]).strays).toEqual([loose])
   })
 
+  it('keeps an account of a team apart, even with the name of a person', () => {
+    const shared = account({ id: 'a1', login: 'bt', name: 'Bruno Tavares' })
+    const byEmail = account({ id: 'a2', emails: ['lia@example.com'] })
+    const linked = new Map([
+      ['a1', null],
+      ['a2', null],
+    ])
+    const result = matchAccounts(people, [shared, byEmail], { linked })
+    expect(result.shared).toEqual([shared])
+    expect(result.strays).toEqual([])
+    expect([...result.holders.keys()]).toEqual(['p3'])
+  })
+
   it('skips accounts that are suspended or deleted', () => {
     const result = matchAccounts(people, [account({ emails: ['lia@example.com'], active: false })])
     expect(result.holders.size).toBe(0)

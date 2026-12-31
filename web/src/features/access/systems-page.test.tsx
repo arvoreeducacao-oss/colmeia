@@ -11,6 +11,7 @@ import {
   filterAccounts,
   filterCounts,
   filterSystems,
+  holderCounts,
   kindCounts,
   ownerOptions,
   readingSummary,
@@ -80,7 +81,7 @@ describe('systems view', () => {
 
   it('lists the accounts of a system with the person, or the kind when nobody owns it', () => {
     const accounts = systemAccounts(boardWithLeavers, 'google')
-    expect(accounts.filter((account) => !account.stray).map((account) => account.title)).toEqual([
+    expect(accounts.filter((account) => account.holder !== 'stray').map((account) => account.title)).toEqual([
       'Caio Ventura',
       'Iara Botelho',
       'Lia Fontes',
@@ -154,7 +155,7 @@ describe('systems view', () => {
     const board = withLinked('slack', [link])
     const [account, ...others] = systemAccounts(board, 'slack').filter((item) => item.links.length > 0)
     expect(others).toEqual([])
-    expect(account).toMatchObject({ stray: false, accountId: null, links: [{ label: 'bt-dev' }] })
+    expect(account).toMatchObject({ holder: 'person', accountId: null, links: [{ label: 'bt-dev' }] })
     expect(filterAccounts(systemAccounts(board, 'slack'), 'all', 'any', 'BT-DEV')).toEqual([account])
     const html = renderSystem('slack', board)
     expect(html).toContain('bt-dev, ligada por Lia Fontes em 15/12/2026')
@@ -162,11 +163,40 @@ describe('systems view', () => {
     expect(ownerLine({ ...link, by: null })).toBe('bt-dev, ligada em 15/12/2026')
   })
 
+  it('keeps an account of the team apart from the people and from the accounts without one', () => {
+    const link = {
+      accountId: 'account-9',
+      label: 'shared-login',
+      personId: null,
+      by: 'Lia Fontes',
+      at: '2026-12-15T15:00:00.000Z',
+    }
+    const board = withLinked('slack', [link])
+    const accounts = systemAccounts(board, 'slack')
+    expect(filterAccounts(accounts, 'team', 'any', '').map((account) => account.title)).toEqual([
+      'shared-login',
+    ])
+    expect(holderCounts(accounts)).toMatchObject({ team: 1, stray: 0 })
+    const html = renderSystem('slack', board)
+    expect(html).toContain('Do time')
+    expect(html).toContain('Conta do time, marcada por Lia Fontes em 15/12/2026')
+    expect(html).toContain('aria-label="Desfazer a ligação da conta shared-login"')
+    expect(renderSystem('google')).not.toContain('Do time')
+    expect(ownerLine({ ...link, by: null })).toBe('Conta do time, marcada em 15/12/2026')
+  })
+
   it('lists everyone to choose from, with the position and who already left', () => {
     const options = ownerOptions(boardWithLeavers)
-    expect(options).toHaveLength(boardWithLeavers.people.length)
-    expect(options.map((option) => option.label)).toEqual(
-      [...options.map((option) => option.label)].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    const [team, ...others] = options
+    expect(team).toMatchObject({ value: 'team', label: 'Conta do time' })
+    expect(others).toHaveLength(boardWithLeavers.people.length + 1)
+    expect(options.find((option) => option.value === 'p-davi')).toEqual({
+      value: 'p-davi',
+      label: 'Davi Sarmento, Dados (saiu)',
+      name: 'Davi Sarmento',
+    })
+    expect(others.map((option) => option.label)).toEqual(
+      [...others.map((option) => option.label)].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     )
     const left = boardWithLeavers.people.filter((row) => row.status === 'offboarded').map((row) => row.id)
     expect(left.length).toBeGreaterThan(0)
@@ -175,7 +205,7 @@ describe('systems view', () => {
         .filter((option) => option.label.endsWith('(saiu)'))
         .map((option) => option.value)
         .sort(),
-    ).toEqual(left.sort())
+    ).toEqual([...left, 'p-davi'].sort())
   })
 
   it('explains a failed reading and offers to read again', () => {

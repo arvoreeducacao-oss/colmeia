@@ -323,6 +323,7 @@ export const boardExample: AccessBoard = {
       linked: [],
     },
   ],
+  former: [{ id: 'p-davi', name: 'Davi Sarmento', positionId: position.data }],
   pendingGrants: 5,
 }
 

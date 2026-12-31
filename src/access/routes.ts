@@ -35,7 +35,7 @@ const outsideBody = z.object({ email: z.email().max(254), outside: z.boolean() }
 const linkBody = z.object({
   systemId: id,
   accountId: z.string().min(1).max(300),
-  personId: z.uuid().nullable(),
+  owner: z.union([z.uuid(), z.literal('team')]).nullable(),
 })
 const leftoversBody = z.object({ taskIds: z.array(z.string().min(1)).max(500).optional() })
 
@@ -103,9 +103,9 @@ export function createAccessRoutes(service: AccessService): Hono<AuthEnv> {
   app.put('/links', async (c) => {
     const input = await body(c, linkBody)
     if (!input) return c.json({ error: 'invalid_body' }, 400)
-    const { systemId, accountId, personId } = input
-    if (personId) await service.linkAccount(c.get('viewer'), { systemId, accountId, personId })
-    else await service.unlinkAccount(c.get('viewer'), { systemId, accountId })
+    const { owner, ...account } = input
+    if (owner === null) await service.unlinkAccount(c.get('viewer'), account)
+    else await service.linkAccount(c.get('viewer'), { ...account, personId: owner === 'team' ? null : owner })
     return c.body(null, 204)
   })
 

@@ -12,7 +12,7 @@ import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { SearchField } from '../../ui/search-field.js'
 import { Select } from '../../ui/select.js'
-import { type AccessBoard, linkAccount } from './api.js'
+import { type AccessBoard, linkAccount, teamOwner } from './api.js'
 import { systemsPath } from './decision.js'
 import { messages } from './messages.js'
 import { ReadNote } from './systems-page.js'
@@ -21,8 +21,10 @@ import {
   type AccountsTab,
   filterAccounts,
   hasProblem,
+  holderCounts,
   type KindFilter,
   kindCounts,
+  type OwnerOption,
   ownerOptions,
   type SystemAccount,
   type SystemRow,
@@ -41,13 +43,14 @@ export function ownerLine(link: AccountOwner): string {
     month: '2-digit',
     year: 'numeric',
   })
-  const { by, on } = t.accounts.owner
+  const { by, on, teamBy, teamOn } = t.accounts.owner
+  const [signed, unsigned] = link.personId === null ? [teamBy, teamOn] : [by, on]
   return link.by
-    ? interpolate(by, { account: link.label, by: link.by, date })
-    : interpolate(on, { account: link.label, date })
+    ? interpolate(signed, { account: link.label, by: link.by, date })
+    : interpolate(unsigned, { account: link.label, date })
 }
 
-type OwnerChange = { accountId: string; account: string; person: { id: string; name: string } | null }
+type OwnerChange = { accountId: string; account: string; owner: OwnerOption | null }
 
 function useAccountOwners(systemId: string, onChanged: () => void) {
   const [busy, setBusy] = useState(false)
@@ -58,7 +61,7 @@ function useAccountOwners(systemId: string, onChanged: () => void) {
     setFailed(false)
     setDone(null)
     try {
-      await linkAccount(systemId, change.accountId, change.person?.id ?? null)
+      await linkAccount(systemId, change.accountId, change.owner?.value ?? null)
       setDone(change)
     } catch {
       setFailed(true)
@@ -72,7 +75,7 @@ function useAccountOwners(systemId: string, onChanged: () => void) {
 
 type AccountOwners = ReturnType<typeof useAccountOwners>
 
-function UndoOwner({ owners, accountId, account }: { owners: AccountOwners } & Omit<OwnerChange, 'person'>) {
+function UndoOwner({ owners, accountId, account }: { owners: AccountOwners } & Omit<OwnerChange, 'owner'>) {
   const o = t.accounts.owner
   return (
     <Button
@@ -80,7 +83,7 @@ function UndoOwner({ owners, accountId, account }: { owners: AccountOwners } & O
       variant="tertiary"
       disabled={owners.busy}
       aria-label={interpolate(o.undoNamed, { account })}
-      onClick={() => owners.save({ accountId, account, person: null })}
+      onClick={() => owners.save({ accountId, account, owner: null })}
     >
       {o.undo}
     </Button>
@@ -97,15 +100,12 @@ function OwnerResult({ owners }: { owners: AccountOwners }) {
       </p>
     )
   if (!done) return null
+  const { owner } = done
+  const said = owner === null ? o.undone : owner.value === teamOwner ? o.linkedTeam : o.linked
   return (
     <p className="ac-sys-owner-result" role="status">
-      <span>
-        {interpolate(done.person ? o.linked : o.undone, {
-          account: done.account,
-          person: done.person?.name ?? '',
-        })}
-      </span>
-      {done.person ? <UndoOwner owners={owners} accountId={done.accountId} account={done.account} /> : null}
+      <span>{interpolate(said, { account: done.account, person: owner?.name ?? '' })}</span>
+      {owner ? <UndoOwner owners={owners} accountId={done.accountId} account={done.account} /> : null}
     </p>
   )
 }
@@ -116,7 +116,7 @@ function AccountRow({
   owners,
 }: {
   account: SystemAccount
-  options: ReturnType<typeof ownerOptions>
+  options: OwnerOption[]
   owners: AccountOwners
 }) {
   const d = t.accounts
@@ -137,10 +137,9 @@ function AccountRow({
           value={null}
           disabled={owners.busy}
           options={options}
-          onChange={(personId) => {
-            const person = options.find((option) => option.value === personId)
-            if (person)
-              owners.save({ accountId, account: called, person: { id: personId, name: person.label } })
+          onChange={(value) => {
+            const owner = options.find((option) => option.value === value)
+            if (owner) owners.save({ accountId, account: called, owner })
           }}
         />
       ) : null}
@@ -165,22 +164,24 @@ export function SystemAccounts({
 }) {
   const d = t.accounts
   const accounts = useMemo(() => systemAccounts(board, row.id), [board, row.id])
-  const [tab, setTab] = useState<AccountsTab>(row.withoutPerson > 0 ? 'stray' : 'all')
+  const [chosen, setTab] = useState<AccountsTab>(row.withoutPerson > 0 ? 'stray' : 'all')
   const [kind, setKind] = useState<KindFilter>('any')
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(pageSize)
   const owners = useAccountOwners(row.id, onChanged)
   const options = useMemo(() => ownerOptions(board), [board])
   const kinds = kindCounts(accounts)
+  const { person, team, stray: strays } = holderCounts(accounts)
+  const tab = chosen === 'team' && team === 0 ? 'stray' : chosen
   const shown = filterAccounts(accounts, tab, kind, query)
-  const strays = accounts.filter((account) => account.stray).length
   return (
     <div className="ac-sys-detail">
       <FilterTabs
         label={d.tabs}
         tabs={[
           { id: 'all', label: d.all, count: accounts.length },
-          { id: 'person', label: d.person, count: accounts.length - strays },
+          { id: 'person' as const, label: d.person, count: person },
+          ...(team > 0 ? [{ id: 'team' as const, label: d.team, count: team }] : []),
           { id: 'stray', label: d.stray, count: strays },
         ]}
         value={tab}

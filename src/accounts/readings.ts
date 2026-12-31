@@ -43,7 +43,7 @@ export type StrayKind = 'company' | 'outside' | 'service'
 
 export type Stray = { id: string; label: string; name: string | null; kind: StrayKind }
 
-export type LinkView = { accountId: string; label: string; personId: string }
+export type LinkView = { accountId: string; label: string; personId: string | null }
 
 export type ReadSystemView = {
   id: string
@@ -70,7 +70,10 @@ export type UnregisteredAccount = {
 
 export type HeldAccount = { account: string; by: MatchKind }
 
-export const linkedIn = (systemId: string, links: readonly LinkedAccount[]): ReadonlyMap<string, string> =>
+export const linkedIn = (
+  systemId: string,
+  links: readonly LinkedAccount[],
+): ReadonlyMap<string, string | null> =>
   new Map(links.filter((link) => link.systemId === systemId).map((link) => [link.accountId, link.personId]))
 
 const matchIn = (
@@ -83,6 +86,12 @@ const matchIn = (
     shortNames: personalAccountSystemIds.has(systemId),
     linked: linkedIn(systemId, links),
   })
+
+const linkOf = (account: ExternalAccount, personId: string | null): LinkView => ({
+  accountId: account.id,
+  label: labelOf(account),
+  personId,
+})
 
 const removedByLogin: ReadonlySet<string> = new Set<KnownSystemId>(['github'])
 
@@ -324,7 +333,7 @@ export class AccountReadings {
       }
       if (!reading.accounts)
         return { ...base, accounts: 0, holders: new Set<string>(), heldAs: new Map(), strays: [], linked: [] }
-      const { holders, strays, how } = matchIn(reading.systemId, people, reading.accounts, links)
+      const { holders, strays, shared, how } = matchIn(reading.systemId, people, reading.accounts, links)
       return {
         ...base,
         accounts: reading.accounts.filter((account) => account.active).length,
@@ -336,11 +345,14 @@ export class AccountReadings {
           ]),
         ),
         strays: strays.map(strayOf(ownDomains)).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR')),
-        linked: [...holders].flatMap(([personId, accounts]) =>
-          accounts
-            .filter((account) => how.get(account) === 'link')
-            .map((account) => ({ accountId: account.id, label: labelOf(account), personId })),
-        ),
+        linked: [
+          ...[...holders].flatMap(([personId, accounts]) =>
+            accounts
+              .filter((account) => how.get(account) === 'link')
+              .map((account) => linkOf(account, personId)),
+          ),
+          ...shared.map((account) => linkOf(account, null)),
+        ],
       }
     })
   }

@@ -72,7 +72,7 @@ describe('account links', () => {
       ['102', 'aprado-dev'],
       ['101', 'bt-dev'],
     ])
-    expect(await link({ systemId: 'github', accountId: '101', personId: ids.bruno })).toBe(204)
+    expect(await link({ systemId: 'github', accountId: '101', owner: ids.bruno })).toBe(204)
     const after = await board()
     const reading = after.reading.find((item) => item.id === 'github')
     expect(reading?.strays.map((stray) => stray.id)).toEqual(['102'])
@@ -90,45 +90,63 @@ describe('account links', () => {
 
   it('lists the linked account of someone who left as an account to remove', async () => {
     const { link, board } = await setup()
-    expect((await board()).leftovers.accounts).toEqual([])
-    await link({ systemId: 'github', accountId: '102', personId: ids.ana })
-    expect((await board()).leftovers.accounts).toEqual([
+    const before = await board()
+    expect(before.leftovers.accounts).toEqual([])
+    expect(before.people.map((row) => row.id)).not.toContain(ids.ana)
+    expect(before.former).toEqual([{ id: ids.ana, name: 'Ana Prado', positionId: null }])
+    await link({ systemId: 'github', accountId: '102', owner: ids.ana })
+    const after = await board()
+    expect(after.leftovers.accounts).toEqual([
       { personId: ids.ana, systemId: 'github', held: [{ account: 'aprado-dev', by: 'link' }] },
     ])
+    expect(after.former).toEqual([])
+  })
+
+  it('marks an account a team shares, which is nobody and leaves the list without a person', async () => {
+    const { access, link, board } = await setup()
+    expect(await link({ systemId: 'github', accountId: '101', owner: 'team' })).toBe(204)
+    const after = await board()
+    const reading = after.reading.find((item) => item.id === 'github')
+    expect(reading?.strays.map((stray) => stray.id)).toEqual(['102'])
+    expect(reading?.linked).toMatchObject([{ accountId: '101', label: 'bt-dev', personId: null, by: 'Lia' }])
+    expect(after.people.find((row) => row.id === ids.bruno)?.cells).toMatchObject({ github: 'none' })
+    expect(await access.accountLinks()).toMatchObject([{ accountId: '101', personId: null }])
+    expect(await link({ systemId: 'github', accountId: '101', owner: null })).toBe(204)
+    expect(await access.accountLinks()).toEqual([])
   })
 
   it('undoes a link once and lets the account go to someone else', async () => {
     const { link, github } = await setup()
-    await link({ systemId: 'github', accountId: '101', personId: ids.ana })
-    expect(await link({ systemId: 'github', accountId: '101', personId: null })).toBe(204)
+    await link({ systemId: 'github', accountId: '101', owner: ids.ana })
+    expect(await link({ systemId: 'github', accountId: '101', owner: null })).toBe(204)
     expect((await github())?.linked).toEqual([])
     expect((await github())?.strays.map((stray) => stray.id)).toEqual(['102', '101'])
-    expect(await link({ systemId: 'github', accountId: '101', personId: null })).toBe(404)
-    expect(await link({ systemId: 'github', accountId: '101', personId: ids.bruno })).toBe(204)
+    expect(await link({ systemId: 'github', accountId: '101', owner: null })).toBe(404)
+    expect(await link({ systemId: 'github', accountId: '101', owner: ids.bruno })).toBe(204)
     expect((await github())?.linked).toMatchObject([{ accountId: '101', personId: ids.bruno }])
   })
 
   it('links only an account without a person, to a person who exists, and only for the people team', async () => {
     const { access, link } = await setup()
-    const asked = { systemId: 'github', accountId: '101', personId: ids.bruno }
+    const asked = { systemId: 'github', accountId: '101', owner: ids.bruno }
     expect(await link(asked, employee)).toBe(403)
-    expect(await link({ ...asked, personId: null }, employee)).toBe(403)
+    expect(await link({ ...asked, owner: null }, employee)).toBe(403)
     expect(await link({ ...asked, accountId: '103' })).toBe(404)
     expect(await link({ ...asked, accountId: '999' })).toBe(404)
     expect(await link({ ...asked, systemId: 'slack' })).toBe(404)
-    expect(await link({ ...asked, personId: ids.gustavo })).toBe(422)
-    expect(await link({ ...asked, personId: 'someone' })).toBe(400)
+    expect(await link({ ...asked, owner: ids.gustavo })).toBe(422)
+    expect(await link({ ...asked, owner: 'someone' })).toBe(400)
     expect(await link({ systemId: 'github', accountId: '101' })).toBe(400)
     expect(await access.accountLinks()).toEqual([])
     expect(await link(asked)).toBe(204)
-    expect(await link({ ...asked, personId: ids.ana })).toBe(404)
+    expect(await link({ ...asked, owner: ids.ana })).toBe(404)
   })
 
   it('refuses the second of two people linked at the same time', async () => {
     const { access, link } = await setup()
     const answers = await Promise.all([
-      link({ systemId: 'github', accountId: '101', personId: ids.bruno }),
-      link({ systemId: 'github', accountId: '101', personId: ids.ana }),
+      link({ systemId: 'github', accountId: '101', owner: ids.bruno }),
+      link({ systemId: 'github', accountId: '101', owner: ids.ana }),
     ])
     expect([...answers].sort()).toEqual([204, 409])
     expect(await access.accountLinks()).toHaveLength(1)
