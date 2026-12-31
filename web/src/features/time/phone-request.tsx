@@ -1,11 +1,11 @@
 import { CaretRight } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { interpolate, plural } from '../../i18n/format.js'
-import { haptic } from '../../phone/app-bridge.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { Button } from '../../ui/button.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
-import { cancelTimeOff, type TimeOffRequest } from './api.js'
+import type { TimeOffRequest } from './api.js'
+import { cancelRequest } from './cancel-request.js'
 import { dayAndMonth, daysBetween, longRange, rangeLabel, todayIn } from './format.js'
 import { messages } from './messages.js'
 import { phoneTimeOffMessages } from './phone-messages.js'
@@ -113,17 +113,12 @@ export function RequestDetail({
   const cancel = async () => {
     setCancelling(true)
     setFailed(false)
-    try {
-      await cancelTimeOff(request.id)
-    } catch {
-      haptic('wrong')
-      setFailed(true)
-      setCancelling(false)
+    if (await cancelRequest(request.id, { notify })) {
+      onCancelled()
       return
     }
-    haptic('done')
-    notify({ tone: 'ok', text: t.cancelled })
-    onCancelled()
+    setFailed(true)
+    setCancelling(false)
   }
   return (
     <>

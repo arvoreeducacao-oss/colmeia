@@ -242,7 +242,8 @@ export const declineTimeOff = (
 export const undoTimeOff = (id: string, fetcher?: typeof fetch) =>
   send(`/time-off/requests/${id}/undo`, 'POST', {}, fetcher)
 
-export const cancelTimeOff = (id: string) => send(`/time-off/requests/${id}/cancel`, 'POST')
+export const cancelTimeOff = (id: string, fetcher?: typeof fetch) =>
+  send(`/time-off/requests/${id}/cancel`, 'POST', undefined, fetcher)
 
 export const exportHref = (from: string, to: string) => `${timeApi}/time-off/export.csv?from=${from}&to=${to}`
 

@@ -25,6 +25,7 @@ export const phoneTimeOffMessages = {
     cancelling: 'Cancelando',
     cancelled: 'Pedido cancelado.',
     cancelFailed: 'Não deu para cancelar o pedido. Tente de novo.',
+    answered: 'Este pedido já foi respondido.',
     askAgain: 'Pedir outro período',
   },
   team: {
