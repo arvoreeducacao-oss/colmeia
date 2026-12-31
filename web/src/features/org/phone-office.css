@@ -327,12 +327,12 @@
 }
 
 .fp-you.is-up {
-  top: clamp(25px, var(--you-top) - 3px, 100%);
+  top: clamp(23px, var(--you-top) - 1px, 100%);
   translate: -50% -100%;
 }
 
 .fp-you.is-down {
-  top: clamp(0px, var(--you-top) + 3px, calc(100% - 25px));
+  top: clamp(0px, var(--you-top) + 1px, calc(100% - 23px));
   translate: -50% 0;
 }
 

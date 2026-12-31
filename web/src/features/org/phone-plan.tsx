@@ -155,12 +155,12 @@ function IslandName({ label, frame }: { label: IslandLabel; frame: Box }) {
 }
 
 function YouTag({ desk, spot, onPick }: { desk: MapDesk; spot: YouSpot; onPick: () => void }) {
-  const { left, top, side } = spot
+  const { left, top, side, shift } = spot
   return (
     <button
       type="button"
       className={`fp-you is-${side}`}
-      style={{ '--you-left': left, '--you-top': top } as CSSProperties}
+      style={{ '--you-left': `calc(${left} + ${shift}px)`, '--you-top': top } as CSSProperties}
       aria-label={interpolate(t.youLabel, { label: desk.label })}
       onClick={() => {
         haptic('tap')

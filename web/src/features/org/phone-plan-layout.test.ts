@@ -158,7 +158,16 @@ describe('where "Você" goes', () => {
 
   it('stays off the other desks and off the names', () => {
     expect(sideOf('25')).toBe('down')
-    expect(sideOf('27')).toBe('right')
+    expect(sideOf('27')).toBe('down')
+    expect(sideOf('30')).toBe('right')
+  })
+
+  it('slides along the desks before it covers the name of the team below', () => {
+    const { frame, labels, scale } = layout(floor)
+    const spotFor = (label: string) => youSpot(deskOf(label), floor, frame, scale.scale, labels)
+    expect(spotFor('3')).toMatchObject({ side: 'down', shift: 8 })
+    expect(spotFor('4')).toMatchObject({ side: 'down', shift: -8 })
+    expect(spotFor('25')).toMatchObject({ side: 'down', shift: 0 })
   })
 
   it('stays inside the floor for a desk against the wall', () => {
