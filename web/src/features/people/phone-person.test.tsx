@@ -107,6 +107,7 @@ describe('the parts of the summary', () => {
     const [period] = examplePersonTimeOff.periods
     if (!period) throw new Error('the example has a period')
     const [running] = timeOffLines({
+      ...examplePersonTimeOff,
       requests: [],
       periods: [{ ...period, deadline: null, acquiredTo: '2027-10-01', estimated: true }],
     })
