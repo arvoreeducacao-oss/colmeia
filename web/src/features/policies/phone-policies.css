@@ -1,0 +1,155 @@
+.po-start {
+  display: grid;
+  gap: 8px;
+  padding: 4px 16px 0;
+}
+
+.po-composer {
+  display: grid;
+  gap: 8px;
+}
+
+.po-pill {
+  display: flex;
+  align-items: flex-end;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--canvas);
+}
+
+.po-pill:focus-within {
+  border-color: var(--mark);
+}
+
+.po-pill > .e-textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  max-height: 132px;
+  padding: 9px 8px 9px 12px;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+  font-size: var(--cera-text-16);
+  line-height: 22px;
+  resize: none;
+}
+
+.po-pill > .e-btn {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.po-pill > .e-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+
+.po-pill > .e-btn > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.po-exchange {
+  scroll-margin-top: calc(var(--inset-top) + 64px);
+  padding-bottom: 20px;
+}
+
+.po-question {
+  width: fit-content;
+  max-width: 84%;
+  margin: 4px 16px 12px auto;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--tile);
+  font-size: var(--cera-text-16);
+  line-height: 22px;
+}
+
+.po-reply {
+  display: grid;
+  gap: 8px;
+  margin: 0 16px;
+  padding: 14px;
+  border: 1px solid var(--ai-line);
+  border-radius: var(--cera-radius-sheet);
+  background: var(--ai-wash);
+}
+
+.po-reply > .e-copyable {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+}
+
+.po-reply .e-ai-tag {
+  padding: 0;
+  background: none;
+}
+
+.po-wait {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+}
+
+.po-failed {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 0 16px;
+}
+
+.phn-page > .po-again {
+  margin-inline: 16px;
+}
+
+.po-reading {
+  padding: 4px 16px 0;
+}
+
+.po-updated {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.po-reading section {
+  scroll-margin-top: calc(var(--inset-top) + 64px);
+  padding-top: 20px;
+}
+
+.po-reading h2 {
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.po-reading section > p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+}
+
+.phn-bones .po-bone-pill {
+  height: 52px;
+  border-radius: 26px;
+}

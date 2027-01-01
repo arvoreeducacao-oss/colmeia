@@ -167,18 +167,15 @@ export function MemoryPanel({ memory, today }: { memory: Memory; today: string }
   )
 }
 
-function Composer({
+export function useNewNote({
   personId,
   side,
-  name,
   onAdded,
 }: {
   personId: string
   side: Side
-  name: string
   onAdded: (note: MemoryNote) => void
 }) {
-  const id = useId()
   const [kind, setKind] = useState<NoteKind>('preference')
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
@@ -210,6 +207,21 @@ function Composer({
       },
     )
   }
+  return { kind, setKind, text, setText, busy, error, submit }
+}
+
+function Composer({
+  name,
+  ...options
+}: {
+  personId: string
+  side: Side
+  name: string
+  onAdded: (note: MemoryNote) => void
+}) {
+  const id = useId()
+  const { side } = options
+  const { kind, setKind, text, setText, busy, error, submit } = useNewNote(options)
   return (
     <form className="mm-add" onSubmit={submit}>
       <Select

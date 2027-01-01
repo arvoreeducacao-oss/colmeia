@@ -186,3 +186,49 @@
     min-height: 44px;
   }
 }
+
+.mm-intro {
+  padding: 4px 16px 0;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.mm-intro + .mm-intro {
+  padding-top: 12px;
+}
+
+.mm-trash {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -12px -4px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.mm-trash svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mm-out {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 16px 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.mm-new {
+  display: grid;
+  gap: 16px;
+}

@@ -12,7 +12,7 @@ export type NavEntry = {
   useBadge?: () => number | undefined
   strongBadge?: boolean
   useVisible?: () => boolean
-  opens?: string
+  opens?: string | readonly string[]
   find?: { to: string; label: string }
   useSummary?: () => string | null | undefined
 }

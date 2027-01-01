@@ -109,6 +109,8 @@ describe('the place of an address', () => {
     expect(at('/me/feedback/123')).toEqual({ kind: 'inner', parent: '/me/feedback' })
     expect(at('/me/tracks/security/lessons/email-link')).toEqual({ kind: 'inner', parent: '/me/tracks' })
     expect(at('/me/tracks', '?track=security')).toEqual({ kind: 'inner', parent: '/me/tracks' })
+    expect(at('/me/policies', '?policy=travel')).toEqual({ kind: 'inner', parent: '/me/policies' })
+    expect(at('/me/policies', '?asked=1')).toEqual({ kind: 'inner', parent: '/me/policies' })
     expect(at('/nowhere')).toEqual({ kind: 'inner', parent: '/' })
   })
 })

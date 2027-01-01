@@ -136,6 +136,19 @@ export const policiesMessages = {
     list: 'Políticas que você pode ler',
     leaders: 'Só lideranças',
     updated: 'Versão {version} · {date}',
+    phone: {
+      rowUpdated: 'Atualizada em {date}',
+      updated: 'Atualizada em {date}, versão {version}',
+      noPoliciesText: 'Quando uma política sair, ela aparece aqui.',
+      again: 'Pergunte outra coisa',
+      retry: 'Tentar de novo',
+      sources: 'De onde veio',
+      missing: {
+        title: 'Não encontramos esta política',
+        text: 'Ela saiu do ar ou não é para você ler.',
+        action: 'Ver as políticas',
+      },
+    },
   },
   askAnything: {
     label: 'Perguntar sobre uma regra',
