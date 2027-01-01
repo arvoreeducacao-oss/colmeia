@@ -17,6 +17,8 @@ export const messages = {
     propolis: { name: 'Própolis', text: 'Tarefas de iniciativa e pedidos entregues' },
   },
   notLinked: 'Ainda não ligada',
+  inherited: 'Usa as da empresa',
+  none: 'Nenhuma fonte marcada',
   failed: 'Não foi possível salvar. Tente de novo.',
   loading: 'Carregando as fontes da evidência',
   failure: {

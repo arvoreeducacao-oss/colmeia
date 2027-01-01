@@ -77,6 +77,7 @@ export const messages = {
     fromTo: 'De {name} para você',
     anonymousTo: 'Anônimo para você',
     toOther: 'De você para {name}',
+    cycleState: '{cycle}, {state}',
   },
   survey: {
     open: 'Resposta escrita, só com o total',

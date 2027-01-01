@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import type { Feature } from '../../app/feature.js'
 import { TeamRedirect, TeamScope } from '../../app/team-scope.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { leadsSomeone } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { loadSurveys, managesClimate, teamClimatePath } from './climate-api.js'
@@ -9,6 +10,7 @@ import { ClimatePage } from './climate-list-page.js'
 import { climateMessages } from './climate-messages.js'
 import { ClimateSurveyPage } from './climate-survey-page.js'
 import { ClimateWizardPage } from './climate-wizard-page.js'
+import { PhoneClimatePage, PhoneClimateSurveyPage } from './phone-climate.js'
 import './climate.css'
 
 function useOpenSurveysBadge(): number | undefined {
@@ -28,6 +30,14 @@ function useLatestSurveySummary(): string | null | undefined {
     .filter(({ status }) => status !== 'draft')
     .toSorted((left, right) => right.opensOn.localeCompare(left.opensOn))[0]
   return latest?.name ?? climateMessages.teamSummary.none
+}
+
+function TeamClimatePage() {
+  return usePhone() ? <PhoneClimatePage /> : <ClimatePage />
+}
+
+function TeamClimateSurveyPage() {
+  return usePhone() ? <PhoneClimateSurveyPage /> : <ClimateSurveyPage />
 }
 
 export const feature: Feature = {
@@ -55,7 +65,7 @@ export const feature: Feature = {
       path: 'me/team/climate',
       element: (
         <TeamScope>
-          <ClimatePage />
+          <TeamClimatePage />
         </TeamScope>
       ),
     },
@@ -63,7 +73,7 @@ export const feature: Feature = {
       path: 'me/team/climate/surveys/:surveyId',
       element: (
         <TeamScope>
-          <ClimateSurveyPage />
+          <TeamClimateSurveyPage />
         </TeamScope>
       ),
     },

@@ -19,7 +19,7 @@ import type {
 import { climateMessages } from './climate-messages.js'
 
 const text = climateMessages.results
-const toneDot: Record<Theme['tone'], Status> = { positive: 'ok', mixed: 'warn', negative: 'risk' }
+export const toneDot: Record<Theme['tone'], Status> = { positive: 'ok', mixed: 'warn', negative: 'risk' }
 
 type GroupLike = { key: string; team: { name: string; parentId: string | null } | null }
 
@@ -79,11 +79,11 @@ export function topicSections(questions: readonly GroupQuestion[]) {
   return sections
 }
 
-const percent = (value: number | null) => (value === null ? text.noNumber : `${value}%`)
-const signed = (value: number | null) =>
+export const percent = (value: number | null) => (value === null ? text.noNumber : `${value}%`)
+export const signed = (value: number | null) =>
   value === null ? text.noNumber : value > 0 ? `+${value}` : String(value)
 
-function SplitBar({ question, stats }: { question: GroupQuestion; stats: QuestionStats }) {
+export function SplitBar({ question, stats }: { question: GroupQuestion; stats: QuestionStats }) {
   const split = splitOf(stats)
   const nps = question.kind === 'nps'
   const parts = [
