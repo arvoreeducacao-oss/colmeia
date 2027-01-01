@@ -46,9 +46,9 @@ export function PhoneNewPlan({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   if (candidates.length === 0) return <p className="phn-sheet-text">{text.none}</p>
-  const person = candidates.find(({ id }) => id === personId)
   const searching = candidates.length >= searchFrom
   const shown = candidates.filter(({ name }) => !searching || matches(name, query))
+  const person = shown.find(({ id }) => id === personId)
   const create = async () => {
     if (busy) return
     if (!person) {
@@ -79,7 +79,7 @@ export function PhoneNewPlan({
           value: candidate.id,
           label: <PersonLabel person={candidate} />,
         }))}
-        value={personId}
+        value={person?.id ?? null}
         disabled={busy}
         onChange={(next) => {
           haptic('pick')

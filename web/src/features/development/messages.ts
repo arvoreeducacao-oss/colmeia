@@ -155,6 +155,7 @@ export const developmentMessages = {
       filter: '{label}, {count}',
       actionsDone: 'ações feitas',
       without: 'Ainda sem PDI',
+      withoutFailed: 'Não conseguimos carregar quem está sem PDI.',
       showAll: 'Ver as {count} pessoas',
       peopleError: {
         title: 'Não conseguimos carregar as pessoas',

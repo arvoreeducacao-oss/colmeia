@@ -37,7 +37,11 @@ const show = (node: ReactNode, at = '/me/team/development') =>
   )
 const count = (html: string, text: string) => html.split(text).length - 1
 
-const list = (plans: readonly PlanSummary[], candidates: readonly PlanCandidate[] = [], search = '') =>
+const list = (
+  plans: readonly PlanSummary[],
+  candidates: readonly PlanCandidate[] | 'failed' = [],
+  search = '',
+) =>
   show(
     <PhoneTeamPlans plans={plans} candidates={candidates} onAsk={nothing} />,
     `/me/team/development${search}`,
@@ -89,6 +93,14 @@ describe('the plans of the team on the phone', () => {
     expect(count(html, 'aria-haspopup="dialog"')).toBe(firstPeople)
     expect(list(examplePlans(), exampleCandidates())).not.toContain('type="search"')
     expect(list(examplePlans(), people(searchFrom), '?q=zzz')).toContain('Ninguém com &quot;zzz&quot;.')
+  })
+
+  it('says so when the people without a plan do not load', () => {
+    const html = list(examplePlans(), 'failed')
+    expect(html).toContain('Não conseguimos carregar quem está sem PDI.')
+    expect(html).toContain('Tentar de novo')
+    expect(html).toContain('Caio Nogueira')
+    expect(list(examplePlans(), 'failed', '?state=stalled')).not.toContain('quem está sem PDI')
   })
 
   it('explains an empty list and offers the first plan', () => {

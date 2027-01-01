@@ -8,6 +8,7 @@ import { PhoneEmpty } from '../../phone/empty.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { HelpSheet } from '../../phone/help-sheet.js'
 import { PhoneLoading } from '../../phone/loading.js'
+import { phoneMessages } from '../../phone/messages.js'
 import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneSearch } from '../../phone/search.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
@@ -110,22 +111,25 @@ function WithoutPlan({
 export function PhoneTeamPlans({
   plans,
   candidates,
+  onReloadCandidates,
   next,
   onAsk,
 }: {
   plans: readonly PlanSummary[]
-  candidates: readonly PlanCandidate[]
+  candidates: readonly PlanCandidate[] | 'failed'
+  onReloadCandidates?: () => void
   next?: ReactNode
   onAsk: (personId: string | null) => void
 }) {
   const [filters, change] = useUrlFilters({ q: '', state: 'all' })
-  const searching = plans.length + candidates.length >= searchFrom
+  const people = candidates === 'failed' ? [] : candidates
+  const searching = plans.length + people.length >= searchFrom
   const query = searching ? filters.q : ''
   const counts = states.map((id) => ({ id, count: plans.filter((plan) => inState(plan, id)).length }))
   const present = counts.filter(({ id, count }) => id === 'all' || count > 0)
   const state = present.find(({ id }) => id === filters.state)?.id ?? 'all'
   const shown = sortPlans(plans).filter((plan) => inState(plan, state) && matches(nameOf(plan), query))
-  const without = state === 'all' ? candidates.filter(({ name }) => matches(name, query)) : []
+  const without = state === 'all' ? people.filter(({ name }) => matches(name, query)) : []
   if (plans.length === 0)
     return (
       <>
@@ -177,6 +181,14 @@ export function PhoneTeamPlans({
         ))}
       </ul>
       {without.length > 0 ? <WithoutPlan key={query} people={without} onPick={onAsk} /> : null}
+      {candidates === 'failed' && state === 'all' ? (
+        <div className="phn-partial" role="status">
+          <span>{t.withoutFailed}</span>
+          <Button variant="tertiary" onClick={onReloadCandidates}>
+            {phoneMessages.retry}
+          </Button>
+        </div>
+      ) : null}
       {shown.length + without.length === 0 ? (
         <p className="mbr-none" role="status">
           {query ? interpolate(t.noMatch, { query: query.trim() }) : text.filters.none}
@@ -271,7 +283,14 @@ export function PhoneTeamPlansPage() {
       {ready ? (
         <PhoneTeamPlans
           plans={ready}
-          candidates={candidates.resource.status === 'ready' ? candidates.resource.data : []}
+          candidates={
+            candidates.resource.status === 'ready'
+              ? candidates.resource.data
+              : candidates.resource.status === 'error'
+                ? 'failed'
+                : []
+          }
+          onReloadCandidates={candidates.reload}
           next={<OpenCycleRow />}
           onAsk={ask}
         />
