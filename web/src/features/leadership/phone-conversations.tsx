@@ -8,6 +8,7 @@ import { haptic } from '../../phone/app-bridge.js'
 import { BarSlot } from '../../phone/bar-slot.js'
 import { PhoneEmpty } from '../../phone/empty.js'
 import { HelpSheet } from '../../phone/help-sheet.js'
+import { PhoneLoading } from '../../phone/loading.js'
 import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { leadsSomeone } from '../../session/session.js'
@@ -162,14 +163,6 @@ function ListBones() {
   )
 }
 
-function Loading({ text }: { text: string }) {
-  return (
-    <p className="e-visually-hidden" role="status">
-      {text}
-    </p>
-  )
-}
-
 export function PhoneConversationsPage() {
   const [period, setPeriod] = usePeriod()
   const load = useCallback((signal: AbortSignal) => loadMine(period, signal), [period])
@@ -196,10 +189,9 @@ export function PhoneConversationsPage() {
       ) : resource.status === 'error' ? (
         <PhoneTrouble {...messages.failure} onRetry={() => resource.retry?.()} />
       ) : (
-        <>
-          <Loading text={m.loading} />
+        <PhoneLoading label={m.loading}>
           <ListBones />
-        </>
+        </PhoneLoading>
       )}
       <Leadership />
     </>
@@ -413,10 +405,9 @@ export function PhoneConversationPage() {
     <>
       <PageHeader title={t.one} />
       {resource.status === 'loading' ? (
-        <>
-          <Loading text={c.loading} />
+        <PhoneLoading label={c.loading}>
           <ConversationBones />
-        </>
+        </PhoneLoading>
       ) : status === 403 ? (
         <PhoneEmpty icon={LockSimple} title={c.forbidden.title} text={c.forbidden.text} />
       ) : status === 404 ? (

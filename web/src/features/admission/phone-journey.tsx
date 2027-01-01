@@ -17,6 +17,7 @@ import { PhoneEmpty } from '../../phone/empty.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { useGoBack } from '../../phone/go-back.js'
 import { GrowingField } from '../../phone/growing-field.js'
+import { PhoneLoading } from '../../phone/loading.js'
 import { PhoneMeter } from '../../phone/meter.js'
 import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
@@ -463,14 +464,6 @@ export function JourneyParts({
   )
 }
 
-function Loading() {
-  return (
-    <p className="e-visually-hidden" role="status">
-      {text.loading}
-    </p>
-  )
-}
-
 function JourneyBones() {
   return (
     <div className="phn-bones" aria-hidden="true">
@@ -521,10 +514,9 @@ export function PhoneJourneyPage() {
           pending={learning.status === 'ready' ? pendingTracks(learning.data.tracks) : []}
         />
       ) : (
-        <>
-          <Loading />
+        <PhoneLoading label={text.loading}>
           <JourneyBones />
-        </>
+        </PhoneLoading>
       )}
     </>
   )
@@ -636,8 +628,7 @@ export function PhoneCheckinPage() {
       {resource.status === 'error' ? (
         <PhoneTrouble {...text.failure} onRetry={() => resource.retry?.()} />
       ) : (
-        <>
-          <Loading />
+        <PhoneLoading label={text.loading}>
           <div className="phn-bones phn-form" aria-hidden="true">
             {['84%', '76%', '58%'].map((width) => (
               <div key={width} className="jn-scale">
@@ -648,7 +639,7 @@ export function PhoneCheckinPage() {
             <Bone width="62%" height={16} />
             <Bone width="100%" height={104} />
           </div>
-        </>
+        </PhoneLoading>
       )}
     </>
   )

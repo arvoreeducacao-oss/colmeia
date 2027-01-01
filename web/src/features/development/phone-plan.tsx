@@ -7,6 +7,7 @@ import { haptic } from '../../phone/app-bridge.js'
 import { PhoneEmpty } from '../../phone/empty.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { HelpSheet } from '../../phone/help-sheet.js'
+import { PhoneLoading } from '../../phone/loading.js'
 import { PhoneMeter } from '../../phone/meter.js'
 import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
@@ -281,12 +282,9 @@ export function PhonePlanPage() {
       ) : resource.status === 'error' ? (
         <PhoneTrouble {...developmentMessages.failure} onRetry={() => resource.retry?.()} />
       ) : (
-        <>
-          <p className="e-visually-hidden" role="status">
-            {text.loading}
-          </p>
+        <PhoneLoading label={text.loading}>
           <PlanBones />
-        </>
+        </PhoneLoading>
       )}
     </>
   )
