@@ -100,7 +100,7 @@ export const messages = {
     noConversation: {
       zero: 'ninguém sem conversa',
       one: '1 sem conversa há {days} dias',
-      other: '{count} sem conversa há {days} dias',
+      other: '{count} sem conversa, há até {days} dias',
     },
     weakCriterion: 'pouco “{name}”',
   },

@@ -65,6 +65,16 @@ describe('the one-on-ones and feedback of a leader on the phone', () => {
     expect(html).not.toContain('/me/conversations/')
   })
 
+  it('says that the days of the alert are those of the longest wait, with the help beside', () => {
+    const view = example()
+    const html = body({
+      ...view,
+      summary: { ...view.summary, alerts: [{ kind: 'no_conversation', people: 2, days: 30 }] },
+    })
+    expect(words(html)).toContain('|2 sem conversa, há até 30 dias|')
+    expect(html).toContain('class="phn-help" aria-label="Alertas"')
+  })
+
   it('says how many points of the rubric were met', () => {
     expect(rubricLine([])).toBeNull()
     expect(rubricLine([{ met: true }])).toBe('1 de 1 ponto da régua')

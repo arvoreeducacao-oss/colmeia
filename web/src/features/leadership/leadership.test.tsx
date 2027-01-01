@@ -312,7 +312,8 @@ describe('leadership', () => {
     const lines = summary?.contacts.map(contactLine) ?? []
     expect(lines).toContainEqual({ text: '1:1 · ontem', late: false })
     expect(lines).toContainEqual({ text: '34 dias', late: true })
-    expect(alertText({ kind: 'no_conversation', people: 2, days: 40 })).toBe('2 sem conversa há 40 dias')
+    expect(alertText({ kind: 'no_conversation', people: 2, days: 40 })).toBe('2 sem conversa, há até 40 dias')
+    expect(alertText({ kind: 'no_conversation', people: 1, days: 40 })).toBe('1 sem conversa há 40 dias')
     expect(
       alertText({ kind: 'weak_criterion', part: 'one_on_one', key: 'agenda', name: 'Liderado trouxe pauta' }),
     ).toBe('pouco “liderado trouxe pauta”')
