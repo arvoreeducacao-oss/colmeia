@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { examplePeopleIds, exampleTeamIds } from '../../../../src/org/fixtures.js'
 import { starterQuestions, surveyInputSchema } from '../../../../src/pulse/model.js'
 import { renderSignedIn } from '../../app/test-render.js'
@@ -122,6 +122,10 @@ const group = (key: string, parentId: string | null, favorable: number[]): Resul
   themes: null,
 })
 
+afterEach(() => {
+  vi.useRealTimers()
+})
+
 describe('climate screens', () => {
   it('shows the climate entry to whoever manages surveys and a team entry to whoever leads someone', () => {
     const slotsOf = (session: Session) => navItems(buildNav([feature], session)).map((item) => item.slot)
@@ -182,6 +186,7 @@ describe('climate screens', () => {
   })
 
   it('lists the surveys in a table by situation, with an empty row that says what comes next', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-16T15:00:00Z'), toFake: ['Date'] })
     const surveys = exampleSurveys(fixtureSession)
     expect(firstTab(surveys)).toBe('open')
     expect(firstTab(surveys.filter((survey) => survey.status !== 'open'))).toBe('closed')
