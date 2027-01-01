@@ -81,21 +81,19 @@ export function readDraft(draft: Draft): { input: EducationInput } | { problems:
   }
 }
 
-const yearLabels = {
+export const yearLabels = {
   completed: text.endYear,
   in_progress: text.endYearPlanned,
   interrupted: text.endYearLeft,
 }
 
-export function EducationForm({
-  entry,
-  save,
-  onClose,
-}: {
+type EducationFormProps = {
   entry: EducationEntry | null
   save: (input: EducationInput) => Promise<void>
   onClose: () => void
-}) {
+}
+
+export function useEducationForm({ entry, save, onClose }: EducationFormProps) {
   const [draft, setDraft] = useState<Draft>(entry ? draftOf(entry) : emptyDraft)
   const [checked, setChecked] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -116,8 +114,13 @@ export function EducationForm({
       setBusy(false)
     }
   }
+  return { draft, set, problems, problem, busy, submit }
+}
+
+export function EducationForm(props: EducationFormProps) {
+  const { draft, set, problems, problem, busy, submit } = useEducationForm(props)
   return (
-    <FormShell busy={busy} problem={problem} submit={text.save} onSubmit={submit} onCancel={onClose}>
+    <FormShell busy={busy} problem={problem} submit={text.save} onSubmit={submit} onCancel={props.onClose}>
       <Select
         label={text.level}
         placeholder={text.levelPlaceholder}

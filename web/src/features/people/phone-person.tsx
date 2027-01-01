@@ -44,7 +44,7 @@ import { TodayRequest } from '../time/today-request.js'
 import { loadComparison } from './comparison-api.js'
 import { comparisonMessages } from './comparison-messages.js'
 import { comparisonColumns, hasComparison } from './comparison-section.js'
-import { localToday } from './format.js'
+import { localToday, tenure } from './format.js'
 import { isForbidden, loadHistory, loadPersonTimeOff } from './leader-load.js'
 import { balanceHelp } from './leader-view.js'
 import { loadPerson } from './load.js'
@@ -106,7 +106,7 @@ function RowBones({ rows }: { rows: number }) {
   )
 }
 
-function PartGroup<T>({
+export function PartGroup<T>({
   id,
   title,
   aside,
@@ -302,11 +302,21 @@ function GrowthPart({
   )
 }
 
-const Dated = ({ events }: { events: readonly { id: string; summary: string; occurredAt: string }[] }) => (
+type DatedEvent = Pick<Profile['events'][number], 'id' | 'summary' | 'occurredAt'> & {
+  tier?: Profile['events'][number]['tier']
+}
+
+const Dated = ({ events }: { events: readonly DatedEvent[] }) => (
   <ul className="phn-rows">
-    {events.map(({ id, summary, occurredAt }) => (
+    {events.map(({ id, summary, occurredAt, tier = 'general' }) => (
       <li key={id}>
-        <PhoneRow whole title={summary} detail={formatCalendarDate(occurredAt.slice(0, 10), 'long')} />
+        <PhoneRow
+          whole
+          title={summary}
+          detail={[formatCalendarDate(occurredAt.slice(0, 10), 'long'), text.eventTiers[tier]]
+            .filter(Boolean)
+            .join(', ')}
+        />
       </li>
     ))}
   </ul>
@@ -458,8 +468,8 @@ const recordLines = (records: readonly PastRecord[]): Line[] =>
     to,
   }))
 
-function Past({ personId, session }: { personId: string; session: Session }) {
-  const resource = useOverview('all')
+function Past({ personId, session, mine }: { personId: string; session: Session; mine: boolean }) {
+  const resource = useOverview(mine ? 'mine' : 'all')
   if (resource.status === 'error')
     return isForbidden(resource.error) ? null : <Partial onRetry={resource.retry}>{text.past.error}</Partial>
   if (resource.status === 'loading') return null
@@ -467,21 +477,31 @@ function Past({ personId, session }: { personId: string; session: Session }) {
     <Records
       id="mbr-past"
       title={text.past.title}
-      records={pastRecordsOf(personId, resource.data, recordAreas(personId, session, false))}
+      records={pastRecordsOf(personId, resource.data, recordAreas(personId, session, mine))}
     />
   )
 }
 
-function Journey({ profile, session }: { profile: Profile; session: Session }) {
+export function Journey({
+  profile,
+  session,
+  mine = false,
+}: {
+  profile: Profile
+  session: Session
+  mine?: boolean
+}) {
   const { person } = profile
-  const events = profile.events.filter((event) => !partTypes.has(event.type))
+  const events = profile.events
+    .filter((event) => !partTypes.has(event.type))
+    .map((event) => (mine ? event : { ...event, tier: undefined }))
   return (
     <>
       <HistoryGroup personId={person.id} part="positions" session={session} />
       <HistoryGroup personId={person.id} part="reviews" session={session} />
-      <ComparisonGroup personId={person.id} session={session} />
+      {mine ? null : <ComparisonGroup personId={person.id} session={session} />}
       <Feedbacks personId={person.id} />
-      <Past personId={person.id} session={session} />
+      <Past personId={person.id} session={session} mine={mine} />
       <PhoneGroup id="mbr-history" title={text.history}>
         {events.length > 0 ? <Dated events={events} /> : <p className="mbr-none">{text.historyEmpty}</p>}
       </PhoneGroup>
@@ -511,7 +531,7 @@ function People({ people, toOf }: { people: Profile['chain']; toOf: (personId: s
   )
 }
 
-export function About({ profile }: { profile: Profile }) {
+export function About({ profile, today }: { profile: Profile; today?: string }) {
   const { person, leader, chain, reports, teamSize } = profile
   const facts: [string, ReactNode][] = [
     [text.facts.position, person.positionTitle],
@@ -525,6 +545,9 @@ export function About({ profile }: { profile: Profile }) {
       </a>,
     ],
     [text.facts.startDate, person.startDate && formatCalendarDate(person.startDate, 'long')],
+    ...(today && person.startDate && !person.arriving && person.status !== 'offboarded'
+      ? [[text.facts.tenure, tenure(person.startDate, today)] as [string, ReactNode]]
+      : []),
     ...(person.endDate
       ? [[text.facts.endDate, formatCalendarDate(person.endDate, 'long')] as [string, ReactNode]]
       : []),
@@ -662,7 +685,7 @@ function FeedbackSheet({
   )
 }
 
-function MemberBones() {
+export function MemberBones() {
   return (
     <div role="status" aria-live="polite" aria-busy="true">
       <span className="e-visually-hidden">{text.loading}</span>

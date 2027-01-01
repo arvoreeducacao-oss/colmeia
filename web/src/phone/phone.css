@@ -989,6 +989,35 @@ nav > .phn-menu:first-child {
   overscroll-behavior: contain;
 }
 
+:root[data-frame="phone"] .e-alert {
+  gap: 8px;
+  padding: 20px 16px max(16px, var(--inset-bottom));
+}
+
+:root[data-frame="phone"] .e-alert-title {
+  font-size: var(--cera-text-20);
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+:root[data-frame="phone"] .e-alert-text {
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+:root[data-frame="phone"] .e-alert > .e-confirm-actions {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+:root[data-frame="phone"] .e-alert > .e-confirm-actions > .e-btn {
+  height: auto;
+  min-height: 46px;
+  font-size: var(--cera-text-15);
+}
+
 :root[data-frame="phone"] .phn-ask .e-dialog-body {
   padding: 0;
 }
@@ -1305,6 +1334,11 @@ nav > .phn-menu:first-child {
   font-size: var(--cera-text-14);
   font-weight: 600;
   line-height: 20px;
+}
+
+.phn-optional {
+  color: var(--ink-2);
+  font-weight: 500;
 }
 
 .phn-form .e-control {
