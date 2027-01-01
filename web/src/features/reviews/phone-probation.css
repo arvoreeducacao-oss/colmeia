@@ -1,18 +1,3 @@
-.phn:has(.phn-main > .tr-page) > .phn-main {
-  min-height: calc(100dvh - var(--inset-top) - 56px);
-}
-
-.tr-page {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-.tr-page > * {
-  flex: none;
-  min-width: 0;
-}
-
 .tr-name {
   overflow: hidden;
   font-size: var(--cera-text-20);
@@ -94,7 +79,7 @@
   line-height: 18px;
 }
 
-.tr-page > .mbr-more {
+.phn-page > .mbr-more {
   margin-bottom: 20px;
 }
 

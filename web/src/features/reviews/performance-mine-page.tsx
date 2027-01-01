@@ -59,7 +59,7 @@ export function MyReviewCard({ review }: { review: MyReview }) {
   )
 }
 
-const loadEverything = async (signal: AbortSignal) => {
+export const loadEverything = async (signal: AbortSignal) => {
   const [self, closed] = await Promise.all([loadSelfReviews(signal), loadMine(signal)])
   return { self, closed }
 }

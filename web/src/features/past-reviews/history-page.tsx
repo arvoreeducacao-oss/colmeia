@@ -21,7 +21,7 @@ const c = messages.columns
 const f = messages.filters
 const everything = ''
 
-const reviewWhen = (review: PastReview) => review.cycle.endsOn ?? review.cycle.startsOn ?? ''
+export const reviewWhen = (review: PastReview) => review.cycle.endsOn ?? review.cycle.startsOn ?? ''
 
 function reviewColumns(area: PastArea) {
   const column = dataColumns<PastReview>()
@@ -300,17 +300,20 @@ export const tabsOf = (data: PastOverview) =>
     .map((id) => ({ id, label: messages.tabs[id], count: data[id]?.length ?? 0 }))
     .filter((tab) => tab.count > 0)
 
-function summaryOf(data: PastOverview): string {
-  if (data.reviews.length)
-    return withYears(
-      plural(data.reviews.length, messages.count.reviews),
-      data.reviews.map((review) => review.cycle.endsOn ?? review.cycle.startsOn),
-    )
-  return withYears(
-    plural(data.feedbacks.length, messages.count.feedbacks),
-    data.feedbacks.map((feedback) => feedback.givenOn),
+export const reviewsSummary = (reviews: readonly PastReview[]) =>
+  withYears(
+    plural(reviews.length, messages.count.reviews),
+    reviews.map((review) => review.cycle.endsOn ?? review.cycle.startsOn),
   )
-}
+
+export const feedbacksSummary = (feedbacks: readonly PastFeedback[]) =>
+  withYears(
+    plural(feedbacks.length, messages.count.feedbacks),
+    feedbacks.map((feedback) => feedback.givenOn),
+  )
+
+const summaryOf = (data: PastOverview) =>
+  data.reviews.length ? reviewsSummary(data.reviews) : feedbacksSummary(data.feedbacks)
 
 function Tabs({ data, area }: { data: PastOverview; area: PastArea }) {
   const readerId = useSession().person.id

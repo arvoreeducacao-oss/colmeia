@@ -426,7 +426,7 @@ export function TrialView({ detail, onSaved }: { detail: ProbationDetail; onSave
     </>
   )
   return (
-    <div className="tr-page">
+    <div className="phn-page">
       <PageHeader title={interpolate(probationMessages.today.title, { name: nameOf(detail) })} />
       <Hero detail={detail} />
       {detail.status === 'cancelled' && detail.cancelReason ? (

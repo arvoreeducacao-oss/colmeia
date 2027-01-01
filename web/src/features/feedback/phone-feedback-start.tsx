@@ -158,7 +158,7 @@ export function StartFeedbackForm({
         </span>
         <button
           type="button"
-          className="fk-pick"
+          className="phn-pick"
           aria-haspopup="dialog"
           aria-labelledby={`${id}-who ${id}-chosen`}
           aria-describedby={state === 'missing' ? `${id}-missing` : undefined}

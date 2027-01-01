@@ -5,6 +5,7 @@ import type { Feature } from '../../app/feature.js'
 import { TeamRedirect, TeamScope } from '../../app/team-scope.js'
 import { plural } from '../../i18n/format.js'
 import { PhoneOnly } from '../../phone/phone-only.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { leadsSomeone, type Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { memberRoute } from '../people/team-routes.js'
@@ -14,14 +15,18 @@ import { CycleFormPage, CyclesPage } from './performance-cycles-page.js'
 import { performanceMessages } from './performance-messages.js'
 import { MyReviewsPage } from './performance-mine-page.js'
 import { PhoneTrialPage } from './phone-probation.js'
+import { PhoneClosedReviewPage, PhoneReviewsPage } from './phone-reviews.js'
+import { PhoneSelfReviewPage } from './phone-self-review.js'
 import { loadProbationList } from './probation-api.js'
 import { ProbationPage } from './probation-page.js'
 import { ProbationQuestionsPage } from './probation-questions.js'
+import { closedRoute, myReviewsRoute, partParam, selfRoute } from './review-routes.js'
 import { SelfReviewNotice } from './self-review-notice.js'
 import { useSelfReviewBadge } from './self-review-pending.js'
 import { probationToday, reviewsToSignToday, selfReviewToday } from './today.js'
 import './performance.css'
 import './phone-probation.css'
+import './phone-reviews.css'
 import './reviews.css'
 
 export const canFollowReviews = (session: Session) => session.roles.includes('people_team')
@@ -55,6 +60,10 @@ function TrialPage() {
   )
 }
 
+function MinePage() {
+  return usePhone() ? <PhoneReviewsPage /> : <MyReviewsPage />
+}
+
 export const feature: Feature = {
   id: 'reviews',
   homeNotice: SelfReviewNotice,
@@ -80,7 +89,23 @@ export const feature: Feature = {
       ),
     },
     { path: 'reviews/cycles/:cycleId/edit', element: <CycleFormPage /> },
-    { path: 'me/reviews', element: <MyReviewsPage /> },
+    { path: myReviewsRoute.slice(1), element: <MinePage /> },
+    {
+      path: selfRoute(':reviewId').slice(1),
+      element: (
+        <PhoneOnly to={myReviewsRoute}>
+          <PhoneSelfReviewPage />
+        </PhoneOnly>
+      ),
+    },
+    {
+      path: closedRoute(':reviewId').slice(1),
+      element: (
+        <PhoneOnly to={myReviewsRoute}>
+          <PhoneClosedReviewPage />
+        </PhoneOnly>
+      ),
+    },
     {
       path: 'me/team/people/:personId/probation',
       element: <TrialPage />,
@@ -113,6 +138,6 @@ export const feature: Feature = {
       useBadge: useReviewsToSignBadge,
       useSummary: useReviewsToSignSummary,
     },
-    { slot: 'my_reviews', to: '/me/reviews', useBadge: useSelfReviewBadge },
+    { slot: 'my_reviews', to: myReviewsRoute, useBadge: useSelfReviewBadge, opens: partParam },
   ],
 }

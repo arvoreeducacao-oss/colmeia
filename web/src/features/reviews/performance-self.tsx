@@ -45,7 +45,7 @@ export function sameAsDraft(content: ReviewContent, draft: Draft): boolean {
   )
 }
 
-function selfError(error: unknown): string {
+export function selfError(error: unknown): string {
   if (error instanceof PerformanceRequestError && error.code && error.code in text.failure) {
     return text.failure[error.code as keyof typeof text.failure]
   }

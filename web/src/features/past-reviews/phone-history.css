@@ -1,0 +1,96 @@
+.hy-bar {
+  display: grid;
+  gap: 10px;
+  padding: 10px 16px 6px;
+}
+
+.hy-bar:empty {
+  display: none;
+}
+
+.hy-name,
+.hy-title {
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.hy-numbers {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0 16px;
+  border-block: 1px solid var(--line);
+}
+
+.hy-numbers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 13px 0 14px;
+}
+
+.hy-numbers > div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.hy-numbers dt {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.hy-numbers dd {
+  margin: 0;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hy-criteria {
+  margin-top: 4px;
+}
+
+.hy-criteria > li:first-child {
+  border-top: 0;
+}
+
+.hy-criteria h3 {
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.hy-scores {
+  color: var(--ink);
+  font-size: var(--cera-text-14);
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.hy-author {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.hy-text {
+  padding: 0 16px;
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.hy-text.is-empty {
+  color: var(--ink-2);
+}
+
+.hy-bone {
+  display: grid;
+  gap: 11px;
+}

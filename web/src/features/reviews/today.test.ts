@@ -11,7 +11,7 @@ describe('reviews in Hoje', () => {
       {
         title: 'Autoavaliação',
         detail: 'Avaliação do 2º semestre, até 20 de dez',
-        to: '/me/reviews',
+        to: '/me/reviews/self/7a9c1e3f-5b6d-4f8a-9c2e-4b6d8f0a2c66',
         lead: {
           topic: 'Falta a sua autoavaliação',
           text: 'O prazo é 20 de dez. O rascunho da IA já está pronto para você revisar.',
