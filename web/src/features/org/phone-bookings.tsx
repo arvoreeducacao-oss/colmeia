@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router'
 import type { RoomBooking } from '../../../../src/org/room-booking.js'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { HoldNote } from '../../ui/hold.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { messages } from './messages.js'
 import { changeBookingPath } from './office-sheet.js'
@@ -219,7 +220,9 @@ export function ReleaseQuestion({
     <>
       <p className="phn-sheet-text">{question.text}</p>
       <div className="phn-sheet-actions">
+        <HoldNote />
         <Button
+          sends
           variant={running ? 'primary' : 'default'}
           className={running ? undefined : 'pho-risk'}
           aria-disabled={rooms.busy}

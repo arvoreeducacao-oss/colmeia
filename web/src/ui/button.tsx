@@ -1,5 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
+import { useHold } from './hold.js'
 
 type Look = { variant?: 'default' | 'primary' | 'quiet' | 'tertiary'; size?: 'sm' | 'md' | 'lg' }
 
@@ -14,9 +15,18 @@ export function Button({
   size,
   className: extra,
   type = 'button',
+  sends = false,
   ...props
-}: Look & ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) {
-  return <button type={type} className={className({ variant, size }, extra)} {...props} />
+}: Look & ButtonHTMLAttributes<HTMLButtonElement> & { sends?: boolean; children: ReactNode }) {
+  const waits = useHold() !== null && sends
+  return (
+    <button
+      type={type}
+      className={className({ variant, size }, extra)}
+      {...props}
+      {...(waits ? { disabled: true } : {})}
+    />
+  )
 }
 
 export function ButtonLink({ variant, size, className: extra, ...props }: Look & LinkProps) {

@@ -199,7 +199,7 @@ export function StartFeedbackForm({
             {t.failed}
           </p>
         ) : null}
-        <Button type="submit" variant="primary" aria-busy={state === 'busy'}>
+        <Button type="submit" variant="primary" sends aria-busy={state === 'busy'}>
           {mode === 'offer' ? <SlackLogo weight="bold" aria-hidden="true" /> : null}
           {state === 'busy' ? copy.busy : copy.submit}
         </Button>

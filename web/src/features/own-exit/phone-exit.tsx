@@ -87,7 +87,7 @@ export function PhoneExitForm({
         onChange={(email) => set({ email })}
       />
       <div className="phn-send">
-        <Button type="submit" variant="primary">
+        <Button type="submit" variant="primary" sends>
           {f.send}
         </Button>
       </div>

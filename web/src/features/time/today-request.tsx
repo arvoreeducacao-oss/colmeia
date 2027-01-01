@@ -4,6 +4,7 @@ import { haptic } from '../../phone/app-bridge.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { HoldNote } from '../../ui/hold.js'
 import { Textarea } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { Board, PendingCard } from './api.js'
@@ -40,7 +41,8 @@ export function DeclineForm({ name, onDecline }: { name: string; onDecline: (rea
         {interpolate(t.reasonHint, { name })}
       </p>
       <div className="phn-sheet-actions">
-        <Button type="submit" variant="primary">
+        <HoldNote />
+        <Button type="submit" variant="primary" sends>
           {t.declineAction}
         </Button>
       </div>
@@ -79,6 +81,7 @@ export function TodayRequest({ card, board }: { card: PendingCard; board: Board 
         {decisions(card).map((choice) => (
           <Button
             key={choice.label}
+            sends
             variant={choice.primary ? 'primary' : 'default'}
             onClick={() => {
               if (choice.type === 'approve') return decide(card, { type: 'approve', dates: choice.dates })

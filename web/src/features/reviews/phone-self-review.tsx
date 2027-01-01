@@ -14,6 +14,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { HoldNote } from '../../ui/hold.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { loadSelfReviews, type SelfReview, saveSelfReview, signSelfReview } from './performance-api.js'
@@ -128,12 +129,13 @@ export function SignSheet({
       description={untouched ? text.untouchedText : own.signText}
     >
       <div className="phn-sheet-actions">
+        <HoldNote />
         {error ? (
           <p className="e-field-error" role="alert">
             {error}
           </p>
         ) : null}
-        <Button variant="primary" aria-busy={busy} onClick={() => void sign()}>
+        <Button variant="primary" sends aria-busy={busy} onClick={() => void sign()}>
           {busy
             ? own.signing
             : error

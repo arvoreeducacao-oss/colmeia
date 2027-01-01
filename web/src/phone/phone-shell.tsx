@@ -1,6 +1,7 @@
 import { CaretLeft, MagnifyingGlass, X } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation, useMatches, useNavigationType } from 'react-router'
+import { useOffline } from '../api/network.js'
 import type { Feature, RouteHandle } from '../app/feature.js'
 import { interpolate, longDate, todayIn } from '../i18n/format.js'
 import { displayName } from '../session/session.js'
@@ -12,6 +13,7 @@ import { NewVersionNotice, SessionEndedNotice } from '../shell/notices.js'
 import { Avatar } from '../ui/avatar.js'
 import { CalendarSheetContext } from '../ui/calendar-sheet.js'
 import { type FrameTitle, FrameTitleContext } from '../ui/frame-title.js'
+import { HoldContext } from '../ui/hold.js'
 import { useStrip } from '../ui/strip.js'
 import { appBar, haptic } from './app-bridge.js'
 import { BarSlotContext } from './bar-slot.js'
@@ -21,6 +23,7 @@ import { PhoneFrameContext } from './frame.js'
 import { useFreshVersion } from './fresh-version.js'
 import { useGoBack } from './go-back.js'
 import { phoneMessages } from './messages.js'
+import { OfflineBand } from './offline.js'
 import { PhoneBar } from './phone-bar.js'
 import { PhoneNoticeHost } from './phone-notice.js'
 import { screenKeys } from './screen-key.js'
@@ -185,6 +188,7 @@ export function PhoneShell({
   const [barSlot, setBarSlot] = useState<HTMLElement | null>(null)
   const [inApp] = useState(() => appBar() !== null)
   const typing = useKeyboardOpen()
+  const offline = useOffline()
   const documentTitle = useDocumentTitle(pathname)
   const frame = useMemo(
     () => ({ features, destinations, signOut: onSignOut }),
@@ -214,6 +218,7 @@ export function PhoneShell({
                 {messages.skipToContent}
               </a>
               <div className="phn-status" aria-hidden="true" />
+              <OfflineBand />
               {place.kind === 'inner' ? (
                 <InnerHeader title={title} parent={place.parent} slotRef={setBarSlot} />
               ) : (
@@ -225,7 +230,9 @@ export function PhoneShell({
                 <FrameTitleContext.Provider value={frameTitleOf(place, title)}>
                   <CalendarSheetContext.Provider value={true}>
                     <BarSlotContext.Provider value={barSlot}>
-                      <Outlet key={pathname} />
+                      <HoldContext.Provider value={offline ? phoneMessages.offline.hold : null}>
+                        <Outlet key={pathname} />
+                      </HoldContext.Provider>
                     </BarSlotContext.Provider>
                   </CalendarSheetContext.Provider>
                 </FrameTitleContext.Provider>

@@ -104,7 +104,9 @@ function Disconnect({ onDisconnected }: { onDisconnected: () => void }) {
   const [state, setState] = useState<'idle' | 'asking' | 'busy' | 'failed'>('idle')
   return (
     <>
-      <Button onClick={() => setState('asking')}>{t.connection.disconnect}</Button>
+      <Button sends onClick={() => setState('asking')}>
+        {t.connection.disconnect}
+      </Button>
       <AlertDialog
         open={state !== 'idle'}
         onOpenChange={(open) => setState(open ? 'asking' : 'idle')}
@@ -144,7 +146,7 @@ export function PhoneSlackView({
           {connection.connected ? (
             <Disconnect onDisconnected={onDisconnected} />
           ) : (
-            <Button variant="primary" onClick={onConnect}>
+            <Button variant="primary" sends onClick={onConnect}>
               <SlackLogo weight="bold" aria-hidden="true" />
               {t.connection.connect}
             </Button>

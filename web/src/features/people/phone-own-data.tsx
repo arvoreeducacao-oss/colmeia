@@ -189,11 +189,11 @@ export function Answers({
         </p>
       ) : null}
       <div className="md-answers-actions">
-        <Button type="submit" variant="primary" disabled={busy || same}>
+        <Button type="submit" variant="primary" sends disabled={busy || same}>
           {copy.save}
         </Button>
         {isEmptyDeclaration(stored) ? null : (
-          <Button disabled={busy} onClick={() => setAsking(true)}>
+          <Button sends disabled={busy} onClick={() => setAsking(true)}>
             {copy.erase}
           </Button>
         )}

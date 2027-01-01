@@ -2,7 +2,7 @@ import { WarningCircle } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { useResource } from '../api/use-resource.js'
-import { opensInFrame, PhoneOpening } from '../phone/opening.js'
+import { opensInFrame, PhoneNotOpened, PhoneOpening } from '../phone/opening.js'
 import { usePhone } from '../phone/use-phone.js'
 import type { Session, SessionLoader } from '../session/session.js'
 import { SessionProvider } from '../session/session-context.js'
@@ -48,6 +48,10 @@ export function App({ features, loadSession }: { features: readonly Feature[]; l
     )
   }
   if (session.status === 'error') {
+    const { pathname } = window.location
+    if (phone && opensInFrame(pathname)) {
+      return <PhoneNotOpened pathname={pathname} {...messages.loadError} onRetry={() => session.retry?.()} />
+    }
     return (
       <main className="app-error">
         <EmptyState

@@ -132,7 +132,7 @@ export function PhoneOffboardingForm({
         <p className="tm-count" aria-live="polite">
           {count === 0 ? t.none : plural(count, text.chosen)}
         </p>
-        <Button type="submit" variant="primary" disabled={count === 0}>
+        <Button type="submit" variant="primary" sends disabled={count === 0}>
           {text.request}
         </Button>
       </div>

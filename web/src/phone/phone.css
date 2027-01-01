@@ -34,6 +34,33 @@
   background: var(--card);
 }
 
+:root[data-frame="phone"][data-offline] {
+  --inset-top: calc(env(safe-area-inset-top, 0px) + 36px);
+}
+
+.phn-offline > p {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--inset-top);
+  padding: env(safe-area-inset-top, 0px) 16px 0;
+  background: var(--st-warn-wash);
+  color: var(--ink);
+  font-size: var(--cera-text-13);
+  font-weight: 550;
+}
+
+.phn-offline svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--st-warn-ink);
+}
+
 .phn-head {
   padding-top: max(14px, calc(var(--inset-top) + 6px));
 }

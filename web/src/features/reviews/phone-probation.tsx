@@ -17,6 +17,7 @@ import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { HoldNote } from '../../ui/hold.js'
 import { Textarea } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs.js'
@@ -293,12 +294,13 @@ function CancelForm({ detail, onSaved }: { detail: ProbationDetail; onSaved: Sav
             <FieldNotes ids={ids} hint={cancel.reasonHint} />
           </div>
           <div className="phn-sheet-actions">
+            <HoldNote />
             {failed ? (
               <p className="e-field-error" role="alert">
                 {cancel.failure}
               </p>
             ) : null}
-            <Button type="submit" variant="primary" disabled={busy || reason.trim() === ''}>
+            <Button type="submit" variant="primary" sends disabled={busy || reason.trim() === ''}>
               {busy ? decision.saving : cancel.confirm}
             </Button>
           </div>
@@ -377,10 +379,11 @@ function DecisionPart({
           {late ? <StatusDot status="risk" /> : null}
           {interpolate(late ? decision.overdue : decision.due, due)}
         </p>
-        <Button variant="primary" disabled={busy} onClick={() => void send('continue')}>
+        <Button variant="primary" sends disabled={busy} onClick={() => void send('continue')}>
           {busy && !ending ? decision.saving : last ? decision.confirm : decision.continue}
         </Button>
         <Button
+          sends
           disabled={busy}
           onClick={() => {
             haptic('tap')

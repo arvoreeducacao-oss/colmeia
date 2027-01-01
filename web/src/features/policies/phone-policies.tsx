@@ -117,7 +117,7 @@ export function Composer({
             submit()
           }}
         />
-        <Button type="submit" variant="primary" disabled={busy} aria-label={t.ask}>
+        <Button type="submit" variant="primary" sends disabled={busy} aria-label={t.ask}>
           <ArrowUp weight="bold" aria-hidden="true" />
         </Button>
       </div>
@@ -189,7 +189,9 @@ function Reply({ exchange, onRetry }: { exchange: Exchange; onRetry: () => void 
     return (
       <div className="po-failed">
         <p className="e-field-error">{t.failure}</p>
-        <Button onClick={onRetry}>{t.phone.retry}</Button>
+        <Button sends onClick={onRetry}>
+          {t.phone.retry}
+        </Button>
       </div>
     )
   const text = reply.status === 'no_policies' ? t.noPolicies : reply.text

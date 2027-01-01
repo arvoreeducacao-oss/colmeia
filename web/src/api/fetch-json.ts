@@ -1,6 +1,7 @@
 import type { z } from 'zod'
 import { BUILD_HEADER, noteServerBuild } from '../app/build.js'
 import { noteSessionEnd } from '../session/session-end.js'
+import { noteLoaded } from './network.js'
 
 export const SESSION_PATH = '/api/me'
 
@@ -27,6 +28,7 @@ export async function fetchJson<Schema extends z.ZodType>(
   noteServerBuild(response.headers?.get?.(BUILD_HEADER) ?? null)
   if (response.status === 401 && path !== SESSION_PATH) noteSessionEnd()
   if (!response.ok) throw new ApiError(response.status, path)
+  noteLoaded()
   return schema.parse(await response.json())
 }
 

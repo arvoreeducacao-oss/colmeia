@@ -56,11 +56,11 @@ export function WaitingCard({
         <figcaption>{capitalized(whenText(item))}</figcaption>
       </figure>
       <div className="fk-answers">
-        <Button variant="primary" aria-busy={busy === 'confirm'} onClick={() => void run('confirm')}>
+        <Button variant="primary" sends aria-busy={busy === 'confirm'} onClick={() => void run('confirm')}>
           {busy === 'confirm' ? t.item.busy : t.item.confirm}
         </Button>
         <ButtonLink to={adjustRoute(item.id)}>{t.waiting.adjust}</ButtonLink>
-        <Button aria-busy={busy === 'refuse'} onClick={() => void run('refuse')}>
+        <Button sends aria-busy={busy === 'refuse'} onClick={() => void run('refuse')}>
           {item.source === 'heard' ? t.waiting.refuse : t.waiting.discard}
         </Button>
       </div>

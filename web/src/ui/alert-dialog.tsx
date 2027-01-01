@@ -1,6 +1,7 @@
 import { AlertDialog as AlertPrimitive } from 'radix-ui'
 import type { ReactNode } from 'react'
 import { Button } from './button.js'
+import { HoldNote } from './hold.js'
 
 export function AlertDialog({
   open,
@@ -45,6 +46,7 @@ export function AlertDialog({
               {error}
             </p>
           ) : null}
+          <HoldNote />
           <div className="e-confirm-actions">
             <AlertPrimitive.Cancel asChild>
               <Button size="sm" disabled={busy}>
@@ -55,6 +57,7 @@ export function AlertDialog({
               variant="primary"
               size="sm"
               className={tone === 'danger' ? 'is-danger' : undefined}
+              sends
               disabled={busy}
               onClick={onConfirm}
             >

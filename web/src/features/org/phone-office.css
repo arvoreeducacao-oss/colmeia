@@ -652,7 +652,7 @@
   background: var(--line-2);
 }
 
-.pho-choice[aria-disabled="true"] {
+.pho-choice:is(:disabled, [aria-disabled="true"]) {
   opacity: 0.55;
 }
 

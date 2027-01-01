@@ -16,6 +16,7 @@ import { AiMark } from '../../ui/ai.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { HoldNote } from '../../ui/hold.js'
 import { localToday } from '../people/format.js'
 import {
   loadMemory,
@@ -53,7 +54,8 @@ function NewNoteForm({ personId, onAdded }: { personId: string; onAdded: (note: 
         onChange={setKind}
       />
       <div className="phn-sheet-actions">
-        <Button type="submit" variant="primary" disabled={busy}>
+        <HoldNote />
+        <Button type="submit" variant="primary" sends disabled={busy}>
           {busy ? t.adding : t.add}
         </Button>
       </div>

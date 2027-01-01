@@ -105,6 +105,7 @@ export const messages = {
     title: 'Não achamos esta página',
     text: 'O endereço pode ter mudado ou a página ainda não existe.',
     back: 'Voltar ao início',
+    today: 'Voltar para Hoje',
   },
   notOpenYet: {
     title: 'A Colmeia ainda não abriu para toda a empresa',

@@ -4,6 +4,13 @@ export const phoneMessages = {
   close: 'Fechar',
   clearSearch: 'Limpar busca',
   opening: 'Abrindo a Colmeia',
+  offline: {
+    band: 'Sem internet.',
+    bandAt: 'Sem internet. Atualizado às {time}.',
+    title: 'Sem internet',
+    text: 'A tela abre assim que a conexão voltar.',
+    hold: 'Sem internet. Tudo continua aqui até a conexão voltar.',
+  },
   account: 'Conta de {name}',
   waiting: { zero: '', one: '1 espera você', other: '{count} esperam você' },
   today: {

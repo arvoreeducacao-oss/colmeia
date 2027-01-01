@@ -114,6 +114,7 @@ export function AdjustForm({
       <Button
         variant="tertiary"
         className="phn-link"
+        sends
         aria-busy={busy === 'refuse'}
         onClick={() => void run('refuse')}
       >
@@ -125,7 +126,7 @@ export function AdjustForm({
             {feedbackMessages.waiting.failed}
           </p>
         ) : null}
-        <Button type="submit" variant="primary" disabled={!complete} aria-busy={busy === 'confirm'}>
+        <Button type="submit" variant="primary" sends disabled={!complete} aria-busy={busy === 'confirm'}>
           {busy === 'confirm' ? t.busy : t.confirm}
         </Button>
       </div>
