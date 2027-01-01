@@ -75,17 +75,21 @@ function AddressField({
   )
 }
 
-export function ContactForm({
-  fields,
-  save,
-  onClose,
-  today = localToday(),
-}: {
+type ContactFormProps = {
   fields: Personal['fields']
   save: (input: ContactInput) => Promise<void>
   onClose: () => void
+  onSaved?: () => void
   today?: string
-}) {
+}
+
+export function useContactForm({
+  fields,
+  save,
+  onClose,
+  onSaved = onClose,
+  today = localToday(),
+}: ContactFormProps) {
   const [before] = useState(() => contactDraft(fields))
   const [draft, setDraft] = useState(before)
   const [checked, setChecked] = useState(false)
@@ -105,14 +109,19 @@ export function ContactForm({
     setProblem(null)
     try {
       await save(reading.input)
-      onClose()
+      onSaved()
     } catch {
       setProblem(messages.failed)
       setBusy(false)
     }
   }
+  return { draft, set, problems, problem, busy, submit, today }
+}
+
+export function ContactForm(props: ContactFormProps) {
+  const { draft, set, problems, problem, busy, submit, today } = useContactForm(props)
   return (
-    <FormShell busy={busy} problem={problem} submit={text.save} onSubmit={submit} onCancel={onClose}>
+    <FormShell busy={busy} problem={problem} submit={text.save} onSubmit={submit} onCancel={props.onClose}>
       <div className="pp-field-pair">
         <TextField
           label={labels.phone}

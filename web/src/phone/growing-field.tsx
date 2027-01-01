@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from 'react'
 import { useAutoGrow } from '../ui/auto-grow.js'
+import { FieldNotes, joinIds, useFieldIds } from '../ui/field.js'
 import { Textarea } from '../ui/input.js'
 
 export function GrowingField({
@@ -9,6 +10,7 @@ export function GrowingField({
   max,
   placeholder,
   note,
+  error,
   onChange,
 }: {
   label: string
@@ -17,9 +19,11 @@ export function GrowingField({
   max: number
   placeholder?: string
   note?: ReactNode
+  error?: string
   onChange: (value: string) => void
 }) {
   const id = useId()
+  const ids = useFieldIds({ error })
   const ref = useAutoGrow(value)
   return (
     <div className="e-field">
@@ -33,11 +37,13 @@ export function GrowingField({
         rows={3}
         maxLength={max}
         placeholder={placeholder}
-        aria-describedby={note ? `${id}-note` : undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={joinIds(note ? `${id}-note` : null, ids.describedBy)}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
       {note ? <div id={`${id}-note`}>{note}</div> : null}
+      <FieldNotes ids={ids} error={error} />
     </div>
   )
 }

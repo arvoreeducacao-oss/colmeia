@@ -22,13 +22,12 @@ const text = messages.declaration
 const sameAnswers = (a: Declaration, b: Declaration) =>
   a.raceColor === b.raceColor && a.genderIdentity === b.genderIdentity && a.disability === b.disability
 
-export function DeclarationForm({
-  answers,
-  save,
-}: {
+type DeclarationFormProps = {
   answers: Declaration
   save: (answers: Declaration) => Promise<void>
-}) {
+}
+
+export function useDeclaration({ answers, save }: DeclarationFormProps) {
   const [stored, setStored] = useState(answers)
   const [draft, setDraft] = useState(answers)
   const [busy, setBusy] = useState(false)
@@ -54,6 +53,22 @@ export function DeclarationForm({
     }
     setBusy(false)
   }
+  return {
+    stored,
+    draft,
+    set,
+    store,
+    same: sameAnswers(draft, stored),
+    busy,
+    failed,
+    asking,
+    setAsking,
+    notice,
+  }
+}
+
+export function DeclarationForm(props: DeclarationFormProps) {
+  const { stored, draft, set, store, same, busy, failed, asking, setAsking, notice } = useDeclaration(props)
   return (
     <form
       className="pp-declaration"
@@ -87,7 +102,7 @@ export function DeclarationForm({
         />
       </div>
       <div className="pp-declaration-actions">
-        <Button type="submit" variant="primary" disabled={busy || sameAnswers(draft, stored)}>
+        <Button type="submit" variant="primary" disabled={busy || same}>
           {text.save}
         </Button>
         {isEmptyDeclaration(stored) ? null : (
