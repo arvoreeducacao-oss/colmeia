@@ -463,26 +463,3 @@
   height: 32px;
   border-radius: var(--r-control);
 }
-
-@media (max-width: 640px) {
-  .mo-bone-title {
-    height: 52px;
-  }
-
-  .mo-bone-title .mo-bone-narrow,
-  .mo-bone-detail .mo-bone-narrow:last-child {
-    display: block;
-  }
-
-  .mo-bone-detail {
-    height: 96px;
-  }
-
-  .mo-bone-facts {
-    height: 80px;
-  }
-
-  .mo-bone-action {
-    height: 44px;
-  }
-}

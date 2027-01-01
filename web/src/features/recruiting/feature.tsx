@@ -2,6 +2,7 @@ import './recruiting.css'
 import { useCallback } from 'react'
 import type { Feature } from '../../app/feature.js'
 import { plural } from '../../i18n/format.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { followsHiring, leadsSomeone } from '../../session/session.js'
 import { ApplicationPage } from './application-page.js'
 import { askOpening } from './ask-opening.js'
@@ -27,6 +28,9 @@ import { OpeningPage } from './opening-page.js'
 import { OpeningRequestPage } from './opening-request.js'
 import { OpeningTextPage } from './opening-text-page.js'
 import { OpeningsPage } from './openings-page.js'
+import { PhoneAskOpeningPage } from './phone-ask-opening.js'
+import { PhoneOpeningPage } from './phone-opening.js'
+import { openingsRoute, PhoneOpeningsPage } from './phone-openings.js'
 import { PrepKitPage } from './prep-kit-page.js'
 import { useRecruiting } from './recruiting-context.js'
 import { RejectionsPage } from './rejections-page.js'
@@ -62,6 +66,18 @@ function useOpenOpeningsBadge(): number | undefined {
   return state.status === 'ready' ? state.data.counts.open : undefined
 }
 
+function OwnOpenings() {
+  return usePhone() ? <PhoneOpeningsPage /> : <MyOpeningsPage />
+}
+
+function OwnOpening() {
+  return usePhone() ? <PhoneOpeningPage /> : <MyOpeningPage />
+}
+
+function AskOpening() {
+  return usePhone() ? <PhoneAskOpeningPage /> : <OpeningRequestPage back={openingsRoute} />
+}
+
 export const feature: Feature = {
   id: 'recruiting',
   routes: [
@@ -85,9 +101,9 @@ export const feature: Feature = {
       path: 'openings/:openingId/applications/:applicationId/coding/:trialId',
       element: <CodingPage />,
     },
-    { path: 'me/openings', element: <MyOpeningsPage /> },
-    { path: 'me/openings/new', element: <OpeningRequestPage back="/me/openings" /> },
-    { path: 'me/openings/:openingId', element: <MyOpeningPage /> },
+    { path: 'me/openings', element: <OwnOpenings /> },
+    { path: 'me/openings/new', element: <AskOpening /> },
+    { path: 'me/openings/:openingId', element: <OwnOpening /> },
     { path: 'me/openings/:openingId/applications/:applicationId', element: <ApplicationPage mine /> },
     {
       path: 'me/openings/:openingId/applications/:applicationId/calls/:trialId',

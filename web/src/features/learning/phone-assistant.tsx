@@ -1,13 +1,13 @@
-import { ArrowUp, CaretRight, Headset, SealCheck } from '@phosphor-icons/react'
-import { type FormEvent, useEffect, useLayoutEffect, useRef } from 'react'
+import { CaretRight, Headset, SealCheck } from '@phosphor-icons/react'
+import { useEffect, useRef } from 'react'
 import { useParams } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
+import { MessageField } from '../../phone/message-field.js'
 import { displayName } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
-import { Textarea } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { loadMine } from './api.js'
@@ -29,7 +29,7 @@ function Answer({ answer }: { answer: AssistantAnswer }) {
           {t.verdicts[answer.verdict]}
         </span>
       ) : null}
-      <p className="tk-bubble">{answer.reply}</p>
+      <p className="phn-bubble">{answer.reply}</p>
       {answer.signals.length > 0 ? (
         <details className="tk-signals">
           <summary>
@@ -63,68 +63,26 @@ export function PhoneAssistantThread({
   busy?: boolean
 }) {
   return (
-    <ol className="tk-thread" aria-label={t.thread} aria-live="polite">
-      <li className="tk-said">
-        <p className="tk-bubble">{interpolate(t.hello, { name })}</p>
+    <ol className="phn-thread" aria-label={t.thread} aria-live="polite">
+      <li className="phn-said">
+        <p className="phn-bubble">{interpolate(t.hello, { name })}</p>
       </li>
       {turns.map((turn) => (
-        <li key={turn.id} className={turn.from === 'you' ? 'tk-said is-mine' : 'tk-said'}>
+        <li key={turn.id} className={turn.from === 'you' ? 'phn-said is-mine' : 'phn-said'}>
           <span className="e-visually-hidden">{turn.from === 'you' ? t.you : t.agent}: </span>
-          {turn.from === 'you' ? <p className="tk-bubble">{turn.text}</p> : <Answer answer={turn.answer} />}
+          {turn.from === 'you' ? <p className="phn-bubble">{turn.text}</p> : <Answer answer={turn.answer} />}
         </li>
       ))}
       {busy ? (
-        <li className="tk-said">
+        <li className="phn-said">
           <span className="e-visually-hidden">{t.thinking}</span>
-          <span className="tk-bubble tk-thinking phn-bones" aria-hidden="true">
+          <span className="phn-bubble phn-thinking phn-bones" aria-hidden="true">
             <Bone width="188px" height={12} />
             <Bone width="120px" height={12} />
           </span>
         </li>
       ) : null}
     </ol>
-  )
-}
-
-function Field({
-  text,
-  busy,
-  onChange,
-  onSend,
-}: {
-  text: string
-  busy: boolean
-  onChange: (text: string) => void
-  onSend: () => void
-}) {
-  const field = useRef<HTMLTextAreaElement>(null)
-  useLayoutEffect(() => {
-    const element = field.current
-    if (!element) return
-    element.style.height = 'auto'
-    if (text) element.style.height = `${element.scrollHeight}px`
-  }, [text])
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    onSend()
-  }
-  return (
-    <form className="tk-foot tk-asking" onSubmit={submit}>
-      <div className="tk-ask">
-        <Textarea
-          ref={field}
-          rows={1}
-          aria-label={t.field}
-          placeholder={t.placeholder}
-          maxLength={longestQuestion}
-          value={text}
-          onChange={(event) => onChange(event.target.value)}
-        />
-        <button type="submit" aria-label={t.send} disabled={busy || text.trim() === ''}>
-          <ArrowUp weight="bold" aria-hidden="true" />
-        </button>
-      </div>
-    </form>
   )
 }
 
@@ -185,8 +143,19 @@ export function PhoneAssistantPage() {
         </section>
       ) : null}
       <p className="tk-privacy">{t.privacy}</p>
-      <div ref={end} className="tk-thread-end" />
-      <Field text={text} busy={busy} onChange={setText} onSend={() => ask(text)} />
+      <div ref={end} className="phn-thread-end" />
+      <div className="tk-foot tk-asking">
+        <MessageField
+          label={t.field}
+          placeholder={t.placeholder}
+          sendLabel={t.send}
+          value={text}
+          maxLength={longestQuestion}
+          busy={busy}
+          onChange={setText}
+          onSend={() => ask(text)}
+        />
+      </div>
     </div>
   )
 }

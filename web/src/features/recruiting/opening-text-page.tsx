@@ -23,7 +23,7 @@ import { FieldNotes, useFieldIds } from '../../ui/field.js'
 import type { OpeningText, OpeningTextDetail } from './api/schemas.js'
 import { formatPay } from './format.js'
 import { messages } from './messages.js'
-import { workplaceOf } from './opening-request.js'
+import { workplaceOf } from './opening-request-model.js'
 import {
   errorsOf,
   formOf,

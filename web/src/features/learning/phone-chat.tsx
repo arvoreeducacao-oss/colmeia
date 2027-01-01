@@ -24,10 +24,10 @@ export function PhoneChat({ card, mode }: { card: ChatCard; mode: RichMode }) {
           <RichText value={card.notice} mode={mode} />
         </p>
       ) : null}
-      <ol className="tk-thread">
+      <ol className="phn-thread">
         {withKeys(card.messages, (message) => plainText(message.text)).map(({ key, item: message }) => (
-          <li key={key} className={message.from === 'me' ? 'tk-said is-mine' : 'tk-said'}>
-            <span className="tk-bubble">
+          <li key={key} className={message.from === 'me' ? 'phn-said is-mine' : 'phn-said'}>
+            <span className="phn-bubble">
               <RichText value={message.text} mode={mode} />
             </span>
             {message.time ? <span className="tk-chat-time">{message.time}</span> : null}

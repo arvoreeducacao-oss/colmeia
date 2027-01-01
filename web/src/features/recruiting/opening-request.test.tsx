@@ -4,22 +4,19 @@ import { describe, expect, it } from 'vitest'
 import { ApiError } from '../../api/fetch-json.js'
 import { createMockRecruitingClient, exampleRequestedOpening } from './api/mock.js'
 import type { RequestedOpening } from './api/schemas.js'
+import { DraftCard, OpeningRequestPage, QuestionCard, ReadyCard } from './opening-request.js'
 import {
   answeredFor,
   answerOf,
-  DraftCard,
   draftSteps,
   extraQuestions,
   failureOf,
   leaderFromRequest,
-  OpeningRequestPage,
   openQuestions,
-  QuestionCard,
-  ReadyCard,
   readSteps,
   subtitleOf,
   workplaceOf,
-} from './opening-request.js'
+} from './opening-request-model.js'
 import { RecruitingProvider } from './recruiting-context.js'
 
 const asking: RequestedOpening = {

@@ -3,7 +3,7 @@ import { type ShareChannel, sharePagePath } from '../careers/application-source.
 import type { OpeningTextDetail } from './api/schemas.js'
 import { formatPay } from './format.js'
 import { messages } from './messages.js'
-import { workplaceOf } from './opening-request.js'
+import { workplaceOf } from './opening-request-model.js'
 
 type Draft = NonNullable<OpeningTextDetail['draft']>
 

@@ -134,7 +134,7 @@ function Activity({ items, now }: { items: readonly LeaderActivity[]; now: Date 
   )
 }
 
-function minutes(seconds: number | null): string | null {
+export function minutes(seconds: number | null): string | null {
   return seconds === null ? null : interpolate(text.minutes, { count: Math.max(1, Math.round(seconds / 60)) })
 }
 
@@ -325,7 +325,7 @@ function rememberReading(shown: boolean) {
   } catch {}
 }
 
-function ReadingMemory({ shown }: { shown: boolean }) {
+export function ReadingMemory({ shown }: { shown: boolean }) {
   useEffect(() => rememberReading(shown), [shown])
   return null
 }
@@ -454,11 +454,18 @@ function CandidateRow({
   )
 }
 
-function scheduled(at: string | null): string {
+export function scheduled(at: string | null): string {
   return at ? interpolate(o.scheduledFor, { date: formatDay(at) }) : o.scheduling
 }
 
-function workplaceOf(opening: LeaderOpening): string | null {
+export function peopleTeamTitle(stage: string | null): string {
+  if (!stage) return o.withPeopleTeamPlain
+  return interpolate(stage.endsWith(o.withPeopleTeamEnding) ? o.atPeopleTeamStage : o.withPeopleTeam, {
+    stage: lower(stage),
+  })
+}
+
+export function workplaceOf(opening: LeaderOpening): string | null {
   if (!opening.workplace) return null
   const mode = o.workplace[opening.workplace.mode]
   return opening.workplace.city ? interpolate(o.workplaceIn, { mode, city: opening.workplace.city }) : mode
@@ -578,11 +585,7 @@ export function MyOpeningView({
         </Group>
         {opening.withPeopleTeam.people.length > 0 ? (
           <Group
-            title={
-              opening.withPeopleTeam.stage
-                ? interpolate(o.withPeopleTeam, { stage: lower(opening.withPeopleTeam.stage) })
-                : o.withPeopleTeamPlain
-            }
+            title={peopleTeamTitle(opening.withPeopleTeam.stage)}
             count={opening.withPeopleTeam.people.length}
           >
             {opening.withPeopleTeam.people.map((person) => (
@@ -646,6 +649,6 @@ export function MyOpeningPage() {
   )
 }
 
-function sentenceStart(text: string): string {
+export function sentenceStart(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }

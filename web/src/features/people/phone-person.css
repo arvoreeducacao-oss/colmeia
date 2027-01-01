@@ -73,16 +73,6 @@
   line-height: 21px;
 }
 
-.phn-row-text.is-whole > .phn-row-title {
-  overflow: visible;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.phn-row-text.is-whole > .phn-row-detail {
-  align-items: baseline;
-}
-
 .mbr-more {
   align-self: flex-start;
   min-height: 44px;
