@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { type RouteObject, redirect } from 'react-router'
+import { type RouteObject, redirect, redirectDocument } from 'react-router'
 import { AccountPage } from '../phone/account-page.js'
 import { signInPageFor } from '../session/session-end.js'
 import { Home } from '../shell/home.js'
@@ -9,6 +9,7 @@ import { PageError } from '../shell/page-error.js'
 import { Shell } from '../shell/shell.js'
 import { SignInPage } from '../sign-in/sign-in-page.js'
 import type { Feature } from './feature.js'
+import { leavesNoTrace } from './no-trace.js'
 
 function publicRoutes(features: readonly Feature[]): RouteObject[] {
   return features.flatMap((feature) => feature.publicRoutes ?? [])
@@ -69,5 +70,18 @@ export function signedOutRoutes(features: readonly Feature[] = []): RouteObject[
     { path: '/sign-in', element: <SignInPage /> },
     ...publicRoutes(features),
     { path: '*', loader: ({ request }) => redirect(signInPageFor(new URL(request.url))) },
+  ]
+}
+
+export function noTraceRoutes(features: readonly Feature[]): RouteObject[] {
+  return [
+    ...publicRoutes(features).filter(({ path }) => path !== undefined && leavesNoTrace(path)),
+    {
+      path: '*',
+      loader: ({ request }) => {
+        const { pathname, search } = new URL(request.url)
+        return redirectDocument(`${pathname}${search}`)
+      },
+    },
   ]
 }

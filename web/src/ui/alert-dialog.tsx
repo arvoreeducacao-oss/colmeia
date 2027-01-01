@@ -14,6 +14,7 @@ export function AlertDialog({
   busy = false,
   error = null,
   tone,
+  sends = true,
   onConfirm,
 }: {
   open: boolean
@@ -26,6 +27,7 @@ export function AlertDialog({
   busy?: boolean
   error?: string | null
   tone?: 'danger'
+  sends?: boolean
   onConfirm: () => void
 }) {
   return (
@@ -46,7 +48,7 @@ export function AlertDialog({
               {error}
             </p>
           ) : null}
-          <HoldNote />
+          {sends ? <HoldNote /> : null}
           <div className="e-confirm-actions">
             <AlertPrimitive.Cancel asChild>
               <Button size="sm" disabled={busy}>
@@ -57,7 +59,7 @@ export function AlertDialog({
               variant="primary"
               size="sm"
               className={tone === 'danger' ? 'is-danger' : undefined}
-              sends
+              sends={sends}
               disabled={busy}
               onClick={onConfirm}
             >

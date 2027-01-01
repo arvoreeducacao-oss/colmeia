@@ -1,5 +1,5 @@
 import { WarningCircle } from '@phosphor-icons/react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { useResource } from '../api/use-resource.js'
 import { opensInFrame, PhoneNotOpened, PhoneOpening } from '../phone/opening.js'
@@ -12,7 +12,8 @@ import { Button } from '../ui/button.js'
 import { EmptyState } from '../ui/empty-state.js'
 import { Skeleton } from '../ui/skeleton.js'
 import type { Feature } from './feature.js'
-import { signedInRoutes, signedOutRoutes, trainingOnlyRoutes } from './routes.js'
+import { leavesNoTrace } from './no-trace.js'
+import { noTraceRoutes, signedInRoutes, signedOutRoutes, trainingOnlyRoutes } from './routes.js'
 
 function SignedIn({ session, features }: { session: Session; features: readonly Feature[] }) {
   const router = useMemo(
@@ -31,7 +32,19 @@ function SignedOut({ features }: { features: readonly Feature[] }) {
   return <RouterProvider router={router} />
 }
 
-export function App({ features, loadSession }: { features: readonly Feature[]; loadSession: SessionLoader }) {
+function NoTrace({ features }: { features: readonly Feature[] }) {
+  const router = useMemo(() => createBrowserRouter(noTraceRoutes(features)), [features])
+  return <RouterProvider router={router} />
+}
+
+type AppProps = { features: readonly Feature[]; loadSession: SessionLoader }
+
+export function App(props: AppProps) {
+  const [noTrace] = useState(() => leavesNoTrace(window.location.pathname))
+  return noTrace ? <NoTrace features={props.features} /> : <WithSession {...props} />
+}
+
+function WithSession({ features, loadSession }: AppProps) {
   const session = useResource(loadSession)
   const phone = usePhone()
   if (session.status === 'loading') {

@@ -16,8 +16,8 @@ import { SlackDoor } from '../slack/door.js'
 import { SlackThreads } from '../slack/threads.js'
 import type { SlackMessage, SlackWebApi } from '../slack/web-api.js'
 import { createListeningModule, type ListeningModule } from './index.js'
-import { findCodes, reportChannels } from './model.js'
-import { pageText } from './page.js'
+import { reportChannels } from './model.js'
+import { findCodes, pageText } from './public.js'
 
 const config: Config = {
   port: 3000,
@@ -108,6 +108,19 @@ describe.skipIf(!testDatabaseUrl)('the listening channel', () => {
       body: new URLSearchParams(fields).toString(),
     })
     return { status: response.status, html: await response.text(), headers: response.headers }
+  }
+
+  const fromPhone = async (path: string, fields?: [string, string][], as?: string) => {
+    const response = await app.request(path, {
+      method: fields ? 'POST' : 'GET',
+      headers: {
+        accept: 'application/json',
+        ...(fields ? { 'content-type': 'application/x-www-form-urlencoded' } : {}),
+        ...(as ? { cookie: `colmeia_session=${(await sessions.create(as)).token}` } : {}),
+      },
+      body: fields ? new URLSearchParams(fields).toString() : undefined,
+    })
+    return { status: response.status, body: await response.json(), headers: response.headers }
   }
 
   const noticesTo = (name: string) => notices.filter((notice) => notice.userId === `U-${name}@example.com`)
@@ -214,6 +227,9 @@ describe.skipIf(!testDatabaseUrl)('the listening channel', () => {
   it('takes no report while nobody receives them', async () => {
     const page = await app.request('/public/listening')
     expect(await page.text()).toContain('ainda não tem quem receba os relatos')
+    expect((await fromPhone('/public/listening')).body).toEqual({ recipients: [] })
+    const early = await fromPhone('/public/listening', [['text', 'Algo aconteceu.']])
+    expect([early.status, early.body]).toEqual([409, { error: 'no_recipients' }])
     await dm('U_BRUNA', '10.000', 'Quero fazer uma denúncia')
     expect(lastPosted()).toBe(
       'O canal de escuta ainda não tem quem receba os relatos. Procure o time de Gente.',
@@ -630,5 +646,51 @@ describe.skipIf(!testDatabaseUrl)('the listening channel', () => {
     expect(copied.filter((line) => line.source === 'read_audit' && line.record.viewer_id === null)).toEqual(
       [],
     )
+  })
+
+  it('answers the phone screens with data on the same routes, and keeps nobody even with a session', async () => {
+    const form = await fromPhone('/public/listening')
+    expect(form.body).toEqual({ recipients: [{ id: people.recipient, name: 'Rita' }] })
+    expect(form.headers.get('cache-control')).toBe('no-store')
+    const empty = await fromPhone('/public/listening', [['text', '  ']])
+    expect([empty.status, empty.body]).toEqual([400, { error: 'empty' }])
+    const nobody = await fromPhone('/public/listening', [
+      ['text', 'Algo aconteceu.'],
+      ['exclude', people.recipient],
+    ])
+    expect([nobody.status, nobody.body]).toEqual([400, { error: 'keep_one' }])
+
+    const reads = (await pool.query('SELECT count(*)::int AS n FROM read_audit WHERE viewer_id IS NOT NULL'))
+      .rows[0].n
+    const sent = await fromPhone('/public/listening', [['text', 'Contado pelo celular.']], people.analyst)
+    expect(sent.status).toBe(201)
+    expect(Object.keys(sent.body).sort()).toEqual(['key', 'protocol'])
+    const { rows } = await pool.query('SELECT * FROM listening_reports WHERE protocol = $1', [
+      sent.body.protocol,
+    ])
+    expect(rows[0]).toMatchObject({ identified: false, reporter: null, channel: 'web' })
+    expect(JSON.stringify(rows[0])).not.toContain(people.analyst)
+
+    const codes: [string, string][] = [
+      ['protocol', sent.body.protocol.toLowerCase()],
+      ['key', sent.body.key],
+    ]
+    const follow = await fromPhone('/public/listening/follow', codes, people.analyst)
+    expect(follow.body).toMatchObject({
+      protocol: sent.body.protocol,
+      status: 'received',
+      content: 'Contado pelo celular.',
+      messages: [],
+    })
+    const more = await fromPhone('/public/listening/follow/messages', [...codes, ['text', 'Foi na terça.']])
+    expect(more.body.messages).toMatchObject([{ author: 'reporter', text: 'Foi na terça.' }])
+    const wrong = await fromPhone('/public/listening/follow', [
+      ['protocol', sent.body.protocol],
+      ['key', 'AAAA-BBBB-CCCC-DDDD'],
+    ])
+    expect([wrong.status, wrong.body]).toEqual([404, { error: 'not_found' }])
+    expect(
+      (await pool.query('SELECT count(*)::int AS n FROM read_audit WHERE viewer_id IS NOT NULL')).rows[0].n,
+    ).toBe(reads)
   })
 })

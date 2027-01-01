@@ -22,12 +22,9 @@ import { ListeningError } from './errors.js'
 import { type HolderSet, holdersOf, type ListeningKeys, wrappedText } from './keys.js'
 import {
   accessHash,
-  findCodes,
   INTAKE_DAYS,
   type Intake,
   intakeSchema,
-  MAX_MESSAGE_LENGTH,
-  MAX_REPORT_LENGTH,
   messageInputSchema,
   newKey,
   newProtocol,
@@ -37,13 +34,14 @@ import {
   statusInputSchema,
 } from './model.js'
 import { createNotifier, type Notifier } from './notify.js'
+import { type FollowView, findCodes, MAX_MESSAGE_LENGTH, MAX_REPORT_LENGTH } from './public.js'
 import {
   adminsFrom,
   type RecipientRequest,
   type RecipientRequests,
   type RequestKind,
 } from './recipient-requests.js'
-import { type FollowView, followMessage, intakeMessage, LISTENING_PREFIX, listeningText } from './slack.js'
+import { followMessage, intakeMessage, LISTENING_PREFIX, listeningText } from './slack.js'
 import type { ListeningStore, MessageRow, ReportRow } from './store.js'
 
 export { ListeningError, type ListeningErrorCode } from './errors.js'

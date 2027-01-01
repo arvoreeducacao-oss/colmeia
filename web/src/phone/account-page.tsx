@@ -2,6 +2,7 @@ import { Buildings, CaretRight, SignOut } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router'
 import type { Feature } from '../app/feature.js'
+import { tellRoute } from '../app/no-trace.js'
 import { plural } from '../i18n/format.js'
 import { hasPeopleOpsAccess } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
@@ -138,6 +139,9 @@ export function AccountView() {
             <span className="phn-cut">{text.signOut}</span>
           </button>
         </div>
+        <p className="phn-own-tell">
+          <Link to={tellRoute}>{text.tell}</Link>
+        </p>
         <LeaveSheet open={leaving} onClose={() => setLeaving(false)} />
       </div>
     </NavCountsProvider>

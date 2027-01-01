@@ -1,6 +1,7 @@
 import type { Pool } from '../db/pool.js'
 import { type EnvelopeRow, insertEnvelopes } from './e2e-store.js'
-import type { ReportChannel, ReportStatus } from './model.js'
+import type { ReportChannel } from './model.js'
+import type { ReportStatus } from './public.js'
 
 export type ReportRow = {
   id: string

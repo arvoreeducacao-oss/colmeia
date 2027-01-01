@@ -1,18 +1,13 @@
 import { createHash, randomInt, timingSafeEqual } from 'node:crypto'
 import { z } from 'zod'
-
-export const reportStatuses = ['received', 'in_review', 'closed'] as const
-export type ReportStatus = (typeof reportStatuses)[number]
+import { MAX_MESSAGE_LENGTH, MAX_REPORT_LENGTH } from './public.js'
 
 export const reportChannels = ['slack', 'web'] as const
 export type ReportChannel = (typeof reportChannels)[number]
 
-export const MAX_REPORT_LENGTH = 20_000
-export const MAX_MESSAGE_LENGTH = 5_000
 export const INTAKE_DAYS = 7
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-const CHAR = '[A-HJ-NP-Z2-9]'
 
 const randomCode = (groups: number) =>
   Array.from({ length: groups }, () =>
@@ -21,17 +16,6 @@ const randomCode = (groups: number) =>
 
 export const newProtocol = () => randomCode(2)
 export const newKey = () => randomCode(4)
-
-const keyPattern = new RegExp(`(?<![A-Z0-9-])(${CHAR}{4}-${CHAR}{4}-${CHAR}{4}-${CHAR}{4})(?![A-Z0-9-])`, 'i')
-const protocolPattern = new RegExp(`(?<![A-Z0-9-])(${CHAR}{4}-${CHAR}{4})(?![A-Z0-9-])`, 'i')
-
-export function findCodes(text: string): { protocol: string | null; key: string | null; rest: string } {
-  const key = keyPattern.exec(text)?.[1] ?? null
-  const withoutKey = key ? text.replace(key, ' ') : text
-  const protocol = protocolPattern.exec(withoutKey)?.[1] ?? null
-  const rest = (protocol ? withoutKey.replace(protocol, ' ') : withoutKey).replace(/\s+/g, ' ').trim()
-  return { protocol: protocol?.toUpperCase() ?? null, key: key?.toUpperCase() ?? null, rest }
-}
 
 export const accessHash = (protocol: string, key: string) =>
   createHash('sha256').update(`${protocol.toUpperCase()}:${key.toUpperCase()}`).digest('base64url')
@@ -51,9 +35,3 @@ export const intakeSchema = z.object({
   excluded: z.array(z.uuid()).default([]),
 })
 export type Intake = z.infer<typeof intakeSchema>
-
-export const statusLabel: Record<ReportStatus, string> = {
-  received: 'recebido',
-  in_review: 'em análise',
-  closed: 'encerrado',
-}

@@ -1,0 +1,134 @@
+.rpt-open {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--st-ok-wash);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
+.rpt-open > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--st-ok);
+}
+
+.rpt-text .e-textarea.is-growing {
+  min-height: 176px;
+}
+
+.rpt-hide > h2 {
+  display: flex;
+  align-items: center;
+  font-size: var(--cera-text-15);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.rpt-hide > .e-check {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  font-size: var(--cera-text-15);
+  text-align: left;
+}
+
+.rpt-follow {
+  padding: 0 16px;
+}
+
+.phn-form > .rpt-follow {
+  padding: 0;
+}
+
+.rpt-follow > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rpt-codes {
+  margin: 0;
+}
+
+.rpt-codes > dt {
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.rpt-codes > dd {
+  margin: 8px 0 18px;
+  padding: 12px 14px;
+  border-radius: var(--cera-radius);
+  background: var(--canvas);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--mono);
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.rpt-codes > dd:last-child {
+  margin-bottom: 0;
+}
+
+.rpt-copy > .e-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: var(--cera-text-15);
+}
+
+.rpt-form .e-input {
+  font-family: var(--mono);
+}
+
+.rpt-talk {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 14px 16px 6px;
+  list-style: none;
+}
+
+.rpt-said {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.rpt-said.is-mine {
+  align-items: flex-end;
+}
+
+.rpt-bubble {
+  max-width: min(300px, 88%);
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--canvas);
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.rpt-said.is-mine > .rpt-bubble {
+  background: var(--person);
+  color: var(--person-ink);
+}
+
+.rpt-by {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
