@@ -64,6 +64,20 @@ export const messages = {
     given: 'Dado para {name}',
     noText: 'O texto não veio do sistema anterior.',
   },
+  phone: {
+    questions: { zero: 'perguntas', one: 'pergunta', other: 'perguntas' },
+    average: 'média',
+    averageOf: 'média, de {max}',
+    averageZone: '{average}, {zone}',
+    self: 'Própria {score}',
+    leader: 'liderança {score}',
+    mean: 'média {score}',
+    noText: '{kind}, {date}, sem o texto',
+    withText: '{kind}, {date}',
+    fromTo: 'De {name} para você',
+    anonymousTo: 'Anônimo para você',
+    toOther: 'De você para {name}',
+  },
   survey: {
     open: 'Resposta escrita, só com o total',
     hidden: 'Oculta para proteger quem respondeu',
@@ -88,5 +102,9 @@ export const messages = {
     title: 'Não encontramos este registro',
     text: 'Ele não existe ou você não tem acesso a ele.',
   },
-  error: { title: 'Não deu para carregar o histórico', text: 'Tente de novo em alguns instantes.' },
+  error: {
+    title: 'Não deu para carregar o histórico',
+    text: 'Tente de novo em alguns instantes.',
+    retry: 'Tentar de novo',
+  },
 }

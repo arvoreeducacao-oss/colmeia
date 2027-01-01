@@ -1,4 +1,4 @@
-import { CaretDown, ChatCircleText, Plus } from '@phosphor-icons/react'
+import { ChatCircleText, Plus } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import { announceChange, useResource } from '../../api/use-resource.js'
@@ -7,6 +7,7 @@ import { haptic } from '../../phone/app-bridge.js'
 import { BarSlot } from '../../phone/bar-slot.js'
 import { PhoneEmpty } from '../../phone/empty.js'
 import { usePhoneNotice } from '../../phone/frame.js'
+import { PhonePick } from '../../phone/pick.js'
 import { PhoneGroup } from '../../phone/rows.js'
 import { PhoneSearch } from '../../phone/search.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
@@ -15,7 +16,6 @@ import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
-import { Dialog } from '../../ui/dialog.js'
 import { useUrlFilters } from '../../ui/list-link.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -153,53 +153,6 @@ function Open({ open, viewerId }: { open: Mine['open']; viewerId: string }) {
   )
 }
 
-function PersonFilter({
-  people,
-  value,
-  onChange,
-}: {
-  people: readonly PersonBrief[]
-  value: string
-  onChange: (personId: string) => void
-}) {
-  const [open, setOpen] = useState(false)
-  const chosen = people.find(({ id }) => id === value)
-  return (
-    <>
-      <button
-        type="button"
-        className="fk-pick"
-        aria-haspopup="dialog"
-        onClick={() => {
-          haptic('tap')
-          setOpen(true)
-        }}
-      >
-        <span className="e-visually-hidden">{t.person}: </span>
-        <span className="phn-cut">{chosen?.name ?? t.everyone}</span>
-        <CaretDown weight="bold" aria-hidden="true" />
-      </button>
-      <Dialog open={open} onClose={() => setOpen(false)} title={t.person}>
-        <RadioGroup
-          label={t.person}
-          hideLabel
-          className="fk-options"
-          options={[
-            { value: '', label: t.everyone },
-            ...people.map(({ id, name }) => ({ value: id, label: name })),
-          ]}
-          value={chosen?.id ?? ''}
-          onChange={(next) => {
-            haptic('pick')
-            onChange(next)
-            setOpen(false)
-          }}
-        />
-      </Dialog>
-    </>
-  )
-}
-
 function emptyText(tab: Tab, query: string, person: PersonBrief | undefined): string {
   const wanted = query.trim()
   if (!wanted) return t.empty[tab]
@@ -271,7 +224,15 @@ export function FeedbackView({
           <PhoneSearch label={t.search} value={filters.q} onChange={(q) => change({ q })} />
         ) : null}
         {tab === 'team' && people.length > 1 ? (
-          <PersonFilter people={people} value={filters.person} onChange={(id) => change({ person: id })} />
+          <PhonePick
+            label={t.person}
+            options={[
+              { value: '', label: t.everyone },
+              ...people.map(({ id, name }) => ({ value: id, label: name })),
+            ]}
+            value={person?.id ?? ''}
+            onChange={(id) => change({ person: id })}
+          />
         ) : null}
       </div>
       {items.length === 0 ? (

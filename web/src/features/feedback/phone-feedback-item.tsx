@@ -1,5 +1,5 @@
 import { CaretRight, ChatCircleText, Eye, Microphone } from '@phosphor-icons/react'
-import { type FormEvent, useId, useState } from 'react'
+import { type FormEvent, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { announceChange, useResource } from '../../api/use-resource.js'
 import { interpolate } from '../../i18n/format.js'
@@ -7,16 +7,15 @@ import { haptic } from '../../phone/app-bridge.js'
 import { PhoneEmpty } from '../../phone/empty.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { useGoBack } from '../../phone/go-back.js'
+import { GrowingField } from '../../phone/growing-field.js'
 import { PhoneGroup } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
-import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
-import { Textarea } from '../../ui/input.js'
 import { type Edit, type FeedbackItem, loadMine } from './api.js'
 import { editOf } from './feedback-item-page.js'
 import { adjustRoute, feedbackRoute, itemRoute } from './feedback-routes.js'
@@ -29,34 +28,6 @@ const t = feedbackMessages.item
 const own = feedbackMessages.phone
 const parts = ['situation', 'behavior', 'impact'] as const
 const longest = { text: 2000, part: 800 }
-
-function GrowingField({
-  label,
-  value,
-  max,
-  onChange,
-}: {
-  label: string
-  value: string
-  max: number
-  onChange: (value: string) => void
-}) {
-  const id = useId()
-  const ref = useAutoGrow(value)
-  return (
-    <label className="e-field" htmlFor={id}>
-      <span className="e-label">{label}</span>
-      <Textarea
-        ref={ref}
-        id={id}
-        rows={3}
-        maxLength={max}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    </label>
-  )
-}
 
 export function AdjustForm({
   item,
@@ -89,7 +60,7 @@ export function AdjustForm({
     if (complete) void run('confirm')
   }
   return (
-    <form className="phn-form fk-adjust" noValidate onSubmit={submit}>
+    <form className="phn-form" noValidate onSubmit={submit}>
       <p className="fk-origin">
         {interpolate(own.origin, { name: item.receiver.name, when: whenText(item) })}
       </p>
@@ -109,7 +80,7 @@ export function AdjustForm({
       {before === null ? null : (
         <Button
           variant="tertiary"
-          className="fk-link"
+          className="phn-link"
           onClick={() => {
             haptic('tap')
             setText(before)
@@ -142,7 +113,7 @@ export function AdjustForm({
       </p>
       <Button
         variant="tertiary"
-        className="fk-link"
+        className="phn-link"
         aria-busy={busy === 'refuse'}
         onClick={() => void run('refuse')}
       >

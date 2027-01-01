@@ -1104,6 +1104,76 @@ nav > .phn-menu:first-child {
   cursor: pointer;
 }
 
+.phn-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--cera-radius);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--cera-text-16);
+  text-align: left;
+  cursor: pointer;
+}
+
+.phn-pick > .phn-cut {
+  flex: 1;
+}
+
+.phn-pick > .is-empty {
+  color: var(--ink-2);
+}
+
+.phn-pick > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+}
+
+.phn-pick[data-missing] {
+  border-color: var(--st-risk);
+}
+
+.phn-options {
+  display: grid;
+  gap: 0;
+}
+
+.phn-options > .e-radio {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  font-size: var(--cera-text-16);
+  text-align: left;
+}
+
+.phn-options > .e-radio + .e-radio {
+  border-top: 1px solid var(--line);
+}
+
+.e-btn.phn-link {
+  align-self: flex-start;
+  min-height: 44px;
+  margin: -10px 0;
+  padding: 0;
+  border: 0;
+  color: var(--mark);
+  font-size: var(--cera-text-15);
+}
+
+.phn-form .e-textarea.is-growing {
+  overflow: hidden;
+  line-height: 24px;
+}
+
 .phn-month {
   min-height: 334px;
   margin: 8px -6px 0;
@@ -1198,8 +1268,19 @@ nav > .phn-menu:first-child {
   font-size: var(--cera-text-15);
 }
 
-.phn:has(.phn-main > .phn-form) > .phn-main {
+.phn:has(.phn-main > :is(.phn-form, .phn-page)) > .phn-main {
   min-height: calc(100dvh - var(--inset-top) - 56px);
+}
+
+.phn-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.phn-page > * {
+  flex: none;
+  min-width: 0;
 }
 
 .phn-form {

@@ -15,6 +15,7 @@ import {
 import { performanceMessages } from './performance-messages.js'
 import { loadProbationList, type ProbationSummary } from './probation-api.js'
 import { probationMessages } from './probation-messages.js'
+import { selfRoute } from './review-routes.js'
 import { pendingSelfReviews } from './self-review-pending.js'
 
 const own = performanceMessages.today.own
@@ -31,7 +32,7 @@ export function selfReviewItems(reviews: readonly SelfReview[]): TodayItem[] {
       id: `self-review-${id}`,
       title: own.title,
       detail: interpolate(own.detail, { cycle: cycle.name, date }),
-      to: '/me/reviews',
+      to: selfRoute(id),
       due: cycle.signBy,
       lead: {
         topic: own.topic,
