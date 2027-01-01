@@ -23,3 +23,19 @@
 .pr-exit-link:hover {
   color: var(--ink);
 }
+
+.rq-for {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  font-weight: 450;
+}
+
+.rq-exit {
+  padding: 16px 16px 24px;
+  font-size: var(--cera-text-15);
+}
+
+.rq-send {
+  margin-inline: 16px;
+}

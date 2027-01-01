@@ -475,6 +475,10 @@ button.phn-find {
   pointer-events: none;
 }
 
+:root:has(.phn-send) .phn-notice-region {
+  bottom: calc(max(var(--phn-foot), var(--phone-keyboard, 0px)) + 80px);
+}
+
 .phn-notice {
   display: flex;
   align-items: center;
@@ -1413,6 +1417,38 @@ nav > .phn-menu:first-child {
 
 .phn-send > :is(.pho-problem, .e-field-error) {
   margin: 0 0 10px;
+}
+
+.phn-intro {
+  padding: 4px 16px 0;
+}
+
+.phn-intro > h2 {
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.phn-intro > p {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 20px;
+}
+
+.phn-intro > p:first-child {
+  margin: 0 0 2px;
+}
+
+.phn-intro > .phn-meter {
+  margin: 10px 0 8px;
+}
+
+.phn-bones .phn-intro {
+  display: grid;
+  gap: 10px;
 }
 
 .phn-form-lead,

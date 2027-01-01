@@ -48,6 +48,12 @@ export const referralMessages = {
     title: 'Você ainda não indicou ninguém',
     text: 'Indique alguém para uma vaga aberta. A Colmeia manda o link e avisa você a cada etapa.',
   },
+  phone: {
+    referredOn: '{title}, {date}',
+    linkSent: '{state}, link mandado em {date}',
+    since: '{state} desde {date}',
+    noOpeningsText: 'Quando uma vaga abrir, você indica por aqui.',
+  },
   form: {
     title: 'Indicar alguém',
     description:

@@ -139,7 +139,7 @@ export function PeopleRequestsView({
   )
 }
 
-export function PeopleRequestsPage() {
+export function usePeopleRequests() {
   const [round, setRound] = useState(0)
   const load = useCallback(
     (signal: AbortSignal) => {
@@ -153,12 +153,25 @@ export function PeopleRequestsPage() {
   const door = useResource(loadOwnDoor)
 
   useEffect(() => {
-    document.title = pageTitle(t.title)
     const refresh = () => {
       if (document.visibilityState === 'visible') setRound((current) => current + 1)
     }
     document.addEventListener('visibilitychange', refresh)
     return () => document.removeEventListener('visibilitychange', refresh)
+  }, [])
+
+  return {
+    resource,
+    links: links.status === 'ready' ? links.data : null,
+    door: door.status === 'ready' && (door.data.open || door.data.asked) ? door.data : null,
+  }
+}
+
+export function PeopleRequestsPage() {
+  const { resource, links, door } = usePeopleRequests()
+
+  useEffect(() => {
+    document.title = pageTitle(t.title)
   }, [])
 
   return (
@@ -173,13 +186,7 @@ export function PeopleRequestsPage() {
           <MineLoading eyebrow={t.eyebrow} title={t.title} label={t.loading} />
         ) : (
           <ResourceView resource={resource} loading={t.loading} shape="groups" error={t.failure}>
-            {(data) => (
-              <PeopleRequestsView
-                data={data}
-                links={links.status === 'ready' ? links.data : null}
-                exit={door.status === 'ready' && (door.data.open || door.data.asked)}
-              />
-            )}
+            {(data) => <PeopleRequestsView data={data} links={links} exit={door !== null} />}
           </ResourceView>
         )}
       </div>

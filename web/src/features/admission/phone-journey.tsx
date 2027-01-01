@@ -1,5 +1,4 @@
 import {
-  ArrowSquareOut,
   CaretRight,
   ChatsCircle,
   CheckCircle,
@@ -305,14 +304,7 @@ function Links({ own }: { own: OwnLinks | null }) {
       <ul className="phn-rows">
         {links.map(({ id, title, note, url }) => (
           <li key={id}>
-            <a className="phn-row" href={url} target="_blank" rel="noreferrer noopener">
-              <span className="phn-row-text is-whole">
-                <span className="phn-row-title">{title}</span>
-                {note ? <span className="phn-row-detail">{note}</span> : null}
-              </span>
-              <span className="e-visually-hidden">{quickLinksMessages.newTab}</span>
-              <ArrowSquareOut className="phn-row-go" weight="bold" aria-hidden="true" />
-            </a>
+            <PhoneRow title={title} detail={note} whole href={url} />
           </li>
         ))}
       </ul>
@@ -355,7 +347,7 @@ function Head({
     const greeting = ownTitle(own, today)
     if (own.phase === 'before' || total === 0)
       return (
-        <div className="jn-head">
+        <div className="phn-intro">
           <h2>{greeting}</h2>
           {own.phase ? <p>{ownSummary(own)}</p> : null}
         </div>
@@ -363,7 +355,7 @@ function Head({
     const done = own.contents.filter(({ state }) => state === 'done').length
     const seen = sentence(interpolate(mine.seen, { seen: done, total }))
     return (
-      <div className="jn-head">
+      <div className="phn-intro">
         {own.phase ? <p>{greeting}</p> : null}
         <h2>{seen}</h2>
         <PhoneMeter label={seen} done={done} total={total} />
@@ -379,7 +371,7 @@ function Head({
   const contents = own?.contents ?? []
   const done = contents.every(({ state }) => state === 'done')
   return (
-    <div className="jn-head">
+    <div className="phn-intro">
       <h2>{interpolate(t.tenure, { time: tenure(startDate, today) })}</h2>
       <p>{interpolate(t.since, { date: formatCalendarDate(startDate, 'long') })}</p>
       {own && contents.length > 0 ? (
@@ -467,7 +459,7 @@ export function JourneyParts({
 function JourneyBones() {
   return (
     <div className="phn-bones" aria-hidden="true">
-      <div className="jn-head">
+      <div className="phn-intro">
         <Bone width="66%" height={20} />
         <Bone width="82%" height={13} />
       </div>

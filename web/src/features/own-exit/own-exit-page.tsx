@@ -58,24 +58,18 @@ export function problemsFrom(code: OwnExitProblem): Problems | null {
 
 const codeOf = (error: unknown): OwnExitProblem => (error instanceof OwnExitError ? error.code : 'failed')
 
-export function OwnExitForm({
-  exit,
-  cancelled = false,
-  send,
-  onSent,
-}: {
+type ExitFormOptions = {
   exit: OwnExit
-  cancelled?: boolean
   send: (input: OwnAskInput) => Promise<unknown>
   onSent: () => void
-}) {
+  onProblem?: () => void
+}
+
+export function useOwnExitForm({ exit, send, onSent, onProblem }: ExitFormOptions) {
   const [draft, setDraft] = useState(() => draftOf(exit))
   const [problems, setProblems] = useState<Problems>({})
   const [asking, setAsking] = useState(false)
   const [state, setState] = useState<'idle' | 'busy' | 'failed' | 'closed'>('idle')
-  const f = t.form
-  const commentIds = useFieldIds({ label: f.comment, hint: f.commentHint })
-  const emailIds = useFieldIds({ label: f.email, hint: f.emailHint, error: problems.email })
   const reasonName = exit.reasons.find((reason) => reason.id === draft.reasonId)?.name
   const set = (patch: Partial<Draft>) => {
     setDraft((current) => ({ ...current, ...patch }))
@@ -89,6 +83,7 @@ export function OwnExitForm({
     setProblems(found)
     setState('idle')
     if (Object.keys(found).length === 0) setAsking(true)
+    else onProblem?.()
   }
   const confirm = async () => {
     if (!draft.lastDay || !draft.reasonId) return
@@ -114,9 +109,54 @@ export function OwnExitForm({
         setProblems(found)
         setState('idle')
         setAsking(false)
+        onProblem?.()
       } else setState(code === 'closed' ? 'closed' : 'failed')
     }
   }
+  const errors = t.form.errors
+  return {
+    draft,
+    set,
+    problems,
+    submit,
+    confirmation: {
+      open: asking,
+      onOpenChange: (open: boolean) => {
+        setAsking(open)
+        if (!open) setState('idle')
+      },
+      title: t.confirm.title,
+      text: t.confirm.text,
+      confirmLabel: state === 'busy' ? t.confirm.sending : t.confirm.yes,
+      cancelLabel: t.confirm.no,
+      busy: state === 'busy',
+      error: state === 'closed' ? errors.closed : state === 'failed' ? errors.failed : null,
+      onConfirm: () => void confirm(),
+      children: (
+        <dl className="oe-facts is-compact">
+          <div>
+            <dt>{t.facts.lastDay}</dt>
+            <dd>{draft.lastDay ? day(draft.lastDay) : null}</dd>
+          </div>
+          <div>
+            <dt>{t.facts.reason}</dt>
+            <dd>{reasonName}</dd>
+          </div>
+        </dl>
+      ),
+    },
+  }
+}
+
+export function OwnExitForm({
+  cancelled = false,
+  ...options
+}: Omit<ExitFormOptions, 'onProblem'> & { cancelled?: boolean }) {
+  const { exit } = options
+  const { draft, set, problems, submit, confirmation } = useOwnExitForm(options)
+  const f = t.form
+  const commentIds = useFieldIds({ label: f.comment, hint: f.commentHint })
+  const emailIds = useFieldIds({ label: f.email, hint: f.emailHint, error: problems.email })
   return (
     <div className="e-model">
       <ModelHead eyebrow={t.eyebrow} title={f.title} summary={f.summary} />
@@ -175,36 +215,18 @@ export function OwnExitForm({
           </Button>
         </div>
       </form>
-      <AlertDialog
-        open={asking}
-        onOpenChange={(open) => {
-          setAsking(open)
-          if (!open) setState('idle')
-        }}
-        title={t.confirm.title}
-        text={t.confirm.text}
-        confirmLabel={state === 'busy' ? t.confirm.sending : t.confirm.yes}
-        cancelLabel={t.confirm.no}
-        busy={state === 'busy'}
-        error={state === 'closed' ? f.errors.closed : state === 'failed' ? f.errors.failed : null}
-        onConfirm={() => void confirm()}
-      >
-        <dl className="oe-facts is-compact">
-          <div>
-            <dt>{t.facts.lastDay}</dt>
-            <dd>{draft.lastDay ? day(draft.lastDay) : null}</dd>
-          </div>
-          <div>
-            <dt>{t.facts.reason}</dt>
-            <dd>{reasonName}</dd>
-          </div>
-        </dl>
-      </AlertDialog>
+      <AlertDialog {...confirmation} />
     </div>
   )
 }
 
-function CancelRequest({ cancel, onCancelled }: { cancel: () => Promise<unknown>; onCancelled: () => void }) {
+export function CancelRequest({
+  cancel,
+  onCancelled,
+}: {
+  cancel: () => Promise<unknown>
+  onCancelled: () => void
+}) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -243,6 +265,21 @@ function CancelRequest({ cancel, onCancelled }: { cancel: () => Promise<unknown>
   )
 }
 
+export function sentFacts(ask: NonNullable<OwnExit['ask']>) {
+  const accepted = ask.state === 'accepted'
+  return [
+    { label: accepted ? t.facts.lastDay : t.facts.wantedDay, value: ask.lastDay ? day(ask.lastDay) : null },
+    { label: t.facts.reason, value: ask.reason },
+    { label: t.facts.comment, value: ask.comment },
+    { label: t.facts.email, value: ask.email },
+  ].filter((fact) => fact.value !== null)
+}
+
+export function sentSummary(ask: NonNullable<OwnExit['ask']>): string {
+  if (ask.state !== 'accepted') return interpolate(t.waiting.summary, { date: dayOfMoment(ask.askedAt) })
+  return ask.lastDay ? interpolate(t.accepted.summary, { date: day(ask.lastDay) }) : t.accepted.noDay
+}
+
 export function OwnExitSent({
   ask,
   cancel,
@@ -252,24 +289,13 @@ export function OwnExitSent({
   cancel: () => Promise<unknown>
   onCancelled: () => void
 }) {
-  const accepted = ask.state === 'accepted'
-  const facts = [
-    { label: accepted ? t.facts.lastDay : t.facts.wantedDay, value: ask.lastDay ? day(ask.lastDay) : null },
-    { label: t.facts.reason, value: ask.reason },
-    { label: t.facts.comment, value: ask.comment },
-    { label: t.facts.email, value: ask.email },
-  ].filter((fact) => fact.value !== null)
-  const summary = accepted
-    ? ask.lastDay
-      ? interpolate(t.accepted.summary, { date: day(ask.lastDay) })
-      : t.accepted.noDay
-    : interpolate(t.waiting.summary, { date: dayOfMoment(ask.askedAt) })
+  const facts = sentFacts(ask)
   return (
     <div className="e-model">
       <ModelHead
         eyebrow={t.eyebrow}
-        title={accepted ? t.accepted.title : t.waiting.title}
-        summary={summary}
+        title={ask.state === 'accepted' ? t.accepted.title : t.waiting.title}
+        summary={sentSummary(ask)}
         actions={ask.canCancel ? <CancelRequest cancel={cancel} onCancelled={onCancelled} /> : null}
       />
       {facts.length > 0 ? (
