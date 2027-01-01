@@ -54,6 +54,32 @@ describe('the order of Hoje', () => {
     })
   })
 
+  it('greets who is arriving, unless a decision waits, and drops what the arrival already covers', () => {
+    const arriving: SectionRead = {
+      section: 'arrival',
+      read: {
+        status: 'ready',
+        greeting: { text: 'Este é o seu ', strong: 'terceiro dia' },
+        items: [
+          { ...item('journey', null, false), covers: ['track-welcome'] },
+          { ...item('video', null, false), section: 'to_see' },
+          { ...item('meeting', null, false), section: 'agenda' },
+        ],
+      },
+    }
+    const own = ready('own', item('track-welcome', '2026-12-17'), item('review', '2026-12-18'), {
+      ...item('checkin'),
+      first: true,
+    })
+    const day = arrangeToday([ready('decide'), own, arriving], today)
+    expect(day.lead?.item.id).toBe('checkin')
+    expect(day.waiting).toBe(2)
+    expect([day.toSee, day.agenda, day.arrival].map(idsOf)).toEqual([['video'], ['meeting'], ['journey']])
+    expect(summaryOf(day, false)).toEqual({ before: 'Este é o seu ', strong: 'terceiro dia', rest: '.' })
+    const deciding = arrangeToday([ready('decide', item('first')), own, arriving], today)
+    expect(summaryOf(deciding, true).strong).toBe('1 para decidir')
+  })
+
   it('says so when nothing waits', () => {
     const day = arrangeToday([ready('decide'), ready('own'), ready('office', item('desk'))], today)
     expect(day.lead).toBeNull()

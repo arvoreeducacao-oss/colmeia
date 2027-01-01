@@ -2,6 +2,11 @@ export const phoneTimeOffMessages = {
   loading: 'Abrindo Férias',
   used: { zero: 'nenhum usado', one: '1 já usado', other: '{count} já usados' },
   toTake: { zero: 'nenhum para tirar', one: '1 para tirar', other: '{count} para tirar' },
+  firstYear: {
+    days: '0 dias',
+    now: 'para tirar agora',
+    opens: 'As primeiras férias liberam em {date}.',
+  },
   ticks: 'Período de {total} dias, {used} e {left}',
   requests: {
     all: 'Ver todos os pedidos',

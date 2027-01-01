@@ -10,7 +10,15 @@ import { homeRoute } from './destinations.js'
 import { TodayContext } from './frame.js'
 import { arrangeToday, type SectionRead } from './today.js'
 
-const sectionOrder: readonly TodaySection[] = ['decide', 'own', 'office', 'people_ops']
+const sectionOrder: readonly TodaySection[] = [
+  'decide',
+  'own',
+  'to_see',
+  'agenda',
+  'arrival',
+  'office',
+  'people_ops',
+]
 
 export function todayEntriesOf(features: readonly Feature[], session: Session): TodayEntry[] {
   if (session.trainingOnly) return []

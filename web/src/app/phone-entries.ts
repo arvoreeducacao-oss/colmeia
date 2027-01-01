@@ -4,7 +4,7 @@ import type { Resource } from '../api/use-resource.js'
 import type { Session } from '../session/session.js'
 import type { Status } from '../ui/status-dot.js'
 
-export type TodaySection = 'decide' | 'own' | 'office' | 'people_ops'
+export type TodaySection = 'decide' | 'own' | 'to_see' | 'agenda' | 'arrival' | 'office' | 'people_ops'
 
 export type TodayLead =
   | { topic: string; tone?: Status; title: string; text: string; action: string }
@@ -14,18 +14,24 @@ export type TodayItem = {
   id: string
   title: string
   detail: string
-  to: string
+  to?: string
+  section?: TodaySection
+  covers?: readonly string[]
+  first?: boolean
   due?: string | null
   warn?: boolean
+  icon?: ReactNode
   person?: { id: string; name: string }
   at?: { label: string; quiet?: boolean }
   action?: string
   lead?: TodayLead
 }
 
+export type TodayGreeting = { text: string; strong: string }
+
 export type TodayRead =
   | { status: 'loading' }
-  | { status: 'ready'; items: readonly TodayItem[] }
+  | { status: 'ready'; items: readonly TodayItem[]; greeting?: TodayGreeting | null }
   | { status: 'error'; retry?: () => void }
 
 export type TodayEntry = {

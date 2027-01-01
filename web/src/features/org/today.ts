@@ -1,15 +1,16 @@
 import { Door } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { localClock, localDate } from '../../../../src/admission/time.js'
-import type { OfficeMap } from '../../../../src/org/office.js'
+import { isFreeDesk, type OfficeMap } from '../../../../src/org/office.js'
 import type { RoomAgendas, RoomBooking } from '../../../../src/org/room-booking.js'
 import { useResource } from '../../api/use-resource.js'
 import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../../app/phone-entries.js'
 import { interpolate, plural } from '../../i18n/format.js'
+import { onJourney } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { loadOfficeMap } from './load-office-map.js'
 import { messages } from './messages.js'
-import { myDeskPlace } from './my-desk.js'
+import { myDeskPlace, officeViewer } from './my-desk.js'
 import { officeRoute, sheetPath } from './office-sheet.js'
 import { isRunning, roomState } from './room-agenda.js'
 import { loadMyBookings, loadRoomAgendas } from './rooms-api.js'
@@ -63,13 +64,38 @@ export function officeItems({ bookings, map }: OfficeDay, personId: string, now 
   ]
 }
 
+export function deskToChoose({ map }: Pick<OfficeDay, 'map'>, personId: string): TodayItem[] {
+  if (!map || myDeskPlace(map, personId)) return []
+  const [widest] = map.floors
+    .map(({ name, islands }) => ({
+      name,
+      free: islands.flatMap((island) => island.desks).filter(isFreeDesk).length,
+    }))
+    .toSorted((left, right) => right.free - left.free)
+  if (!widest?.free) return []
+  return [
+    {
+      id: 'desk-to-choose',
+      section: 'arrival',
+      title: t.choose,
+      detail: interpolate(plural(widest.free, t.freeDesks), { floor: widest.name }),
+      to: officeRoute,
+    },
+  ]
+}
+
 export const officeToday: TodayEntry = {
   id: 'office',
   section: 'office',
   order: 1,
   useItems: () => {
-    const { person } = useSession()
-    return readItems(useResource(loadOfficeDay, { live: true }), (day) => officeItems(day, person.id))
+    const session = useSession()
+    const { person } = session
+    const arriving = onJourney(session) && officeViewer(session, localDate(new Date(), timeZone)).present
+    return readItems(useResource(loadOfficeDay, { live: true }), (day) => [
+      ...officeItems(day, person.id),
+      ...(arriving ? deskToChoose(day, person.id) : []),
+    ])
   },
 }
 

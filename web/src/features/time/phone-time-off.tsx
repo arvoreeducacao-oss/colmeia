@@ -121,7 +121,12 @@ export function PhoneTimeOffPage() {
   const data = mine.resource.data
   return (
     <div className="tq-page">
-      <BalanceCard mine={data} today={today} onAsk={() => ask('vacation')} />
+      <BalanceCard
+        mine={data}
+        today={today}
+        startDate={session.person.startDate}
+        onAsk={() => ask('vacation')}
+      />
       <OwnRequests
         mine={data}
         onOpen={(request) => {

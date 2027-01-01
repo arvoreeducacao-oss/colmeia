@@ -4,7 +4,7 @@ import { buildOfficeMap } from '../../../../src/org/office.js'
 import { exampleDeskId, exampleOfficePlan } from '../../../../src/org/office-fixtures.js'
 import { layoutPlan } from '../../../../src/org/plan.js'
 import type { RoomBooking } from '../../../../src/org/room-booking.js'
-import { freeRooms, officeItems } from './today.js'
+import { deskToChoose, freeRooms, officeItems } from './today.js'
 
 const map = buildOfficeMap({ ...layoutPlan(exampleOfficePlan), ...exampleOrg, today: '2026-12-15' })
 const at = (time: string, date = '2026-12-15') => new Date(`${date}T${time}:00-03:00`).toISOString()
@@ -52,6 +52,15 @@ describe('the office in Hoje', () => {
     const bookings = [booking('later', '15:00', '15:30')]
     expect(officeItems({ bookings, map: null }, 'anyone', now)).toMatchObject([{ detail: 'até 15:30' }])
     expect(officeItems({ bookings: [], map }, 'nobody', now)).toEqual([])
+  })
+
+  it('points who has no desk to the floor with the most free ones', () => {
+    const [item, ...others] = deskToChoose({ map }, 'nobody')
+    expect(others).toEqual([])
+    expect(item).toMatchObject({ section: 'arrival', title: 'Escolher a sua mesa', to: '/me/office' })
+    expect(item?.detail).toMatch(/^\d+ livres? no .+ andar$/)
+    expect(deskToChoose({ map }, examplePeopleIds.marta as string)).toEqual([])
+    expect(deskToChoose({ map: null }, 'nobody')).toEqual([])
   })
 
   it('counts the rooms that are free now, and stays quiet when nobody knows', () => {

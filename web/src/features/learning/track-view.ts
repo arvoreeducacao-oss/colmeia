@@ -22,6 +22,15 @@ export function audienceName(track: Pick<TrackOverview, 'audience' | 'people'>):
   )
 }
 
+export function startsOn(track: TrackPath, tracks: readonly TrackPath[]): string | null {
+  if (track.completed || track.done > 0) return null
+  const links = tracks
+    .flatMap(({ units }) => units.flatMap((unit) => unit.lessons))
+    .filter(({ linkedTrackId }) => linkedTrackId === track.id)
+  const dates = links.flatMap(({ opensOn }) => opensOn ?? [])
+  return dates.length > 0 && dates.length === links.length ? (dates.toSorted()[0] ?? null) : null
+}
+
 export function groupByType<T extends { type: string }>(
   tracks: readonly T[],
   types: readonly TrackType[],

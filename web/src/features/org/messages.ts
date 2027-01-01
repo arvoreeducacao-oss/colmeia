@@ -481,6 +481,8 @@ export const messages = {
     day: 'Hoje',
     desk: 'Sua mesa',
     deskAt: 'Mesa {label}, {floor}',
+    choose: 'Escolher a sua mesa',
+    freeDesks: { zero: '', one: '1 livre no {floor}', other: '{count} livres no {floor}' },
     ask: 'Reservar uma sala',
     free: { zero: 'Nenhuma livre agora', one: '1 livre agora', other: '{count} livres agora' },
   },

@@ -1,7 +1,7 @@
 import { CaretRight, Fire } from '@phosphor-icons/react'
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { interpolate, plural } from '../../i18n/format.js'
+import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { HelpSheet } from '../../phone/help-sheet.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
@@ -16,7 +16,7 @@ import { lessonRoute, trackRoute } from './my-tracks-page.js'
 import { PhoneTrack, PhoneTrackBones } from './phone-track.js'
 import { TrackBar, trackStateText } from './phone-track-state.js'
 import { phoneTracksMessages } from './phone-tracks-messages.js'
-import { dueText, groupByType, pickTrack } from './track-view.js'
+import { dueText, groupByType, pickTrack, startsOn } from './track-view.js'
 import { teamRoute } from './training-page.js'
 import { useEmailOpened } from './use-email-opened.js'
 import './phone-tracks.css'
@@ -47,6 +47,7 @@ function Resume({ mine }: { mine: MyLearning }) {
 }
 
 function Streak({ days }: { days: number }) {
+  if (days === 0) return null
   return (
     <p className="tk-streak">
       <Fire weight="fill" aria-hidden="true" />
@@ -56,13 +57,26 @@ function Streak({ days }: { days: number }) {
   )
 }
 
-function TrackRow({ track }: { track: TrackPath }) {
+function requiredSummary({ tracks, waiting }: MyLearning): string {
+  const required = tracks.filter((track) => track.required && !track.completed)
+  const dates = required.flatMap((track) => startsOn(track, tracks) ?? [])
+  const [first] = dates.toSorted()
+  if (!first || dates.length < required.length) return plural(waiting, messages.mine.waiting)
+  return interpolate(plural(required.length, t.requiredStarts), { date: formatCalendarDate(first, 'long') })
+}
+
+function TrackRow({ track, starts }: { track: TrackPath; starts: string | null }) {
+  const state = track.required ? messages.requiredTrack : messages.mine.states.fresh
   return (
     <li>
       <Link className="phn-row" to={trackRoute(track.id)}>
         <span className="phn-row-text">
           <span className="phn-row-title tk-wrap">{track.title}</span>
-          <span className="phn-row-detail">{trackStateText(track)}</span>
+          <span className="phn-row-detail">
+            {starts
+              ? interpolate(t.startsOn, { state, date: formatCalendarDate(starts, 'long') })
+              : trackStateText(track)}
+          </span>
           {track.completed || !track.dueOn ? null : (
             <span className="phn-row-detail">{dueText(track.dueOn)}</span>
           )}
@@ -119,7 +133,7 @@ export function PhoneTracksHome({ mine, team = [] }: { mine: MyLearning; team?: 
   }
   return (
     <>
-      <p className="phn-summary">{plural(mine.waiting, messages.mine.waiting)}</p>
+      <p className="phn-summary">{requiredSummary(mine)}</p>
       <Resume mine={mine} />
       <Streak days={mine.streakDays} />
       {groupByType(mine.tracks, mine.types).map(({ type, tracks }) => (
@@ -129,7 +143,7 @@ export function PhoneTracksHome({ mine, team = [] }: { mine: MyLearning; team?: 
           </h2>
           <ul className="phn-rows">
             {tracks.map((track) => (
-              <TrackRow key={track.id} track={track} />
+              <TrackRow key={track.id} track={track} starts={startsOn(track, mine.tracks)} />
             ))}
           </ul>
         </section>

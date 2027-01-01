@@ -274,6 +274,14 @@ export const messages = {
       seenToday: 'visto hoje',
       seeAll: 'Ver os {total}',
       seeEvery: 'Ver tudo ({total})',
+      ordinalDay: '{ordinal} dia',
+      day: 'Dia {day} dos seus 90',
+      contentsSeen: {
+        zero: '',
+        one: '{seen} de 1 conteúdo visto',
+        other: '{seen} de {count} conteúdos vistos',
+      },
+      whatComes: 'O que você recebeu e o que ainda vem',
       tenure: '{time} de casa',
       since: 'Desde {date}.',
       allSeen: {
