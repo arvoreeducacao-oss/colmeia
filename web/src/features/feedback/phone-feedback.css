@@ -19,6 +19,13 @@
   line-height: 18px;
 }
 
+.fk-arrival {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
 .fk-answers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -146,6 +146,10 @@ export const feedbackMessages = {
     own: 'Voltar ao meu texto',
     final: '{receiver} e a liderança direta leem o texto final.',
     finalAlone: '{receiver} lê o texto final.',
+    arrives: {
+      heard: 'O texto chega a {receiver} na hora e não dá para desfazer.',
+      written: 'O texto chega a {receiver} na hora, com aviso no Slack, e não dá para desfazer.',
+    },
     talk: 'Só quem estava nela abre',
     ask: 'Pedir',
     offer: 'Dar',

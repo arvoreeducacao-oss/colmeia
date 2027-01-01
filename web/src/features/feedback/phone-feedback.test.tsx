@@ -57,6 +57,7 @@ describe('the feedback list on the phone', () => {
     expect(html).toContain('href="/me/feedback/w-1/adjust"')
     expect(html).toContain('Não foi feedback')
     expect(html.indexOf('Confirmar e entregar')).toBeLessThan(html.indexOf('Recebidos'))
+    expect(html).toContain('O texto chega a Lucas na hora e não dá para desfazer.')
   })
 
   it('lists the others that wait without their text', () => {
@@ -72,6 +73,7 @@ describe('the feedback list on the phone', () => {
     const html = list({ ...exampleMine(), waiting: [{ ...first, source: 'written' }] })
     expect(html).toContain('Descartar')
     expect(html).not.toContain('Não foi feedback')
+    expect(html).toContain('O texto chega a Lucas na hora, com aviso no Slack, e não dá para desfazer.')
   })
 
   it('shows who gave each one, the text and the day, and keeps the list in the link', () => {
@@ -138,7 +140,7 @@ describe('adjusting a feedback on the phone', () => {
     expect(html).toContain('Um jeito mais claro de dizer')
     expect(html).toContain('Usar este texto')
     expect(html).toContain(
-      'A sugestão da IA só aparece para você. Ana e a liderança direta leem o texto final.',
+      'A sugestão da IA só aparece para você. Ana e a liderança direta leem o texto final. O texto chega a Ana na hora e não dá para desfazer.',
     )
     expect(html).not.toContain('Voltar ao meu texto')
     expect(html).toContain('Não foi feedback')
