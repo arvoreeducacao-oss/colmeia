@@ -8,8 +8,9 @@ import type { Session } from '../../session/session.js'
 import { hasEstimatedDays, type Period } from './balance.js'
 import { boardExample, emptyBoardExample, mineExample } from './example-data.js'
 import { feature } from './feature.js'
-import { MyRequests, MyTeam, teamStatus, timeOffOutsideTeam } from './my-time-off-page.js'
+import { MyRequests, MyTeam, timeOffOutsideTeam } from './my-time-off-page.js'
 import { boardQuery, canExport, canSeeCompanyBoard, teamOptions } from './people-time-off-page.js'
+import { teamStatus } from './team-status.js'
 import { TimeOffForm } from './time-off-form.js'
 
 const employee: Session = { ...fixtureSession, roles: ['employee'] }

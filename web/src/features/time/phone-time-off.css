@@ -327,3 +327,69 @@ p.tq-problem {
   padding: 12px 0 16px;
   background: var(--sheet);
 }
+
+.tq-legend {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tq-legend > li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--cera-text-16);
+  line-height: 22px;
+}
+
+.tq-legend .tq-bar {
+  flex: none;
+  width: 52px;
+  margin: 0;
+}
+
+.tq-lines.tq-short {
+  margin: 10px 16px 0;
+}
+
+.tq-views {
+  margin: 20px 16px 0;
+}
+
+.tq-none-due {
+  padding-top: 20px;
+}
+
+.tq-asked {
+  padding: 0 16px;
+}
+
+.tq-asked .tq-who {
+  margin: 8px 0 12px;
+}
+
+.tq-asked .tq-who h2 {
+  overflow-wrap: anywhere;
+}
+
+.tq-asked .phn-group-title {
+  padding-inline: 0;
+}
+
+.tq-asked .tq-lines {
+  gap: 8px;
+  margin: 14px 0 24px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.tq-asked .tq-lines .e-dot {
+  margin-top: 7px;
+}
+
+.phn-send .tq-actions .e-btn {
+  min-height: 46px;
+  font-size: var(--cera-text-15);
+}

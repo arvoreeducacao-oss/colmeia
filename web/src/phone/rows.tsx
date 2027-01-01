@@ -31,6 +31,7 @@ export function PhoneGroup({
 }
 
 export function PhoneRow({
+  leading,
   title,
   detail,
   status,
@@ -40,6 +41,7 @@ export function PhoneRow({
   href,
   onOpen,
 }: {
+  leading?: ReactNode
   title: string
   detail?: ReactNode
   status?: Status | null
@@ -51,6 +53,7 @@ export function PhoneRow({
 }) {
   const content = (
     <>
+      {leading}
       <span className={whole ? 'phn-row-text is-whole' : 'phn-row-text'}>
         <span className="phn-row-title">{title}</span>
         {detail ? (

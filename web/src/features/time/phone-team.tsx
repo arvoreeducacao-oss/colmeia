@@ -10,6 +10,7 @@ import { capital, listJoin, monthsBetween } from './format.js'
 import { messages } from './messages.js'
 import { phoneTimeOffMessages } from './phone-messages.js'
 import { calendarDays, DaysCalendar } from './request-calendar.js'
+import { teamTimeOffRoute } from './team-routes.js'
 import { firstAndLast, teamRows } from './team-window.js'
 
 const t = phoneTimeOffMessages.team
@@ -48,11 +49,9 @@ export function TeamDays({ board, today, ownId }: { board: Board; today: string;
 
 export function LedTeam({ board, decided }: { board: Board; decided: ReadonlySet<string> }) {
   const waiting = board.pending.filter((card) => card.canDecide && !decided.has(card.id))
-  if (waiting.length === 0) return <NextRow to="/me/team/time-off" title={t.led} />
+  if (waiting.length === 0) return <NextRow to={teamTimeOffRoute} title={t.led} />
   const names = [...new Set(waiting.map(({ name }) => firstAndLast(name)))]
-  return (
-    <NextRow to="/me/team/time-off" title={plural(waiting.length, t.toDecide)} detail={listJoin(names)} />
-  )
+  return <NextRow to={teamTimeOffRoute} title={plural(waiting.length, t.toDecide)} detail={listJoin(names)} />
 }
 
 export function TeamSection({
