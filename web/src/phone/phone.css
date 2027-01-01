@@ -811,6 +811,16 @@ button.phn-row {
   color: var(--ink-2);
 }
 
+.phn-row-text.is-whole > .phn-row-title {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.phn-row-text.is-whole > .phn-row-detail {
+  align-items: baseline;
+}
+
 .phn-row-go {
   flex: none;
   width: 14px;
@@ -1309,6 +1319,117 @@ nav > .phn-menu:first-child {
   border-color: var(--person);
   background: var(--person);
   color: var(--person-ink);
+}
+
+.phn-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phn-said {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.phn-said.is-mine {
+  align-items: flex-end;
+}
+
+.phn-bubble {
+  max-width: min(300px, 88%);
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--canvas);
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.phn-said.is-mine > .phn-bubble {
+  background: var(--person);
+  color: var(--person-ink);
+}
+
+.phn-thinking {
+  display: grid;
+  gap: 9px;
+  min-width: 216px;
+}
+
+.phn-thread-end {
+  height: 1px;
+  margin-bottom: max(0px, calc(var(--phone-keyboard, 0px) - var(--phn-foot)));
+  scroll-margin-bottom: calc(max(var(--phn-foot), var(--phone-keyboard, 0px)) + 96px);
+}
+
+.phn-say {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 52px;
+  padding: 3px 3px 3px 17px;
+  border: 1px solid var(--cera-empty);
+  border-radius: 26px;
+  background: var(--card);
+}
+
+.phn-say:focus-within {
+  border-color: var(--focus);
+}
+
+.phn-say > textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 131px;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  box-shadow: none;
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+  resize: none;
+}
+
+.phn-say > textarea::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.phn-say > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--person) content-box;
+  color: var(--person-ink);
+  cursor: pointer;
+}
+
+.phn-say > button > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.phn-say > button:disabled {
+  background-color: var(--tile);
+  color: var(--muted);
+  cursor: default;
 }
 
 .e-btn.phn-link {

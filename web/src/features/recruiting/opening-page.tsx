@@ -56,7 +56,7 @@ import {
 import { InternalMatchesSection } from './internal-matches.js'
 import { MailboxNotice, MailboxPrompt } from './mailbox.js'
 import { messages } from './messages.js'
-import { workplaceOf } from './opening-request.js'
+import { workplaceOf } from './opening-request-model.js'
 import { openingTextPath } from './opening-text-page.js'
 import { OutreachReview } from './outreach-review.js'
 import { AgentMark, ExampleDataTag, LoadError, Loading, useRecruiting } from './recruiting-context.js'

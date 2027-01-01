@@ -14,14 +14,14 @@ const t = messages.lesson.hint
 
 export function HintThread({ thread }: { thread: readonly Bubble[] }) {
   return (
-    <ol className="tk-thread" aria-live="polite">
+    <ol className="phn-thread" aria-live="polite">
       {withKeys(thread, (bubble) => `${bubble.from}:${plainText(bubble.text)}`).map(
         ({ key, item: bubble }, index) => (
-          <li key={key} className={bubble.from === 'you' ? 'tk-said is-mine' : 'tk-said'}>
+          <li key={key} className={bubble.from === 'you' ? 'phn-said is-mine' : 'phn-said'}>
             {thread[index - 1]?.from === bubble.from ? null : (
               <span className="tk-said-by">{bubble.from === 'you' ? t.you : t.helper}</span>
             )}
-            <span className="tk-bubble">
+            <span className="phn-bubble">
               <RichText value={bubble.text} mode={{ kind: 'hint' }} />
             </span>
           </li>

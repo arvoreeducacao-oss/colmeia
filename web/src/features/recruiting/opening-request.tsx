@@ -1,15 +1,12 @@
 import './opening-request.css'
 import { CaretRight, Check, CheckCircle, PencilSimple, UsersThree } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
-import { Link, Navigate, useSearchParams } from 'react-router'
-import { ApiError } from '../../api/fetch-json.js'
-import { interpolate, plural } from '../../i18n/format.js'
-import { useMaybeSession } from '../../session/session-context.js'
+import { Link, Navigate } from 'react-router'
+import { interpolate } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
-import { AiMark, AiTag, AiWork, prefersReducedMotion, StreamText } from '../../ui/ai.js'
+import { AiMark, AiTag, AiWork, StreamText } from '../../ui/ai.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Composer } from '../../ui/composer.js'
-import type { DraftListener, IntakeAnswer } from './api/client.js'
 import {
   type IntakeQuestion,
   type OpeningDraft,
@@ -17,145 +14,21 @@ import {
   openingRequestMinLength,
   type RequestedOpening,
 } from './api/schemas.js'
-import { formatPay } from './format.js'
 import { messages } from './messages.js'
-import { useRecruiting } from './recruiting-context.js'
+import {
+  answeredFor,
+  answerOf,
+  extraQuestions,
+  leaderFromRequest,
+  outlineFields,
+  outlineLabel,
+  outlineValue,
+  questionFor,
+  subtitleOf,
+} from './opening-request-model.js'
+import { useOpeningRequest } from './use-opening-request.js'
 
 const text = messages.openingRequest
-
-export type RequestFailure = keyof typeof text.failed
-
-export function failureOf(error: unknown): RequestFailure {
-  if (error instanceof ApiError && error.status === 403) return 'forbidden'
-  if (error instanceof ApiError && error.status === 503) return 'agent'
-  return 'other'
-}
-
-export function openQuestions(opening: RequestedOpening): IntakeQuestion[] {
-  if (opening.status !== 'intake') return []
-  const answered = new Set(opening.answers.map((answer) => answer.questionId))
-  return opening.questions.filter((question) => !answered.has(question.id))
-}
-
-export function answerOf(opening: RequestedOpening, questionId: string): string | null {
-  return opening.answers.find((answer) => answer.questionId === questionId)?.answer ?? null
-}
-
-export function subtitleOf(opening: RequestedOpening): string {
-  return [
-    opening.teamName,
-    plural(opening.headcount, text.draft.headcount),
-    opening.hiringManager ? interpolate(text.draft.leader, { name: opening.hiringManager.name }) : null,
-  ]
-    .filter(Boolean)
-    .join(' · ')
-}
-
-export function leaderFromRequest(opening: RequestedOpening): boolean {
-  return (
-    opening.hiringManager !== null &&
-    opening.requestedBy !== null &&
-    opening.hiringManager.id !== opening.requestedBy.id
-  )
-}
-
-export function workplaceOf(workplace: OpeningDraft['workplace']): string {
-  const days =
-    workplace.mode === 'hybrid' && workplace.onsiteDays !== null
-      ? plural(workplace.onsiteDays, text.draft.onsiteDays)
-      : null
-  const place = [text.workplace[workplace.mode], workplace.city].filter(Boolean).join(' em ')
-  return days ? `${place}, ${days}` : place
-}
-
-export function readSteps(opening: RequestedOpening): string[] {
-  return [
-    interpolate(text.steps.read, { title: opening.title }),
-    opening.teamName ? interpolate(text.steps.team, { team: opening.teamName }) : null,
-    plural(openQuestions(opening).length, text.steps.missing),
-  ].filter((step): step is string => step !== null)
-}
-
-export function draftSteps(opening: RequestedOpening): string[] {
-  const draft = opening.draft
-  if (!draft) return []
-  return [
-    opening.answers.length > 0 ? text.steps.answers : null,
-    draft.pay ? interpolate(text.steps.pay, { pay: formatPay(draft.pay) }) : text.steps.noPay,
-    text.steps.summary,
-    plural(opening.stages.length, text.steps.stages),
-  ].filter((step): step is string => step !== null)
-}
-
-const draftLabels: [string, keyof OpeningDraft][] = [
-  [text.draft.workplace, 'workplace'],
-  [text.draft.contract, 'contract'],
-  [text.draft.pay, 'pay'],
-  [text.draft.role, 'title'],
-  [text.draft.team, 'teamName'],
-]
-
-const outlineFields = ['workplace', 'contract', 'pay'] as const
-type OutlineField = (typeof outlineFields)[number]
-
-const outlineLabel: Record<OutlineField, string> = {
-  workplace: text.draft.workplace,
-  contract: text.draft.contract,
-  pay: text.draft.pay,
-}
-
-const sameLabel = (left: string | null | undefined, right: string) =>
-  (left ?? '')
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .trim()
-    .toLowerCase() ===
-  right
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .trim()
-    .toLowerCase()
-
-export function extraQuestions(
-  opening: RequestedOpening,
-  pieces: Partial<OpeningDraft> = {},
-): IntakeQuestion[] {
-  const draft: Partial<OpeningDraft> = opening.draft ?? pieces
-  const covered = [
-    ...outlineFields.map((field) => outlineLabel[field]),
-    ...draftLabels.filter(([, field]) => draft[field] !== undefined).map(([label]) => label),
-  ]
-  return opening.questions.filter((question) => !covered.some((label) => sameLabel(question.field, label)))
-}
-
-export function questionFor(opening: RequestedOpening, label: string): IntakeQuestion | null {
-  return opening.questions.find((candidate) => sameLabel(candidate.field, label)) ?? null
-}
-
-export function answeredFor(opening: RequestedOpening, label: string): boolean {
-  const question = questionFor(opening, label)
-  return question ? opening.answers.some((answer) => answer.questionId === question.id) : false
-}
-
-function outlineValue(draft: Partial<OpeningDraft>, field: OutlineField): string | null {
-  if (field === 'workplace') return draft.workplace ? workplaceOf(draft.workplace) : null
-  if (field === 'contract') {
-    if (draft.contract === undefined) return null
-    return draft.contract ? text.contract[draft.contract] : text.draft.notSet
-  }
-  if (draft.pay === undefined) return null
-  return draft.pay ? formatPay(draft.pay) : text.draft.payOpen
-}
-
-type Work = {
-  label: string
-  doneLabel: string
-  startedAt: number | null
-  seconds: number | null
-  steps: string[]
-}
-
-type Phase = 'compose' | 'reading' | 'asking' | 'answering' | 'drafting' | 'revealing' | 'ready'
 
 export function Examples({ onPick }: { onPick: (example: string) => void }) {
   return (
@@ -553,141 +426,37 @@ export function ReadyCard({
 }
 
 export function OpeningRequestPage({ back = '/openings' }: { back?: string }) {
-  const { client } = useRecruiting()
-  const session = useMaybeSession()
-  const approves = session?.roles.some((role) => role === 'people_team' || role === 'admin') ?? false
-  const [value, setValue] = useState('')
-  const [phase, setPhase] = useState<Phase>('compose')
-  const [opening, setOpening] = useState<RequestedOpening | null>(null)
-  const [failure, setFailure] = useState<RequestFailure | null>(null)
-  const [work, setWork] = useState<Work | null>(null)
-  const [preview, setPreview] = useState<{ questionId: string; value: string } | null>(null)
-  const [flashed, setFlashed] = useState<string | null>(null)
-  const [toast, setToast] = useState(false)
-  const [pieces, setPieces] = useState<Partial<OpeningDraft>>({})
-  const [aboutDone, setAboutDone] = useState(false)
-  const onDraft: DraftListener = (piece) => setPieces((before) => ({ ...before, [piece.field]: piece.value }))
-  const pending = opening ? openQuestions(opening) : []
-  const current = phase === 'asking' || phase === 'answering' ? (pending[0] ?? null) : null
-  const total = opening?.questions.length ?? 0
+  const {
+    value,
+    setValue,
+    phase,
+    opening,
+    pieces,
+    pending,
+    current,
+    total,
+    work,
+    failure,
+    preview,
+    setPreview,
+    flashed,
+    toast,
+    resumed,
+    approves,
+    elsewhere,
+    sent,
+    send,
+    answer,
+    reset,
+    aboutShown,
+  } = useOpeningRequest(back)
 
   useEffect(() => {
     document.title = pageTitle(text.title)
   }, [])
 
-  const [resumed, setResumed] = useState(false)
-  const [search] = useSearchParams()
-  const resumeId = search.get('opening')
-  const inTeam = back === '/me/openings'
-  const [outside, setOutside] = useState(false)
-  useEffect(() => {
-    if (!resumeId) return
-    let live = true
-    client.getRequestedOpening(resumeId, inTeam ? 'team' : 'all').then(
-      (found) => {
-        if (!live || found.status !== 'intake') return
-        setResumed(true)
-        setOpening(found)
-        setPhase('asking')
-      },
-      (error: unknown) => {
-        if (live && inTeam && error instanceof ApiError && error.status === 404) setOutside(true)
-      },
-    )
-    return () => {
-      live = false
-    }
-  }, [client, resumeId, inTeam])
-
-  useEffect(() => {
-    if (phase !== 'revealing' || !aboutDone || !opening?.draft) return
-    setPhase('ready')
-    setToast(true)
-  }, [phase, aboutDone, opening])
-
-  useEffect(() => {
-    if (!toast) return
-    const id = setTimeout(() => setToast(false), 4000)
-    return () => clearTimeout(id)
-  }, [toast])
-
-  const startWork = (label: string, doneLabel: string, steps: string[]) =>
-    setWork({ label, doneLabel, startedAt: Date.now(), seconds: null, steps })
-
-  const finishWork = (steps: string[]) =>
-    setWork((before) =>
-      before
-        ? {
-            ...before,
-            seconds: Math.max(1, Math.round((Date.now() - (before.startedAt ?? Date.now())) / 1000)),
-            startedAt: null,
-            steps: [...before.steps, ...steps],
-          }
-        : before,
-    )
-
-  const landed = (next: RequestedOpening) => {
-    setOpening(next)
-    if (next.draft) {
-      finishWork(draftSteps(next))
-      setPhase('revealing')
-    } else setPhase('asking')
-  }
-
-  const send = () => {
-    setFailure(null)
-    setPhase('reading')
-    startWork(text.work.reading, text.work.read, [])
-    client.requestOpening(value.trim(), onDraft).then(
-      (next) => {
-        finishWork(next.draft ? [...readSteps(next), ...draftSteps(next)] : readSteps(next))
-        setOpening(next)
-        setPhase(next.draft ? 'revealing' : 'asking')
-      },
-      (error: unknown) => {
-        setWork(null)
-        setPhase('compose')
-        setFailure(failureOf(error))
-      },
-    )
-  }
-
-  const answer = (question: IntakeQuestion, reply: string) => {
-    if (!opening) return
-    const last = pending.length === 1
-    const payload: IntakeAnswer[] = [{ questionId: question.id, answer: reply }]
-    setPreview(null)
-    setPhase('answering')
-    const local: RequestedOpening = { ...opening, answers: [...opening.answers, payload[0] as IntakeAnswer] }
-    const wait = prefersReducedMotion() ? 0 : 260
-    setTimeout(() => {
-      setOpening(local)
-      setFlashed(question.id)
-      if (last) startWork(text.work.drafting, text.work.drafted, work?.steps ?? [])
-      client.answerIntake(opening.id, payload, onDraft).then(landed, (error: unknown) => {
-        setOpening(opening)
-        setPhase('asking')
-        setFailure(failureOf(error))
-      })
-    }, wait)
-  }
-
-  const reset = () => {
-    setValue('')
-    setOpening(null)
-    setWork(null)
-    setFailure(null)
-    setPreview(null)
-    setFlashed(null)
-    setPieces({})
-    setAboutDone(false)
-    setResumed(false)
-    setPhase('compose')
-  }
-
-  const sent = phase !== 'compose'
-  if (outside && approves)
-    return <Navigate to={`/openings/new?opening=${encodeURIComponent(resumeId ?? '')}`} replace />
+  if (elsewhere !== null)
+    return <Navigate to={`/openings/new?opening=${encodeURIComponent(elsewhere)}`} replace />
   return (
     <>
       <header className="e-top">
@@ -763,7 +532,7 @@ export function OpeningRequestPage({ back = '/openings' }: { back?: string }) {
               pieces={pieces}
               sent={phase === 'ready'}
               approves={approves}
-              onAboutDone={() => setAboutDone(true)}
+              onAboutDone={aboutShown}
             />
           ) : (
             <DraftOutline />

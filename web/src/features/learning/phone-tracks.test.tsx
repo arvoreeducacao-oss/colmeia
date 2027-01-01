@@ -234,7 +234,7 @@ describe('a lesson on the phone', () => {
       />,
     )
     expect(html).toContain('<b>Número novo</b>, no WhatsApp</p>')
-    expect(html).toContain('<li class="tk-said is-mine"><span class="tk-bubble">Oi!</span></li>')
+    expect(html).toContain('<li class="phn-said is-mine"><span class="phn-bubble">Oi!</span></li>')
     expect(html).toContain('14:02')
   })
 
