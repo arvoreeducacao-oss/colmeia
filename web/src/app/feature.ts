@@ -14,6 +14,7 @@ export type NavEntry = {
   useVisible?: () => boolean
   opens?: string
   find?: { to: string; label: string }
+  useSummary?: () => string | null | undefined
 }
 
 export type RouteHandle = { closes?: boolean; parentOf?: (params: Params<string>) => string }

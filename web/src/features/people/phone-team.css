@@ -1,0 +1,121 @@
+.tm-summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tm-weeks-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--cera-text-12);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.phn-group-title > h2 {
+  min-width: 0;
+  overflow: hidden;
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tm-people .ld-weeks {
+  flex: none;
+}
+
+.tm-people .ld-week {
+  width: 6px;
+  height: 14px;
+  background: var(--tile);
+}
+
+.tm-people .ld-week-talked {
+  background: var(--mark);
+}
+
+.tm-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  margin: 4px 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tm-areas a {
+  display: block;
+  min-height: 62px;
+  height: 100%;
+  padding: 10px 0 11px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.tm-areas a:active {
+  background: var(--line-2);
+}
+
+.tm-areas .phn-row-detail {
+  min-height: 18px;
+}
+
+.tm-menu .phn-menu-row {
+  min-height: 52px;
+}
+
+.tm-picks {
+  min-width: 0;
+  margin: 0 -16px;
+  padding: 0;
+  border: 0;
+}
+
+.tm-picks > legend {
+  padding-top: 4px;
+}
+
+.tm-picks > .e-search {
+  width: auto;
+  height: 48px;
+  margin: 0 16px 6px;
+  background: var(--canvas);
+}
+
+.tm-picks .phn-row {
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tm-picks .e-check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tm-none {
+  padding: 12px 16px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+}
+
+.tm-partial {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.tm-count {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}

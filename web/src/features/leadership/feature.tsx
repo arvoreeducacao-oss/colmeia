@@ -4,6 +4,7 @@ import { ConversationPage, MyConversationsPage } from './conversations-page.js'
 import { LeaderPage, MyLeadershipPage } from './leader-page.js'
 import { LeadersPage } from './leaders-page.js'
 import { RubricPage } from './rubric-page.js'
+import { useTeamTalksSummary } from './team-summary.js'
 import './leadership.css'
 
 export const followsLeaders = (session: Session) => session.roles.includes('people_team')
@@ -20,7 +21,12 @@ export const feature: Feature = {
   ],
   nav: [
     { slot: 'leadership', to: '/leadership', visible: followsLeaders },
-    { slot: 'team_leadership', to: '/me/leadership', visible: leadsSomeone },
+    {
+      slot: 'team_leadership',
+      to: '/me/leadership',
+      visible: leadsSomeone,
+      useSummary: useTeamTalksSummary,
+    },
     { slot: 'my_conversations', to: '/me/conversations' },
   ],
 }

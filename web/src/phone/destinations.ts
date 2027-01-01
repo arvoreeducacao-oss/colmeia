@@ -13,7 +13,13 @@ import { phoneMessages } from './messages.js'
 
 export type DestinationId = keyof typeof phoneMessages.destinations
 
-type Definition = { id: DestinationId; icon: BarIcon; iconOn: BarIcon; slots: readonly NavSlot[] }
+type Definition = {
+  id: DestinationId
+  icon: BarIcon
+  iconOn: BarIcon
+  slots: readonly NavSlot[]
+  opensInside?: true
+}
 
 const teamSlots = [
   'my_team',
@@ -21,8 +27,8 @@ const teamSlots = [
   'team_leadership',
   'team_reviews',
   'team_development',
-  'team_openings',
   'team_climate',
+  'team_openings',
 ] as const satisfies readonly NavSlot[]
 
 const definitions: readonly Definition[] = [
@@ -35,7 +41,7 @@ const definitions: readonly Definition[] = [
   },
   { id: 'office', icon: barIcons.office, iconOn: barIcons.officeOn, slots: ['my_office'] },
   { id: 'tracks', icon: barIcons.tracks, iconOn: barIcons.tracksOn, slots: ['my_tracks'] },
-  { id: 'team', icon: barIcons.team, iconOn: barIcons.teamOn, slots: teamSlots },
+  { id: 'team', icon: barIcons.team, iconOn: barIcons.teamOn, slots: teamSlots, opensInside: true },
 ]
 
 export type Destination = {
@@ -46,6 +52,7 @@ export type Destination = {
   icon: BarIcon
   iconOn: BarIcon
   items: NavItem[]
+  opensInside: boolean
 }
 
 export const homeRoute = '/'
@@ -56,14 +63,14 @@ export function destinationsOf(nav: Nav, options: { trainingOnly?: boolean } = {
   const pick = (slots: readonly NavSlot[]) =>
     slots.flatMap((slot) => items.filter((item) => item.slot === slot))
   const leads = pick(teamSlots).length > 0
-  return definitions.flatMap(({ id, icon, iconOn, slots }) => {
+  return definitions.flatMap(({ id, icon, iconOn, slots, opensInside = false }) => {
     if (id === 'tracks' && leads) return []
     if (id === 'today' && options.trainingOnly) return []
     const own = pick(slots)
     const to = id === 'today' ? homeRoute : own[0]?.to
     if (!to) return []
     const label = phoneMessages.destinations[id]
-    return [{ id, label, title: phoneMessages.titles[id], to, icon, iconOn, items: own }]
+    return [{ id, label, title: phoneMessages.titles[id], to, icon, iconOn, items: own, opensInside }]
   })
 }
 
@@ -110,8 +117,9 @@ export function placeAt(
   const here = items.find((item) => item.to === pathname)
   if (here && opened(here, search)) return { kind: 'inner', parent: here.to }
   const destination = here && destinations.find((candidate) => candidate.items.includes(here))
-  if (here && destination) return { kind: 'root', destination, item: here }
-  if (here) return { kind: 'inner', item: here, parent: accountRoute }
+  if (here && destination && !(destination.opensInside && here.to !== destination.to))
+    return { kind: 'root', destination, item: here }
+  if (here) return { kind: 'inner', item: here, parent: destination?.to ?? accountRoute }
   const above = items
     .filter((item) => matchesPath(item.to, pathname))
     .toSorted((left, right) => right.to.length - left.to.length)[0]

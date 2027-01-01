@@ -6,6 +6,7 @@ import { leadsSomeone } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { loadSurveys, managesClimate, teamClimatePath } from './climate-api.js'
 import { ClimatePage } from './climate-list-page.js'
+import { climateMessages } from './climate-messages.js'
 import { ClimateSurveyPage } from './climate-survey-page.js'
 import { ClimateWizardPage } from './climate-wizard-page.js'
 import './climate.css'
@@ -16,6 +17,17 @@ function useOpenSurveysBadge(): number | undefined {
   const resource = useResource(load)
   if (resource.status !== 'ready') return undefined
   return resource.data.filter((survey) => survey.status === 'open').length
+}
+
+function useLatestSurveySummary(): string | null | undefined {
+  const session = useSession()
+  const load = useCallback((signal: AbortSignal) => loadSurveys(session, 'team')(signal), [session])
+  const resource = useResource(load)
+  if (resource.status !== 'ready') return resource.status === 'error' ? null : undefined
+  const latest = resource.data
+    .filter(({ status }) => status !== 'draft')
+    .toSorted((left, right) => right.opensOn.localeCompare(left.opensOn))[0]
+  return latest?.name ?? climateMessages.teamSummary.none
 }
 
 export const feature: Feature = {
@@ -58,6 +70,6 @@ export const feature: Feature = {
   ],
   nav: [
     { slot: 'climate', to: '/climate', visible: managesClimate, useBadge: useOpenSurveysBadge },
-    { slot: 'team_climate', to: teamClimatePath, visible: leadsSomeone },
+    { slot: 'team_climate', to: teamClimatePath, visible: leadsSomeone, useSummary: useLatestSurveySummary },
   ],
 }

@@ -960,6 +960,10 @@
   margin-bottom: var(--cera-space-4);
 }
 
+.mt-offboard-why {
+  display: contents;
+}
+
 .mt-offboard-sent {
   margin: 0 0 12px;
   color: var(--muted);

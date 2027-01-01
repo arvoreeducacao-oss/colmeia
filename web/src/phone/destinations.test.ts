@@ -78,17 +78,31 @@ describe('the place of an address', () => {
   it('is Hoje at the start and a tab at the pages of the bar', () => {
     expect(at('/')).toEqual({ kind: 'today' })
     expect(at('/me/time-off')).toMatchObject({ kind: 'root', destination: { id: 'time_off' } })
-    expect(at('/me/team/reviews')).toMatchObject({
-      kind: 'root',
-      destination: { id: 'team' },
-      item: { slot: 'team_reviews' },
-    })
+    expect(at('/me/team')).toMatchObject({ kind: 'root', destination: { id: 'team' } })
   })
 
   it('goes back to the account from the pages of the account and to the start from the account', () => {
     expect(at('/me')).toEqual({ kind: 'inner', parent: '/' })
     expect(at('/me/data')).toMatchObject({ kind: 'inner', parent: '/me', item: { slot: 'my_data' } })
     expect(at('/me/tracks')).toMatchObject({ kind: 'inner', parent: '/me', item: { slot: 'my_tracks' } })
+  })
+
+  it('goes back to Time from every area of the team', () => {
+    const team = destinations.find(({ id }) => id === 'team')
+    expect(team?.items.map(({ slot }) => slot)).toEqual([
+      'my_team',
+      'team_time_off',
+      'team_leadership',
+      'team_reviews',
+      'team_development',
+      'team_climate',
+      'team_openings',
+    ])
+    for (const item of team?.items.slice(1) ?? []) {
+      expect(at(item.to)).toEqual({ kind: 'inner', item, parent: '/me/team' })
+    }
+    expect(at('/me/team/change')).toEqual({ kind: 'inner', parent: '/me/team' })
+    expect(at('/me/team/offboarding')).toEqual({ kind: 'inner', parent: '/me/team' })
   })
 
   it('goes back from an item to the page that lists it', () => {

@@ -57,6 +57,17 @@ export function teamState(
   }
 }
 
+export function teamPromotionRows(
+  requests: readonly OpenRequest[],
+  viewerId: string,
+  names: Readonly<Record<string, string>>,
+  today: string,
+) {
+  return teamPromotions(requests, viewerId, names)
+    .map((request) => ({ request, state: teamState(request, viewerId, today) }))
+    .sort((a, b) => Number(b.state.mine) - Number(a.state.mine))
+}
+
 export function TeamPromotionsList({
   requests,
   viewerId,
@@ -68,9 +79,7 @@ export function TeamPromotionsList({
   names: Readonly<Record<string, string>>
   today: string
 }) {
-  const rows = teamPromotions(requests, viewerId, names)
-    .map((request) => ({ request, state: teamState(request, viewerId, today) }))
-    .sort((a, b) => Number(b.state.mine) - Number(a.state.mine))
+  const rows = teamPromotionRows(requests, viewerId, names, today)
   if (rows.length === 0) return null
   return (
     <section className="pr-team" aria-labelledby="pr-team">

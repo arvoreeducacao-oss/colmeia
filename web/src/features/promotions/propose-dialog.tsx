@@ -34,6 +34,7 @@ export function ProposeForm({
   requests,
   person = null,
   propose = openPromotion,
+  onPage = false,
   onOpened,
   onClose,
 }: {
@@ -41,8 +42,9 @@ export function ProposeForm({
   requests: readonly AdmissionRequest[]
   person?: PersonOption | null
   propose?: (personId: string, text: string) => Promise<string>
+  onPage?: boolean
   onOpened: (requestId: string) => void
-  onClose: () => void
+  onClose?: () => void
 }) {
   const [personId, setPersonId] = useState(person?.id ?? null)
   const [text, setText] = useState('')
@@ -71,8 +73,14 @@ export function ProposeForm({
       setBusy(false)
     }
   }
+  const trouble = problem ? (
+    <p className="e-field-error" role="alert">
+      <WarningCircle weight="fill" aria-hidden="true" />
+      {problem}
+    </p>
+  ) : null
   return (
-    <form className="pr-form" noValidate onSubmit={(event) => void submit(event)}>
+    <form className={onPage ? 'phn-form' : 'pr-form'} noValidate onSubmit={(event) => void submit(event)}>
       {person ? null : (
         <Select
           label={t.person}
@@ -108,16 +116,14 @@ export function ProposeForm({
           <p className="pr-note">{t.secret}</p>
         </>
       )}
-      {problem ? (
-        <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
-          {problem}
-        </p>
-      ) : null}
-      <div className="pr-form-actions">
-        <Button variant="quiet" disabled={busy} onClick={onClose}>
-          {t.cancel}
-        </Button>
+      {onPage ? null : trouble}
+      <div className={onPage ? 'phn-send' : 'pr-form-actions'}>
+        {onPage ? trouble : null}
+        {onClose ? (
+          <Button variant="quiet" disabled={busy} onClick={onClose}>
+            {t.cancel}
+          </Button>
+        ) : null}
         {already ? null : (
           <Button type="submit" variant="primary" disabled={busy}>
             {busy ? t.sending : t.send}

@@ -3,8 +3,9 @@ import './office.css'
 import './plan-editor.css'
 import './phone-office.css'
 import type { ReactNode } from 'react'
-import { Navigate, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import type { Feature, RouteHandle } from '../../app/feature.js'
+import { PhoneOnly } from '../../phone/phone-only.js'
 import { usePhone } from '../../phone/use-phone.js'
 import { MyOfficePage, OfficePage } from './office-page.js'
 import { type OfficeSheet, officeRoute, sheetPath } from './office-sheet.js'
@@ -20,10 +21,9 @@ function OwnOffice() {
   return usePhone() ? <PhoneOfficePage /> : <MyOfficePage />
 }
 
-function PhoneOnly({ sheet, children }: { sheet?: OfficeSheet['kind']; children: ReactNode }) {
+function InOffice({ sheet, children }: { sheet?: OfficeSheet['kind']; children: ReactNode }) {
   const { roomId = '' } = useParams()
-  if (usePhone()) return children
-  return <Navigate replace to={sheet ? sheetPath({ kind: sheet, id: roomId }) : officeRoute} />
+  return <PhoneOnly to={sheet ? sheetPath({ kind: sheet, id: roomId }) : officeRoute}>{children}</PhoneOnly>
 }
 
 export const feature: Feature = {
@@ -36,27 +36,27 @@ export const feature: Feature = {
     {
       path: 'me/office/search',
       element: (
-        <PhoneOnly>
+        <InOffice>
           <PhoneOfficeSearchPage />
-        </PhoneOnly>
+        </InOffice>
       ),
     },
     {
       path: 'me/office/rooms/:roomId/new',
       handle: { closes: true } satisfies RouteHandle,
       element: (
-        <PhoneOnly sheet="room">
+        <InOffice sheet="room">
           <PhoneNewBookingPage />
-        </PhoneOnly>
+        </InOffice>
       ),
     },
     {
       path: 'me/office/bookings/:bookingId/edit',
       handle: { closes: true } satisfies RouteHandle,
       element: (
-        <PhoneOnly>
+        <InOffice>
           <PhoneChangeBookingPage />
-        </PhoneOnly>
+        </InOffice>
       ),
     },
   ],

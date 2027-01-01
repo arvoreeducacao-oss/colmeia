@@ -1,5 +1,6 @@
 import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { type KeyboardEvent, type RefObject, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCalendarSheet } from './calendar-sheet.js'
 import {
   addMonths,
   type Bounds,
@@ -15,6 +16,7 @@ import {
   parseIso,
   startOfMonth,
 } from './date.js'
+import { Dialog } from './dialog.js'
 import { messages } from './messages.js'
 import { placementStyle, useAnchoredPopup, useOutsidePointer } from './popup.js'
 
@@ -257,7 +259,43 @@ export function CalendarPanel({
 
 const dialogSize = { width: 296, preferredHeight: 360 }
 
-export function CalendarDialog({
+export function CalendarDialog(props: CalendarDialogProps) {
+  return useCalendarSheet() ? <CalendarSheet {...props} /> : <CalendarPopup {...props} />
+}
+
+function CalendarSheet({
+  label,
+  marks,
+  initial,
+  today,
+  bounds,
+  range = false,
+  status,
+  onPick,
+  onClose,
+}: CalendarDialogProps) {
+  return (
+    <Dialog open onClose={() => onClose(true)} title={label}>
+      <div className="phn-month">
+        <CalendarPanel
+          marks={marks}
+          initial={initial}
+          today={today}
+          bounds={bounds}
+          range={range}
+          onPick={onPick}
+        />
+      </div>
+      {status === undefined ? null : (
+        <p className="phn-sheet-text" aria-live="polite">
+          {status}
+        </p>
+      )}
+    </Dialog>
+  )
+}
+
+function CalendarPopup({
   label,
   anchor,
   inside,

@@ -1,4 +1,5 @@
 export const developmentMessages = {
+  teamSummary: { zero: 'Nenhum plano aberto', one: '1 plano aberto', other: '{count} planos abertos' },
   status: {
     drafting: 'IA escrevendo',
     to_approve: 'Para aprovar',

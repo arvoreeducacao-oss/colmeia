@@ -1,6 +1,10 @@
 import { orgName, salesCustomer } from '../../i18n/org-name.js'
 
 export const messages = {
+  teamSummary: {
+    readings: { one: '1 entrevista nova', other: '{count} entrevistas novas' },
+    open: { zero: 'Nenhuma vaga aberta', one: '1 aberta', other: '{count} abertas' },
+  },
   format: {
     waited: 'há {time}',
     waitingSince: 'desde {time}',

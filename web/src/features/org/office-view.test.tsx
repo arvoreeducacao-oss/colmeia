@@ -99,11 +99,23 @@ describe('labels over the floor', () => {
     expect(clearOf({ x: 100, y: 100 }, size, [face], { frame: 400, reach: 20 })).toEqual({ x: 100, y: 120 })
   })
 
+  it('clears a face between two names on a narrow screen', () => {
+    const mine = labelBox({ x: 264.8, y: 101.3 }, { width: 26, height: 26 })
+    const names = [
+      labelBox({ x: 236.8, y: 69.5 }, { width: 119.3, height: 16 }),
+      labelBox({ x: 247.7, y: 123 }, { width: 31.2, height: 16 }),
+    ]
+    const label = { width: 66.3, height: 16 }
+    const moved = clearOf({ x: 281.2, y: 117.9 }, label, [mine], { frame: 358, reach: 10, names })
+    expect([mine, ...names].some((other) => overlaps(labelBox(moved, label), other))).toBe(false)
+  })
+
   it('never moves onto a name already placed, which would hide it', () => {
     const spot = { x: 100, y: 100 }
     const below = labelBox({ x: 100, y: 122 }, size)
     const moved = clearOf(spot, size, [face], { frame: 400, reach: 20, names: [below] })
-    expect(moved).toEqual({ x: 100, y: 80 })
+    expect(moved.y).toBe(80)
+    expect(overlaps(labelBox(moved, size), below)).toBe(false)
     const left = labelBox({ x: 40, y: 100 }, size)
     expect(clearOf(spot, size, [face], { names: [left] })).toEqual({ x: 142, y: 100 })
     const all = labelBox({ x: 100, y: 400 }, { width: 900, height: 900 })

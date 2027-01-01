@@ -36,6 +36,11 @@ export const phoneTimeOffMessages = {
     more: { zero: '', one: 'Mais 1 pessoa fora', other: 'Mais {count} pessoas fora' },
     toDecide: { zero: '', one: '1 pedido para decidir', other: '{count} pedidos para decidir' },
     led: 'Ver as férias do time',
+    summary: {
+      zero: 'Calendário e saldos',
+      one: '1 pedido para decidir',
+      other: '{count} pedidos para decidir',
+    },
     you: 'Você',
     youAsked: 'Você, pedido',
     until: '{name}, até {date}',

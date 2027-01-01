@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import type { Feature } from '../../app/feature.js'
+import { plural } from '../../i18n/format.js'
 import { leadsSomeone, usesTimeClock } from '../../session/session.js'
 import { AdjustmentsPage } from './adjustments-page.js'
 import { loadBoard } from './api.js'
@@ -10,6 +11,7 @@ import { CompanyClockPage } from './company-clock-page.js'
 import { MonthMirrorPage } from './month-mirror.js'
 import { MyTimeOffPage, TeamTimeOffPage } from './my-time-off-page.js'
 import { canSeeCompanyBoard, PeopleTimeOffPage } from './people-time-off-page.js'
+import { phoneTimeOffMessages } from './phone-messages.js'
 import { TeamCalendarPage } from './phone-team-calendar.js'
 import { TimeClockPage } from './time-clock-page.js'
 import { askTimeOff, teamRequestsToday } from './today.js'
@@ -22,6 +24,13 @@ function useTeamTimeOffBadge(): number | undefined {
   const resource = useResource(load)
   if (resource.status !== 'ready') return undefined
   return resource.data.stats.pendingToDecide || undefined
+}
+
+function useTeamTimeOffSummary(): string | null | undefined {
+  const load = useCallback((signal: AbortSignal) => loadBoard({ scope: 'mine' })(signal), [])
+  const resource = useResource(load)
+  if (resource.status !== 'ready') return resource.status === 'error' ? null : undefined
+  return plural(resource.data.stats.pendingToDecide, phoneTimeOffMessages.team.summary)
 }
 
 export const feature: Feature = {
@@ -50,6 +59,7 @@ export const feature: Feature = {
       to: '/me/team/time-off',
       visible: leadsSomeone,
       useBadge: useTeamTimeOffBadge,
+      useSummary: useTeamTimeOffSummary,
     },
   ],
 }

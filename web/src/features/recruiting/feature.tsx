@@ -1,6 +1,7 @@
 import './recruiting.css'
 import { useCallback } from 'react'
 import type { Feature } from '../../app/feature.js'
+import { plural } from '../../i18n/format.js'
 import { followsHiring, leadsSomeone } from '../../session/session.js'
 import { ApplicationPage } from './application-page.js'
 import { askOpening } from './ask-opening.js'
@@ -20,6 +21,7 @@ import { SettingsPage } from './guidance.js'
 import { InboxPage, useWaitingConversationsBadge } from './inbox-page.js'
 import { LiveRoomPage } from './live-room-page.js'
 import { mailboxHomeRedirect } from './mailbox.js'
+import { messages } from './messages.js'
 import { MyOpeningPage, MyOpeningsPage } from './my-openings-page.js'
 import { OpeningPage } from './opening-page.js'
 import { OpeningRequestPage } from './opening-request.js'
@@ -41,6 +43,16 @@ function useNewReadingsBadge(): number | undefined {
   const load = useCallback(() => client.listMine(), [client])
   const { state } = useLoader(load)
   return state.status === 'ready' && state.data.newReadings > 0 ? state.data.newReadings : undefined
+}
+
+function useMyOpeningsSummary(): string | null | undefined {
+  const { client } = useRecruiting()
+  const load = useCallback(() => client.listMine(), [client])
+  const { state } = useLoader(load)
+  if (state.status !== 'ready') return state.status === 'error' ? null : undefined
+  const { newReadings, openings } = state.data
+  if (newReadings > 0) return plural(newReadings, messages.teamSummary.readings)
+  return plural(openings.filter(({ status }) => status === 'open').length, messages.teamSummary.open)
 }
 
 function useOpenOpeningsBadge(): number | undefined {
@@ -110,7 +122,13 @@ export const feature: Feature = {
     },
     { slot: 'openings', to: '/openings', useBadge: useOpenOpeningsBadge },
     { slot: 'assessments', to: '/assessments' },
-    { slot: 'team_openings', to: '/me/openings', visible: leadsSomeone, useBadge: useNewReadingsBadge },
+    {
+      slot: 'team_openings',
+      to: '/me/openings',
+      visible: leadsSomeone,
+      useBadge: useNewReadingsBadge,
+      useSummary: useMyOpeningsSummary,
+    },
   ],
   homeRedirect: mailboxHomeRedirect,
 }

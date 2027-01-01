@@ -10,6 +10,7 @@ import { type Nav, type NavItem, navItems, tabLabel } from '../shell/nav.js'
 import { NavCount, NavCountsProvider, useNavCounts } from '../shell/nav-counts.js'
 import { NewVersionNotice, SessionEndedNotice } from '../shell/notices.js'
 import { Avatar } from '../ui/avatar.js'
+import { CalendarSheetContext } from '../ui/calendar-sheet.js'
 import { type FrameTitle, FrameTitleContext } from '../ui/frame-title.js'
 import { useStrip } from '../ui/strip.js'
 import { appBar, haptic } from './app-bridge.js'
@@ -63,7 +64,7 @@ function GatedTab({ useVisible, ...tab }: { useVisible: () => boolean; item: Nav
 
 function RootTabs({ destination, item }: { destination: Destination; item: NavItem }) {
   const strip = useStrip<HTMLElement>(item.slot)
-  if (destination.items.length < 2) return null
+  if (destination.opensInside || destination.items.length < 2) return null
   return (
     <nav ref={strip} className="phn-tabs" aria-label={destination.title}>
       {destination.items.map((candidate) => {
@@ -89,13 +90,20 @@ function FindLink({ item }: { item: NavItem }) {
   )
 }
 
-function RootHeader({ place }: { place: Extract<Place, { kind: 'today' | 'root' }> }) {
+function RootHeader({
+  place,
+  slotRef,
+}: {
+  place: Extract<Place, { kind: 'today' | 'root' }>
+  slotRef: (slot: HTMLElement | null) => void
+}) {
   return (
     <header className="phn-head">
       {place.kind === 'today' ? <p className="phn-date">{longDate(todayIn())}</p> : null}
       <div className="phn-head-line">
         <h1>{place.kind === 'today' ? phoneMessages.titles.today : place.destination.title}</h1>
         {place.kind === 'root' ? <FindLink item={place.item} /> : null}
+        <div className="phn-head-slot" ref={slotRef} />
         <AccountLink />
       </div>
       {place.kind === 'root' ? <RootTabs destination={place.destination} item={place.item} /> : null}
@@ -196,7 +204,11 @@ export function PhoneShell({
     <PhoneFrameContext.Provider value={frame}>
       <TodayProvider features={features}>
         <PhoneNoticeHost>
-          <NavCountsProvider items={place.kind === 'root' ? place.destination.items : noItems}>
+          <NavCountsProvider
+            items={
+              place.kind === 'root' && !place.destination.opensInside ? place.destination.items : noItems
+            }
+          >
             <div className="phn" data-place={place.kind} data-bar={bar}>
               <a className="skip-link" href="#content">
                 {messages.skipToContent}
@@ -205,15 +217,17 @@ export function PhoneShell({
               {place.kind === 'inner' ? (
                 <InnerHeader title={title} parent={place.parent} slotRef={setBarSlot} />
               ) : (
-                <RootHeader place={place} />
+                <RootHeader place={place} slotRef={setBarSlot} />
               )}
               <main id="content" className="main phn-main" tabIndex={-1}>
                 <SessionEndedNotice />
                 <NewVersionNotice />
                 <FrameTitleContext.Provider value={frameTitleOf(place, title)}>
-                  <BarSlotContext.Provider value={barSlot}>
-                    <Outlet key={pathname} />
-                  </BarSlotContext.Provider>
+                  <CalendarSheetContext.Provider value={true}>
+                    <BarSlotContext.Provider value={barSlot}>
+                      <Outlet key={pathname} />
+                    </BarSlotContext.Provider>
+                  </CalendarSheetContext.Provider>
                 </FrameTitleContext.Provider>
               </main>
               <PhoneBar kind={bar} destinations={destinations} active={active} />
