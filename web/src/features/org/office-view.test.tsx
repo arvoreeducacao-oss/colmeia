@@ -137,6 +137,15 @@ describe('labels over the floor', () => {
     expect(clearOf(spot, size, [face], { names: [all] })).toEqual(spot)
   })
 
+  it('goes past its reach only to leave a face, never to dodge another name', () => {
+    const spot = { x: 100, y: 100 }
+    const left = labelBox({ x: 69, y: 400 }, { width: 18, height: 800 })
+    expect(clearOf(spot, size, [], { frame: 400, reach: 20, names: [left] })).toEqual(spot)
+    const moved = clearOf(spot, size, [face], { frame: 400, reach: 20, names: [left] })
+    expect(moved.x).toBeCloseTo(121)
+    expect([face, left].some((other) => overlaps(labelBox(moved, size), other))).toBe(false)
+  })
+
   it('leaves the name where the faces cover it the least when nothing is free', () => {
     const crowd = labelBox({ x: 100, y: 130 }, { width: 400, height: 60 })
     expect(clearOf({ x: 100, y: 100 }, size, [crowd])).toEqual({ x: 100, y: 80 })
