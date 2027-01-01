@@ -12,7 +12,7 @@ import { Button } from '../ui/button.js'
 import { EmptyState } from '../ui/empty-state.js'
 import { Skeleton } from '../ui/skeleton.js'
 import type { Feature } from './feature.js'
-import { leavesNoTrace } from './no-trace.js'
+import { leavesNoTrace, openedPath } from './no-trace.js'
 import { noTraceRoutes, signedInRoutes, signedOutRoutes, trainingOnlyRoutes } from './routes.js'
 
 function SignedIn({ session, features }: { session: Session; features: readonly Feature[] }) {
@@ -40,7 +40,7 @@ function NoTrace({ features }: { features: readonly Feature[] }) {
 type AppProps = { features: readonly Feature[]; loadSession: SessionLoader }
 
 export function App(props: AppProps) {
-  const [noTrace] = useState(() => leavesNoTrace(window.location.pathname))
+  const [noTrace] = useState(() => leavesNoTrace(openedPath()))
   return noTrace ? <NoTrace features={props.features} /> : <WithSession {...props} />
 }
 

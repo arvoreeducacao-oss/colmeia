@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { Navigate, useNavigate, useSearchParams } from 'react-router'
+import { useEffect, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router'
 import { findCodes, MAX_MESSAGE_LENGTH, pageText, statusLabel } from '../../../../src/listening/public.js'
-import { followRoute, tellRoute } from '../../app/no-trace.js'
+import { followRoute, shownAddress, tellRoute } from '../../app/no-trace.js'
 import { formatCalendarDate } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { usePhoneNotice } from '../../phone/frame.js'
@@ -156,16 +156,26 @@ function AddMessage({
   )
 }
 
+function AskAgain() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    navigate(followRoute, { replace: true, mask: shownAddress })
+  }, [navigate])
+  return null
+}
+
+const noCodes: Codes = { protocol: '', key: '' }
+
 export function FollowPage() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
-  const [codes, setCodes] = useState<Codes>({ protocol: '', key: '' })
+  const [codes, setCodes] = useState<Codes>(noCodes)
   const [report, setReport] = useState<FollowedReport | null>(null)
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const opened = params.has('open')
-  const goBack = useGoBack(opened ? followRoute : tellRoute)
+  const goBack = useGoBack(opened ? followRoute : tellRoute, shownAddress)
   const { blocker } = useLeaveGuard(opened && text.trim() !== '')
 
   const open = async () => {
@@ -174,7 +184,7 @@ export function FollowPage() {
     try {
       setReport(await openReport({ protocol: codes.protocol.trim(), key: codes.key.trim() }))
       setText('')
-      navigate(`${followRoute}?open`)
+      navigate(`${followRoute}?open`, { mask: shownAddress })
     } catch (caught) {
       haptic('wrong')
       setError(caught instanceof TellError && caught.code === 'not_found' ? pageText.notFound : t.openFailed)
@@ -183,7 +193,14 @@ export function FollowPage() {
     }
   }
 
-  if (opened && !report) return <Navigate replace to={followRoute} />
+  useEffect(() => {
+    if (opened) return
+    setReport(null)
+    setCodes(noCodes)
+    setText('')
+  }, [opened])
+
+  if (opened && !report) return <AskAgain />
   return (
     <OpenFrame title={opened && report ? report.protocol : pageText.followTitle} onBack={goBack}>
       {opened && report ? (

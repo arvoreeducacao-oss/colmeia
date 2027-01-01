@@ -9,7 +9,7 @@ import { PageError } from '../shell/page-error.js'
 import { Shell } from '../shell/shell.js'
 import { SignInPage } from '../sign-in/sign-in-page.js'
 import type { Feature } from './feature.js'
-import { leavesNoTrace } from './no-trace.js'
+import { leavesNoTrace, unmaskAddress } from './no-trace.js'
 
 function publicRoutes(features: readonly Feature[]): RouteObject[] {
   return features.flatMap((feature) => feature.publicRoutes ?? [])
@@ -80,6 +80,7 @@ export function noTraceRoutes(features: readonly Feature[]): RouteObject[] {
       path: '*',
       loader: ({ request }) => {
         const { pathname, search } = new URL(request.url)
+        unmaskAddress(globalThis.window?.history)
         return redirectDocument(`${pathname}${search}`)
       },
     },

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { features } from '../../app/features.js'
-import { followRoute, leavesNoTrace, tellRoute } from '../../app/no-trace.js'
+import { followRoute, leavesNoTrace, openedPath, tellRoute, unmaskAddress } from '../../app/no-trace.js'
 import { noTraceRoutes } from '../../app/routes.js'
 import { renderSignedIn } from '../../app/test-render.js'
 import { OpenFrame } from '../../phone/open-frame.js'
@@ -88,6 +88,19 @@ describe('the screens that leave no trace', () => {
     )
   })
 
+  it('are known by the page behind the address, until the person leaves', () => {
+    const location = { pathname: '/me' }
+    const state = { idx: 2, masked: { pathname: tellRoute, search: '', hash: '' } }
+    expect(openedPath({ location })).toBe('/me')
+    expect(openedPath({ location, history: { state: { idx: 2 } } })).toBe('/me')
+    expect(openedPath({ location, history: { state } })).toBe(tellRoute)
+    const replaceState = vi.fn()
+    unmaskAddress({ state, replaceState })
+    expect(replaceState).toHaveBeenCalledExactlyOnceWith({ idx: 2, masked: undefined }, '')
+    unmaskAddress({ state: { idx: 2 }, replaceState })
+    expect(replaceState).toHaveBeenCalledOnce()
+  })
+
   it('open without the session, and any other address loads the page again', async () => {
     const routes = noTraceRoutes(features)
     expect(routes.map(({ path }) => path)).toEqual([tellRoute, followRoute, '*'])
@@ -115,7 +128,7 @@ describe('the screens that leave no trace', () => {
   })
 
   it('have one line in the account, the same for everyone', () => {
-    const line = '<p class="phn-own-tell"><a href="/listening/new"'
+    const line = '<p class="phn-own-tell"><a href="/me"'
     for (const roles of [
       ['employee'],
       ['employee', 'people_team'],
@@ -131,7 +144,8 @@ describe('telling something', () => {
     expect(html).toContain('Só Marta Quintela e Teresa Vasconcelos leem os relatos.')
     expect(html).toContain('Esta página não pede login e não guarda quem você é.')
     expect(html).toContain('Marta Quintela não deve ler')
-    expect(html).toContain('href="/listening/follow"')
+    expect(html).toContain('<a href="/me"')
+    expect(html).not.toContain('/listening/')
     expect(html).toMatch(/<button type="submit"[^>]*disabled=""[^>]*>Enviar relato/)
   })
 
