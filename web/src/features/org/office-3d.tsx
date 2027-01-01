@@ -60,6 +60,7 @@ function covered(box: LabelBox, others: readonly LabelBox[]): number {
 
 const slides = [0, -0.7, 0.7]
 const overOwnDesks = 0.35
+const rounding = 0.01
 const nudges = [-0.7, -overOwnDesks, 0, overOwnDesks, 0.7].flatMap((x) =>
   [-1, -0.5, 0.5, 1].map((y) => ({ x, y })),
 )
@@ -80,19 +81,20 @@ export function clearOf(
     ({ x, y }: { x: number; y: number }) => {
       const box = labelBox({ x, y }, size)
       const inside = frame === Number.POSITIVE_INFINITY || (box.left >= 0 && box.right <= frame)
-      return inside && Math.abs(x - spot.x) <= limit && !names.some((name) => overlaps(box, name))
+      return inside && Math.abs(x - spot.x) <= limit + rounding && !names.some((name) => overlaps(box, name))
     }
   const cost = (option: { x: number; y: number }) => covered(labelBox(option, size), faces)
-  const beside = slides.map((slide) => ({ x: spot.x + slide * width, y: spot.y })).filter(openWithin(reach))
-  const free = beside.find((option) => cost(option) === 0)
-  if (free) return free
   const far = ({ x, y }: { x: number; y: number }) => Math.hypot(x - spot.x, y - spot.y)
+  const beside = slides.map((slide) => ({ x: spot.x + slide * width, y: spot.y }))
   const around = nudges
     .map(({ x, y }) => ({ x: spot.x + x * width, y: spot.y + y * height }))
-    .filter(openWithin(Math.max(reach, overOwnDesks * width)))
     .toSorted((a, b) => far(a) - far(b))
-  const [best] = [...beside, ...around].toSorted((a, b) => cost(a) - cost(b))
-  return best ?? { x: spot.x, y: spot.y }
+  const clearest = (limit: number) =>
+    [...beside, ...around].filter(openWithin(limit)).toSorted((a, b) => cost(a) - cost(b))[0]
+  const home = { x: spot.x, y: spot.y }
+  const near = clearest(reach)
+  if (cost(near ?? home) === 0) return near ?? home
+  return clearest(Math.max(reach, overOwnDesks * width)) ?? home
 }
 
 type Tip = { text: string; x: number; y: number }
