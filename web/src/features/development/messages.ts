@@ -138,4 +138,16 @@ export const developmentMessages = {
       text: 'Depois da sua avaliação, a sua liderança combina um PDI com você e ele aparece aqui.',
     },
   },
+  phone: {
+    helpLabel: 'Como funciona o PDI',
+    marked: 'Ação marcada como feita.',
+    unmarked: 'Ação desmarcada.',
+    undo: 'Desfazer',
+    basedOn: 'Com base em: {list}',
+    mentor: ' com {name}',
+    due: '{kind}, até {date}',
+    lateDue: '{kind}, atrasada desde {date}',
+    closedOn: 'Encerrado em {date}',
+    before: 'PDIs anteriores',
+  },
 }

@@ -1,0 +1,116 @@
+.jn-head {
+  padding: 4px 16px 0;
+}
+
+.jn-head > h2 {
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.jn-head > p {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 20px;
+}
+
+.jn-head > p:first-child {
+  margin: 0 0 2px;
+}
+
+.jn-head > .phn-meter {
+  margin: 10px 0 8px;
+}
+
+.phn-bones .jn-head {
+  display: grid;
+  gap: 10px;
+}
+
+.jn-rows {
+  --row-inset: 52px;
+}
+
+.jn-rows .phn-row > svg:first-child {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--ink-2);
+}
+
+.jn-rows .phn-row > .jn-seen:first-child {
+  color: var(--st-ok);
+}
+
+.jn-rows:not(:has(.phn-row > svg:first-child)) {
+  --row-inset: 16px;
+}
+
+.phn-row.jn-more {
+  min-height: 52px;
+  color: var(--mark);
+}
+
+.jn-until {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--cera-text-12);
+}
+
+.jn-message {
+  white-space: pre-line;
+}
+
+.jn-scale {
+  display: grid;
+  gap: 8px;
+}
+
+.jn-rates.e-radios {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jn-rates > .e-radios-label {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.jn-rates > .e-toggle {
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--cera-radius);
+  background: none;
+  color: var(--ink);
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  text-align: center;
+}
+
+.jn-rates > .e-toggle.is-on {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: var(--mark-ink);
+}
+
+.jn-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.phn-form.jn-checkin .e-label {
+  font-size: var(--cera-text-16);
+  line-height: 22px;
+}

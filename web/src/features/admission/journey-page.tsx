@@ -39,18 +39,20 @@ import { clock, dayLabel, localDate } from './view.js'
 const text = messages.journey
 const mine = journeysMessages.mine
 
-const lessonHref = (content: JourneyContent) => `/me${lessonPath(content.trackId, content.lessonId)}`
+export const lessonHref = (content: JourneyContent) => `/me${lessonPath(content.trackId, content.lessonId)}`
 
-const scale = ['1', '2', '3', '4', '5'] as const
+export const scale = ['1', '2', '3', '4', '5'] as const
 
-type Checkin = JourneyView['checkins'][number]
-type Question = JourneyView['questions'][number]
+export type Checkin = JourneyView['checkins'][number]
+export type Question = JourneyView['questions'][number]
 
 export function completeValues(questions: Question[], values: Record<string, number>): boolean {
   return questions.filter((question) => question.kind === 'scale').every((question) => question.key in values)
 }
 
-function CheckinForm({
+export type Rates = Record<string, number>
+
+export function useCheckinForm({
   checkin,
   questions,
   onSent,
@@ -61,14 +63,13 @@ function CheckinForm({
   onSent: () => void
   fetcher?: typeof fetch
 }) {
-  const [values, setValues] = useState<Record<string, number>>({})
+  const [values, setValues] = useState<Rates>({})
   const [note, setNote] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'missing' | 'failed'>('idle')
-  const titleId = `jr-${checkin.key}`
-  const openId = useId()
-
+  const rate = (key: string, value: number) => setValues((current) => ({ ...current, [key]: value }))
   const submit = async (event: FormEvent) => {
     event.preventDefault()
+    if (state === 'sending') return
     if (!completeValues(questions, values)) {
       setState('missing')
       return
@@ -81,6 +82,28 @@ function CheckinForm({
       setState('failed')
     }
   }
+  return { values, rate, note, setNote, state, submit }
+}
+
+function CheckinForm({
+  checkin,
+  questions,
+  onSent,
+  fetcher,
+}: {
+  checkin: Checkin
+  questions: Question[]
+  onSent: () => void
+  fetcher?: typeof fetch
+}) {
+  const { values, rate, note, setNote, state, submit } = useCheckinForm({
+    checkin,
+    questions,
+    onSent,
+    fetcher,
+  })
+  const titleId = `jr-${checkin.key}`
+  const openId = useId()
 
   return (
     <form className="e-card jr-checkin" aria-labelledby={titleId} onSubmit={submit} noValidate>
@@ -98,7 +121,7 @@ function CheckinForm({
             className="jr-scale"
             name={`${checkin.key}-${question.key}`}
             value={values[question.key] === undefined ? null : String(values[question.key])}
-            onChange={(value) => setValues((current) => ({ ...current, [question.key]: Number(value) }))}
+            onChange={(value) => rate(question.key, Number(value))}
             options={scale.map((value) => ({ value, label: value }))}
           />
         ) : (
@@ -393,7 +416,7 @@ export function JourneyScreen({
   )
 }
 
-async function loadBoth(signal: AbortSignal): Promise<{ journey: JourneyView; own: OwnJourney }> {
+export async function loadBoth(signal: AbortSignal): Promise<{ journey: JourneyView; own: OwnJourney }> {
   const [journey, own] = await Promise.all([loadJourney(signal), loadOwnJourney(signal)])
   return { journey, own }
 }

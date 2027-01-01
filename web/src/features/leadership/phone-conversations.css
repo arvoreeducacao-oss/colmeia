@@ -1,0 +1,127 @@
+.cv-period {
+  padding: 4px 16px 0;
+}
+
+.cv-unit {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--cera-text-12);
+}
+
+.cv-score {
+  flex: none;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-score.is-empty {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  font-weight: 400;
+}
+
+.cv-note {
+  padding: 14px 16px 0;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.cv-more {
+  margin-top: 16px;
+}
+
+.cv-when {
+  padding: 4px 16px 0;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.cv-agreements,
+.cv-feedbacks {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 2px 16px 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+}
+
+.cv-feedbacks {
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.cv-feedback > figure {
+  margin: 0;
+  padding: 12px 16px 14px;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--canvas);
+}
+
+.cv-feedback blockquote {
+  margin: 0;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+}
+
+.cv-feedback figcaption {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.cv-better {
+  margin-top: 12px;
+}
+
+.cv-better > h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mark);
+  font-size: var(--cera-text-13);
+  font-weight: 550;
+  line-height: 18px;
+}
+
+.cv-better > p {
+  margin-top: 4px;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+}
+
+.cv-checks {
+  --row-inset: 46px;
+}
+
+.cv-checks .phn-row {
+  align-items: flex-start;
+  min-height: 48px;
+  padding-block: 12px 13px;
+}
+
+.cv-checks .phn-row > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+.cv-checks .phn-row > .cv-met {
+  color: var(--st-ok);
+}
+
+.cv-at {
+  flex: none;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+}

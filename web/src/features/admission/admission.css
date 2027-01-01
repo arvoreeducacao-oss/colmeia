@@ -1242,16 +1242,6 @@
   }
 }
 
-@media (max-width: 640px) {
-  .jo-year {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .jo-year h4 {
-    padding-bottom: 0;
-  }
-}
-
 .jo-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 288px);
