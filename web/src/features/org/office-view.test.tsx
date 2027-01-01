@@ -110,6 +110,21 @@ describe('labels over the floor', () => {
     expect([mine, ...names].some((other) => overlaps(labelBox(moved, label), other))).toBe(false)
   })
 
+  it('clears that face for a name of any width', () => {
+    const mine = labelBox({ x: 264.8, y: 101.3 }, { width: 26, height: 26 })
+    const names = [
+      labelBox({ x: 236.8, y: 69.5 }, { width: 119.3, height: 16 }),
+      labelBox({ x: 247.7, y: 123 }, { width: 31.2, height: 16 }),
+    ]
+    const widths = Array.from({ length: 40 }, (_, index) => 65 + index / 16)
+    const hidden = widths.filter((width) => {
+      const label = { width, height: 16 }
+      const moved = clearOf({ x: 281.2, y: 117.9 }, label, [mine], { frame: 358, reach: 10, names })
+      return [mine, ...names].some((other) => overlaps(labelBox(moved, label), other))
+    })
+    expect(hidden).toEqual([])
+  })
+
   it('never moves onto a name already placed, which would hide it', () => {
     const spot = { x: 100, y: 100 }
     const below = labelBox({ x: 100, y: 122 }, size)
