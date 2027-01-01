@@ -246,8 +246,8 @@ function PlanBones() {
       <div className="mbr-hero">
         <Bone className="phn-bone-photo" round />
         <div>
-          <Bone width={112} height={20} />
-          <Bone width={148} height={13} />
+          <Bone width="112px" height={20} />
+          <Bone width="148px" height={13} />
         </div>
       </div>
       {['first', 'second'].map((goal) => (

@@ -147,7 +147,7 @@ function ListBones() {
   return (
     <div className="phn-bones" aria-hidden="true">
       <div className="phn-group-title">
-        <Bone width={104} height={16} />
+        <Bone width="104px" height={16} />
       </div>
       {['64%', '52%', '68%', '58%'].map((width) => (
         <div key={width} className="phn-row">
@@ -155,7 +155,7 @@ function ListBones() {
             <Bone width={width} height={15} />
             <Bone width="44%" height={11} />
           </span>
-          <Bone width={28} height={15} />
+          <Bone width="28px" height={15} />
         </div>
       ))}
     </div>
@@ -364,21 +364,21 @@ function ConversationBones() {
         <Bone width="62%" height={13} />
       </p>
       <div className="phn-group-title">
-        <Bone width={104} height={16} />
+        <Bone width="104px" height={16} />
       </div>
       <div className="cv-when">
         <Bone width="84%" height={14} />
       </div>
       <div className="phn-group-title">
-        <Bone width={132} height={16} />
+        <Bone width="132px" height={16} />
       </div>
       {['58%', '70%', '64%', '52%'].map((width) => (
         <div key={width} className="phn-row">
-          <Bone width={18} height={18} />
+          <Bone width="18px" height={18} />
           <span className="phn-row-text">
             <Bone width={width} height={15} />
           </span>
-          <Bone width={36} height={12} />
+          <Bone width="36px" height={12} />
         </div>
       ))}
     </div>

@@ -481,7 +481,7 @@ function JourneyBones() {
       {[3, 2].map((rows) => (
         <div key={rows}>
           <div className="phn-group-title">
-            <Bone width={124} height={16} />
+            <Bone width="124px" height={16} />
           </div>
           {['58%', '72%', '64%'].slice(0, rows).map((width) => (
             <div key={width} className="phn-row">
