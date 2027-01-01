@@ -36,7 +36,7 @@ import { ReviewPanel } from './performance-review.js'
 
 const text = performanceMessages.cycle
 
-const rowDot: Record<ReviewRow['status'], Status> = {
+export const rowDot: Record<ReviewRow['status'], Status> = {
   excluded: 'idle',
   drafting: 'agent',
   to_sign: 'warn',
@@ -138,7 +138,7 @@ export type ReviewFilter = { query: string; status: Exclude<ReviewRow['status'],
 
 export const noReviewFilter: ReviewFilter = { query: '', status: null }
 
-const filterStatuses = ['to_sign', 'drafting', 'signed', 'closed'] as const
+export const filterStatuses = ['to_sign', 'drafting', 'signed', 'closed'] as const
 
 export function filterReviews(rows: readonly ReviewRow[], filter: ReviewFilter): ReviewRow[] {
   return sortRows(rows).filter(

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import type { Level } from '../../../../src/reviews/performance/model.js'
-import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
+import { formatCalendarDate, interpolate, type PluralForms, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { PhoneRow } from '../../phone/rows.js'
+import { AiMark } from '../../ui/ai.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -11,6 +12,15 @@ import { performanceMessages } from './performance-messages.js'
 
 const own = performanceMessages.phone
 const reviewText = performanceMessages.review
+
+export function ByAi({ children }: { children: ReactNode }) {
+  return (
+    <span className="rv-ai">
+      <AiMark />
+      {children}
+    </span>
+  )
+}
 
 export function EvidenceRows({ items }: { items: readonly Evidence[] }) {
   return (
@@ -33,27 +43,38 @@ export function EvidenceRows({ items }: { items: readonly Evidence[] }) {
   )
 }
 
-function EvidenceSheet({ criterion, items }: { criterion: string; items: readonly Evidence[] }) {
+export function EvidenceSheet({
+  criterion,
+  items,
+  count = own.records,
+  title = own.from,
+}: {
+  criterion: string
+  items: readonly Evidence[]
+  count?: PluralForms
+  title?: string
+}) {
   const [open, setOpen] = useState(false)
   if (items.length === 0) return null
+  const label = plural(items.length, count)
   return (
     <>
       <Button
         variant="tertiary"
         className="phn-link"
-        aria-label={`${plural(items.length, own.records)}: ${criterion}`}
+        aria-label={`${label}: ${criterion}`}
         onClick={() => {
           haptic('tap')
           setOpen(true)
         }}
       >
-        {plural(items.length, own.records)}
+        {label}
       </Button>
       <Dialog
         className="rv-records"
         open={open}
         onClose={() => setOpen(false)}
-        title={interpolate(own.from, { criterion })}
+        title={interpolate(title, { criterion })}
       >
         <EvidenceRows items={items} />
       </Dialog>
@@ -67,27 +88,29 @@ export type ReadCriterion = {
   level: Level | null
   text: string
   evidence: readonly Evidence[]
-  self?: Level | null
+  notes?: readonly string[]
+  more?: ReactNode
 }
 
-const levelName = (level: Level | null) =>
+export const levelName = (level: Level | null) =>
   level ? performanceMessages.level[level] : performanceMessages.review.noLevel
 
 export function ReadCriteria({ criteria }: { criteria: readonly ReadCriterion[] }) {
   return (
     <ol className="rv-criteria">
-      {criteria.map(({ key, name, level, text, evidence, self }) => (
+      {criteria.map(({ key, name, level, text, evidence, notes = [], more }) => (
         <li key={key}>
           <div className="rv-criterion">
             <h2>{name}</h2>
             <b>{levelName(level)}</b>
           </div>
           {text ? <p className="rv-said e-copyable">{text}</p> : null}
-          {self === undefined ? null : (
-            <p className="rv-self-level">
-              {interpolate(own.selfLevel, { level: levelName(self).toLowerCase() })}
+          {notes.map((note) => (
+            <p key={note} className="rv-self-level">
+              {note}
             </p>
-          )}
+          ))}
+          {more}
           <EvidenceSheet criterion={name} items={evidence} />
         </li>
       ))}

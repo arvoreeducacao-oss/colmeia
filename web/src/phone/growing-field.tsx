@@ -8,8 +8,10 @@ export function GrowingField({
   hideLabel = false,
   value,
   max,
+  rows = 3,
   placeholder,
   note,
+  aside,
   error,
   onChange,
 }: {
@@ -17,8 +19,10 @@ export function GrowingField({
   hideLabel?: boolean
   value: string
   max: number
+  rows?: number
   placeholder?: string
   note?: ReactNode
+  aside?: ReactNode
   error?: string
   onChange: (value: string) => void
 }) {
@@ -34,7 +38,7 @@ export function GrowingField({
         ref={ref}
         id={id}
         className="is-growing"
-        rows={3}
+        rows={rows}
         maxLength={max}
         placeholder={placeholder}
         aria-invalid={error ? true : undefined}
@@ -42,7 +46,12 @@ export function GrowingField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
-      {note ? <div id={`${id}-note`}>{note}</div> : null}
+      {note || aside ? (
+        <div className="phn-field-foot">
+          {note ? <div id={`${id}-note`}>{note}</div> : null}
+          {aside}
+        </div>
+      ) : null}
       <FieldNotes ids={ids} error={error} />
     </div>
   )

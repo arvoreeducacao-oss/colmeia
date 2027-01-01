@@ -52,7 +52,7 @@ export function groupCycles(cycles: readonly Cycle[]) {
     .filter((group) => group.cycles.length > 0)
 }
 
-function cyclesSummary(cycles: readonly Cycle[]): string {
+export function cyclesSummary(cycles: readonly Cycle[]): string {
   const open = cycles.filter((cycle) => cycle.status === 'open').length
   return interpolate(text.summary.line, {
     open: plural(open, text.summary.open),

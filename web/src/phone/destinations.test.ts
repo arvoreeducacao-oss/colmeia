@@ -118,6 +118,18 @@ describe('the place of an address', () => {
     expect(at('/me/leadership', '?sources')).toEqual({ kind: 'inner', parent: '/me/leadership' })
     expect(at('/nowhere')).toEqual({ kind: 'inner', parent: '/' })
   })
+
+  it('goes back from a part of an item to the item', () => {
+    expect(at('/me/team/reviews/some-cycle', '?review=some-review')).toEqual({
+      kind: 'inner',
+      parent: '/me/team/reviews/some-cycle',
+    })
+    expect(at('/me/team/reviews/some-cycle')).toEqual({ kind: 'inner', parent: '/me/team/reviews' })
+    expect(at('/me/reviews/self/some-review', '?part=result')).toEqual({
+      kind: 'inner',
+      parent: '/me/reviews/self/some-review',
+    })
+  })
 })
 
 describe('the side of an address', () => {
