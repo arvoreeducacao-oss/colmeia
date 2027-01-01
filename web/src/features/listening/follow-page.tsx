@@ -10,6 +10,7 @@ import { GrowingField } from '../../phone/growing-field.js'
 import { LineField } from '../../phone/line-field.js'
 import { OpenFrame } from '../../phone/open-frame.js'
 import { Button } from '../../ui/button.js'
+import { Said } from './said.js'
 import { addToReport, type Codes, type FollowedReport, openReport, TellError } from './tell-api.js'
 import { LeaveGuard, useLeaveGuard } from './tell-guard.js'
 import { tellMessages } from './tell-messages.js'
@@ -77,15 +78,6 @@ export function CodesForm({
   )
 }
 
-function Said({ mine, by, text }: { mine: boolean; by: string; text: string }) {
-  return (
-    <li className={mine ? 'rpt-said is-mine' : 'rpt-said'}>
-      <p className="rpt-bubble e-copyable">{text}</p>
-      <p className="rpt-by">{by}</p>
-    </li>
-  )
-}
-
 export function Conversation({ report }: { report: FollowedReport }) {
   return (
     <>
@@ -93,13 +85,17 @@ export function Conversation({ report }: { report: FollowedReport }) {
         {pageText.received(formatCalendarDate(report.receivedOn, 'long'), statusLabel[report.status])}
       </p>
       <ol className="rpt-talk" aria-label={t.conversation}>
-        <Said mine by={`${pageText.you}, ${formatCalendarDate(report.receivedOn)}`} text={report.content} />
+        <Said
+          mine
+          by={`${pageText.you}, ${formatCalendarDate(report.receivedOn)}`}
+          piece={{ kind: 'text', text: report.content }}
+        />
         {report.messages.map(({ author, text, at }) => (
           <Said
             key={at}
             mine={author === 'reporter'}
             by={`${author === 'reporter' ? pageText.you : pageText.them}, ${formatCalendarDate(dayOf(at))}`}
-            text={text}
+            piece={{ kind: 'text', text }}
           />
         ))}
       </ol>

@@ -1,9 +1,9 @@
 import { Ear, LockKey, MagnifyingGlass } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { ApiError } from '../../api/fetch-json.js'
 import { type Resource, useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, plural } from '../../i18n/format.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { ButtonLink } from '../../ui/button.js'
@@ -15,13 +15,17 @@ import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { loadReports, type ReportSummary } from './api.js'
 import type { Recovery } from './e2e-api.js'
+import { recoveryRoute, recoverySetupRoute } from './listening-routes.js'
 import { listeningMessages } from './messages.js'
+import { PhoneInboxPage } from './phone-inbox.js'
 import { useVaultData } from './use-vault.js'
+import { holderWorkOf } from './vault-forms.js'
 import { useVaultSession } from './vault-session.js'
 import { UnlockedBar, VaultGate } from './vault-ui.js'
 import {
   countByFilter,
   daysSince,
+  errorStatus,
   filterReports,
   type ListFilter,
   needsAnswer,
@@ -128,21 +132,20 @@ export function ReportsTable({
 }
 
 const forbidden = (resource: Resource<unknown>) =>
-  resource.status === 'error' && resource.error instanceof ApiError && resource.error.status === 403
+  resource.status === 'error' && errorStatus(resource.error) === 403
 
 export function HolderNotice({ recovery }: { recovery: Recovery | null }) {
-  if (!recovery?.isHolder) return null
-  const waiting = recovery.requests.length
-  if (waiting === 0 && recovery.key) return null
+  const work = holderWorkOf(recovery)
+  if (!work) return null
   return (
     <section className="e-card vt-holder" aria-label={vault.holderNotice.open}>
-      <p>{waiting > 0 ? plural(waiting, vault.holderNotice.requests) : vault.holderNotice.noCode}</p>
+      <p>{work.text}</p>
       <ButtonLink
-        variant={waiting > 0 ? 'primary' : 'default'}
+        variant={work.waits ? 'primary' : 'default'}
         size="sm"
-        to={waiting > 0 ? '/listening/recovery' : '/listening/recovery/setup'}
+        to={work.waits ? recoveryRoute : recoverySetupRoute}
       >
-        {waiting > 0 ? vault.holderNotice.open : vault.holderNotice.generate}
+        {work.action}
       </ButtonLink>
     </section>
   )
@@ -186,6 +189,10 @@ function VaultHolderOnly() {
 }
 
 export function InboxPage() {
+  return usePhone() ? <PhoneInboxPage /> : <DeskInboxPage />
+}
+
+function DeskInboxPage() {
   const session = useVaultSession()
   const resource = useResource(loadReports)
   const [filter, setFilter] = useState<ListFilter>('open')

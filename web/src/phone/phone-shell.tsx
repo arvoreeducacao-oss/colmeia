@@ -7,7 +7,7 @@ import { interpolate, longDate, todayIn } from '../i18n/format.js'
 import { displayName } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
 import { messages } from '../shell/messages.js'
-import { type Nav, type NavItem, navItems, tabLabel } from '../shell/nav.js'
+import { type Nav, type NavItem, tabLabel } from '../shell/nav.js'
 import { NavCount, NavCountsProvider, useNavCounts } from '../shell/nav-counts.js'
 import { NewVersionNotice, SessionEndedNotice } from '../shell/notices.js'
 import { Avatar } from '../ui/avatar.js'
@@ -17,7 +17,15 @@ import { HoldContext } from '../ui/hold.js'
 import { useStrip } from '../ui/strip.js'
 import { appBar, haptic } from './app-bridge.js'
 import { BarSlotContext } from './bar-slot.js'
-import { accountRoute, type Destination, destinationsOf, type Place, placeAt } from './destinations.js'
+import { BarTitleContext } from './bar-title.js'
+import {
+  accountRoute,
+  type Destination,
+  destinationsOf,
+  ownItems,
+  type Place,
+  placeAt,
+} from './destinations.js'
 import { useDocumentTitle, useKeyboardOpen, usePhoneDocument } from './document-frame.js'
 import { PhoneFrameContext } from './frame.js'
 import { useFreshVersion } from './fresh-version.js'
@@ -114,13 +122,17 @@ function RootHeader({
   )
 }
 
-function useRouteHandle(): { closes: boolean; parent?: string } {
+function useRouteHandle(): { closes: boolean; parent?: string; quietTitle?: string } {
   const matches = useMatches().map(({ handle, params }) => ({
     ...(handle as RouteHandle | undefined),
     params,
   }))
   const own = matches.findLast(({ parentOf }) => parentOf)
-  return { closes: matches.some(({ closes }) => closes), parent: own?.parentOf?.(own.params) }
+  return {
+    closes: matches.some(({ closes }) => closes),
+    parent: own?.parentOf?.(own.params),
+    quietTitle: matches.findLast(({ quietTitle }) => quietTitle)?.quietTitle,
+  }
 }
 
 function InnerHeader({
@@ -133,7 +145,8 @@ function InnerHeader({
   slotRef: (slot: HTMLElement | null) => void
 }) {
   const own = useRouteHandle()
-  const { closes } = own
+  const { closes, quietTitle } = own
+  const Title = quietTitle ? 'h2' : 'h1'
   const goBack = useGoBack(own.parent ?? parent)
   const Icon = closes ? X : CaretLeft
   return (
@@ -149,7 +162,7 @@ function InnerHeader({
       >
         <Icon weight="bold" aria-hidden="true" />
       </button>
-      <h1 className="phn-bar-title">{title}</h1>
+      <Title className="phn-bar-title">{title}</Title>
       <div className="phn-bar-slot" ref={slotRef} />
     </header>
   )
@@ -184,12 +197,13 @@ export function PhoneShell({
   const trainingOnly = session.trainingOnly === true
   const destinations = useMemo(() => destinationsOf(nav, { trainingOnly }), [nav, trainingOnly])
   const place = placeAt(nav, destinations, { pathname, search })
-  const [getKey] = useState(() => screenKeys(navItems(nav, 'me').flatMap(({ opens }) => opens ?? [])))
+  const [getKey] = useState(() => screenKeys(ownItems(nav).flatMap(({ opens }) => opens ?? [])))
   const [barSlot, setBarSlot] = useState<HTMLElement | null>(null)
   const [inApp] = useState(() => appBar() !== null)
   const typing = useKeyboardOpen()
   const offline = useOffline()
   const documentTitle = useDocumentTitle(pathname)
+  const [barTitle, setBarTitle] = useState<string | null>(null)
   const frame = useMemo(
     () => ({ features, destinations, signOut: onSignOut }),
     [features, destinations, onSignOut],
@@ -200,9 +214,10 @@ export function PhoneShell({
   const bar = barred ? (inApp ? 'app' : 'page') : 'none'
   usePhoneDocument(bar)
   useOpenedTap(place.kind === 'inner')
-  useFreshVersion(useRouteHandle().closes)
+  const { closes, quietTitle } = useRouteHandle()
+  useFreshVersion(closes)
 
-  const title = place.kind === 'inner' ? (place.item?.label ?? documentTitle) : ''
+  const title = place.kind === 'inner' ? (barTitle ?? quietTitle ?? place.item?.label ?? documentTitle) : ''
 
   return (
     <PhoneFrameContext.Provider value={frame}>
@@ -230,9 +245,11 @@ export function PhoneShell({
                 <FrameTitleContext.Provider value={frameTitleOf(place, title)}>
                   <CalendarSheetContext.Provider value={true}>
                     <BarSlotContext.Provider value={barSlot}>
-                      <HoldContext.Provider value={offline ? phoneMessages.offline.hold : null}>
-                        <Outlet key={pathname} />
-                      </HoldContext.Provider>
+                      <BarTitleContext.Provider value={setBarTitle}>
+                        <HoldContext.Provider value={offline ? phoneMessages.offline.hold : null}>
+                          <Outlet key={pathname} />
+                        </HoldContext.Provider>
+                      </BarTitleContext.Provider>
                     </BarSlotContext.Provider>
                   </CalendarSheetContext.Provider>
                 </FrameTitleContext.Provider>

@@ -1,8 +1,9 @@
 import { CaretRight, Check, LockKey, ShieldWarning, WarningCircle } from '@phosphor-icons/react'
-import { type FormEvent, useCallback, useEffect, useState } from 'react'
+import { type FormEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { AlertDialog } from '../../ui/alert-dialog.js'
 import { Button, ButtonLink } from '../../ui/button.js'
@@ -13,27 +14,31 @@ import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
 import { Input } from '../../ui/input.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { useReloadable } from '../time/use-reloadable.js'
-import { ListeningRequestError, loadRecipients } from './api.js'
-import { declineRecoveryRequest, loadRecovery, type Recovery } from './e2e-api.js'
+import type { Recovery } from './e2e-api.js'
 import { listeningMessages } from './messages.js'
-import { newRecoveryCode, registerRecoveryCode, returnAccess, WrongRecoveryCodeError } from './vault.js'
+import { PhoneRecoveryPage } from './phone-recovery.js'
+import { PhoneRecoverySetupPage } from './phone-recovery-setup.js'
+import {
+  codeGroups,
+  giveBackText,
+  groupCode,
+  isForbidden,
+  loadRecoveryPage,
+  loadRecoverySetup,
+  type RecoveryRequest,
+  type RequestState,
+  requestErrorsOf,
+  requestName,
+  type SetupProblem,
+  saveCodeAsFile,
+  setupErrorOf,
+  useRecoveryRequest,
+  useRecoverySetup,
+} from './recovery-forms.js'
 import { dayOf, hourOf } from './view.js'
 
 const text = listeningMessages.recovery
 const setup = listeningMessages.recoverySetup
-
-export const RECOVERY_CODE_LENGTH = 32
-
-export const compactCode = (value: string) =>
-  value
-    .toUpperCase()
-    .replace(/[^0-9A-Z]/g, '')
-    .slice(0, RECOVERY_CODE_LENGTH)
-
-export const codeGroups = (code: string) =>
-  code.split('-').map((group, index) => ({ id: `group-${index}`, group }))
-
-export const groupCode = (value: string) => compactCode(value).replace(/(.{4})(?=.)/g, '$1-')
 
 function RecoveryTop({ title }: { title: string }) {
   useEffect(() => {
@@ -52,13 +57,6 @@ function RecoveryTop({ title }: { title: string }) {
   )
 }
 
-type Request = Recovery['requests'][number]
-
-type CardState =
-  | { kind: 'idle' }
-  | { kind: 'busy'; action: 'give' | 'decline' }
-  | { kind: 'problem'; problem: 'codeEmpty' | 'codeInvalid' | 'codeWrong' | 'failed' | 'declineFailed' }
-
 export function RequestCardView({
   request,
   code,
@@ -67,23 +65,16 @@ export function RequestCardView({
   onGive,
   onDecline,
 }: {
-  request: Request
+  request: RecoveryRequest
   code: string
   onCode: (value: string) => void
-  state: CardState
+  state: RequestState
   onGive: () => void
   onDecline: () => void
 }) {
-  const name = request.person?.name ?? text.unknownPerson
-  const fieldError =
-    state.kind === 'problem' && state.problem !== 'failed' && state.problem !== 'declineFailed'
-      ? text.card[state.problem]
-      : null
-  const formError =
-    state.kind === 'problem' && (state.problem === 'failed' || state.problem === 'declineFailed')
-      ? text.card[state.problem]
-      : null
-  const ids = useFieldIds({ label: text.card.codeLabel, hint: text.card.codeHint, error: fieldError })
+  const name = requestName(request)
+  const errors = requestErrorsOf(state)
+  const ids = useFieldIds({ label: text.card.codeLabel, hint: text.card.codeHint, error: errors.field })
   const busy = state.kind === 'busy'
   const asked = new Date(request.createdAt)
   return (
@@ -119,19 +110,19 @@ export function RequestCardView({
               spellCheck={false}
               autoCapitalize="characters"
               aria-describedby={ids.describedBy}
-              aria-invalid={fieldError ? true : undefined}
+              aria-invalid={errors.field ? true : undefined}
               onChange={(event) => onCode(event.target.value)}
             />
-            <FieldNotes ids={ids} hint={text.card.codeHint} error={fieldError} />
+            <FieldNotes ids={ids} hint={text.card.codeHint} error={errors.field} />
           </div>
           <p className="vt-notice">
             <ShieldWarning className="vt-notice-risk" aria-hidden="true" />
             <span>{text.card.riskNote}</span>
           </p>
           <p className="vt-confirm-with">{interpolate(text.card.confirmWith, { name })}</p>
-          {formError ? (
+          {errors.form ? (
             <p className="e-field-error" role="alert">
-              {formError}
+              {errors.form}
             </p>
           ) : null}
           <div className="vt-actions">
@@ -153,59 +144,20 @@ function RequestCard({
   recipientNames,
   onResolved,
 }: {
-  request: Request
+  request: RecoveryRequest
   recipientNames: string[] | null
   onResolved: (message: string) => void
 }) {
-  const [code, setCode] = useState('')
-  const [state, setState] = useState<CardState>({ kind: 'idle' })
-  const [confirming, setConfirming] = useState(false)
-  const name = request.person?.name ?? text.unknownPerson
-
-  const attempt = () => {
-    const compact = compactCode(code)
-    if (compact.length === 0) return setState({ kind: 'problem', problem: 'codeEmpty' })
-    if (compact.length !== RECOVERY_CODE_LENGTH) return setState({ kind: 'problem', problem: 'codeInvalid' })
-    setState({ kind: 'idle' })
-    setConfirming(true)
-  }
-
-  const give = async () => {
-    setState({ kind: 'busy', action: 'give' })
-    try {
-      await returnAccess(request.id, compactCode(code))
-      setCode('')
-      setConfirming(false)
-      onResolved(interpolate(text.done, { name }))
-    } catch (error) {
-      setConfirming(false)
-      setState({
-        kind: 'problem',
-        problem: error instanceof WrongRecoveryCodeError ? 'codeWrong' : 'failed',
-      })
-    }
-  }
-
-  const decline = async () => {
-    setState({ kind: 'busy', action: 'decline' })
-    try {
-      await declineRecoveryRequest(request.id)
-      setCode('')
-      onResolved(interpolate(text.declined, { name }))
-    } catch {
-      setState({ kind: 'problem', problem: 'declineFailed' })
-    }
-  }
-
+  const { name, code, state, confirming, setConfirming, attempt, give, decline, type } = useRecoveryRequest(
+    request,
+    onResolved,
+  )
   return (
     <>
       <RequestCardView
         request={request}
         code={code}
-        onCode={(value) => {
-          setCode(value)
-          if (state.kind === 'problem') setState({ kind: 'idle' })
-        }}
+        onCode={type}
         state={state}
         onGive={attempt}
         onDecline={() => void decline()}
@@ -214,11 +166,7 @@ function RequestCard({
         open={confirming}
         onOpenChange={setConfirming}
         title={interpolate(text.dialog.title, { name })}
-        text={
-          recipientNames && recipientNames.length > 0
-            ? `${interpolate(text.dialog.text, { name })} ${interpolate(text.dialog.textNamed, { names: recipientNames.join(', ') })}`
-            : interpolate(text.dialog.text, { name })
-        }
+        text={giveBackText(name, recipientNames)}
         confirmLabel={text.dialog.confirm}
         cancelLabel={text.dialog.cancel}
         busy={state.kind === 'busy'}
@@ -228,18 +176,11 @@ function RequestCard({
   )
 }
 
-const isForbidden = (resource: { status: string; error?: unknown }) =>
-  resource.status === 'error' &&
-  resource.error instanceof ListeningRequestError &&
-  resource.error.status === 403
-
-const loadRecoveryPage = async (signal: AbortSignal) => {
-  const [recovery, recipients] = await Promise.all([loadRecovery(), loadRecipients(signal).catch(() => null)])
-  const names = recipients ? recipients.recipients.flatMap((person) => (person ? [person.name] : [])) : null
-  return { recovery, names }
+export function RecoveryPage() {
+  return usePhone() ? <PhoneRecoveryPage /> : <DeskRecoveryPage />
 }
 
-export function RecoveryPage() {
+function DeskRecoveryPage() {
   const { resource, reload } = useReloadable(() => loadRecoveryPage)
   const [done, setDone] = useState<string | null>(null)
   const forbidden = isForbidden(resource)
@@ -298,16 +239,6 @@ export function RecoveryPage() {
   )
 }
 
-const saveAsFile = (code: string) => {
-  const blob = new Blob([`${setup.file.title}\n\n${code}\n\n${setup.file.note}\n`], { type: 'text/plain' })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'listening-recovery-code.txt'
-  link.click()
-  URL.revokeObjectURL(url)
-}
-
 export function RecoverySetupView({
   code,
   replaces,
@@ -324,16 +255,15 @@ export function RecoverySetupView({
   replaces: boolean
   confirmed: boolean
   onConfirmed: (value: boolean) => void
-  problem: 'unchecked' | 'failed' | null
+  problem: SetupProblem | null
   busy: boolean
   copied: boolean
   onCopy: () => void
   onDownload: () => void
   onFinish: () => void
 }) {
-  const ids = useFieldIds({
-    error: problem === 'unchecked' ? setup.unchecked : problem === 'failed' ? setup.failed : null,
-  })
+  const error = setupErrorOf(problem)
+  const ids = useFieldIds({ error })
   return (
     <Card className="vt-card">
       <CardHeader>
@@ -364,10 +294,7 @@ export function RecoverySetupView({
           <Checkbox checked={confirmed} onChange={onConfirmed} aria-describedby={ids.describedBy}>
             {setup.confirm}
           </Checkbox>
-          <FieldNotes
-            ids={ids}
-            error={problem === 'unchecked' ? setup.unchecked : problem === 'failed' ? setup.failed : null}
-          />
+          <FieldNotes ids={ids} error={error} />
         </div>
         <div className="vt-actions">
           <Button variant="primary" disabled={busy} onClick={onFinish}>
@@ -380,25 +307,8 @@ export function RecoverySetupView({
 }
 
 function RecoverySetupScreen({ recovery }: { recovery: Recovery }) {
-  const [code] = useState(() => groupCode(newRecoveryCode()))
-  const [confirmed, setConfirmed] = useState(false)
-  const [problem, setProblem] = useState<'unchecked' | 'failed' | null>(null)
-  const [busy, setBusy] = useState(false)
+  const { code, confirmed, confirm, problem, busy, finished, finish } = useRecoverySetup()
   const [copied, setCopied] = useState(false)
-  const [finished, setFinished] = useState(false)
-  const finish = async () => {
-    if (!confirmed) return setProblem('unchecked')
-    setBusy(true)
-    setProblem(null)
-    try {
-      await registerRecoveryCode(code)
-      setFinished(true)
-    } catch {
-      setProblem('failed')
-    } finally {
-      setBusy(false)
-    }
-  }
   if (finished)
     return (
       <EmptyState
@@ -413,10 +323,7 @@ function RecoverySetupScreen({ recovery }: { recovery: Recovery }) {
       code={code}
       replaces={recovery.key !== null}
       confirmed={confirmed}
-      onConfirmed={(value) => {
-        setConfirmed(value)
-        if (value) setProblem(null)
-      }}
+      onConfirmed={confirm}
       problem={problem}
       busy={busy}
       copied={copied}
@@ -426,17 +333,18 @@ function RecoverySetupScreen({ recovery }: { recovery: Recovery }) {
           () => setCopied(false),
         )
       }}
-      onDownload={() => saveAsFile(code)}
+      onDownload={() => saveCodeAsFile(code)}
       onFinish={() => void finish()}
     />
   )
 }
 
-const loadSetup = (_signal: AbortSignal) => loadRecovery()
-
 export function RecoverySetupPage() {
-  const load = useCallback(loadSetup, [])
-  const resource = useResource(load)
+  return usePhone() ? <PhoneRecoverySetupPage /> : <DeskRecoverySetupPage />
+}
+
+function DeskRecoverySetupPage() {
+  const resource = useResource(loadRecoverySetup)
   const forbidden = isForbidden(resource)
   return (
     <>

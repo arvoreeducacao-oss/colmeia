@@ -127,6 +127,10 @@
   color: var(--person-ink);
 }
 
+.rpt-bubble.is-shut {
+  color: var(--ink-2);
+}
+
 .rpt-by {
   color: var(--ink-2);
   font-size: var(--cera-text-13);

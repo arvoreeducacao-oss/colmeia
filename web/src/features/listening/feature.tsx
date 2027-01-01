@@ -1,10 +1,12 @@
 import { useResource } from '../../api/use-resource.js'
-import type { Feature } from '../../app/feature.js'
+import type { Feature, RouteHandle } from '../../app/feature.js'
 import { followRoute, tellRoute } from '../../app/no-trace.js'
 import { hasPeopleOpsAccess, type Session } from '../../session/session.js'
 import { loadReports } from './api.js'
 import { FollowPage } from './follow-page.js'
 import { InboxPage } from './inbox-page.js'
+import { inboxRoute, recoverOpening } from './listening-routes.js'
+import { listeningMessages } from './messages.js'
 import { RecipientsPage } from './recipients-page.js'
 import { RecoveryPage, RecoverySetupPage } from './recovery-pages.js'
 import { ReportPage } from './report-page.js'
@@ -22,13 +24,27 @@ function useReportsToAnswer(): number | undefined {
   return resource.data.filter(needsAnswer).length
 }
 
+const quietly = (quietTitle: string): RouteHandle => ({ quietTitle })
+
 export const feature: Feature = {
   id: 'listening',
   routes: [
-    { path: 'listening', element: <InboxPage /> },
-    { path: 'listening/reports/:reportId', element: <ReportPage /> },
-    { path: 'listening/recovery', element: <RecoveryPage /> },
-    { path: 'listening/recovery/setup', element: <RecoverySetupPage /> },
+    { path: 'listening', element: <InboxPage />, handle: quietly(listeningMessages.inbox.title) },
+    {
+      path: 'listening/reports/:reportId',
+      element: <ReportPage />,
+      handle: quietly(listeningMessages.report.untitled),
+    },
+    {
+      path: 'listening/recovery',
+      element: <RecoveryPage />,
+      handle: quietly(listeningMessages.recovery.title),
+    },
+    {
+      path: 'listening/recovery/setup',
+      element: <RecoverySetupPage />,
+      handle: quietly(listeningMessages.phone.recovery.setupTitle),
+    },
     { path: 'settings/listening', element: <RecipientsPage /> },
   ],
   publicRoutes: [
@@ -52,15 +68,19 @@ export const feature: Feature = {
   nav: [
     {
       slot: 'listening',
-      to: '/listening',
+      to: inboxRoute,
       visible: (session) => receivesReports(session) && hasPeopleOpsAccess(session),
       useBadge: useReportsToAnswer,
+      quiet: true,
+      opens: recoverOpening,
     },
     {
       slot: 'my_listening',
-      to: '/listening',
+      to: inboxRoute,
       visible: (session) => receivesReports(session) && !hasPeopleOpsAccess(session),
       useBadge: useReportsToAnswer,
+      quiet: true,
+      opens: recoverOpening,
     },
   ],
 }
