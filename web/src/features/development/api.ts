@@ -74,7 +74,11 @@ const planPath = (id: string) => `${developmentPath}/plans/${encodeURIComponent(
 const dev = import.meta.env.DEV
 const examples = () => import('./example.js')
 
+export const planParam = 'plan'
+export const editParam = 'edit'
 export const teamPlansPath = '/me/team/development'
+export const teamPlanRoute = (id: string) => `${teamPlansPath}/plans/${encodeURIComponent(id)}`
+export const ownPlanRoute = (id: string) => `/me/development?${planParam}=${encodeURIComponent(id)}`
 export const plansBase = (scope: ViewScope) => (scope === 'team' ? teamPlansPath : '/development')
 
 export const loadPlans = (signal: AbortSignal, scope: ViewScope = 'all') =>
@@ -147,6 +151,9 @@ export function contentOf(plan: Plan): PlanContent {
     })),
   }
 }
+
+export const changedMeanwhile = (error: unknown): boolean =>
+  error instanceof DevelopmentRequestError && error.status === 409
 
 export const savePlan = (id: string, content: PlanContent, fetcher: typeof fetch = fetch) =>
   send('PUT', planPath(id), content, fetcher)

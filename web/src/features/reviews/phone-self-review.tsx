@@ -5,6 +5,7 @@ import { type Level, levels, type ReviewContent } from '../../../../src/reviews/
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
+import { ByAi } from '../../phone/by-ai.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { useGoBack } from '../../phone/go-back.js'
 import { GrowingField } from '../../phone/growing-field.js'
@@ -25,7 +26,7 @@ import {
   useDraftFields,
 } from './performance-review.js'
 import { sameAsDraft, selfError } from './performance-self.js'
-import { ByAi, EvidenceRows, ReadBones, ReadClosing, ReadCriteria } from './phone-read-review.js'
+import { EvidenceRows, ReadBones, ReadClosing, ReadCriteria } from './phone-read-review.js'
 import { MissingReview, signedText } from './phone-reviews.js'
 import { myReviewsRoute, partParam, selfRoute } from './review-routes.js'
 import {

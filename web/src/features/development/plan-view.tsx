@@ -1,13 +1,13 @@
 import { Trash } from '@phosphor-icons/react'
 import { type ReactNode, useId, useState } from 'react'
-import { addDays, type PlanContent } from '../../../../src/development/model.js'
+import type { PlanContent } from '../../../../src/development/model.js'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { AiMark, AiTag } from '../../ui/ai.js'
 import { AiBuilding, type AiBuildingSection, AiBuildingSections } from '../../ui/ai-building.js'
+import { AllSaved } from '../../ui/all-saved.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
-import { AllSaved } from '../../ui/all-saved.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { Input, Textarea } from '../../ui/input.js'
@@ -25,6 +25,7 @@ import {
   savePlan,
 } from './api.js'
 import { developmentMessages } from './messages.js'
+import { mentorsOf, withMentor } from './plan-edit.js'
 
 const text = developmentMessages.plan
 
@@ -212,40 +213,8 @@ export function PlanView({
   }
 
   const chooseMentor = (person: Person) => {
+    change(withMentor(content, person, { today, before: chosen ? [chosen] : mentorsOf(plan) }))
     setChosen(person)
-    const mentoring = content.goals.some((goal) => goal.actions.some((action) => action.kind === 'mentoring'))
-    const first = content.goals[0]
-    change({
-      goals: content.goals.map((goal) => {
-        if (mentoring) {
-          return {
-            ...goal,
-            actions: goal.actions.map((action) =>
-              action.kind === 'mentoring' ? { ...action, mentorId: person.id } : action,
-            ),
-          }
-        }
-        if (goal.key !== first?.key || goal.actions.length >= 4) return goal
-        const next =
-          Math.max(0, ...goal.actions.map((action) => Number(action.key.split('_').at(-1)) || 0)) + 1
-        return {
-          ...goal,
-          actions: [
-            ...goal.actions,
-            {
-              key: `action_${goal.key.split('_').at(-1)}_${next}`,
-              kind: 'mentoring' as const,
-              title: interpolate(text.mentoringTitle, { name: person.name }),
-              detail: '',
-              dueOn: addDays(today, 60),
-              trackId: null,
-              mentorId: person.id,
-              doneAt: null,
-            },
-          ],
-        }
-      }),
-    })
   }
 
   const run = async (action: () => Promise<Plan>) => {

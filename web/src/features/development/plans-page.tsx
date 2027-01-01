@@ -33,7 +33,7 @@ const text = developmentMessages.list
 
 export const states = ['stalled', 'to_approve', 'active', 'all'] as const
 
-function plansSummary(plans: readonly PlanSummary[]): ReactNode {
+export function plansSummary(plans: readonly PlanSummary[]): ReactNode {
   const stalled = plans.filter((plan) => plan.stalled !== null).length
   const total = plural(plans.length, text.summary.total)
   if (stalled === 0) return interpolate(text.summary.none, { total })
@@ -153,6 +153,11 @@ export function openCycleOf(cycles: readonly Cycle[]): Cycle | null {
   return cycles.find((cycle) => cycle.status === 'open') ?? null
 }
 
+export const cycleLine = ({ counts, signBy }: CycleDetail): string[] => [
+  interpolate(text.cycle.signed, { signed: counts.signed, total: counts.inCycle }),
+  interpolate(text.cycle.signBy, { date: formatCalendarDate(signBy) }),
+]
+
 export function OpenCycleLine({ cycle, scope }: { cycle: CycleDetail; scope: ViewScope }) {
   const t = text.cycle
   return (
@@ -160,12 +165,7 @@ export function OpenCycleLine({ cycle, scope }: { cycle: CycleDetail; scope: Vie
       <p>
         <StatusDot status={cycle.counts.signed < cycle.counts.inCycle ? 'warn' : 'ok'} />
         <b>{cycle.name}</b>
-        <span className="e-muted">
-          {[
-            interpolate(t.signed, { signed: cycle.counts.signed, total: cycle.counts.inCycle }),
-            interpolate(t.signBy, { date: formatCalendarDate(cycle.signBy) }),
-          ].join(' · ')}
-        </span>
+        <span className="e-muted">{cycleLine(cycle).join(' · ')}</span>
       </p>
       <ButtonLink size="sm" to={`${cyclesBase(scope)}/${cycle.id}`}>
         {t.open}
@@ -174,7 +174,7 @@ export function OpenCycleLine({ cycle, scope }: { cycle: CycleDetail; scope: Vie
   )
 }
 
-function OpenCycle() {
+export function useOpenCycle(): CycleDetail | null {
   const session = useSession()
   const scope = useViewScope()
   const load = useCallback(
@@ -185,8 +185,13 @@ function OpenCycle() {
     [session, scope],
   )
   const resource = useResource(load)
-  if (resource.status !== 'ready' || !resource.data) return null
-  return <OpenCycleLine cycle={resource.data} scope={scope} />
+  return resource.status === 'ready' ? resource.data : null
+}
+
+function OpenCycle() {
+  const scope = useViewScope()
+  const cycle = useOpenCycle()
+  return cycle ? <OpenCycleLine cycle={cycle} scope={scope} /> : null
 }
 
 export function PlansTable({

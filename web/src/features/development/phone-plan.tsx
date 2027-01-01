@@ -16,7 +16,15 @@ import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { localToday } from '../people/format.js'
-import { loadMine, markAction, type Plan, type PlanActionView, type PlanGoalView } from './api.js'
+import {
+  loadMine,
+  markAction,
+  ownPlanRoute,
+  type Plan,
+  type PlanActionView,
+  type PlanGoalView,
+  planParam,
+} from './api.js'
 import { developmentMessages } from './messages.js'
 import { requestError } from './plan-view.js'
 import './phone-plan.css'
@@ -25,25 +33,25 @@ const text = developmentMessages.mine
 const shared = developmentMessages.plan
 const t = developmentMessages.phone
 
-export const planParam = 'plan'
-const planRoute = (id: string) => `/me/development?${planParam}=${encodeURIComponent(id)}`
-
 const momentOf = (value: string) => formatCalendarDate(value.slice(0, 10))
 
-const progressOf = ({ actionsDone, actionsTotal }: Plan) =>
+export const progressOf = ({ actionsDone, actionsTotal }: Plan) =>
   interpolate(shared.progress, { done: actionsDone, total: actionsTotal })
 
-const closedText = ({ closedAt }: Plan) =>
+export const closedText = ({ closedAt }: Plan) =>
   closedAt
     ? interpolate(t.closedOn, { date: formatCalendarDate(closedAt.slice(0, 10), 'long') })
     : developmentMessages.status.closed
 
+export function actionKindText({ kind, mentor, trackTitle }: PlanActionView): string {
+  const withMentor = mentor ? interpolate(t.mentor, { name: mentor.name }) : ''
+  return [`${developmentMessages.kind[kind]}${withMentor}`, trackTitle].filter(Boolean).join(' ')
+}
+
 function ActionText({ action, today }: { action: PlanActionView; today: string }) {
   const late = !action.doneAt && action.dueOn < today
-  const mentor = action.mentor ? interpolate(t.mentor, { name: action.mentor.name }) : ''
-  const kind = `${developmentMessages.kind[action.kind]}${mentor}`
   const when = interpolate(late ? t.lateDue : t.due, {
-    kind: action.trackTitle ? `${kind} ${action.trackTitle}` : kind,
+    kind: actionKindText(action),
     date: formatCalendarDate(action.dueOn),
   })
   return (
@@ -91,7 +99,7 @@ function ActionRow({
   )
 }
 
-function Goal({
+export function Goal({
   goal,
   number,
   today,
@@ -126,14 +134,21 @@ function Goal({
   )
 }
 
-function Trail({ plan }: { plan: Plan }) {
+export function Trail({ plan, viewerId = null }: { plan: Plan; viewerId?: string | null }) {
+  const { approvedBy, approvedAt, lastCheckInAt, nextCheckInOn } = plan
+  const own = viewerId === null
   const lines = [
-    plan.approvedBy && plan.approvedAt
-      ? `${interpolate(shared.approvedBy, { name: plan.approvedBy.name, date: momentOf(plan.approvedAt) })}.`
+    approvedBy && approvedAt
+      ? `${interpolate(approvedBy.id === viewerId ? t.team.approvedByYou : shared.approvedBy, {
+          name: approvedBy.name,
+          date: momentOf(approvedAt),
+        })}.`
       : null,
-    plan.lastCheckInAt ? `${interpolate(shared.lastCheckIn, { date: momentOf(plan.lastCheckInAt) })}.` : null,
-    plan.nextCheckInOn
-      ? interpolate(shared.checkInSelf, { date: formatCalendarDate(plan.nextCheckInOn) })
+    lastCheckInAt ? `${interpolate(shared.lastCheckIn, { date: momentOf(lastCheckInAt) })}.` : null,
+    nextCheckInOn
+      ? interpolate(own ? shared.checkInSelf : `${shared.checkIn}.`, {
+          date: formatCalendarDate(nextCheckInOn),
+        })
       : null,
   ].filter(Boolean)
   return lines.length > 0 ? <p className="dp-trail">{lines.join(' ')}</p> : null
@@ -211,7 +226,7 @@ export function PlansView({
           <ul className="phn-rows">
             {before.map((plan) => (
               <li key={plan.id}>
-                <PhoneRow title={closedText(plan)} detail={progressOf(plan)} to={planRoute(plan.id)} />
+                <PhoneRow title={closedText(plan)} detail={progressOf(plan)} to={ownPlanRoute(plan.id)} />
               </li>
             ))}
           </ul>
@@ -241,7 +256,26 @@ function Plans({ plans, chosen }: { plans: readonly Plan[]; chosen: string | nul
   return <PlansView plans={shown} chosen={chosen} today={localToday()} onMark={mark} />
 }
 
-function PlanBones() {
+export function GoalBones() {
+  return ['first', 'second'].map((goal) => (
+    <div key={goal} className="dp-goal">
+      <Bone width="78%" height={18} />
+      <Bone width="92%" height={12} />
+      <Bone width="64%" height={12} />
+      {['82%', '70%'].map((width) => (
+        <div key={width} className="phn-row">
+          <Bone className="dp-bone-box" />
+          <span className="phn-row-text">
+            <Bone width={width} height={15} />
+            <Bone width="46%" height={11} />
+          </span>
+        </div>
+      ))}
+    </div>
+  ))
+}
+
+export function PlanBones() {
   return (
     <div className="phn-bones" aria-hidden="true">
       <div className="mbr-hero">
@@ -251,22 +285,7 @@ function PlanBones() {
           <Bone width="148px" height={13} />
         </div>
       </div>
-      {['first', 'second'].map((goal) => (
-        <div key={goal} className="dp-goal">
-          <Bone width="78%" height={18} />
-          <Bone width="92%" height={12} />
-          <Bone width="64%" height={12} />
-          {['82%', '70%'].map((width) => (
-            <div key={width} className="phn-row">
-              <Bone className="dp-bone-box" />
-              <span className="phn-row-text">
-                <Bone width={width} height={15} />
-                <Bone width="46%" height={11} />
-              </span>
-            </div>
-          ))}
-        </div>
-      ))}
+      <GoalBones />
     </div>
   )
 }

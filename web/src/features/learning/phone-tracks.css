@@ -1500,40 +1500,6 @@
   gap: 10px;
 }
 
-.tk-chips,
-.e-radios.tk-chips {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 8px;
-  overflow-x: auto;
-  margin: 14px 0 6px;
-  padding: 2px 16px;
-  scrollbar-width: none;
-}
-
-.tk-chips::-webkit-scrollbar {
-  display: none;
-}
-
-.tk-chips > .e-toggle {
-  flex: none;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--cera-radius);
-  background: var(--card);
-  color: var(--ink);
-  font-size: var(--cera-text-14);
-  font-weight: 550;
-  white-space: nowrap;
-}
-
-.tk-chips > .e-toggle.is-on {
-  border-color: var(--person);
-  background: var(--person);
-  color: var(--person-ink);
-}
-
 .tk-amount {
   flex: none;
   font-size: var(--cera-text-13);

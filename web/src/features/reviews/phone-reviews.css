@@ -60,16 +60,6 @@
   line-height: 18px;
 }
 
-.rv-ai {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--mark);
-  font-size: var(--cera-text-13);
-  font-weight: 550;
-  line-height: 18px;
-}
-
 .rv-note {
   display: flex;
   gap: 10px;
