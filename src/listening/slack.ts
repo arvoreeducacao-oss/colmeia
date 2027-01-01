@@ -1,22 +1,11 @@
 import type { SlackRequestHandler } from '../slack/door.js'
 import type { SlackBlock, SlackMessage } from '../slack/web-api.js'
-import { type ReportStatus, statusLabel } from './model.js'
+import { type FollowView, joinNames, statusLabel } from './public.js'
 import type { ListeningService } from './service.js'
 
 export const LISTENING_PREFIX = 'listening:'
 
 const shortDate = (iso: string) => `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`
-
-const joinNames = (names: readonly string[]) =>
-  names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} e ${names.at(-1)}`
-
-export type FollowView = {
-  protocol: string
-  status: ReportStatus
-  receivedOn: string
-  content: string
-  messages: { author: 'reporter' | 'recipient'; text: string; at: string }[]
-}
 
 const withYesOf = (approvers: readonly string[]) =>
   approvers.length ? `, com o sim de ${approvers.join(' e ')}` : ''

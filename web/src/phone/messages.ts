@@ -67,6 +67,7 @@ export const phoneMessages = {
     peopleOps: 'Gente e DP',
     menu: 'O que é seu',
     signOut: 'Sair',
+    tell: 'Relatar algo no canal de escuta',
     leave: {
       title: 'Sair da Colmeia?',
       text: 'Para voltar, entre de novo com a conta da empresa.',

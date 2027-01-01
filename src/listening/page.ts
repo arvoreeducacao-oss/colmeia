@@ -1,8 +1,15 @@
-import { Hono } from 'hono'
+import { type Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
-import { MAX_MESSAGE_LENGTH, MAX_REPORT_LENGTH, statusLabel } from './model.js'
+import {
+  type FollowView,
+  joinNames,
+  MAX_MESSAGE_LENGTH,
+  MAX_REPORT_LENGTH,
+  type PageError,
+  pageText,
+  statusLabel,
+} from './public.js'
 import { ListeningError, type ListeningService } from './service.js'
-import type { FollowView } from './slack.js'
 
 const escapeHtml = (value: string) =>
   value
@@ -44,40 +51,6 @@ a{color:var(--accent)}
 function layout(title: string, body: string): string {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title><style>${style}</style></head><body><main>${body}</main></body></html>`
 }
-
-export const pageText = {
-  title: 'Canal de escuta',
-  intro: (names: string, count: number) =>
-    `Conte uma situação que você viveu ou viu no trabalho. Só ${names} ${count === 1 ? 'lê' : 'leem'} os relatos. A liderança e quem administra a Colmeia não leem.`,
-  anonymous:
-    'Esta página não pede login e não guarda quem você é. Se quiser se identificar, escreva o seu nome no relato.',
-  noRecipients: 'O canal de escuta ainda não tem quem receba os relatos. Procure o time de Gente.',
-  textLabel: 'O que aconteceu',
-  textHint: 'Quando, onde e quem estava envolvido. Escreva com as suas palavras.',
-  exclude: 'Se o relato envolve alguém que recebe, marque quem não deve ler',
-  send: 'Enviar relato',
-  follow: 'Já fez um relato? Acompanhe aqui',
-  sentTitle: 'Relato enviado',
-  keep: 'Guarde o protocolo e a chave. Com eles você lê as respostas e acrescenta o que quiser. Esta é a única vez que a chave aparece.',
-  protocol: 'Protocolo',
-  key: 'Chave',
-  followTitle: 'Acompanhar um relato',
-  open: 'Abrir',
-  notFound: 'Não achei um relato com esse protocolo e essa chave.',
-  received: (date: string, status: string) => `Recebido em ${date}. Situação: ${status}.`,
-  yourReport: 'O seu relato',
-  you: 'Você',
-  them: 'Quem recebe',
-  addLabel: 'Acrescentar uma mensagem',
-  add: 'Enviar mensagem',
-  added: 'Mensagem enviada.',
-  empty: 'Escreva o relato antes de enviar.',
-  keepOne: 'Deixe pelo menos uma pessoa para ler o relato.',
-  back: 'Fazer outro relato',
-}
-
-const joinNames = (names: readonly string[]) =>
-  names.length <= 1 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} e ${names.at(-1)}`
 
 function formPage(recipients: readonly { id: string; name: string }[], error?: string, text = ''): string {
   if (recipients.length === 0)
@@ -171,6 +144,11 @@ const list = (body: Record<string, unknown>, name: string) => {
   return typeof value === 'string' ? [value] : []
 }
 
+const wantsJson = (c: Context) => c.req.header('accept')?.includes('application/json') ?? false
+
+const refused = (c: Context, error: PageError, status: 400 | 404 | 409, page: () => string) =>
+  wantsJson(c) ? c.json({ error }, status) : c.html(page(), status)
+
 export function createListeningPage(service: ListeningService): Hono {
   const page = new Hono()
   page.use('*', bodyLimit({ maxSize: 128 * 1024 }))
@@ -185,12 +163,15 @@ export function createListeningPage(service: ListeningService): Hono {
     )
   })
 
-  page.get('/', async (c) => c.html(formPage(await service.recipientChoices())))
+  page.get('/', async (c) => {
+    const recipients = await service.recipientChoices()
+    return wantsJson(c) ? c.json({ recipients }) : c.html(formPage(recipients))
+  })
   page.post('/', async (c) => {
     const body = await c.req.parseBody({ all: true })
     const text = field(body, 'text').trim()
     const recipients = await service.recipientChoices()
-    if (!text) return c.html(formPage(recipients, pageText.empty), 400)
+    if (!text) return refused(c, 'empty', 400, () => formPage(recipients, pageText.empty))
     try {
       const { report, key } = await service.submit({
         text,
@@ -198,11 +179,14 @@ export function createListeningPage(service: ListeningService): Hono {
         channel: 'web',
         reporterId: null,
       })
-      return c.html(sentPage(report.protocol, key), 201)
+      return wantsJson(c)
+        ? c.json({ protocol: report.protocol, key }, 201)
+        : c.html(sentPage(report.protocol, key), 201)
     } catch (error) {
-      if (error instanceof ListeningError && error.code === 'no_recipients') return c.html(formPage([]), 409)
-      if (error instanceof ListeningError) return c.html(formPage(recipients, pageText.keepOne, text), 400)
-      throw error
+      if (!(error instanceof ListeningError)) throw error
+      return error.code === 'no_recipients'
+        ? refused(c, 'no_recipients', 409, () => formPage([]))
+        : refused(c, 'keep_one', 400, () => formPage(recipients, pageText.keepOne, text))
     }
   })
   page.get('/follow', (c) => c.html(followForm()))
@@ -211,8 +195,8 @@ export function createListeningPage(service: ListeningService): Hono {
     const protocol = field(body, 'protocol').trim().toUpperCase()
     const key = field(body, 'key').trim().toUpperCase()
     const found = protocol && key ? await service.follow(protocol, key) : undefined
-    if (!found) return c.html(followForm(pageText.notFound), 404)
-    return c.html(followPage(found.view, protocol, key))
+    if (!found) return refused(c, 'not_found', 404, () => followForm(pageText.notFound))
+    return wantsJson(c) ? c.json(found.view) : c.html(followPage(found.view, protocol, key))
   })
   page.post('/follow/messages', async (c) => {
     const body = await c.req.parseBody()
@@ -220,11 +204,11 @@ export function createListeningPage(service: ListeningService): Hono {
     const key = field(body, 'key').trim().toUpperCase()
     const text = field(body, 'text').trim().slice(0, MAX_MESSAGE_LENGTH)
     const found = protocol && key ? await service.follow(protocol, key) : undefined
-    if (!found) return c.html(followForm(pageText.notFound), 404)
-    if (!text) return c.html(followPage(found.view, protocol, key))
+    if (!found) return refused(c, 'not_found', 404, () => followForm(pageText.notFound))
+    if (!text) return wantsJson(c) ? c.json(found.view) : c.html(followPage(found.view, protocol, key))
     await service.addReporterMessage(found.report, text, { protocol, key })
-    const fresh = await service.follow(protocol, key)
-    return c.html(followPage(fresh?.view ?? found.view, protocol, key, pageText.added))
+    const view = (await service.follow(protocol, key))?.view ?? found.view
+    return wantsJson(c) ? c.json(view) : c.html(followPage(view, protocol, key, pageText.added))
   })
   return page
 }

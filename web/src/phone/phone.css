@@ -553,7 +553,7 @@ button.phn-find {
   outline-offset: -2px;
 }
 
-:root:has(.phn-notice) .phn > .phn-main {
+:root:has(.phn-notice):not(:has(.phn-send)) .phn > .phn-main {
   padding-bottom: calc(var(--phn-foot) + 95px);
 }
 
@@ -915,6 +915,20 @@ button.phn-row {
 .phn-own-position {
   line-height: 20px;
   color: var(--ink-2);
+}
+
+.phn-own-tell {
+  padding: 10px 16px 4px;
+}
+
+.phn-own-tell > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .phn-people-ops {

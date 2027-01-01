@@ -1,11 +1,15 @@
 import { useResource } from '../../api/use-resource.js'
 import type { Feature } from '../../app/feature.js'
+import { followRoute, tellRoute } from '../../app/no-trace.js'
 import { hasPeopleOpsAccess, type Session } from '../../session/session.js'
 import { loadReports } from './api.js'
+import { FollowPage } from './follow-page.js'
 import { InboxPage } from './inbox-page.js'
 import { RecipientsPage } from './recipients-page.js'
 import { RecoveryPage, RecoverySetupPage } from './recovery-pages.js'
 import { ReportPage } from './report-page.js'
+import { TellPage } from './tell-page.js'
+import { PhoneOrPublicPage } from './tell-routes.js'
 import { needsAnswer } from './view.js'
 import './listening.css'
 import './vault.css'
@@ -26,6 +30,24 @@ export const feature: Feature = {
     { path: 'listening/recovery', element: <RecoveryPage /> },
     { path: 'listening/recovery/setup', element: <RecoverySetupPage /> },
     { path: 'settings/listening', element: <RecipientsPage /> },
+  ],
+  publicRoutes: [
+    {
+      path: tellRoute,
+      element: (
+        <PhoneOrPublicPage path="/public/listening">
+          <TellPage />
+        </PhoneOrPublicPage>
+      ),
+    },
+    {
+      path: followRoute,
+      element: (
+        <PhoneOrPublicPage path="/public/listening/follow">
+          <FollowPage />
+        </PhoneOrPublicPage>
+      ),
+    },
   ],
   nav: [
     {

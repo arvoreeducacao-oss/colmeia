@@ -1,0 +1,221 @@
+import { useState } from 'react'
+import { Navigate, useNavigate, useSearchParams } from 'react-router'
+import { findCodes, MAX_MESSAGE_LENGTH, pageText, statusLabel } from '../../../../src/listening/public.js'
+import { followRoute, tellRoute } from '../../app/no-trace.js'
+import { formatCalendarDate } from '../../i18n/format.js'
+import { haptic } from '../../phone/app-bridge.js'
+import { usePhoneNotice } from '../../phone/frame.js'
+import { useGoBack } from '../../phone/go-back.js'
+import { GrowingField } from '../../phone/growing-field.js'
+import { LineField } from '../../phone/line-field.js'
+import { OpenFrame } from '../../phone/open-frame.js'
+import { Button } from '../../ui/button.js'
+import { addToReport, type Codes, type FollowedReport, openReport, TellError } from './tell-api.js'
+import { LeaveGuard, useLeaveGuard } from './tell-guard.js'
+import { tellMessages } from './tell-messages.js'
+import { dayOf } from './view.js'
+import './tell.css'
+
+const t = tellMessages.follow
+
+export function codesFrom(typed: string, field: keyof Codes, current: Codes): Codes {
+  const { protocol, key } = findCodes(typed)
+  if (protocol && key) return { protocol, key }
+  return { ...current, [field]: typed.toUpperCase() }
+}
+
+export function CodesForm({
+  codes,
+  busy,
+  error,
+  onCodes,
+  onOpen,
+}: {
+  codes: Codes
+  busy: boolean
+  error: string | null
+  onCodes: (codes: Codes) => void
+  onOpen: () => void
+}) {
+  return (
+    <form
+      className="phn-form rpt-form"
+      onSubmit={(event) => {
+        event.preventDefault()
+        onOpen()
+      }}
+    >
+      <LineField
+        label={pageText.protocol}
+        value={codes.protocol}
+        autoCapitalize="characters"
+        onChange={(typed) => onCodes(codesFrom(typed, 'protocol', codes))}
+      />
+      <LineField
+        label={pageText.key}
+        hint={t.keyHint}
+        value={codes.key}
+        autoCapitalize="characters"
+        onChange={(typed) => onCodes(codesFrom(typed, 'key', codes))}
+      />
+      <div className="phn-send">
+        {error ? (
+          <p className="e-field-error" role="alert">
+            {error}
+          </p>
+        ) : null}
+        <Button
+          type="submit"
+          variant="primary"
+          sends
+          disabled={busy || !codes.protocol.trim() || !codes.key.trim()}
+        >
+          {pageText.open}
+        </Button>
+      </div>
+    </form>
+  )
+}
+
+function Said({ mine, by, text }: { mine: boolean; by: string; text: string }) {
+  return (
+    <li className={mine ? 'rpt-said is-mine' : 'rpt-said'}>
+      <p className="rpt-bubble e-copyable">{text}</p>
+      <p className="rpt-by">{by}</p>
+    </li>
+  )
+}
+
+export function Conversation({ report }: { report: FollowedReport }) {
+  return (
+    <>
+      <p className="phn-form-lead">
+        {pageText.received(formatCalendarDate(report.receivedOn, 'long'), statusLabel[report.status])}
+      </p>
+      <ol className="rpt-talk" aria-label={t.conversation}>
+        <Said mine by={`${pageText.you}, ${formatCalendarDate(report.receivedOn)}`} text={report.content} />
+        {report.messages.map(({ author, text, at }) => (
+          <Said
+            key={at}
+            mine={author === 'reporter'}
+            by={`${author === 'reporter' ? pageText.you : pageText.them}, ${formatCalendarDate(dayOf(at))}`}
+            text={text}
+          />
+        ))}
+      </ol>
+    </>
+  )
+}
+
+function AddMessage({
+  codes,
+  text,
+  onText,
+  onAdded,
+}: {
+  codes: Codes
+  text: string
+  onText: (text: string) => void
+  onAdded: (report: FollowedReport) => void
+}) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | undefined>()
+  const notice = usePhoneNotice()
+  const add = async () => {
+    setBusy(true)
+    setError(undefined)
+    try {
+      onAdded(await addToReport(codes, text.trim()))
+      haptic('done')
+      notice({ text: pageText.added, tone: 'ok' })
+    } catch {
+      haptic('wrong')
+      setError(t.addFailed)
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <form
+      className="phn-form"
+      onSubmit={(event) => {
+        event.preventDefault()
+        void add()
+      }}
+    >
+      <GrowingField
+        label={pageText.addLabel}
+        value={text}
+        max={MAX_MESSAGE_LENGTH}
+        placeholder={t.placeholder}
+        error={error}
+        onChange={onText}
+      />
+      <div className="phn-send">
+        <Button type="submit" variant="primary" sends disabled={busy || text.trim() === ''}>
+          {pageText.add}
+        </Button>
+      </div>
+    </form>
+  )
+}
+
+export function FollowPage() {
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const [codes, setCodes] = useState<Codes>({ protocol: '', key: '' })
+  const [report, setReport] = useState<FollowedReport | null>(null)
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const opened = params.has('open')
+  const goBack = useGoBack(opened ? followRoute : tellRoute)
+  const { blocker } = useLeaveGuard(opened && text.trim() !== '')
+
+  const open = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      setReport(await openReport({ protocol: codes.protocol.trim(), key: codes.key.trim() }))
+      setText('')
+      navigate(`${followRoute}?open`)
+    } catch (caught) {
+      haptic('wrong')
+      setError(caught instanceof TellError && caught.code === 'not_found' ? pageText.notFound : t.openFailed)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (opened && !report) return <Navigate replace to={followRoute} />
+  return (
+    <OpenFrame title={opened && report ? report.protocol : pageText.followTitle} onBack={goBack}>
+      {opened && report ? (
+        <>
+          <Conversation report={report} />
+          <AddMessage
+            codes={{ protocol: codes.protocol.trim(), key: codes.key.trim() }}
+            text={text}
+            onText={setText}
+            onAdded={(fresh) => {
+              setReport(fresh)
+              setText('')
+            }}
+          />
+        </>
+      ) : (
+        <CodesForm
+          codes={codes}
+          busy={busy}
+          error={error}
+          onCodes={(next) => {
+            setCodes(next)
+            setError(null)
+          }}
+          onOpen={open}
+        />
+      )}
+      <LeaveGuard blocker={blocker} {...tellMessages.leaveText} />
+    </OpenFrame>
+  )
+}

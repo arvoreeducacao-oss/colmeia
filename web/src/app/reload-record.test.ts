@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { recordReload, reloadForNewVersion, reloadReason, reloadReasonKey } from './reload-record.js'
+import {
+  recordReload,
+  recordThisReload,
+  reloadForNewVersion,
+  reloadReason,
+  reloadReasonKey,
+} from './reload-record.js'
 
 const memory = () => {
   const values = new Map<string, string>()
@@ -34,6 +40,22 @@ describe('reload record', () => {
       build: 'abc',
     })
     expect(storage.getItem(reloadReasonKey)).toBeNull()
+  })
+
+  it('sends nothing from the screens that leave no trace', () => {
+    const send = vi.fn<typeof fetch>(async () => new Response())
+    vi.stubGlobal('fetch', send)
+    vi.stubGlobal('sessionStorage', memory())
+    vi.stubGlobal('performance', { getEntriesByType: () => [{ type: 'reload' }] })
+    try {
+      for (const pathname of ['/listening/new', '/listening/follow', '/me/tracks']) {
+        vi.stubGlobal('window', { location: { pathname } })
+        recordThisReload('abc')
+      }
+    } finally {
+      vi.unstubAllGlobals()
+    }
+    expect(send.mock.calls.map(([, init]) => JSON.parse(String(init?.body)).route)).toEqual(['/me/tracks'])
   })
 
   it('no longer reloads the page by itself when an asset fails', () => {

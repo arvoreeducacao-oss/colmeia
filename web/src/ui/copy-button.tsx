@@ -9,12 +9,14 @@ export function CopyButton({
   label,
   copiedLabel,
   failedLabel,
+  onCopied,
   ...props
 }: Omit<ComponentProps<typeof Button>, 'onClick' | 'children' | 'value'> & {
   value: string
   label: string
   copiedLabel: string
   failedLabel: string
+  onCopied?: () => void
 }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -25,6 +27,7 @@ export function CopyButton({
       .then(
         () => {
           setState('copied')
+          onCopied?.()
           clearTimeout(timer.current)
           timer.current = setTimeout(() => setState('idle'), copiedMs)
         },

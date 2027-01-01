@@ -1,3 +1,5 @@
+import { leavesNoTrace } from './no-trace.js'
+
 export const reloadReasonKey = 'colmeia-reload-reason'
 
 export type ReloadReason = 'browser_reload' | 'chunk_recovery'
@@ -37,13 +39,15 @@ export function recordReload({
 }
 
 export function recordThisReload(build: string | null): void {
+  const route = window.location.pathname
   const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
   recordReload({
     storage: sessionStorage,
     navigationType: entry?.type,
-    route: window.location.pathname,
+    route,
     build,
     send: (body) => {
+      if (leavesNoTrace(route)) return
       void fetch('/api/client-events', {
         method: 'POST',
         credentials: 'same-origin',
