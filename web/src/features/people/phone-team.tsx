@@ -32,13 +32,10 @@ import { messages } from './messages.js'
 import { phoneTeamMessages } from './phone-messages.js'
 import { memberLine, presentMembers, whoIsOut } from './phone-team-state.js'
 import { loadTeamSignals, type TeamSignals } from './team-actions.js'
+import { changeRoute, memberRoute, offboardingRoute, teamRoute } from './team-routes.js'
 
 const text = messages.myTeam
 const t = phoneTeamMessages
-
-export const teamRoute = '/me/team'
-export const changeRoute = `${teamRoute}/change`
-export const offboardingRoute = `${teamRoute}/offboarding`
 
 const noSignals: TeamSignals = { actions: {}, board: null }
 
@@ -59,7 +56,7 @@ function MemberRow({
     signals && memberLine(member, { ...signals, actions: signals.actions[member.id], contact, today })
   return (
     <li>
-      <Link className="phn-row" to={`/people/${member.id}`}>
+      <Link className="phn-row" to={memberRoute(member.id)}>
         <Avatar name={member.name} personId={member.id} />
         <span className="phn-row-text">
           <span className="phn-row-title">{member.name}</span>

@@ -9,19 +9,22 @@ import { firstName, hourOf, longDay, relativeDay } from './view.js'
 const t = messages.teamSummary
 const day = 24 * 60 * 60 * 1000
 
-export function nextTalk(calendar: readonly CalendarItem[], now: Date): string {
-  const next = calendar
+export const nextOf = (calendar: readonly CalendarItem[], now: Date): CalendarItem | undefined =>
+  calendar
     .filter(({ status, startsAt }) => status === 'scheduled' && new Date(startsAt) > now)
     .toSorted((left, right) => left.startsAt.localeCompare(right.startsAt))[0]
-  if (!next) return t.none
-  const today = relativeDay(next.startsAt, now) === relativeDay(now.toISOString(), now)
+
+export function talkTime(startsAt: string, now: Date): { day: string; hour: string } {
+  const today = relativeDay(startsAt, now) === relativeDay(now.toISOString(), now)
   const tomorrow =
-    relativeDay(next.startsAt, new Date(now.getTime() + day)) === relativeDay(now.toISOString(), now)
-  return interpolate(t.next, {
-    name: firstName(next.person),
-    day: today ? t.today : tomorrow ? t.tomorrow : longDay(next.startsAt),
-    hour: hourOf(next.startsAt),
-  })
+    relativeDay(startsAt, new Date(now.getTime() + day)) === relativeDay(now.toISOString(), now)
+  return { day: today ? t.today : tomorrow ? t.tomorrow : longDay(startsAt), hour: hourOf(startsAt) }
+}
+
+export function nextTalk(calendar: readonly CalendarItem[], now: Date): string {
+  const next = nextOf(calendar, now)
+  if (!next) return t.none
+  return interpolate(t.next, { name: firstName(next.person), ...talkTime(next.startsAt, now) })
 }
 
 export function useTeamTalksSummary(): string | null | undefined {

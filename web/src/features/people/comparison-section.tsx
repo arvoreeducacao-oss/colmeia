@@ -111,13 +111,18 @@ function Lines({ items }: { items: string[] }): ReactNode {
   )
 }
 
+export const comparisonColumns = (data: Comparison, leads: boolean): Column[] => [
+  hiringColumn(data.hiring),
+  probationColumn(data.probation),
+  performanceColumn(data.performance, leads),
+]
+
+export const hasComparison = ({ hiring, probation, performance }: Comparison) =>
+  Boolean(hiring || probation || performance)
+
 export function ComparisonTable({ data, leads }: { data: Comparison; leads: boolean }) {
-  if (!data.hiring && !data.probation && !data.performance) return <p className="pp-note">{text.empty}</p>
-  const columns = [
-    hiringColumn(data.hiring),
-    probationColumn(data.probation),
-    performanceColumn(data.performance, leads),
-  ]
+  if (!hasComparison(data)) return <p className="pp-note">{text.empty}</p>
+  const columns = comparisonColumns(data, leads)
   return (
     <table className="pp-compare">
       <caption className="e-visually-hidden">{text.title}</caption>

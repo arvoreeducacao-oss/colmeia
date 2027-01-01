@@ -146,7 +146,7 @@ describe('my team page', () => {
   it('writes one line per pending item, in the order the leader meets them', () => {
     const actions: MemberActions = {
       timeOff: 2,
-      review: { cycleId: 'cycle-1', reviewId: 'review-1' },
+      review: { cycleId: 'cycle-1', reviewId: 'review-1', signBy: '2026-12-20' },
       probation: { state: 'overdue', date: '2026-12-10' },
     }
     expect(memberActionLines(member({}), actions)).toEqual([
@@ -197,7 +197,11 @@ describe('team actions', () => {
       periods: [],
     })
     const caetano = actions[id('caetano')]
-    expect(caetano?.review).toEqual({ cycleId: review.cycleId, reviewId: review.row.id })
+    expect(caetano?.review).toEqual({
+      cycleId: review.cycleId,
+      reviewId: review.row.id,
+      signBy: review.signBy,
+    })
   })
 
   it('tells overdue, waiting and running probation apart and uses the decision date', () => {

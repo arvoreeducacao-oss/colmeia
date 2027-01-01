@@ -33,6 +33,7 @@ export function ProposeForm({
   people,
   requests,
   person = null,
+  chosenId = null,
   propose = openPromotion,
   onPage = false,
   onOpened,
@@ -41,12 +42,13 @@ export function ProposeForm({
   people: readonly PersonOption[]
   requests: readonly AdmissionRequest[]
   person?: PersonOption | null
+  chosenId?: string | null
   propose?: (personId: string, text: string) => Promise<string>
   onPage?: boolean
   onOpened: (requestId: string) => void
   onClose?: () => void
 }) {
-  const [personId, setPersonId] = useState(person?.id ?? null)
+  const [personId, setPersonId] = useState(person?.id ?? chosenId)
   const [text, setText] = useState('')
   const [date, setDate] = useState<string | null>(null)
   const [tried, setTried] = useState(false)

@@ -218,6 +218,10 @@ button.phn-find {
   clip-path: inset(50%);
 }
 
+.phn:has(.phn-main :is(.e-model-title, .phn-own-title, .phn-own-name)) .phn-bar-slot {
+  margin-left: auto;
+}
+
 .phn-glass {
   display: grid;
   place-items: center;
@@ -654,6 +658,14 @@ button.phn-find {
   min-height: 60px;
   padding: 9px 16px 10px;
   color: var(--ink);
+}
+
+button.phn-row {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
 }
 
 .phn-rows > li + li > .phn-row::before {

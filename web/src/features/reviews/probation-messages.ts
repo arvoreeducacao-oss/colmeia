@@ -262,6 +262,18 @@ export const probationMessages = {
     cancelled: 'Cancelado: {reason}',
     failure: 'Não conseguimos cancelar. Tente de novo.',
   },
+  phone: {
+    day: 'dia {day} de {last}',
+    today: 'Hoje: {text}',
+    atHiring: 'Na seleção: {text}',
+    answered: 'Respondeu em {date}',
+    answeredSometime: 'Respondeu',
+    counted: 'O que contamos',
+    confirmed: 'Decisão salva. A experiência terminou, e a pessoa segue na empresa.',
+    continued: 'Decisão salva. A experiência continua.',
+    ended: 'Decisão salva. A pessoa de Gente que acompanha recebe um aviso.',
+    cancelled: 'Acompanhamento cancelado.',
+  },
   today: {
     topic: 'decisão da experiência',
     title: 'Experiência de {name}',

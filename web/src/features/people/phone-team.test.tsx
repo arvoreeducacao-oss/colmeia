@@ -99,7 +99,7 @@ describe('the line of each person of the team', () => {
       lineOf({
         board: boardExample,
         actions: {
-          review: { cycleId: 'cycle', reviewId: 'review' },
+          review: { cycleId: 'cycle', reviewId: 'review', signBy: '2026-12-20' },
           probation: { state: 'overdue', date: '2026-12-10' },
         },
       }),
@@ -203,7 +203,7 @@ describe('the team on the phone', () => {
     expect(own).toBeGreaterThan(-1)
     expect(html.indexOf('Com Lívia Moraes')).toBeGreaterThan(own)
     for (const key of ['livia', 'sofia', 'diego', 'murilo', 'clara']) {
-      expect(html).toContain(`href="/people/${id(key)}"`)
+      expect(html).toContain(`href="/me/team/people/${id(key)}"`)
     }
   })
 

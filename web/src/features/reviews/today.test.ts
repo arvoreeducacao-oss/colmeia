@@ -58,7 +58,7 @@ describe('reviews in Hoje', () => {
     expect(items).toHaveLength(1)
     expect(items[0]).toMatchObject({
       detail: 'Decidir até 24 de dez',
-      to: `/people/${probationExamples.diego.person?.id}`,
+      to: `/me/team/people/${probationExamples.diego.person?.id}/probation`,
     })
     expect(JSON.stringify(items)).not.toMatch(/risk|reading/)
     expect(probationItems(periods, 'someone-else')).toEqual([])

@@ -1,0 +1,118 @@
+.phn:has(.phn-main > .tr-page) > .phn-main {
+  min-height: calc(100dvh - var(--inset-top) - 56px);
+}
+
+.tr-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.tr-page > * {
+  flex: none;
+  min-width: 0;
+}
+
+.tr-name {
+  overflow: hidden;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tr-ai {
+  padding: 16px 16px 0;
+}
+
+.tr-ai > h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.tr-ai > p {
+  margin-top: 4px;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+}
+
+.tr-topics .phn-row {
+  align-items: flex-start;
+}
+
+.tr-topics .phn-row-detail > span {
+  display: grid;
+  gap: 2px;
+}
+
+.tr-topics .mbr-state {
+  padding-top: 2px;
+}
+
+.tr-answer {
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.tr-note {
+  gap: 8px;
+  padding: 24px 16px 0;
+}
+
+.tr-note .e-label {
+  color: var(--ink);
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+:is(.tr-note, .tr-cancel) .e-textarea {
+  height: auto;
+  min-height: 92px;
+  padding: 12px 14px;
+  background: var(--canvas);
+  font-size: var(--cera-text-16);
+  resize: none;
+}
+
+:is(.tr-note, .tr-cancel) .e-field-hint {
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.tr-readers {
+  padding: 18px 16px 8px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.tr-page > .mbr-more {
+  margin-bottom: 20px;
+}
+
+.tr-decide {
+  display: grid;
+  gap: 8px;
+  margin-inline: 16px;
+}
+
+.tr-decide > .e-field-error {
+  margin: 0;
+}
+
+.tr-due {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  color: var(--ink-2);
+}

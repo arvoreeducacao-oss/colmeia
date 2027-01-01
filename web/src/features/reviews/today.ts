@@ -4,6 +4,7 @@ import { readItems, type TodayEntry, type TodayItem } from '../../app/phone-entr
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { leadsSomeone } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
+import { trialRoute } from '../people/team-routes.js'
 import {
   loadReviewsToSign,
   loadSelfReviews,
@@ -77,7 +78,7 @@ export function probationItems(periods: readonly ProbationSummary[], leaderId: s
         id: `probation-${id}`,
         title: interpolate(trial.title, { name }),
         detail: interpolate(trial.due, { date }),
-        to: `/people/${encodeURIComponent(person.id)}`,
+        to: trialRoute(person.id),
         due: current.dueOn,
         person: { id: person.id, name: person.name },
         lead: {
