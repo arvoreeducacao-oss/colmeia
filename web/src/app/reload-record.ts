@@ -1,4 +1,4 @@
-import { leavesNoTrace } from './no-trace.js'
+import { leavesNoTrace, openedPath } from './no-trace.js'
 
 export const reloadReasonKey = 'colmeia-reload-reason'
 
@@ -39,7 +39,7 @@ export function recordReload({
 }
 
 export function recordThisReload(build: string | null): void {
-  const route = window.location.pathname
+  const route = openedPath()
   const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
   recordReload({
     storage: sessionStorage,

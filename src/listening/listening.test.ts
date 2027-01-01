@@ -689,6 +689,16 @@ describe.skipIf(!testDatabaseUrl)('the listening channel', () => {
       ['key', 'AAAA-BBBB-CCCC-DDDD'],
     ])
     expect([wrong.status, wrong.body]).toEqual([404, { error: 'not_found' }])
+    for (const { headers } of [form, empty, nobody, sent, follow, more, wrong]) {
+      expect(headers.get('cache-control')).toBe('no-store')
+      expect(headers.get('referrer-policy')).toBe('no-referrer')
+    }
+    const big = await app.request('/public/listening', {
+      method: 'POST',
+      headers: { accept: 'application/json', 'content-type': 'application/x-www-form-urlencoded' },
+      body: `text=${'a'.repeat(129 * 1024)}`,
+    })
+    expect(big.status).toBe(413)
     expect(
       (await pool.query('SELECT count(*)::int AS n FROM read_audit WHERE viewer_id IS NOT NULL')).rows[0].n,
     ).toBe(reads)

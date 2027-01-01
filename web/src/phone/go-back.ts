@@ -10,10 +10,10 @@ export function parentOfPage(pathname: string, above: string, own?: string): str
   return above === pathname ? above : (own ?? above)
 }
 
-export function useGoBack(parent: string): () => void {
+export function useGoBack(parent: string, mask?: string): () => void {
   const navigate = useNavigate()
   return useCallback(() => {
     if (hasScreenBelow()) navigate(-1)
-    else navigate(parent, { replace: true })
-  }, [navigate, parent])
+    else navigate(parent, { replace: true, mask })
+  }, [mask, navigate, parent])
 }

@@ -52,6 +52,9 @@ describe('reload record', () => {
         vi.stubGlobal('window', { location: { pathname } })
         recordThisReload('abc')
       }
+      const masked = { pathname: '/listening/new' }
+      vi.stubGlobal('window', { location: { pathname: '/me' }, history: { state: { masked } } })
+      recordThisReload('abc')
     } finally {
       vi.unstubAllGlobals()
     }

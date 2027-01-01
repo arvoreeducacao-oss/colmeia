@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { joinNames, MAX_REPORT_LENGTH, pageText } from '../../../../src/listening/public.js'
 import { useResource } from '../../api/use-resource.js'
-import { followRoute } from '../../app/no-trace.js'
+import { followRoute, shownAddress } from '../../app/no-trace.js'
 import { interpolate } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { PhoneEmpty } from '../../phone/empty.js'
@@ -27,7 +27,9 @@ const t = tellMessages
 function FollowLink() {
   return (
     <p className="rpt-follow">
-      <Link to={followRoute}>{pageText.follow}</Link>
+      <Link to={followRoute} mask={shownAddress}>
+        {pageText.follow}
+      </Link>
     </p>
   )
 }
