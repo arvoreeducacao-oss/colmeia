@@ -8,7 +8,7 @@ export type ProbationState = 'overdue' | 'waiting' | 'running'
 
 export type MemberActions = {
   timeOff: number
-  review: { cycleId: string; reviewId: string } | null
+  review: { cycleId: string; reviewId: string; signBy: string } | null
   probation: { state: ProbationState; date: string } | null
 }
 
@@ -31,8 +31,9 @@ export function buildTeamActions(input: TeamActionsInput): TeamActions {
   for (const card of input.pending) {
     if (card.canDecide) of(card.personId).timeOff += 1
   }
-  for (const { cycleId, row } of input.reviews) {
-    if (row.status === 'to_sign' && row.person) of(row.person.id).review ??= { cycleId, reviewId: row.id }
+  for (const { cycleId, signBy, row } of input.reviews) {
+    if (row.status === 'to_sign' && row.person)
+      of(row.person.id).review ??= { cycleId, reviewId: row.id, signBy }
   }
   for (const period of input.periods) {
     if (period.status !== 'open' || !period.person) continue

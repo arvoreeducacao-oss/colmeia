@@ -1,5 +1,6 @@
 import { Check } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
@@ -21,6 +22,7 @@ import { phoneTeamMessages } from './phone-messages.js'
 import { FormBones } from './phone-team-form.js'
 import { presentMembers } from './phone-team-state.js'
 import { MAX_OFFBOARDINGS, OffboardingFields, outcomeLines, useOffboarding } from './team-offboarding.js'
+import { teamRoute } from './team-routes.js'
 
 const text = messages.myTeam.offboard
 const t = phoneTeamMessages.offboard
@@ -31,12 +33,16 @@ type Option = { id: string; name: string }
 
 export function PhoneOffboardingForm({
   people,
+  chosenId,
   onSent,
 }: {
   people: readonly Option[]
+  chosenId?: string | null
   onSent: (text: string) => void
 }) {
-  const [chosen, setChosen] = useState<string[]>([])
+  const [chosen, setChosen] = useState<string[]>(() =>
+    people.flatMap(({ id }) => (id === chosenId ? [id] : [])),
+  )
   const [search, setSearch] = useState('')
   const [asking, setAsking] = useState(false)
   const [partial, setPartial] = useState<string[]>([])
@@ -157,9 +163,10 @@ export function PhoneOffboardingForm({
 export function PhoneOffboardingPage() {
   const session = useSession()
   const notify = usePhoneNotice()
-  const goBack = useGoBack('/me/team')
+  const goBack = useGoBack(teamRoute)
   const load = useCallback((signal: AbortSignal) => loadMyTeam(session, signal), [session])
   const team = useResource(load)
+  const [params] = useSearchParams()
   return (
     <>
       <PageHeader title={text.start} />
@@ -170,6 +177,7 @@ export function PhoneOffboardingPage() {
       {team.status === 'ready' ? (
         <PhoneOffboardingForm
           people={presentMembers(team.data)}
+          chosenId={params.get('person')}
           onSent={(sent) => {
             haptic('done')
             notify({ text: sent, tone: 'ok' })

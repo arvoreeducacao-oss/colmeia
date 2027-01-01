@@ -1,15 +1,19 @@
 import { useCallback } from 'react'
+import { useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import type { Feature } from '../../app/feature.js'
 import { TeamRedirect, TeamScope } from '../../app/team-scope.js'
 import { plural } from '../../i18n/format.js'
+import { PhoneOnly } from '../../phone/phone-only.js'
 import { leadsSomeone, type Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
+import { memberRoute } from '../people/team-routes.js'
 import { loadReviewsToSign, teamCyclesPath } from './performance-api.js'
 import { CyclePage } from './performance-cycle-page.js'
 import { CycleFormPage, CyclesPage } from './performance-cycles-page.js'
 import { performanceMessages } from './performance-messages.js'
 import { MyReviewsPage } from './performance-mine-page.js'
+import { PhoneTrialPage } from './phone-probation.js'
 import { loadProbationList } from './probation-api.js'
 import { ProbationPage } from './probation-page.js'
 import { ProbationQuestionsPage } from './probation-questions.js'
@@ -17,6 +21,7 @@ import { SelfReviewNotice } from './self-review-notice.js'
 import { useSelfReviewBadge } from './self-review-pending.js'
 import { probationToday, reviewsToSignToday, selfReviewToday } from './today.js'
 import './performance.css'
+import './phone-probation.css'
 import './reviews.css'
 
 export const canFollowReviews = (session: Session) => session.roles.includes('people_team')
@@ -39,6 +44,15 @@ function useReviewsToSignSummary(): string | null | undefined {
   const resource = useResource(loadReviewsToSign)
   if (resource.status !== 'ready') return resource.status === 'error' ? null : undefined
   return plural(resource.data.length, performanceMessages.teamSummary)
+}
+
+function TrialPage() {
+  const { personId = '' } = useParams()
+  return (
+    <PhoneOnly to={`/people/${personId}`}>
+      <PhoneTrialPage key={personId} personId={personId} />
+    </PhoneOnly>
+  )
 }
 
 export const feature: Feature = {
@@ -67,6 +81,11 @@ export const feature: Feature = {
     },
     { path: 'reviews/cycles/:cycleId/edit', element: <CycleFormPage /> },
     { path: 'me/reviews', element: <MyReviewsPage /> },
+    {
+      path: 'me/team/people/:personId/probation',
+      element: <TrialPage />,
+      handle: { parentOf: ({ personId = '' }) => memberRoute(personId) },
+    },
     {
       path: 'me/team/reviews',
       element: (

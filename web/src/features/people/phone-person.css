@@ -1,0 +1,222 @@
+.mbr-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 16px 16px;
+}
+
+.mbr-hero > div {
+  min-width: 0;
+}
+
+.mbr-hero > .e-ini {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  background: var(--tile);
+  font-size: var(--cera-text-16);
+}
+
+.mbr-state {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.mbr-hero .mbr-state {
+  margin-top: 2px;
+}
+
+.mbr-tabs .e-tabs {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0;
+  margin: 0 16px;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--track);
+}
+
+.mbr-tabs .e-tabs button {
+  position: relative;
+  justify-content: center;
+  min-height: 36px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--cera-radius);
+  color: var(--ink-2);
+  font-weight: 550;
+}
+
+.mbr-tabs .e-tabs button::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.mbr-tabs .e-tabs button[data-state="active"] {
+  background: var(--track-on);
+  color: var(--ink);
+}
+
+.mbr-none {
+  padding: 2px 16px 4px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.phn-row-text.is-whole > .phn-row-title {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.phn-row-text.is-whole > .phn-row-detail {
+  align-items: baseline;
+}
+
+.mbr-more {
+  align-self: flex-start;
+  min-height: 44px;
+  padding-inline: 16px;
+  font-size: var(--cera-text-15);
+}
+
+.mbr-facts {
+  margin: 8px 16px 0;
+}
+
+.mbr-facts > div {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.mbr-facts > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.mbr-facts dt {
+  color: var(--ink-2);
+}
+
+.mbr-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mbr-facts a,
+.mbr-link {
+  position: relative;
+  color: var(--mark);
+  font-weight: 550;
+}
+
+.mbr-facts a::after,
+.mbr-link::after {
+  content: "";
+  position: absolute;
+  inset: -13px 0;
+}
+
+.mbr-moments {
+  padding: 0 16px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.mbr-moments > section {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0 14px;
+}
+
+.mbr-moments > section + section {
+  border-top: 1px solid var(--line);
+}
+
+.mbr-moments h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.mbr-moments h3 > span {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  font-weight: 500;
+}
+
+.mbr-moments p {
+  color: var(--ink-2);
+}
+
+.mbr-moments h4 {
+  margin-top: 8px;
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+}
+
+.mbr-moments ul {
+  display: grid;
+  gap: 4px;
+  margin: 2px 0 0;
+  padding: 0;
+  color: var(--ink-2);
+  list-style: none;
+}
+
+.mbr-moments .mbr-link {
+  justify-self: start;
+  margin-top: 10px;
+}
+
+.mbr-hero .phn-bone-photo,
+.phn-bones .mbr-bone-photo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.phn-bones .mbr-hero > div {
+  display: grid;
+  gap: 9px;
+}
+
+.phn-bones .mbr-bone-tabs {
+  width: auto;
+  height: 44px;
+  margin: 0 16px 18px;
+  border-radius: var(--cera-radius-sheet);
+}
+
+.fb-to {
+  display: grid;
+  gap: 2px;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.fb-to > span {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  font-weight: 500;
+  line-height: 18px;
+}

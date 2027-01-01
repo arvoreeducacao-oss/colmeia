@@ -25,7 +25,7 @@ const text = probationMessages.panel
 const decisionText = probationMessages.decision
 const cancelText = probationMessages.cancel
 
-const signalDot: Record<'ok' | 'watch' | 'risk', Status> = { ok: 'ok', watch: 'warn', risk: 'risk' }
+export const signalDot: Record<'ok' | 'watch' | 'risk', Status> = { ok: 'ok', watch: 'warn', risk: 'risk' }
 
 export function situationOf(period: ProbationSummary): { status: Status; label: string } {
   const s = probationMessages.situation
@@ -49,7 +49,7 @@ export function defaultCheckpoint(detail: ProbationDetail): number | null {
 export const awaitsDecision = (detail: ProbationDetail, checkpoint: Checkpoint) =>
   detail.canDecide && (checkpoint.status === 'asking' || checkpoint.status === 'ready')
 
-const isLast = (detail: ProbationDetail, checkpoint: Checkpoint) =>
+export const isLast = (detail: ProbationDetail, checkpoint: Checkpoint) =>
   detail.checkpoints
     .filter((candidate) => candidate.id !== checkpoint.id)
     .every((candidate) => !['scheduled', 'asking', 'ready'].includes(candidate.status))
@@ -204,7 +204,7 @@ function Activity({ activity }: { activity: ProbationDetail['activity'] }) {
   )
 }
 
-function decisionError(error: unknown): string {
+export function decisionError(error: unknown): string {
   if (error instanceof ProbationRequestError) {
     if (error.code === 'invalid_state') return decisionText.failure.invalid_state
     if (error.code === 'forbidden') return decisionText.failure.forbidden

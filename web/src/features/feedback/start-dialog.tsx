@@ -14,17 +14,19 @@ export type StartMode = 'ask' | 'offer'
 export function StartForm({
   mode,
   people,
+  person = null,
   onClose,
   onSaved,
 }: {
   mode: StartMode
   people: Mine['people']
+  person?: { id: string; name: string } | null
   onClose: () => void
   onSaved: (mine: Mine) => void
 }) {
   const id = useId()
   const copy = t[mode]
-  const [personId, setPersonId] = useState<string | null>(null)
+  const [personId, setPersonId] = useState(person?.id ?? null)
   const [topic, setTopic] = useState('')
   const [state, setState] = useState<'idle' | 'busy' | 'missing' | 'failed'>('idle')
   const submit = async (event: FormEvent) => {
@@ -43,18 +45,25 @@ export function StartForm({
   }
   return (
     <form className="fb-start" onSubmit={(event) => void submit(event)}>
-      <Select
-        label={copy.person}
-        placeholder={t.placeholder}
-        options={people.map((person) => ({ value: person.id, label: person.name }))}
-        value={personId}
-        searchable
-        error={state === 'missing' ? t.missing : undefined}
-        onChange={(value) => {
-          setPersonId(value)
-          setState('idle')
-        }}
-      />
+      {person ? (
+        <p className="fb-to">
+          <span>{copy.person}</span>
+          {person.name}
+        </p>
+      ) : (
+        <Select
+          label={copy.person}
+          placeholder={t.placeholder}
+          options={people.map(({ id: value, name: label }) => ({ value, label }))}
+          value={personId}
+          searchable
+          error={state === 'missing' ? t.missing : undefined}
+          onChange={(value) => {
+            setPersonId(value)
+            setState('idle')
+          }}
+        />
+      )}
       <label className="e-field" htmlFor={`${id}-topic`}>
         <span className="e-label">{t.topic}</span>
         <Input

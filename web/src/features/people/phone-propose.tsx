@@ -1,4 +1,5 @@
 import { useCallback } from 'react'
+import { useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { usePhoneNotice } from '../../phone/frame.js'
@@ -14,18 +15,21 @@ import { messages } from './messages.js'
 import { phoneTeamMessages } from './phone-messages.js'
 import { FormBones } from './phone-team-form.js'
 import { presentMembers } from './phone-team-state.js'
+import { teamRoute } from './team-routes.js'
 
 const t = phoneTeamMessages.change
 
 export function PhoneProposePage() {
   const session = useSession()
   const notify = usePhoneNotice()
-  const goBack = useGoBack('/me/team')
+  const goBack = useGoBack(teamRoute)
   const load = useCallback(
     (signal: AbortSignal) => Promise.all([loadMyTeam(session, signal), loadPromotions(signal)]),
     [session],
   )
   const resource = useResource(load)
+  const [params] = useSearchParams()
+  const asked = params.get('person')
   return (
     <>
       <PageHeader title={promotionMessages.propose.title} />
@@ -38,6 +42,7 @@ export function PhoneProposePage() {
         <ProposeForm
           onPage
           people={presentMembers(resource.data[0])}
+          chosenId={presentMembers(resource.data[0]).find(({ id }) => id === asked)?.id}
           requests={resource.data[1].requests}
           onOpened={() => {
             haptic('done')

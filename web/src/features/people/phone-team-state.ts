@@ -21,14 +21,14 @@ export function awayNow(board: Board | null, personId: string, today: string): A
     )
 }
 
-function requestText(cards: readonly PendingCard[]): string {
+export function requestText(cards: readonly PendingCard[]): string {
   const [first] = cards
   return first && cards.length === 1
     ? t.request[first.kind]
     : interpolate(t.requests, { count: cards.length })
 }
 
-function awayText(away: Away): string {
+export function awayText(away: Away): string {
   if (away.kind === 'day_off' && away.startDate === away.endDate) return t.awayToday
   return interpolate(t.away[away.kind], { date: formatCalendarDate(away.endDate) })
 }

@@ -77,7 +77,7 @@ export function Part<T>({
   )
 }
 
-function balanceHelp(periods: PersonTimeOff['periods']): string {
+export function balanceHelp(periods: PersonTimeOff['periods']): string {
   const t = text.timeOff
   const base = periods.some((period) => period.deadline !== null) ? t.balanceHelp : t.balanceHelpNoDeadline
   return periods.some((period) => period.estimated) ? `${base} ${t.balanceHelpEstimated}` : base

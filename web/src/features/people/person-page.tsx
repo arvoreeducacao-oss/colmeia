@@ -1,11 +1,12 @@
 import { CaretRight, UserCircleDashed } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { historyRules } from '../../../../src/profile/history.js'
 import type { PersonRef, Profile } from '../../../../src/profile/profile.js'
 import { ApiError } from '../../api/fetch-json.js'
 import { announceChange, useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
+import { usePhone } from '../../phone/use-phone.js'
 import type { Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { messages as shellMessages } from '../../shell/messages.js'
@@ -36,6 +37,7 @@ import { PersonFeedbacks } from './person-feedbacks.js'
 import { PersonPageLoading } from './person-loading.js'
 import { PersonalTab } from './personal-tab.js'
 import { messages as recordsMessages } from './records-messages.js'
+import { memberRoute } from './team-routes.js'
 
 const text = peopleMessages.person
 const partTypes = new Set<string>([...historyRules.positions.types, ...historyRules.reviews.types])
@@ -50,6 +52,9 @@ export function tabsOf(profile: Pick<Profile, 'relation' | 'readable'>): PersonT
     (tab) => tab === 'summary' || tab === 'journey' || readable.includes(tab === 'data' ? 'personal' : 'pay'),
   )
 }
+
+export const readsMore = (profile: Profile, session: Session): boolean =>
+  session.roles.includes('people_team') || tabsOf(profile).some((tab) => tab === 'data' || tab === 'pay')
 
 function Crumb({ name, mine = false }: { name?: string; mine?: boolean }) {
   if (mine) {
@@ -386,6 +391,7 @@ export function PersonPage() {
 
 function PersonView({ personId, mine = false }: { personId: string; mine?: boolean }) {
   const session = useSession()
+  const phone = usePhone()
   const [params, setParams] = useSearchParams()
   const asked = params.get('tab')
   const tab = personTabs.find((item) => item === asked) ?? (mine ? 'data' : 'summary')
@@ -400,6 +406,9 @@ function PersonView({ personId, mine = false }: { personId: string; mine?: boole
   )
   const probation = useResource(loadJourney)
   const reads = profile.status === 'ready' && readsProbation(profile.data, session)
+  if (phone && profile.status === 'ready' && profile.data.relation === 'leader') {
+    if (!readsMore(profile.data, session)) return <Navigate replace to={memberRoute(personId)} />
+  }
   if (profile.status === 'ready' && !(reads && probation.status === 'loading')) {
     const { person, relation, readable } = profile.data
     const parts = { personId: person.id, session, relation }
