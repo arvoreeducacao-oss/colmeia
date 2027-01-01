@@ -186,3 +186,170 @@
 .rv-closing dd.is-empty {
   color: var(--ink-2);
 }
+
+.rv-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rv-pending {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.rv-filters {
+  display: grid;
+  gap: 8px;
+  padding: 24px 16px 0;
+}
+
+.rv-person h2 {
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.rv-person p {
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
+.rv-team > .rv-person {
+  margin-top: -8px;
+  padding: 0;
+}
+
+.rv-opening {
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
+.rv-opening > .rv-note {
+  margin-top: 0;
+  color: var(--ink);
+}
+
+.rv-opening.rv-trail {
+  gap: 2px;
+  padding: 0 16px;
+}
+
+.rv-trail > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+}
+
+.rv-writing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+}
+
+.rv-writing > svg {
+  flex: none;
+  color: var(--mark);
+}
+
+.rv-fields {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rv-fields > li {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+ul.rv-fields > li:last-child {
+  padding-bottom: 0;
+}
+
+.rv-criterion-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rv-criterion-head > h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.rv-criterion-head > span {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.rv-compare {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.rv-fields .rv-note {
+  margin-top: 0;
+}
+
+.rv-wrote > p:first-child {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.rv-team .pf-level-missing {
+  margin: 0;
+}
+
+.rv-self-signed {
+  padding: 0 16px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.phn-form.rv-team .e-textarea {
+  min-height: 0;
+}
+
+.rv-team .phn-field-foot .phn-link {
+  font-size: var(--cera-text-14);
+}
+
+.rv-sign > .e-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: var(--cera-text-15);
+}

@@ -5,17 +5,11 @@ import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { leadsSomeone } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { trialRoute } from '../people/team-routes.js'
-import {
-  loadReviewsToSign,
-  loadSelfReviews,
-  type ReviewToSign,
-  type SelfReview,
-  teamCyclesPath,
-} from './performance-api.js'
+import { loadReviewsToSign, loadSelfReviews, type ReviewToSign, type SelfReview } from './performance-api.js'
 import { performanceMessages } from './performance-messages.js'
 import { loadProbationList, type ProbationSummary } from './probation-api.js'
 import { probationMessages } from './probation-messages.js'
-import { selfRoute } from './review-routes.js'
+import { selfRoute, teamReviewRoute } from './review-routes.js'
 import { pendingSelfReviews } from './self-review-pending.js'
 
 const own = performanceMessages.today.own
@@ -55,7 +49,7 @@ export function reviewToSignItems(waiting: readonly ReviewToSign[]): TodayItem[]
         id: `review-${row.id}`,
         title: interpolate(sign.title, { name }),
         detail: interpolate(sign.due, { date }),
-        to: `${teamCyclesPath}/${encodeURIComponent(cycleId)}?review=${encodeURIComponent(row.id)}`,
+        to: teamReviewRoute(cycleId, row.id),
         due: signBy,
         person: { id: row.person.id, name: row.person.name },
         lead: {

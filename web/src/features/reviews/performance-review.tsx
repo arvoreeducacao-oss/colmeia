@@ -197,7 +197,7 @@ export function LevelPicker({
   )
 }
 
-const firstNameOf = (name: string) => name.trim().split(/\s+/)[0] ?? ''
+export const firstNameOf = (name: string) => name.trim().split(/\s+/)[0] ?? ''
 
 export function TextArea({
   label,

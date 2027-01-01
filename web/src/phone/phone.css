@@ -1282,6 +1282,17 @@ nav > .phn-menu:first-child {
   line-height: 24px;
 }
 
+.phn-field-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.phn-field-foot > .phn-link {
+  margin-left: auto;
+}
+
 .phn-month {
   min-height: 334px;
   margin: 8px -6px 0;

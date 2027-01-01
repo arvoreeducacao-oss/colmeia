@@ -375,6 +375,23 @@ export const performanceMessages = {
       text: 'Ela não existe mais ou não é sua.',
       back: 'Voltar para as avaliações',
     },
+    team: {
+      help: 'Como funcionam as avaliações',
+      dates: 'Datas',
+      now: 'agora',
+      done: 'feito',
+      one: 'Avaliação',
+      of: 'Avaliação de {name}',
+      selfSigned: 'Autoavaliação assinada em {date}.',
+      wrote: 'O que {name} escreveu',
+      changed: 'A avaliação mudou enquanto estava aberta aqui.',
+      signed: 'Avaliação de {name} assinada.',
+      missing: {
+        title: 'Não achamos esta avaliação',
+        text: 'Ela não existe mais ou não é de alguém do seu time.',
+        back: 'Ver o ciclo',
+      },
+    },
   },
   selfNotice: {
     one: 'Falta a sua autoavaliação em {cycle}. O prazo é {date}.',

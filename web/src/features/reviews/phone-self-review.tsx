@@ -11,10 +11,7 @@ import { GrowingField } from '../../phone/growing-field.js'
 import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { PageHeader } from '../../shell/page-header.js'
-import { AiMark } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
-import { Dialog } from '../../ui/dialog.js'
-import { HoldNote } from '../../ui/hold.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { loadSelfReviews, type SelfReview, saveSelfReview, signSelfReview } from './performance-api.js'
@@ -28,21 +25,21 @@ import {
   useDraftFields,
 } from './performance-review.js'
 import { sameAsDraft, selfError } from './performance-self.js'
-import { EvidenceRows, ReadBones, ReadClosing, ReadCriteria } from './phone-read-review.js'
+import { ByAi, EvidenceRows, ReadBones, ReadClosing, ReadCriteria } from './phone-read-review.js'
 import { MissingReview, signedText } from './phone-reviews.js'
 import { myReviewsRoute, partParam, selfRoute } from './review-routes.js'
 import {
   type Closing,
-  changedMeanwhile,
   closingPart,
   closings,
   criterionValue,
   evidenceOf,
-  keepSaved,
   leftToPerson,
   partOf,
   withCriterion,
 } from './self-review-draft.js'
+import { SignSheet } from './sign-sheet.js'
+import { useKeptDraft } from './use-kept-draft.js'
 
 const own = performanceMessages.phone
 const text = performanceMessages.self
@@ -91,67 +88,6 @@ function CriterionRows({ review, content }: { review: SelfReview; content: Revie
   )
 }
 
-export function SignSheet({
-  open,
-  untouched,
-  onClose,
-  onSign,
-}: {
-  open: boolean
-  untouched: boolean
-  onClose: () => void
-  onSign: () => Promise<void>
-}) {
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const sign = async () => {
-    if (busy) return
-    setBusy(true)
-    setError(null)
-    try {
-      await onSign()
-    } catch (caught) {
-      haptic('wrong')
-      setError(selfError(caught))
-      setBusy(false)
-    }
-  }
-  const close = () => {
-    if (busy) return
-    setError(null)
-    onClose()
-  }
-  return (
-    <Dialog
-      open={open}
-      onClose={close}
-      title={untouched ? text.untouched : own.signTitle}
-      description={untouched ? text.untouchedText : own.signText}
-    >
-      <div className="phn-sheet-actions">
-        <HoldNote />
-        {error ? (
-          <p className="e-field-error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        <Button variant="primary" sends aria-busy={busy} onClick={() => void sign()}>
-          {busy
-            ? own.signing
-            : error
-              ? performanceMessages.failure.retry
-              : untouched
-                ? text.signAnyway
-                : own.sign}
-        </Button>
-        <Button disabled={busy} onClick={close}>
-          {text.keepEditing}
-        </Button>
-      </div>
-    </Dialog>
-  )
-}
-
 export function SelfOverview({
   review,
   content,
@@ -166,6 +102,7 @@ export function SelfOverview({
   const [asking, setAsking] = useState(false)
   const total = content.criteria.length
   const missing = missingLevels(content)
+  const untouched = review.suggestion !== null && sameAsDraft(content, review.suggestion)
   return (
     <div className="phn-page">
       <header className="rv-head">
@@ -214,20 +151,14 @@ export function SelfOverview({
       </div>
       <SignSheet
         open={asking}
-        untouched={review.suggestion !== null && sameAsDraft(content, review.suggestion)}
+        title={untouched ? text.untouched : own.signTitle}
+        text={untouched ? text.untouchedText : own.signText}
+        action={untouched ? text.signAnyway : own.sign}
+        describe={selfError}
         onClose={() => setAsking(false)}
         onSign={onSign}
       />
     </div>
-  )
-}
-
-function ByAi({ children }: { children: ReactNode }) {
-  return (
-    <span className="rv-ai">
-      <AiMark />
-      {children}
-    </span>
   )
 }
 
@@ -362,60 +293,18 @@ export function ClosingPart({
   )
 }
 
-function useSelfDraft(review: SelfReview, onStale: () => void) {
-  const notify = usePhoneNotice()
-  const [content, setContent] = useState(() => startingContent(review.cycle.model, review))
-  const [unsaved, setUnsaved] = useState(false)
-  const [keeper] = useState(() =>
-    keepSaved(content, (next: ReviewContent) => saveSelfReview(review.id, next)),
-  )
-  const stale = useCallback(() => {
-    keeper.drop()
-    notify({ tone: 'warn', text: own.changed })
-    onStale()
-  }, [keeper, notify, onStale])
-  const keep = useCallback(async () => {
-    const kept = await keeper.flush()
-    setUnsaved(!kept.ok)
-    if (kept.ok) return
-    haptic('wrong')
-    if (changedMeanwhile(kept.error)) stale()
-    else
-      notify({
-        tone: 'risk',
-        text: selfError(kept.error),
-        action: { label: performanceMessages.failure.retry, run: () => void keep() },
-      })
-  }, [keeper, notify, stale])
-  useEffect(() => {
-    const leave = () => {
-      if (document.visibilityState === 'hidden') void keep()
-    }
-    document.addEventListener('visibilitychange', leave)
-    return () => {
-      document.removeEventListener('visibilitychange', leave)
-      void keep()
-    }
-  }, [keep])
-  const change = (next: ReviewContent) => {
-    setContent(next)
-    keeper.change(next)
-  }
-  const sign = async () => {
-    const kept = await keeper.flush()
-    if (!kept.ok) throw kept.error
-    await signSelfReview(review.id)
-  }
-  return { content, change, unsaved, keep, sign, stale }
-}
-
 export function SelfReviewForm({ review, onStale }: { review: SelfReview; onStale: () => void }) {
   const { model } = review.cycle
   const notify = usePhoneNotice()
   const toList = useGoBack(myReviewsRoute)
   const toOverview = useGoBack(selfRoute(review.id))
   const [params] = useSearchParams()
-  const { content, change, unsaved, keep, sign, stale } = useSelfDraft(review, onStale)
+  const { content, change, unsaved, keep, sign } = useKeptDraft(review, {
+    save: saveSelfReview,
+    describe: selfError,
+    changed: own.changed,
+    onStale,
+  })
   const { touch, aiField } = useDraftFields(review.suggestion, content)
   const part = partOf(model, params.get(partParam))
   const open = part !== null
@@ -423,14 +312,7 @@ export function SelfReviewForm({ review, onStale }: { review: SelfReview; onStal
     if (!open) void keep()
   }, [open, keep])
   const onSign = async () => {
-    try {
-      await sign()
-    } catch (error) {
-      if (!changedMeanwhile(error)) throw error
-      haptic('wrong')
-      stale()
-      return
-    }
+    if (!(await sign(signSelfReview))) return
     haptic('done')
     notify({ tone: 'ok', text: own.signedNotice })
     toList()

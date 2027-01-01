@@ -17,10 +17,11 @@ import { MyReviewsPage } from './performance-mine-page.js'
 import { PhoneTrialPage } from './phone-probation.js'
 import { PhoneClosedReviewPage, PhoneReviewsPage } from './phone-reviews.js'
 import { PhoneSelfReviewPage } from './phone-self-review.js'
+import { PhoneCyclePage, PhoneCyclesPage } from './phone-team-reviews.js'
 import { loadProbationList } from './probation-api.js'
 import { ProbationPage } from './probation-page.js'
 import { ProbationQuestionsPage } from './probation-questions.js'
-import { closedRoute, myReviewsRoute, partParam, selfRoute } from './review-routes.js'
+import { closedRoute, myReviewsRoute, partParam, reviewParam, selfRoute } from './review-routes.js'
 import { SelfReviewNotice } from './self-review-notice.js'
 import { useSelfReviewBadge } from './self-review-pending.js'
 import { probationToday, reviewsToSignToday, selfReviewToday } from './today.js'
@@ -62,6 +63,14 @@ function TrialPage() {
 
 function MinePage() {
   return usePhone() ? <PhoneReviewsPage /> : <MyReviewsPage />
+}
+
+function TeamCyclesPage() {
+  return usePhone() ? <PhoneCyclesPage /> : <CyclesPage />
+}
+
+function TeamCyclePage() {
+  return usePhone() ? <PhoneCyclePage /> : <CyclePage />
 }
 
 export const feature: Feature = {
@@ -115,7 +124,7 @@ export const feature: Feature = {
       path: 'me/team/reviews',
       element: (
         <TeamScope>
-          <CyclesPage />
+          <TeamCyclesPage />
         </TeamScope>
       ),
     },
@@ -123,7 +132,7 @@ export const feature: Feature = {
       path: 'me/team/reviews/:cycleId',
       element: (
         <TeamScope>
-          <CyclePage />
+          <TeamCyclePage />
         </TeamScope>
       ),
     },
@@ -137,6 +146,7 @@ export const feature: Feature = {
       visible: leadsSomeone,
       useBadge: useReviewsToSignBadge,
       useSummary: useReviewsToSignSummary,
+      opens: reviewParam,
     },
     { slot: 'my_reviews', to: myReviewsRoute, useBadge: useSelfReviewBadge, opens: partParam },
   ],

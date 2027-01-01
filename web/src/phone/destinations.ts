@@ -128,6 +128,7 @@ export function placeAt(
   const above = items
     .filter((item) => matchesPath(item.to, pathname))
     .toSorted((left, right) => right.to.length - left.to.length)[0]
+  if (above && opened(above, search)) return { kind: 'inner', parent: pathname }
   return { kind: 'inner', parent: above?.to ?? homeRoute }
 }
 

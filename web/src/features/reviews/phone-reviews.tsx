@@ -14,7 +14,7 @@ import { areas, formatRange, isEmpty, useOverview } from '../past-reviews/parts.
 import type { MyReview, SelfReview } from './performance-api.js'
 import { performanceMessages } from './performance-messages.js'
 import { loadEverything } from './performance-mine-page.js'
-import { ReadBones, ReadClosing, ReadCriteria } from './phone-read-review.js'
+import { levelName, ReadBones, ReadClosing, ReadCriteria } from './phone-read-review.js'
 import { closedRoute, myReviewsRoute, selfRoute } from './review-routes.js'
 import { criterionValue } from './self-review-draft.js'
 import { pendingSelfReviews } from './self-review-pending.js'
@@ -203,7 +203,13 @@ export function ClosedReview({ review, self }: { review: MyReview; self: SelfRev
       <ReadCriteria
         criteria={criteria.map((criterion) => ({
           ...criterion,
-          self: said ? criterionValue(said, criterion.key).level : undefined,
+          notes: said
+            ? [
+                interpolate(own.selfLevel, {
+                  level: levelName(criterionValue(said, criterion.key).level).toLowerCase(),
+                }),
+              ]
+            : undefined,
         }))}
       />
       <ReadClosing strongest={strongest} toDevelop={toDevelop} />
