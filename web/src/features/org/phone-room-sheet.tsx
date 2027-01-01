@@ -8,6 +8,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
+import { HoldNote, useHold } from '../../ui/hold.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import { messages } from './messages.js'
 import { roomBookingPath } from './office-sheet.js'
@@ -71,6 +72,7 @@ function QuickUse({
   timeZone: string
   onUse: (choice: QuickChoice) => void
 }) {
+  const held = useHold() !== null
   if (choices.length === 0) return null
   return (
     <fieldset className="pho-quick">
@@ -87,6 +89,7 @@ function QuickUse({
             key={choice.slot.endsAt}
             type="button"
             className="pho-choice"
+            disabled={held}
             aria-disabled={busy}
             onClick={() => {
               if (!busy) onUse(choice)
@@ -173,9 +176,11 @@ function InUse({
 }) {
   return (
     <div className="phn-sheet-actions">
+      <HoldNote />
       {extendable ? (
         <Button
           variant="primary"
+          sends
           aria-disabled={busy}
           onClick={() => {
             if (!busy) onExtend()
@@ -274,6 +279,7 @@ export function RoomSheet({
           }
         />
       )}
+      {mine ? null : <HoldNote />}
       <Refusal refusal={refusal} />
       {mine ? (
         <InUse

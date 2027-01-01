@@ -80,6 +80,7 @@ function ReferralRow({ referral, resend }: { referral: Referral; resend: Resend 
           <Button
             variant="tertiary"
             className="rf-resend"
+            sends
             disabled={busy}
             onClick={() => {
               setBusy(true)
@@ -325,7 +326,7 @@ export function PhoneReferralForm({
             {failure}
           </p>
         ) : null}
-        <Button type="submit" variant="primary" disabled={sending}>
+        <Button type="submit" variant="primary" sends disabled={sending}>
           {sendLabel}
         </Button>
       </div>

@@ -24,6 +24,8 @@ export function usePhoneFrame(): PhoneFrame {
   return frame
 }
 
+export const useInPhoneFrame = (): boolean => useContext(PhoneFrameContext) !== null
+
 const silent = () => undefined
 
 export const PhoneNoticeContext = createContext<(notice: PhoneNotice) => void>(silent)

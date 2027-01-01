@@ -1,5 +1,7 @@
-import { WarningCircle } from '@phosphor-icons/react'
+import { WarningCircle, WifiSlash } from '@phosphor-icons/react'
 import { Button } from '../ui/button.js'
+import { phoneMessages } from './messages.js'
+import { useBackOnline } from './offline.js'
 
 export function PhoneTrouble({
   title,
@@ -12,11 +14,13 @@ export function PhoneTrouble({
   retry: string
   onRetry: () => void
 }) {
+  const offline = useBackOnline(onRetry)
+  const Icon = offline ? WifiSlash : WarningCircle
   return (
     <section className="phn-trouble" role="alert">
-      <WarningCircle weight="bold" aria-hidden="true" />
-      <h2>{title}</h2>
-      <p>{text}</p>
+      <Icon weight="bold" aria-hidden="true" />
+      <h2>{offline ? phoneMessages.offline.title : title}</h2>
+      <p>{offline ? phoneMessages.offline.text : text}</p>
       <Button onClick={onRetry}>{retry}</Button>
     </section>
   )

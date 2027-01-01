@@ -3,6 +3,7 @@ import { type ReactNode, useState } from 'react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { Button } from '../../ui/button.js'
+import { HoldNote } from '../../ui/hold.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import type { TimeOffRequest } from './api.js'
 import { cancelRequest } from './cancel-request.js'
@@ -137,7 +138,8 @@ export function RequestDetail({
       ) : null}
       {request.status === 'pending' ? (
         <div className="phn-sheet-actions">
-          <Button className="tq-cancel" disabled={cancelling} onClick={() => void cancel()}>
+          <HoldNote />
+          <Button className="tq-cancel" sends disabled={cancelling} onClick={() => void cancel()}>
             {cancelling ? t.cancelling : messages.mine.cancel}
           </Button>
         </div>

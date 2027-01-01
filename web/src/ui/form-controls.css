@@ -36,6 +36,23 @@
   font-size: 14px;
 }
 
+.e-hold {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-sheet);
+  background: var(--st-warn-wash);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.e-hold svg {
+  flex: none;
+  margin-top: 2px;
+  font-size: 16px;
+  color: var(--st-warn-ink);
+}
+
 .e-form-value {
   position: absolute;
   width: 1px;

@@ -290,7 +290,7 @@ export function PhoneBookingForm({
       <DayAgenda booked={booked} />
       <div className="phn-send">
         <Refusal refusal={refusal} />
-        <Button type="submit" variant="primary" disabled={conflict !== null || rooms.busy}>
+        <Button type="submit" variant="primary" sends disabled={conflict !== null || rooms.busy}>
           {rooms.busy ? (booking ? text.savingEdit : text.saving) : booking ? text.saveEdit : text.save}
         </Button>
       </div>

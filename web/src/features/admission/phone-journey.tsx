@@ -581,7 +581,7 @@ export function PhoneCheckinForm({
             {state === 'missing' ? text.checkin.missing : text.checkin.failed}
           </p>
         ) : null}
-        <Button type="submit" variant="primary" disabled={!ready || state === 'sending'}>
+        <Button type="submit" variant="primary" sends disabled={!ready || state === 'sending'}>
           {state === 'sending' ? text.checkin.sending : text.checkin.send}
         </Button>
       </div>

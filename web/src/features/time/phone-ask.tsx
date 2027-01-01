@@ -6,6 +6,7 @@ import { Button } from '../../ui/button.js'
 import { CalendarPanel } from '../../ui/calendar.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { addDays, addMonths, type DateRange, endOfMonth, pickDay, startOfMonth } from '../../ui/date.js'
+import { HoldNote } from '../../ui/hold.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import type { MyTimeOff, TimeOffKind } from './api.js'
 import { type AskCheck, type AskFailure, checkAsk, useAskTimeOff } from './asking.js'
@@ -198,12 +199,13 @@ export function PhoneAskForm({
         </>
       ) : null}
       <div className="phn-sheet-actions tq-ask-send">
+        <HoldNote />
         {failure ? (
           <p className="tq-problem" role="alert">
             {failureText(failure, globalThis.navigator?.onLine !== false)}
           </p>
         ) : null}
-        <Button type="submit" variant="primary" disabled={sending || !check || Boolean(check.problem)}>
+        <Button type="submit" variant="primary" sends disabled={sending || !check || Boolean(check.problem)}>
           {sending ? form.sending : form.submit}
         </Button>
       </div>

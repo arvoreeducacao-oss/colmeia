@@ -127,7 +127,7 @@ export function ProposeForm({
           </Button>
         ) : null}
         {already ? null : (
-          <Button type="submit" variant="primary" disabled={busy}>
+          <Button type="submit" variant="primary" sends disabled={busy}>
             {busy ? t.sending : t.send}
           </Button>
         )}

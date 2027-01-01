@@ -108,7 +108,7 @@ export function PhoneContactForm({
       />
       <div className="phn-send">
         <Problem text={problem} />
-        <Button type="submit" variant="primary" disabled={busy}>
+        <Button type="submit" variant="primary" sends disabled={busy}>
           {text.save}
         </Button>
       </div>
@@ -216,11 +216,11 @@ export function PhoneEducationForm({
       />
       <div className="phn-send md-send">
         <Problem text={problem} />
-        <Button type="submit" variant="primary" disabled={busy}>
+        <Button type="submit" variant="primary" sends disabled={busy}>
           {text.save}
         </Button>
         {entry ? (
-          <Button disabled={busy} onClick={() => setRemoval('asking')}>
+          <Button sends disabled={busy} onClick={() => setRemoval('asking')}>
             {t.education.remove}
           </Button>
         ) : null}

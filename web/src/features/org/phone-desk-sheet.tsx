@@ -4,6 +4,7 @@ import { interpolate } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
+import { HoldNote } from '../../ui/hold.js'
 import { messages } from './messages.js'
 import { type DeskPlace, type DeskStatus, deskStatus, myDeskPlace, type OfficeViewer } from './my-desk.js'
 import { phoneOfficeMessages } from './phone-office-messages.js'
@@ -77,8 +78,9 @@ export function DeskSheet({
         </>
       ) : null}
       <div className="phn-sheet-actions">
+        <HoldNote />
         {status.kind === 'free' && viewer.present ? (
-          <Button variant="primary" aria-disabled={busy} onClick={() => choose(place.desk.id)}>
+          <Button variant="primary" sends aria-disabled={busy} onClick={() => choose(place.desk.id)}>
             {text.card.take}
           </Button>
         ) : (
@@ -87,7 +89,7 @@ export function DeskSheet({
           </Button>
         )}
         {status.kind === 'mine' && viewer.present ? (
-          <Button aria-disabled={busy} onClick={() => choose(null)}>
+          <Button sends aria-disabled={busy} onClick={() => choose(null)}>
             {text.card.leave}
           </Button>
         ) : null}
