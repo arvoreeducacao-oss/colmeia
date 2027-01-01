@@ -362,9 +362,6 @@
   "web/src/features/org/plan-editor.test.tsx": {
     "TS2322": 1
   },
-  "web/src/features/past-reviews/history-page.tsx": {
-    "TS2741": 1
-  },
   "web/src/features/past-reviews/parts.tsx": {
     "TS2322": 1
   },

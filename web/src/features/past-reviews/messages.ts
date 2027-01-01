@@ -102,5 +102,9 @@ export const messages = {
     title: 'Não encontramos este registro',
     text: 'Ele não existe ou você não tem acesso a ele.',
   },
-  error: { title: 'Não deu para carregar o histórico', text: 'Tente de novo em alguns instantes.' },
+  error: {
+    title: 'Não deu para carregar o histórico',
+    text: 'Tente de novo em alguns instantes.',
+    retry: 'Tentar de novo',
+  },
 }
