@@ -28,7 +28,7 @@ import { referralMessages as t } from './messages.js'
 
 export const referralsBase = '/me/referrals'
 
-const dots: Record<Referral['state'], Status> = {
+export const referralDots: Record<Referral['state'], Status> = {
   invited: 'warn',
   active: 'info',
   hired: 'ok',
@@ -38,8 +38,8 @@ const dots: Record<Referral['state'], Status> = {
 
 export const isOpen = (referral: Referral) => referral.state === 'invited' || referral.state === 'active'
 
-export function stateLine(referral: Referral): string {
-  const date = referral.at ? formatDay(referral.at) : ''
+export function stateLine(referral: Referral, dayOf: (at: string) => string = formatDay): string {
+  const date = referral.at ? dayOf(referral.at) : ''
   const stage = referral.stage ? stageInSentence(referral.stage) : ''
   if (referral.state === 'invited') return t.state.invited
   if (referral.state === 'active') return interpolate(t.state.active, { stage })
@@ -57,7 +57,7 @@ export function summaryOf(referrals: readonly Referral[]): { active: string; tot
 
 const stepKeys = (steps: number) => Array.from({ length: steps }, (_, index) => `step-${index + 1}`)
 
-function Progress({ step, steps }: { step: number; steps: number }) {
+export function Progress({ step, steps }: { step: number; steps: number }) {
   if (steps === 0) return null
   return (
     <span
@@ -97,7 +97,7 @@ function ReferralRow({ referral, onResent }: { referral: Referral; onResent: (re
         {isOpen(referral) ? <Progress step={referral.step} steps={referral.steps} /> : null}
         <ul className="mo-facts">
           <li className="mo-fact is-strong">
-            <StatusDot status={dots[referral.state]} />
+            <StatusDot status={referralDots[referral.state]} />
             {stateLine(referral)}
           </li>
           {referral.state === 'invited' && referral.linkSentAt ? (
@@ -309,19 +309,21 @@ export function failureOf(error: unknown): string {
 
 export const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? ''
 
-export function ReferralForm({
-  openings,
-  openingId,
-  onCancel,
-  onSent,
-  send = refer,
-}: {
+type ReferralFormOptions = {
   openings: readonly ReferableOpening[]
   openingId: string | null
-  onCancel: () => void
   onSent: (referral: Referral) => void
+  onProblem?: () => void
   send?: (input: ReferralInput) => Promise<Referral>
-}) {
+}
+
+export function useReferralForm({
+  openings,
+  openingId,
+  onSent,
+  onProblem,
+  send = refer,
+}: ReferralFormOptions) {
   const [input, setInput] = useState<ReferralInput>({
     openingId: openingId ?? (openings.length === 1 ? (openings[0]?.id ?? '') : ''),
     name: '',
@@ -332,7 +334,6 @@ export function ReferralForm({
   const [errors, setErrors] = useState<FormErrors>({})
   const [failure, setFailure] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
-  const failureId = useId()
   const set = (key: keyof ReferralInput) => (value: string) => {
     setInput((current) => ({ ...current, [key]: value }))
     setErrors((current) => ({ ...current, [key]: undefined }))
@@ -341,7 +342,7 @@ export function ReferralForm({
     event.preventDefault()
     const found = validateReferral(input)
     setErrors(found)
-    if (Object.keys(found).length > 0) return
+    if (Object.keys(found).length > 0) return onProblem?.()
     setSending(true)
     setFailure(null)
     try {
@@ -356,11 +357,27 @@ export function ReferralForm({
       )
     } catch (error) {
       setFailure(failureOf(error))
+      onProblem?.()
     } finally {
       setSending(false)
     }
   }
   const first = firstName(input.name)
+  return {
+    input,
+    set,
+    errors,
+    failure,
+    sending,
+    submit,
+    sendLabel: sending ? t.form.sending : first ? interpolate(t.form.sendTo, { name: first }) : t.form.send,
+  }
+}
+
+export function ReferralForm({ onCancel, ...options }: ReferralFormOptions & { onCancel: () => void }) {
+  const { openings } = options
+  const { input, set, errors, failure, sending, submit, sendLabel } = useReferralForm(options)
+  const failureId = useId()
   return (
     <form className="ref-form" noValidate onSubmit={(event) => void submit(event)}>
       <Select
@@ -412,7 +429,7 @@ export function ReferralForm({
       ) : null}
       <div className="ref-form-actions">
         <Button type="submit" variant="primary" disabled={sending}>
-          {sending ? t.form.sending : first ? interpolate(t.form.sendTo, { name: first }) : t.form.send}
+          {sendLabel}
         </Button>
         <Button type="button" onClick={onCancel}>
           {t.form.cancel}

@@ -53,8 +53,38 @@
   color: var(--ink);
 }
 
-@media (max-width: 720px) {
-  .oe-actions .e-btn {
-    width: 100%;
-  }
+.ex-lead {
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.ex-facts {
+  margin: 0 16px;
+}
+
+.ex-facts > div {
+  padding: 10px 0 12px;
+}
+
+.ex-facts > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.ex-facts dt {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.ex-facts dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  font-size: var(--cera-text-16);
+  line-height: 22px;
+}
+
+.ex-send {
+  margin-inline: 16px;
 }

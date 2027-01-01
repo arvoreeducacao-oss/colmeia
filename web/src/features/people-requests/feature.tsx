@@ -3,10 +3,12 @@ import '../quick-links/quick-links.css'
 import './people-requests.css'
 import { type Resource, useResource } from '../../api/use-resource.js'
 import type { Feature } from '../../app/feature.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { loadOwnLinks, type OwnLinks } from '../quick-links/api.js'
 import { linksIn } from '../quick-links/own-links.js'
 import { loadPeopleRequests, type PeopleRequests } from './api.js'
 import { PeopleRequestsPage, waitingOnYou } from './people-requests-page.js'
+import { PhoneRequestsPage } from './phone-requests.js'
 import { askPeopleTeam, peopleRequestsToday } from './today.js'
 
 export const showsRequests = (resource: Resource<PeopleRequests>): boolean =>
@@ -27,9 +29,13 @@ function useWaitingBadge(): number | undefined {
   return waitingOnYou(resource.data.requests).length || undefined
 }
 
+function RequestsPage() {
+  return usePhone() ? <PhoneRequestsPage /> : <PeopleRequestsPage />
+}
+
 export const feature: Feature = {
   id: 'people-requests',
-  routes: [{ path: 'me/requests', element: <PeopleRequestsPage /> }],
+  routes: [{ path: 'me/requests', element: <RequestsPage /> }],
   today: [peopleRequestsToday],
   ask: [askPeopleTeam],
   nav: [{ slot: 'my_requests', to: '/me/requests', useVisible: useHasRequests, useBadge: useWaitingBadge }],

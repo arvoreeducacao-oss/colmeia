@@ -1,8 +1,9 @@
-import { CaretRight } from '@phosphor-icons/react'
+import { ArrowSquareOut, CaretRight } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { type Status, StatusDot } from '../ui/status-dot.js'
 import { haptic } from './app-bridge.js'
+import { phoneMessages } from './messages.js'
 
 export function PhoneGroup({
   id,
@@ -36,6 +37,7 @@ export function PhoneRow({
   whole = false,
   aside,
   to,
+  href,
   onOpen,
 }: {
   title: string
@@ -44,6 +46,7 @@ export function PhoneRow({
   whole?: boolean
   aside?: ReactNode
   to?: string
+  href?: string
   onOpen?: () => void
 }) {
   const content = (
@@ -66,6 +69,14 @@ export function PhoneRow({
       <Link className="phn-row" to={to}>
         {content}
       </Link>
+    )
+  if (href)
+    return (
+      <a className="phn-row" href={href} target="_blank" rel="noreferrer noopener">
+        {content}
+        <span className="e-visually-hidden">{phoneMessages.ask.newTab}</span>
+        <ArrowSquareOut className="phn-row-go" weight="bold" aria-hidden="true" />
+      </a>
     )
   if (!onOpen) return <div className="phn-row">{content}</div>
   return (

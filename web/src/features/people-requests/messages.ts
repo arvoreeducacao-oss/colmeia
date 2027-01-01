@@ -26,6 +26,12 @@ export const peopleRequestsMessages = {
   what: 'O que pedir aqui',
   empty: 'Nenhum pedido em aberto',
   off: 'Os pedidos ainda não estão ligados',
+  phone: {
+    row: '{id}, de {date}',
+    staged: '{id}, de {date}, {stage}',
+    emptyText: 'O que você pedir ao time de Gente aparece aqui.',
+    offText: 'Para pedir algo, procure o time de Gente.',
+  },
   today: {
     topic: 'Falta a sua resposta',
     detail: '{id}, espera a sua resposta',
