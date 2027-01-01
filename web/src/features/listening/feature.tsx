@@ -1,6 +1,6 @@
 import { useResource } from '../../api/use-resource.js'
 import type { Feature, RouteHandle } from '../../app/feature.js'
-import { followRoute, tellRoute } from '../../app/no-trace.js'
+import { followRoute, publicPages, tellRoute } from '../../app/no-trace.js'
 import { hasPeopleOpsAccess, type Session } from '../../session/session.js'
 import { loadReports } from './api.js'
 import { FollowPage } from './follow-page.js'
@@ -11,7 +11,7 @@ import { RecipientsPage } from './recipients-page.js'
 import { RecoveryPage, RecoverySetupPage } from './recovery-pages.js'
 import { ReportPage } from './report-page.js'
 import { TellPage } from './tell-page.js'
-import { PhoneOrPublicPage } from './tell-routes.js'
+import { LeaveTo, PhoneOrPublicPage } from './tell-routes.js'
 import { needsAnswer } from './view.js'
 import './listening.css'
 import './vault.css'
@@ -51,7 +51,7 @@ export const feature: Feature = {
     {
       path: tellRoute,
       element: (
-        <PhoneOrPublicPage path="/public/listening">
+        <PhoneOrPublicPage path={publicPages['/listening/new']}>
           <TellPage />
         </PhoneOrPublicPage>
       ),
@@ -59,11 +59,12 @@ export const feature: Feature = {
     {
       path: followRoute,
       element: (
-        <PhoneOrPublicPage path="/public/listening/follow">
+        <PhoneOrPublicPage path={publicPages['/listening/follow']}>
           <FollowPage />
         </PhoneOrPublicPage>
       ),
     },
+    ...Object.entries(publicPages).map(([path, page]) => ({ path, element: <LeaveTo path={page} /> })),
   ],
   nav: [
     {

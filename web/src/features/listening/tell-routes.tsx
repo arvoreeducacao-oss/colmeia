@@ -1,10 +1,9 @@
-import { Fragment, type ReactNode, useEffect, useState } from 'react'
+import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { useLocation, useNavigate } from 'react-router'
-import { shownAddress } from '../../app/no-trace.js'
+import { useLocation } from 'react-router'
 import { usePhone } from '../../phone/use-phone.js'
 
-function LeaveTo({ path }: { path: string }) {
+export function LeaveTo({ path }: { path: string }) {
   useEffect(() => window.location.replace(path), [path])
   return null
 }
@@ -19,16 +18,25 @@ function useVisit(): number {
   return visit
 }
 
-function Quiet({ children }: { children: ReactNode }) {
-  const { pathname, search, mask } = useLocation()
-  const navigate = useNavigate()
-  const visit = useVisit()
+export function useForgetInBackground(holds: boolean, forget: () => void): void {
+  const latest = useRef(forget)
+  latest.current = forget
   useEffect(() => {
-    if (!mask) navigate(`${pathname}${search}`, { replace: true, mask: shownAddress })
-  }, [mask, navigate, pathname, search])
-  return mask ? <Fragment key={visit}>{children}</Fragment> : null
+    if (!holds) return
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushSync(() => latest.current())
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [holds])
+}
+
+function Quiet({ children }: { children: ReactNode }) {
+  return <Fragment key={useVisit()}>{children}</Fragment>
 }
 
 export function PhoneOrPublicPage({ path, children }: { path: string; children: ReactNode }) {
-  return usePhone() ? <Quiet>{children}</Quiet> : <LeaveTo path={path} />
+  const phone = usePhone()
+  const { mask } = useLocation()
+  return phone && mask ? <Quiet>{children}</Quiet> : <LeaveTo path={path} />
 }

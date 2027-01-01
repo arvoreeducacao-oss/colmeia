@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
+import { tellRoute } from './no-trace.js'
 import {
   recordReload,
   recordThisReload,
@@ -52,7 +53,7 @@ describe('reload record', () => {
         vi.stubGlobal('window', { location: { pathname } })
         recordThisReload('abc')
       }
-      const masked = { pathname: '/listening/new' }
+      const masked = { pathname: tellRoute }
       vi.stubGlobal('window', { location: { pathname: '/me' }, history: { state: { masked } } })
       recordThisReload('abc')
     } finally {

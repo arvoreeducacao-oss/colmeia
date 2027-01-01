@@ -3,6 +3,7 @@ import { type ReactNode, useLayoutEffect } from 'react'
 import { ScrollRestoration } from 'react-router'
 import { useOffline } from '../api/network.js'
 import { messages } from '../shell/messages.js'
+import { pageTitle } from '../shell/page-header.js'
 import { HoldContext } from '../ui/hold.js'
 import { haptic } from './app-bridge.js'
 import { useKeyboardOpen, usePhoneDocument } from './document-frame.js'
@@ -25,7 +26,7 @@ export function OpenFrame({
   usePhoneDocument('none')
   useKeyboardOpen()
   useLayoutEffect(() => {
-    document.title = messages.brand
+    document.title = pageTitle(phoneMessages.accountPage.title)
   }, [])
   const Icon = closes ? X : CaretLeft
   return (
