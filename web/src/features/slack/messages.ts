@@ -23,6 +23,7 @@ export const messages = {
     cancel: 'Cancelar',
     failed: 'Não foi possível desconectar o Slack. Tente de novo.',
     done: 'Slack desconectado.',
+    stay: 'Continuar conectado',
   },
   results: {
     connected: {

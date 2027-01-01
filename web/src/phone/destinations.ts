@@ -103,8 +103,10 @@ export type Place =
 
 type Address = { pathname: string; search: string }
 
-const opened = (item: NavItem, search: string) =>
-  item.opens !== undefined && new URLSearchParams(search).has(item.opens)
+const opened = (item: NavItem, search: string) => {
+  const params = new URLSearchParams(search)
+  return [item.opens ?? []].flat().some((name) => params.has(name))
+}
 
 export function placeAt(
   nav: Nav,

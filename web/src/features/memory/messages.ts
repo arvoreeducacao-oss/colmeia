@@ -39,6 +39,12 @@ export const messages = {
     team: 'Nenhuma preferência, perfil ou histórico ainda. A Colmeia anota o que a pessoa contar a ela no Slack, e você pode anotar aqui.',
     self: 'Nenhuma nota além do cadastro. Anote aqui, ou conte à Colmeia no Slack, o seu apelido ou o melhor horário para receber mensagens.',
   },
+  phone: {
+    add: 'Anotar algo',
+    note: 'Conte algo para a Colmeia lembrar',
+    kind: 'Tipo',
+    added: 'Anotado.',
+  },
   noteLabel: 'Nota',
   placeholder: { team: 'Anote algo para a Colmeia lembrar…', self: 'Conte algo para a Colmeia lembrar…' },
   add: 'Anotar',

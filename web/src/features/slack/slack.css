@@ -218,3 +218,60 @@
     flex: 1 1 140px;
   }
 }
+
+.phn-page > .sl-notice {
+  align-items: center;
+  margin: 4px 16px 12px;
+  padding: 12px 2px 12px 14px;
+}
+
+.phn-page > .sl-notice .e-btn {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  margin-block: -8px;
+}
+
+.sl-facts {
+  --row-inset: 52px;
+}
+
+.sl-facts .phn-row {
+  align-items: flex-start;
+  min-height: 0;
+}
+
+.sl-facts .phn-row > svg {
+  flex: none;
+  width: 24px;
+  height: 22px;
+  padding: 1px 2px;
+  color: var(--ink-2);
+}
+
+.sl-facts .phn-row > svg.is-ok {
+  color: var(--st-ok);
+}
+
+.sl-email {
+  overflow-wrap: anywhere;
+}
+
+.phn-intro > .sl-since {
+  display: flex;
+  gap: 7px;
+}
+
+.sl-since > .e-dot {
+  margin-top: 7px;
+}
+
+.phn-page > .sl-send {
+  margin: auto 16px 0;
+  padding-top: 24px;
+}
+
+.sl-send > .e-btn > svg {
+  width: 18px;
+  height: 18px;
+}
