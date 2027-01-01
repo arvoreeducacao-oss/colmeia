@@ -502,6 +502,10 @@ button.phn-find {
   padding: 8px 0;
 }
 
+.phn-notice-text:last-child {
+  padding-right: 10px;
+}
+
 .phn-notice-action {
   flex: none;
   min-height: 44px;
@@ -1039,6 +1043,65 @@ nav > .phn-menu:first-child {
   background: var(--track-on);
   color: var(--ink);
   font-weight: 600;
+}
+
+.phn-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+  height: 48px;
+  padding-left: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--cera-radius);
+  background: var(--canvas);
+}
+
+.phn-search:focus-within {
+  border-color: var(--focus);
+}
+
+.phn-search > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-2);
+}
+
+.phn-search > input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--cera-text-16);
+  appearance: none;
+}
+
+.phn-search > input::placeholder {
+  color: var(--ink-2);
+}
+
+.phn-search > input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.phn-search > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 18px;
+  cursor: pointer;
 }
 
 .phn-month {
