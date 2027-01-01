@@ -1,4 +1,5 @@
 export const climateMessages = {
+  teamSummary: { none: 'Nenhuma pesquisa ainda' },
   kind: { survey: 'Pesquisa de clima', pulse: 'Pulso' },
   status: { draft: 'Rascunho', open: 'Aberta', closed: 'Fechada' },
   questionKind: { scale: 'Escala de 1 a 5', nps: 'eNPS de 0 a 10', open: 'Resposta aberta' },

@@ -1,6 +1,12 @@
 import { orgName } from '../../i18n/org-name.js'
 
 export const messages = {
+  teamSummary: {
+    next: '{name}, {day} às {hour}',
+    today: 'hoje',
+    tomorrow: 'amanhã',
+    none: 'Nenhuma 1:1 marcada',
+  },
   periods: {
     label: 'Período',
     '15d': '15 dias',

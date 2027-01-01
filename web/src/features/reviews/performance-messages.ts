@@ -1,4 +1,5 @@
 export const performanceMessages = {
+  teamSummary: { zero: 'Nada para assinar', one: '1 para assinar', other: '{count} para assinar' },
   level: { below: 'Abaixo', meets: 'Atende', above: 'Supera' },
   axis: { performance: 'Desempenho', culture: 'Cultura' },
   cycleStatus: { draft: 'Rascunho', open: 'Aberto', closed: 'Fechado' },

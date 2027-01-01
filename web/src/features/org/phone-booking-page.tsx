@@ -241,7 +241,7 @@ export function PhoneBookingForm({
   }
 
   return (
-    <form className="pho-form" noValidate onSubmit={(event) => void submit(event)}>
+    <form className="phn-form" noValidate onSubmit={(event) => void submit(event)}>
       <SubjectField value={form.title} error={booked.titleError} onChange={(title) => change({ title })} />
       <DayPicker
         value={form.date}
@@ -288,7 +288,7 @@ export function PhoneBookingForm({
         ) : null}
       </div>
       <DayAgenda booked={booked} />
-      <div className="pho-send">
+      <div className="phn-send">
         <Refusal refusal={refusal} />
         <Button type="submit" variant="primary" disabled={conflict !== null || rooms.busy}>
           {rooms.busy ? (booking ? text.savingEdit : text.saving) : booking ? text.saveEdit : text.save}
@@ -302,7 +302,7 @@ function FormBones() {
   return (
     <div role="status" aria-live="polite" aria-busy="true">
       <span className="e-visually-hidden">{text.loading}</span>
-      <div className="phn-bones pho-form" aria-hidden="true">
+      <div className="phn-bones phn-form" aria-hidden="true">
         <Bone width="72px" height={14} />
         <Bone width="100%" height={48} />
         <Bone width="40px" height={14} />
@@ -395,7 +395,7 @@ function ChangeBooking({ office, bookingId }: { office: PhoneOffice; bookingId: 
       {() =>
         booking ? (
           <>
-            <p className="pho-form-room">
+            <p className="phn-form-lead">
               {[booking.roomName, findRoom(office.map, booking.roomId)?.floor.name]
                 .filter(Boolean)
                 .join(', ')}

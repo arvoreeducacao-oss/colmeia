@@ -24,10 +24,22 @@ describe('the phone frame', () => {
   })
 
   it('shows the title once and the tabs of the destination', () => {
-    const html = open('/me/team/time-off')
+    const html = open('/me/time-off', { ...leader, usesTimeClock: true })
+    expect(html).toContain('<h1>Férias e folgas</h1>')
+    expect(html).toMatch(/aria-current="page"[^>]*href="\/me\/time-off"/)
+    expect(html).toContain('href="/me/time-clock"')
+  })
+
+  it('opens Time without tabs and each area of the team as a page with a way back', () => {
+    const html = open('/me/team')
+    expect(html).toContain('data-place="root"')
     expect(html).toContain('<h1>Time</h1>')
-    expect(html).toMatch(/aria-current="page"[^>]*href="\/me\/team\/time-off"/)
-    expect(html).toContain('href="/me/team/reviews"')
+    expect(html).not.toContain('class="phn-tabs"')
+    for (const path of ['/me/team/time-off', '/me/leadership', '/me/team/reviews', '/me/team/climate']) {
+      const area = open(path)
+      expect(area).toContain('data-place="inner" data-bar="none"')
+      expect(area).toContain('aria-label="Voltar"')
+    }
   })
 
   it('opens an item without the bar and with a way back', () => {
