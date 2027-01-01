@@ -29,7 +29,8 @@ import {
   recipientSince,
   waitingFor,
 } from './recipients-page.js'
-import { detailSituation, groupOpenings, ReportBody } from './report-page.js'
+import { detailSituation, groupOpenings } from './report-forms.js'
+import { ReportBody } from './report-page.js'
 import { countByFilter, daysSince, filterReports, needsAnswer, situationOf, sortReports } from './view.js'
 
 const now = new Date('2026-12-16T15:00:00.000Z')

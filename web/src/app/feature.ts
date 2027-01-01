@@ -15,9 +15,14 @@ export type NavEntry = {
   opens?: string | readonly string[]
   find?: { to: string; label: string }
   useSummary?: () => string | null | undefined
+  quiet?: boolean
 }
 
-export type RouteHandle = { closes?: boolean; parentOf?: (params: Params<string>) => string }
+export type RouteHandle = {
+  closes?: boolean
+  parentOf?: (params: Params<string>) => string
+  quietTitle?: string
+}
 
 export type Feature = {
   id: string

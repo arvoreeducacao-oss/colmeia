@@ -57,6 +57,12 @@ export type Destination = {
 
 export const homeRoute = '/'
 export const accountRoute = '/me'
+const listeningRoute = '/listening'
+
+export const ownItems = (nav: Nav): NavItem[] => [
+  ...navItems(nav, 'me'),
+  ...navItems(nav, 'people_ops').filter((item) => item.slot === 'listening'),
+]
 
 export function destinationsOf(nav: Nav, options: { trainingOnly?: boolean } = {}): Destination[] {
   const items = navItems(nav, 'me')
@@ -84,10 +90,7 @@ const accountGroups: readonly (readonly NavSlot[])[] = [
 
 export function accountGroupsOf(nav: Nav, destinations: readonly Destination[]): NavItem[][] {
   const inBar = new Set(destinations.flatMap((destination) => destination.items.map((item) => item.slot)))
-  const items = [
-    ...navItems(nav, 'me').filter((item) => !inBar.has(item.slot)),
-    ...navItems(nav, 'people_ops').filter((item) => item.slot === 'listening'),
-  ]
+  const items = ownItems(nav).filter((item) => !inBar.has(item.slot))
   const placed = new Set(accountGroups.flat())
   const groups = accountGroups.map((slots) =>
     slots.flatMap((slot) => items.filter((item) => item.slot === slot)),
@@ -115,7 +118,7 @@ export function placeAt(
 ): Place {
   if (pathname === homeRoute) return { kind: 'today' }
   if (pathname === accountRoute) return { kind: 'inner', parent: homeRoute }
-  const items = navItems(nav, 'me')
+  const items = ownItems(nav)
   const here = items.find((item) => item.to === pathname)
   if (here && opened(here, search)) return { kind: 'inner', parent: here.to }
   const destination = here && destinations.find((candidate) => candidate.items.includes(here))
@@ -130,6 +133,7 @@ export function placeAt(
 
 export function phoneMode(nav: Nav, pathname: string, chosen: NavMode): NavMode {
   if (pathname === homeRoute || pathname === accountRoute) return 'me'
+  if (matchesPath(listeningRoute, pathname)) return 'me'
   return activeNavItem(nav, pathname)?.mode ?? (matchesPath(accountRoute, pathname) ? 'me' : chosen)
 }
 

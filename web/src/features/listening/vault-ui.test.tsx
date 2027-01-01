@@ -7,11 +7,13 @@ import type { Recovery } from './e2e-api.js'
 import { exampleRecipientList, exampleReport, exampleReports } from './example-data.js'
 import { HolderNotice, ReportsTable } from './inbox-page.js'
 import { RecipientsBody } from './recipients-page.js'
-import { compactCode, groupCode, RecoverySetupView, RequestCardView } from './recovery-pages.js'
+import { compactCode, groupCode } from './recovery-forms.js'
+import { RecoverySetupView, RequestCardView } from './recovery-pages.js'
 import { openReport } from './report-open.js'
 import { ReportBody } from './report-page.js'
 import { KeyMismatchError } from './vault.js'
-import { digitsOnly, holderAsideOf, holderNoticeOf, UnlockCardView, unlockProblemOf } from './vault-ui.js'
+import { digitsOnly, holderAsideOf, holderNoticeOf, unlockProblemOf } from './vault-forms.js'
+import { UnlockCardView } from './vault-ui.js'
 
 const now = new Date('2026-12-16T15:00:00.000Z')
 const noop = () => {}

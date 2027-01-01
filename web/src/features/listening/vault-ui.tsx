@@ -1,6 +1,5 @@
 import { EyeSlash, Info, Key, LockKey, ShieldWarning } from '@phosphor-icons/react'
-import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
-import { UnlockError } from '../../../../src/e2e/index.js'
+import { type FormEvent, type ReactNode, useState } from 'react'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card.js'
@@ -9,36 +8,26 @@ import { Input } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { Steps } from '../../ui/steps.js'
 import type { PersonBrief } from './api.js'
-import { cancelRecoveryRequest, type KeyStatus } from './e2e-api.js'
+import type { KeyStatus } from './e2e-api.js'
 import { listeningMessages } from './messages.js'
 import {
-  createPasskeyFailure,
-  deviceLabel,
-  PasskeyCancelledError,
-  PasskeyUnavailableError,
-  passkeysAvailable,
-} from './passkey.js'
-import {
-  askForRecovery,
-  type DevicePasskey,
-  KeyMismatchError,
-  type NewKey,
-  prepareKeyWithPhrase,
-  prepareKeyWithPin,
-  registerDevicePasskey,
-  registerNewKey,
-  shareGrants,
-  unlockKey,
-  unlockWayOf,
-} from './vault.js'
+  digitsOnly,
+  holderAsideOf,
+  holderNoticeOf,
+  PIN_LENGTH,
+  type SetupPurpose,
+  type UnlockProblem,
+  type UnlockWay,
+  unlockErrorsOf,
+  useCancelRecovery,
+  useKeySetup,
+  useShared,
+  useUnlock,
+} from './vault-forms.js'
 import { lockSession, useVaultSession, type VaultSession } from './vault-session.js'
 import { dayOf, hourOf } from './view.js'
 
 const text = listeningMessages.vault
-
-export const PIN_LENGTH = 6
-
-export const digitsOnly = (value: string) => value.replace(/\D/g, '').slice(0, PIN_LENGTH)
 
 function SecretField({
   label,
@@ -90,19 +79,7 @@ function Notice({ children, risk = false }: { children: ReactNode; risk?: boolea
 }
 
 export function UnlockedBar({ session }: { session: VaultSession }) {
-  const [shared, setShared] = useState(0)
-  useEffect(() => {
-    let current = true
-    shareGrants(session).then(
-      (count) => {
-        if (current) setShared(count)
-      },
-      () => undefined,
-    )
-    return () => {
-      current = false
-    }
-  }, [session])
+  const shared = useShared(session)
   return (
     <div className="vt-bar" role="status">
       <span className="vt-bar-state">
@@ -118,16 +95,6 @@ export function UnlockedBar({ session }: { session: VaultSession }) {
   )
 }
 
-export type UnlockProblem = 'wrong' | 'empty' | 'cancelled' | 'unavailable' | 'mismatch' | 'failed'
-
-export function unlockProblemOf(error: unknown): UnlockProblem {
-  if (error instanceof KeyMismatchError) return 'mismatch'
-  if (error instanceof UnlockError) return 'wrong'
-  if (error instanceof PasskeyCancelledError) return 'cancelled'
-  if (error instanceof PasskeyUnavailableError) return 'unavailable'
-  return 'failed'
-}
-
 export function UnlockCardView({
   way,
   secret,
@@ -137,7 +104,7 @@ export function UnlockCardView({
   onSubmit,
   onForgot,
 }: {
-  way: 'pin' | 'phrase'
+  way: UnlockWay
   secret: string
   onSecret: (value: string) => void
   busy: boolean
@@ -145,18 +112,7 @@ export function UnlockCardView({
   onSubmit: () => void
   onForgot: () => void
 }) {
-  const fieldError =
-    problem === 'wrong'
-      ? way === 'pin'
-        ? text.unlock.wrongPin
-        : text.unlock.wrongPhrase
-      : problem === 'empty'
-        ? way === 'pin'
-          ? text.unlock.empty
-          : text.unlock.emptyPhrase
-        : null
-  const formError =
-    problem === 'cancelled' || problem === 'unavailable' || problem === 'failed' ? text.unlock[problem] : null
+  const errors = unlockErrorsOf(problem, way)
   return (
     <Card className="vt-card vt-strip">
       <CardContent>
@@ -192,7 +148,7 @@ export function UnlockCardView({
               label={way === 'pin' ? text.unlock.pinLabel : text.unlock.phraseLabel}
               value={secret}
               onChange={onSecret}
-              error={fieldError}
+              error={errors.field}
               pin={way === 'pin'}
               autoFocus
             />
@@ -201,9 +157,9 @@ export function UnlockCardView({
             </Button>
           </form>
         </div>
-        {formError ? (
+        {errors.form ? (
           <p className="e-field-error" role="alert">
-            {formError}
+            {errors.form}
           </p>
         ) : null}
       </CardContent>
@@ -212,62 +168,18 @@ export function UnlockCardView({
 }
 
 export function UnlockCard({ status, onForgot }: { status: KeyStatus; onForgot: () => void }) {
-  const way = unlockWayOf(status) ?? 'pin'
-  const [secret, setSecret] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [problem, setProblem] = useState<UnlockProblem | null>(null)
-  const submit = async () => {
-    if (!secret.trim()) {
-      setProblem('empty')
-      return
-    }
-    setBusy(true)
-    setProblem(null)
-    try {
-      await unlockKey(status, way === 'pin' ? { pin: secret } : { phrase: secret })
-      setSecret('')
-    } catch (error) {
-      setProblem(unlockProblemOf(error))
-    } finally {
-      setBusy(false)
-    }
-  }
+  const { way, secret, busy, problem, submit, type } = useUnlock(status)
   return (
     <UnlockCardView
       way={way}
       secret={secret}
-      onSecret={(value) => {
-        setSecret(value)
-        if (problem === 'empty' || problem === 'wrong') setProblem(null)
-      }}
+      onSecret={type}
       busy={busy}
       problem={problem}
       onSubmit={() => void submit()}
       onForgot={onForgot}
     />
   )
-}
-
-type SetupPhase = 'device' | 'pin' | 'unsupported' | 'phrase'
-
-export type SetupProblem =
-  | 'cancelled'
-  | 'failed'
-  | 'pinShort'
-  | 'pinMismatch'
-  | 'phraseShort'
-  | 'phraseMismatch'
-  | 'deviceFailed'
-  | null
-
-export const holderNoticeOf = (holder: PersonBrief | null, ready: boolean) => {
-  if (!holder) return text.setup.noHolderNotice
-  return interpolate(ready ? text.setup.holderNotice : text.setup.holderPendingNotice, { name: holder.name })
-}
-
-export const holderAsideOf = (holder: PersonBrief | null, ready: boolean) => {
-  if (!holder) return text.setup.asideNoHolder
-  return interpolate(ready ? text.setup.asideHolder : text.setup.asideHolderPending, { name: holder.name })
 }
 
 function SetupAside({ holder, ready }: { holder: PersonBrief | null; ready: boolean }) {
@@ -302,96 +214,16 @@ export function KeySetupCard({
   onDone,
   onBack,
 }: {
-  purpose: 'create' | 'recover'
+  purpose: SetupPurpose
   holder: PersonBrief | null
   recoveryReady?: boolean
   person: { id: string; name: string }
   onDone: () => void
   onBack?: () => void
 }) {
-  const [phase, setPhase] = useState<SetupPhase>(passkeysAvailable() ? 'device' : 'unsupported')
-  const [passkey, setPasskey] = useState<DevicePasskey | null>(null)
-  const [first, setFirst] = useState('')
-  const [second, setSecond] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [problem, setProblem] = useState<SetupProblem>(null)
-  const [copied, setCopied] = useState<'done' | 'failed' | null>(null)
+  const setup = useKeySetup({ purpose, holder, person, onDone })
+  const { phase, first, second, busy, problem, problemText, copied } = setup
   const recover = purpose === 'recover'
-  const device = deviceLabel(globalThis.navigator?.userAgent ?? '')
-
-  const registerDevice = async () => {
-    setBusy(true)
-    setProblem(null)
-    try {
-      setPasskey(await registerDevicePasskey(person))
-      setPhase('pin')
-    } catch (error) {
-      if (error instanceof PasskeyUnavailableError) setPhase('unsupported')
-      else setProblem(createPasskeyFailure(error))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const finish = async (prepare: () => Promise<NewKey>) => {
-    setBusy(true)
-    setProblem(null)
-    try {
-      const key = await prepare()
-      if (recover) await askForRecovery(key, device)
-      else await registerNewKey(key)
-      setFirst('')
-      setSecond('')
-      onDone()
-    } catch {
-      setProblem('failed')
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const submitPin = () => {
-    if (first.length !== PIN_LENGTH) return setProblem('pinShort')
-    if (first !== second) return setProblem('pinMismatch')
-    if (passkey) void finish(() => prepareKeyWithPin(passkey, first))
-  }
-
-  const submitPhrase = () => {
-    const words = first.trim().split(/\s+/).filter(Boolean).length
-    if (words < 5 && Array.from(first.trim()).length < 24) return setProblem('phraseShort')
-    if (first.trim().toLowerCase() !== second.trim().toLowerCase()) return setProblem('phraseMismatch')
-    void finish(() => prepareKeyWithPhrase(first))
-  }
-
-  const copyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(globalThis.location.href)
-      setCopied('done')
-    } catch {
-      setCopied('failed')
-    }
-  }
-
-  const title = recover ? text.recover.title : text.setup.title
-  const lead = recover
-    ? holder
-      ? interpolate(text.recover.lead, { name: holder.name })
-      : text.recover.leadNoName
-    : text.setup.lead
-  const submitLabel =
-    recover && holder ? interpolate(text.recover.submit, { name: holder.name }) : text.setup.create
-  const busyLabel = recover ? text.recover.submitting : text.setup.creating
-  const problemText = problem
-    ? problem === 'failed'
-      ? recover
-        ? text.recover.failed
-        : text.setup.failed
-      : problem === 'cancelled'
-        ? text.setup.deviceCancelled
-        : problem === 'deviceFailed'
-          ? text.setup.deviceFailed
-          : text.setup[problem]
-    : null
 
   if (recover && !holder)
     return (
@@ -419,16 +251,8 @@ export function KeySetupCard({
         </CardHeader>
         <CardContent>
           <div className="vt-actions">
-            <Button onClick={() => void copyAddress()}>{text.setup.otherBrowser}</Button>
-            <Button
-              variant="primary"
-              onClick={() => {
-                setProblem(null)
-                setFirst('')
-                setSecond('')
-                setPhase('phrase')
-              }}
-            >
+            <Button onClick={() => void setup.copyAddress()}>{text.setup.otherBrowser}</Button>
+            <Button variant="primary" onClick={setup.startPhrase}>
               {text.setup.withPhrase}
             </Button>
           </div>
@@ -459,25 +283,19 @@ export function KeySetupCard({
             noValidate
             onSubmit={(event: FormEvent) => {
               event.preventDefault()
-              submitPhrase()
+              setup.submitPhrase()
             }}
           >
             <SecretField
               label={text.setup.phraseLabel}
               value={first}
-              onChange={(value) => {
-                setFirst(value)
-                setProblem(null)
-              }}
+              onChange={setup.typeFirst}
               error={problem === 'phraseShort' ? text.setup.phraseShort : null}
             />
             <SecretField
               label={text.setup.phraseRepeat}
               value={second}
-              onChange={(value) => {
-                setSecond(value)
-                setProblem(null)
-              }}
+              onChange={setup.typeSecond}
               error={problem === 'phraseMismatch' ? text.setup.phraseMismatch : null}
             />
             {problem === 'failed' ? (
@@ -486,11 +304,11 @@ export function KeySetupCard({
               </p>
             ) : null}
             <div className="vt-actions">
-              <Button type="button" onClick={() => setPhase('unsupported')} disabled={busy}>
+              <Button type="button" onClick={setup.leavePhrase} disabled={busy}>
                 {text.setup.back}
               </Button>
               <Button type="submit" variant="primary" disabled={busy}>
-                {busy ? busyLabel : submitLabel}
+                {busy ? setup.busyLabel : setup.submitLabel}
               </Button>
             </div>
           </form>
@@ -503,8 +321,8 @@ export function KeySetupCard({
   return (
     <Card className="vt-card vt-wide">
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{lead}</CardDescription>
+        <CardTitle>{setup.title}</CardTitle>
+        <CardDescription>{setup.lead}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="vt-setup-grid">
@@ -516,12 +334,12 @@ export function KeySetupCard({
                 {
                   key: 'device',
                   title: text.setup.deviceStep,
-                  decision: `${text.setup.deviceDone} · ${device}`,
+                  decision: `${text.setup.deviceDone} · ${setup.device}`,
                   content: (
                     <div className="vt-step">
                       <p className="vt-muted">{text.setup.deviceHint}</p>
                       <div className="vt-actions">
-                        <Button variant="primary" disabled={busy} onClick={() => void registerDevice()}>
+                        <Button variant="primary" disabled={busy} onClick={() => void setup.registerDevice()}>
                           {busy ? text.setup.deviceBusy : text.setup.deviceButton}
                         </Button>
                       </div>
@@ -542,16 +360,13 @@ export function KeySetupCard({
                       noValidate
                       onSubmit={(event: FormEvent) => {
                         event.preventDefault()
-                        submitPin()
+                        setup.submitPin()
                       }}
                     >
                       <SecretField
                         label={text.setup.pinLabel}
                         value={first}
-                        onChange={(value) => {
-                          setFirst(value)
-                          setProblem(null)
-                        }}
+                        onChange={setup.typeFirst}
                         hint={text.setup.pinHint}
                         error={problem === 'pinShort' ? text.setup.pinShort : null}
                         pin
@@ -560,10 +375,7 @@ export function KeySetupCard({
                       <SecretField
                         label={text.setup.pinRepeat}
                         value={second}
-                        onChange={(value) => {
-                          setSecond(value)
-                          setProblem(null)
-                        }}
+                        onChange={setup.typeSecond}
                         error={problem === 'pinMismatch' ? text.setup.pinMismatch : null}
                         pin
                       />
@@ -574,7 +386,7 @@ export function KeySetupCard({
                       ) : null}
                       <div className="vt-actions">
                         <Button type="submit" variant="primary" disabled={busy}>
-                          {busy ? busyLabel : submitLabel}
+                          {busy ? setup.busyLabel : setup.submitLabel}
                         </Button>
                       </div>
                     </form>
@@ -605,23 +417,10 @@ export function PendingRecoveryCard({
   holder: PersonBrief | null
   onChanged: () => void
 }) {
-  const [busy, setBusy] = useState(false)
-  const [failed, setFailed] = useState(false)
   const request = status.request
+  const { busy, failed, cancel } = useCancelRecovery(request?.id, onChanged)
   if (!request) return null
   const when = new Date(request.createdAt)
-  const cancel = async () => {
-    setBusy(true)
-    setFailed(false)
-    try {
-      await cancelRecoveryRequest(request.id)
-      onChanged()
-    } catch {
-      setFailed(true)
-    } finally {
-      setBusy(false)
-    }
-  }
   return (
     <Card className="vt-card">
       <CardHeader>

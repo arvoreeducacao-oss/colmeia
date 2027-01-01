@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { reportDetailSchema } from './api.js'
 import { exampleReport, exampleReportRows } from './example-data.js'
 import { InvolvedBox } from './involved.js'
-import { groupOpenings, ReportBody } from './report-page.js'
+import { groupOpenings } from './report-forms.js'
+import { ReportBody } from './report-page.js'
 
 const rita = { id: 'p-rita', name: 'Rita Fictícia' }
 const rafael = { id: 'p-rafael', name: 'Rafael Moreira' }

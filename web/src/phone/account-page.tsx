@@ -110,7 +110,7 @@ export function AccountView() {
     document.title = pageTitle(text.title)
   }, [])
   return (
-    <NavCountsProvider items={groups.flat()}>
+    <NavCountsProvider items={groups.flat().filter(({ quiet }) => !quiet)}>
       <div className="phn-own">
         <div className="phn-own-head">
           <Avatar name={session.person.name} personId={session.person.id} size="lg" />

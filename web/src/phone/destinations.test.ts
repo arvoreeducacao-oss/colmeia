@@ -118,6 +118,18 @@ describe('the place of an address', () => {
 describe('the side of an address', () => {
   const nav = navOf(everyRole)
 
+  it('opens the channel of who receives reports in the phone frame, back to the account', () => {
+    const receives = navOf({ ...everyRole, roles: [...everyRole.roles, 'listening_recipient'] })
+    const destinations = destinationsOf(receives)
+    const at = (pathname: string, search = '') => placeAt(receives, destinations, { pathname, search })
+    for (const pathname of ['/listening', '/listening/reports/some-report', '/listening/recovery']) {
+      expect(phoneMode(receives, pathname, 'people_ops')).toBe('me')
+    }
+    expect(at('/listening')).toMatchObject({ kind: 'inner', parent: '/me' })
+    expect(at('/listening', '?recover')).toMatchObject({ kind: 'inner', parent: '/listening' })
+    expect(at('/listening/reports/some-report')).toMatchObject({ kind: 'inner', parent: '/listening' })
+  })
+
   it('keeps the pages of the people team in their own frame', () => {
     expect(phoneMode(nav, '/decide', 'me')).toBe('people_ops')
     expect(phoneMode(nav, '/time-off', 'me')).toBe('people_ops')

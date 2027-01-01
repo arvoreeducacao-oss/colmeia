@@ -1,7 +1,11 @@
+import { ApiError } from '../../api/fetch-json.js'
 import type { Status } from '../../ui/status-dot.js'
 import type { ReportSummary } from './api.js'
 
 export const timeZone = 'America/Sao_Paulo'
+
+export const errorStatus = (error: unknown): number | null =>
+  error instanceof ApiError ? error.status : null
 
 export type ListFilter = 'open' | 'closed' | 'all'
 export type Situation = 'new' | 'waiting' | 'in_review' | 'closed'
