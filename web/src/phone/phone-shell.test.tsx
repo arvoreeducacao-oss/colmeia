@@ -24,7 +24,7 @@ describe('the phone frame', () => {
   })
 
   it('shows the title once and the tabs of the destination', () => {
-    const html = open('/me/time-off', { ...leader, usesTimeClock: true })
+    const html = open('/me/time-off', { ...leader, clock: true })
     expect(html).toContain('<h1>Férias e folgas</h1>')
     expect(html).toMatch(/aria-current="page"[^>]*href="\/me\/time-off"/)
     expect(html).toContain('href="/me/time-clock"')
