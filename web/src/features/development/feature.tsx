@@ -2,10 +2,12 @@ import { useResource } from '../../api/use-resource.js'
 import type { Feature } from '../../app/feature.js'
 import { TeamRedirect, TeamScope } from '../../app/team-scope.js'
 import { plural } from '../../i18n/format.js'
+import { usePhone } from '../../phone/use-phone.js'
 import { leadsSomeone, type Session } from '../../session/session.js'
 import { loadPlans, teamPlansPath } from './api.js'
 import { developmentMessages } from './messages.js'
 import { MyPlanPage } from './mine-page.js'
+import { PhonePlanPage, planParam } from './phone-plan.js'
 import { PlanPage } from './plan-page.js'
 import { PlansPage } from './plans-page.js'
 import './development.css'
@@ -29,6 +31,10 @@ function useTeamPlansSummary(): string | null | undefined {
   )
 }
 
+function MinePage() {
+  return usePhone() ? <PhonePlanPage /> : <MyPlanPage />
+}
+
 export const feature: Feature = {
   id: 'development',
   routes: [
@@ -41,7 +47,7 @@ export const feature: Feature = {
       ),
     },
     { path: 'development/plans/:planId', element: <PlanPage /> },
-    { path: 'me/development', element: <MyPlanPage /> },
+    { path: 'me/development', element: <MinePage /> },
     {
       path: 'me/team/development',
       element: (
@@ -62,6 +68,6 @@ export const feature: Feature = {
   nav: [
     { slot: 'development', to: '/development', visible: followsAllPlans, useBadge: useStalledBadge },
     { slot: 'team_development', to: teamPlansPath, visible: leadsSomeone, useSummary: useTeamPlansSummary },
-    { slot: 'my_development', to: '/me/development' },
+    { slot: 'my_development', to: '/me/development', opens: planParam },
   ],
 }

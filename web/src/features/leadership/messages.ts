@@ -276,6 +276,18 @@ export const messages = {
     },
     missing: { title: 'Conversa não encontrada.', text: 'Ela pode ter sido apagada pelo gravador.' },
   },
+  phone: {
+    one: 'Conversa',
+    list: 'Conversas',
+    unit: 'nota na régua',
+    helpLabel: 'Como a nota é contada',
+    help: 'A nota vai de 0 a 10 e diz quanto da régua a conversa cumpriu. Conversa que não passou pela régua fica sem nota.',
+    criteriaLabel: 'O que a régua olha num feedback',
+    met: 'Cumpriu: {list}.',
+    missed: 'Faltou: {list}.',
+    at: 'minuto {time}',
+    newTab: '(abre em outra aba)',
+  },
   rubric: {
     crumb: 'Lideranças',
     title: 'Régua da liderança',

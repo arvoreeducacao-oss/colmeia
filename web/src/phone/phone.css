@@ -607,6 +607,22 @@ button.phn-find {
   width: 100%;
 }
 
+.phn-meter {
+  display: block;
+  overflow: hidden;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--tile);
+}
+
+.phn-meter > i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--mark);
+  transition: width var(--cera-dur-slow) var(--cera-ease-out);
+}
+
 .phn-group-title {
   display: flex;
   align-items: baseline;
