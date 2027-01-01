@@ -669,6 +669,17 @@ export function createMockRecruitingClient(
     found.stageDecision = null
   }
 
+  const advanceApplication = (applicationId: string, stage: string) => {
+    const found = application(applicationId)
+    const reached = found.steps.findIndex((step) => step.name === stage)
+    found.steps = found.steps.map((step, index) => {
+      if (index < reached) return { ...step, status: 'done' }
+      return index === reached ? { ...step, status: 'current' } : step
+    })
+    found.allowedActions = []
+    found.stageDecision = null
+  }
+
   const intakes = new Map<string, RequestedOpening>()
 
   const requestOpening = (text: string): RequestedOpening => {
@@ -908,10 +919,10 @@ export function createMockRecruitingClient(
     },
     async decide(decisionId, optionId) {
       const decided = data.applications.find(({ stageDecision }) => stageDecision?.id === decisionId)
-      if (decided) {
+      if (decided?.stageDecision) {
         decisions.push({ decisionId, optionId })
         if (optionId === 'reject') closeApplication(decided.id, 'failed')
-        decided.stageDecision = null
+        else advanceApplication(decided.id, decided.stageDecision.next)
         return
       }
       const owner = data.openings.find((o) => o.decisions.some((d) => d.id === decisionId))

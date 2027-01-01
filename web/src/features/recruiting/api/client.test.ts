@@ -452,7 +452,10 @@ describe('mock recruiting client', () => {
     const before = await mock.getApplication(exampleIds.marinaApplication)
     const decisionId = before.stageDecision?.id ?? ''
     await mock.decide(decisionId, 'advance')
-    expect((await mock.getApplication(exampleIds.marinaApplication)).stageDecision).toBeNull()
+    const after = await mock.getApplication(exampleIds.marinaApplication)
+    expect(after.stageDecision).toBeNull()
+    expect(after.allowedActions).toEqual([])
+    expect(after.steps.find((step) => step.status === 'current')?.name).toBe(before.stageDecision?.next)
     await expect(mock.decide(decisionId, 'advance')).rejects.toMatchObject({ status: 404 })
   })
 
