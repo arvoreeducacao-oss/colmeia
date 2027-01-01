@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import type { Board, MyTimeOff, TimeOffRequest } from './api.js'
 import { checkAsk } from './asking.js'
-import type { Period } from './balance.js'
+import { firstVacationOn, type Period } from './balance.js'
 import { boardExample, emptyBoardExample, fittingCard, mineExample } from './example-data.js'
 import { AskSummary, failureText, nextRange, openingMonth, PhoneAskForm } from './phone-ask.js'
 import { BalanceCard } from './phone-balance.js'
@@ -40,6 +40,38 @@ describe('the balance on the phone', () => {
     expect(overdue).toContain('o prazo para tirar venceu em 01/12/2026')
     expect(overdue).toContain('e-dot risk')
     expect(show({ ...mineExample, periods: [{ ...period, estimated: true }] })).toContain('estimado')
+  })
+
+  it('tells who is in the first year when the first vacation opens, and still lets them ask', () => {
+    const first = (periods: Period[]) =>
+      renderToStaticMarkup(
+        <BalanceCard
+          mine={{ ...mineExample, periods }}
+          today={today}
+          startDate="2026-12-14"
+          onAsk={nothing}
+        />,
+      )
+    const [period] = mineExample.periods as [Period]
+    const opens = 'As primeiras férias liberam em 14 de dezembro de 2027.'
+    expect(first([])).toContain('<b>0 dias</b><span>para tirar agora</span>')
+    expect(first([])).toContain(opens)
+    expect(first([])).toContain('Pedir férias ou folga')
+    const acquiring = first([
+      {
+        ...period,
+        acquiredFrom: '2026-12-14',
+        acquiredTo: '2027-12-13',
+        inProgress: true,
+        takenDays: 0,
+        remainingDays: 30,
+      },
+    ])
+    expect(acquiring).toContain('<b>30 dias</b>')
+    expect(acquiring).toContain(opens)
+    expect(acquiring).not.toContain('tq-ticks')
+    expect(firstVacationOn('2025-12-16', today)).toBeNull()
+    expect(firstVacationOn('2027-01-04', today)).toBeNull()
   })
 
   it('still lets a person without a balance ask', () => {

@@ -1,4 +1,5 @@
 import { interpolate } from '../../i18n/format.js'
+import { addMonths } from '../../ui/date.js'
 import type { MyTimeOff } from './api.js'
 import { dayMonth, numericDate } from './format.js'
 import { messages } from './messages.js'
@@ -30,6 +31,12 @@ export function preferredNote(period: Period, today: string): string | undefined
 
 export const isOverdue = (period: Period, today: string) =>
   !period.inProgress && period.remainingDays > 0 && period.deadline !== null && period.deadline < today
+
+export function firstVacationOn(startDate: string | null, today: string): string | null {
+  if (!startDate || startDate > today) return null
+  const opens = addMonths(startDate, 12)
+  return opens > today ? opens : null
+}
 
 export const periodNote = (period: Period, today: string): string =>
   [deadlineNote(period, today), preferredNote(period, today)].filter(Boolean).join(' · ')

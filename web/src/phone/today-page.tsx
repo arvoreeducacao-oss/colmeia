@@ -1,7 +1,8 @@
-import { CaretRight } from '@phosphor-icons/react'
-import { type ReactNode, useEffect, useId } from 'react'
+import { CaretRight, IconContext } from '@phosphor-icons/react'
+import { type ReactNode, useEffect, useId, useState } from 'react'
 import { Link } from 'react-router'
 import type { TodayItem } from '../app/phone-entries.js'
+import { interpolate } from '../i18n/format.js'
 import { leadsSomeone } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
 import { pageTitle } from '../shell/page-header.js'
@@ -9,12 +10,14 @@ import { Avatar } from '../ui/avatar.js'
 import { Bone } from '../ui/bone.js'
 import { Button, ButtonLink } from '../ui/button.js'
 import { StatusDot } from '../ui/status-dot.js'
+import { haptic } from './app-bridge.js'
 import { useToday } from './frame.js'
 import { phoneMessages } from './messages.js'
 import { summaryOf, type Today, topicOf } from './today.js'
 import { PhoneTrouble } from './trouble.js'
 
 const text = phoneMessages.today
+const shownToSee = 4
 
 function RowText({ item }: { item: TodayItem }) {
   return (
@@ -22,19 +25,31 @@ function RowText({ item }: { item: TodayItem }) {
       {item.at ? (
         <span className={item.at.quiet ? 'phn-row-at is-quiet' : 'phn-row-at'}>{item.at.label}</span>
       ) : null}
+      {item.icon ? <IconContext.Provider value={{ weight: 'bold' }}>{item.icon}</IconContext.Provider> : null}
       {item.person ? <Avatar name={item.person.name} personId={item.person.id} /> : null}
       <span className="phn-row-text">
         <span className="phn-row-title">{item.title}</span>
-        <span className="phn-row-detail">
-          {item.warn ? <StatusDot status="warn" /> : null}
-          <span className="phn-cut">{item.detail}</span>
-        </span>
+        {item.detail ? (
+          <span className="phn-row-detail">
+            {item.warn ? <StatusDot status="warn" /> : null}
+            <span className="phn-cut">{item.detail}</span>
+          </span>
+        ) : null}
       </span>
     </>
   )
 }
 
 export function TodayRow({ item }: { item: TodayItem }) {
+  if (!item.to) {
+    return (
+      <li>
+        <div className="phn-row">
+          <RowText item={item} />
+        </div>
+      </li>
+    )
+  }
   if (item.action) {
     return (
       <li>
@@ -61,23 +76,47 @@ function Group({
   title,
   counted = false,
   items,
+  keep = items.length,
 }: {
   title: string
   counted?: boolean
+  keep?: number
   items: readonly TodayItem[]
 }) {
   const id = useId()
+  const [all, setAll] = useState(false)
   if (items.length === 0) return null
+  const short = !all && items.length > keep
+  const look = items.some((item) => item.person)
+    ? ' with-photos'
+    : items.some((item) => item.icon)
+      ? ' with-icons'
+      : ''
   return (
     <section className="phn-group" aria-labelledby={id}>
       <h2 className="phn-group-title" id={id}>
         {title}
         {counted ? <span className="phn-group-count">{items.length}</span> : null}
       </h2>
-      <ul className={items.some((item) => item.person) ? 'phn-rows with-photos' : 'phn-rows'}>
-        {items.map((item) => (
+      <ul className={`phn-rows${look}`}>
+        {(short ? items.slice(0, keep - 1) : items).map((item) => (
           <TodayRow key={item.id} item={item} />
         ))}
+        {short ? (
+          <li>
+            <button
+              type="button"
+              className="phn-row phn-row-more"
+              aria-expanded={false}
+              onClick={() => {
+                haptic('tap')
+                setAll(true)
+              }}
+            >
+              {interpolate(text.all, { total: items.length })}
+            </button>
+          </li>
+        ) : null}
       </ul>
     </section>
   )
@@ -86,7 +125,7 @@ function Group({
 function LeadCard({ lead }: { lead: NonNullable<Today['lead']> }) {
   const { item, urgent, deciding } = lead
   const card = item.lead
-  if (!card) return null
+  if (!card || !item.to) return null
   const tone = 'tone' in card && card.tone ? card.tone : urgent ? 'risk' : deciding ? 'person' : 'warn'
   return (
     <section className="phn-lead" aria-label={topicOf(lead)}>
@@ -172,6 +211,7 @@ export function TodayView({ today, leads }: { today: Today; leads: boolean }): R
   return (
     <div className="phn-today">
       <p className="phn-summary">
+        {summary.before}
         {summary.strong ? <b>{summary.strong}</b> : null}
         {summary.rest}
       </p>
@@ -187,6 +227,9 @@ export function TodayView({ today, leads }: { today: Today; leads: boolean }): R
       {today.groups.map(({ id, items }) => (
         <Group key={id} title={text.groups[id]} counted items={items} />
       ))}
+      <Group title={text.groups.to_see} counted keep={shownToSee} items={today.toSee} />
+      <Group title={text.groups.agenda} items={today.agenda} />
+      <Group title={text.groups.arrival} items={today.arrival} />
       <Group title={text.groups.office} items={today.office} />
       <Group title={text.groups.people_ops} items={today.peopleOps} />
     </div>

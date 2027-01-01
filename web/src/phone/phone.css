@@ -701,6 +701,17 @@ button.phn-find {
   --row-inset: 64px;
 }
 
+.phn-rows.with-icons {
+  --row-inset: 52px;
+}
+
+.with-icons .phn-row > svg:first-child {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--ink-2);
+}
+
 .phn-row {
   position: relative;
   display: flex;
@@ -709,6 +720,13 @@ button.phn-find {
   min-height: 60px;
   padding: 9px 16px 10px;
   color: var(--ink);
+}
+
+.phn-row.phn-row-more {
+  min-height: 52px;
+  color: var(--mark);
+  font-size: var(--cera-text-16);
+  font-weight: 600;
 }
 
 button.phn-row {

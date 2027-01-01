@@ -6,6 +6,7 @@ import { exampleOrg } from '../../../../src/org/fixtures.js'
 import { renderSignedIn } from '../../app/test-render.js'
 import { fixtureSession } from '../../session/fixture-session.js'
 import type { Session } from '../../session/session.js'
+import { onJourney } from '../../session/session.js'
 import { exampleOwnLinks } from '../quick-links/example.js'
 import { type AdmissionData, AdmissionView } from './admission-page.js'
 import { AdmissionsTable, filterAdmissions, payrollFilter, sortAdmissions } from './admissions-page.js'
@@ -32,7 +33,7 @@ import {
   journeyExample,
   recordExample,
 } from './example-data.js'
-import { feature, onJourney } from './feature.js'
+import { feature } from './feature.js'
 import { HandoffText, handoffText } from './handoff-text.js'
 import { completeValues, JourneyScreen } from './journey-page.js'
 import { journeyDraft, markedParts, sentLine, templateLink, unfinished } from './journey-step.js'

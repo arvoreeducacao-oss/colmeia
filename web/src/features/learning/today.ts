@@ -4,7 +4,7 @@ import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { loadMine, type MyLearning, type TrackPath } from './api.js'
 import { messages } from './messages.js'
 import { lessonRoute, trackRoute } from './my-tracks-page.js'
-import { focusUnit } from './track-view.js'
+import { focusUnit, startsOn } from './track-view.js'
 
 const t = messages.today
 
@@ -12,7 +12,7 @@ const nextLesson = (track: TrackPath) => focusUnit(track)?.unit.lessons.find(({ 
 
 export function trackItems({ tracks }: Pick<MyLearning, 'tracks'>): TodayItem[] {
   return tracks
-    .filter((track) => track.required && !track.completed)
+    .filter((track) => track.required && !track.completed && !startsOn(track, tracks))
     .map((track) => {
       const lesson = nextLesson(track)
       const detail = interpolate(plural(track.total, t.detail), { track: track.title, done: track.done })

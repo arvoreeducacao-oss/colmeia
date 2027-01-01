@@ -1,4 +1,4 @@
-import type { TodayItem, TodayRead, TodaySection } from '../app/phone-entries.js'
+import type { TodayGreeting, TodayItem, TodayRead, TodaySection } from '../app/phone-entries.js'
 import { interpolate, plural } from '../i18n/format.js'
 import { addDays } from '../ui/date.js'
 import { phoneMessages } from './messages.js'
@@ -11,6 +11,10 @@ export type Today = {
   status: 'loading' | 'ready' | 'error'
   lead: { item: TodayItem; urgent: boolean; deciding: boolean } | null
   groups: { id: GroupId; items: TodayItem[] }[]
+  greeting: TodayGreeting | null
+  toSee: TodayItem[]
+  agenda: TodayItem[]
+  arrival: TodayItem[]
   office: TodayItem[]
   peopleOps: TodayItem[]
   toDecide: number
@@ -24,6 +28,7 @@ export type Today = {
 const weekDays = 7
 
 function byDue(left: TodayItem, right: TodayItem): number {
+  if (left.first !== right.first) return left.first ? -1 : 1
   if (left.due === right.due) return 0
   if (!left.due) return 1
   if (!right.due) return -1
@@ -36,7 +41,7 @@ function urgencyOf(item: TodayItem, today: string): Exclude<GroupId, 'own'> {
   return item.due <= addDays(today, weekDays) ? 'week' : 'later'
 }
 
-const waitingSections: readonly TodaySection[] = ['decide', 'own']
+const waitingSections: readonly TodaySection[] = ['decide', 'own', 'arrival']
 
 function statusOf(reads: readonly SectionRead[], patient: boolean): Today['status'] {
   const count = (status: TodayRead['status']) => reads.filter(({ read }) => read.status === status).length
@@ -46,11 +51,16 @@ function statusOf(reads: readonly SectionRead[], patient: boolean): Today['statu
 }
 
 export function arrangeToday(reads: readonly SectionRead[], today: string, patient = true): Today {
+  const read = reads.flatMap(({ section, read: entry }) =>
+    entry.status === 'ready' ? entry.items.map((item) => ({ section: item.section ?? section, item })) : [],
+  )
+  const covered = new Set(read.flatMap(({ item }) => item.covers ?? []))
   const itemsIn = (section: TodaySection) =>
-    reads.flatMap((entry) =>
-      entry.section === section && entry.read.status === 'ready' ? entry.read.items : [],
-    )
-  const failures = reads.flatMap(({ read }) => (read.status === 'error' ? [read] : []))
+    read.filter((entry) => entry.section === section && !covered.has(entry.item.id)).map(({ item }) => item)
+  const failures = reads.flatMap(({ read: entry }) => (entry.status === 'error' ? [entry] : []))
+  const greetings = reads.flatMap(({ read: entry }) =>
+    entry.status === 'ready' ? (entry.greeting ?? []) : [],
+  )
   const decide = itemsIn('decide').toSorted(byDue)
   const own = itemsIn('own').toSorted(byDue)
   const first = decide[0] ?? own.find((item) => item.lead)
@@ -72,6 +82,10 @@ export function arrangeToday(reads: readonly SectionRead[], today: string, patie
       ? { item: lead, urgent: urgencyOf(lead, today) === 'today', deciding: decide.includes(lead) }
       : null,
     groups: groups.filter((group) => group.items.length > 0),
+    greeting: greetings[0] ?? null,
+    toSee: itemsIn('to_see'),
+    agenda: itemsIn('agenda'),
+    arrival: itemsIn('arrival'),
     office: itemsIn('office'),
     peopleOps: itemsIn('people_ops'),
     toDecide: decide.length,
@@ -85,7 +99,7 @@ export function arrangeToday(reads: readonly SectionRead[], today: string, patie
   }
 }
 
-export function summaryOf(today: Today, leads: boolean): { strong?: string; rest: string } {
+export function summaryOf(today: Today, leads: boolean): { before?: string; strong?: string; rest: string } {
   const text = phoneMessages.today
   if (today.toDecide > 0) {
     return {
@@ -93,6 +107,7 @@ export function summaryOf(today: Today, leads: boolean): { strong?: string; rest
       rest: `, ${plural(today.dueToday, text.dueToday)}.`,
     }
   }
+  if (today.greeting) return { before: today.greeting.text, strong: today.greeting.strong, rest: '.' }
   if (today.waiting > 0) {
     return {
       strong: plural(today.waiting, text.waiting),

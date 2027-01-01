@@ -1,13 +1,21 @@
 import { Question } from '@phosphor-icons/react'
 import { useState } from 'react'
-import { interpolate, plural } from '../../i18n/format.js'
+import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { Button } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
 import { Dialog } from '../../ui/dialog.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { MyTimeOff } from './api.js'
-import { balanceHelp, deadlineNote, isOverdue, mainPeriod, type Period, preferredNote } from './balance.js'
+import {
+  balanceHelp,
+  deadlineNote,
+  firstVacationOn,
+  isOverdue,
+  mainPeriod,
+  type Period,
+  preferredNote,
+} from './balance.js'
 import { messages } from './messages.js'
 import { phoneTimeOffMessages } from './phone-messages.js'
 
@@ -40,10 +48,26 @@ function Estimated({ period }: { period: Period }) {
   return period.estimated ? <Chip outlined>{messages.timeOff.estimated}</Chip> : null
 }
 
-export function BalanceCard({ mine, today, onAsk }: { mine: MyTimeOff; today: string; onAsk: () => void }) {
+export function BalanceCard({
+  mine,
+  today,
+  startDate = null,
+  onAsk,
+}: {
+  mine: MyTimeOff
+  today: string
+  startDate?: string | null
+  onAsk: () => void
+}) {
   const [explaining, setExplaining] = useState(false)
   const { main, others } = mainPeriod(mine.periods, today)
   const preferred = main && preferredNote(main, today)
+  const first = !main || main.inProgress ? firstVacationOn(startDate, today) : null
+  const opens = first ? (
+    <p className="tq-balance-note">
+      {interpolate(t.firstYear.opens, { date: formatCalendarDate(first, 'long') })}
+    </p>
+  ) : null
   return (
     <section className="phn-lead tq-balance" aria-label={messages.mine.balance}>
       {main ? (
@@ -56,8 +80,17 @@ export function BalanceCard({ mine, today, onAsk }: { mine: MyTimeOff; today: st
             </span>
             <Estimated period={main} />
           </p>
-          <Ticks period={main} />
+          {first ? null : <Ticks period={main} />}
           {preferred ? <p className="tq-balance-note">{preferred}</p> : null}
+          {opens}
+        </>
+      ) : opens ? (
+        <>
+          <p className="tq-balance-main">
+            <b>{t.firstYear.days}</b>
+            <span>{t.firstYear.now}</span>
+          </p>
+          {opens}
         </>
       ) : (
         <p className="tq-balance-none">{messages.mine.noBalance}</p>

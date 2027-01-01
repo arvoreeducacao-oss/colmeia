@@ -30,6 +30,7 @@ import { PhoneTraining } from './phone-training.js'
 import { PhoneViews } from './phone-views.js'
 import { plainMode } from './rich-text.js'
 import { surveyQuestionsExample } from './survey-example.js'
+import { trackItems } from './today.js'
 import { personViewsExample } from './visits-example.js'
 
 vi.mock('../../phone/use-phone.js', () => ({ usePhone: () => true }))
@@ -77,6 +78,31 @@ describe('the tracks on the phone', () => {
     expect(html).toContain('href="/me/tracks/security/team"')
     expect(html).toContain('3 de 5 concluíram')
     expect(html).not.toContain('·')
+  })
+
+  it('says when a required track starts while the arrival has not reached it, and keeps it open', () => {
+    const [unit] = free.units
+    const [lesson] = unit?.lessons ?? []
+    if (!unit || !lesson) throw new Error('the example has a lesson')
+    const fresh: TrackPath = { ...security, done: 0 }
+    const arrival = (opensOn: string | null): TrackPath => ({
+      ...free,
+      required: false,
+      units: [
+        {
+          ...unit,
+          lessons: [{ ...lesson, kind: 'track', linkedTrackId: fresh.id, opensOn, state: 'locked' }],
+        },
+      ],
+    })
+    const show = (...tracks: TrackPath[]) => inRouter(<PhoneTracksHome mine={{ ...mineExample, tracks }} />)
+    const waiting = show(arrival('2027-01-06'), fresh)
+    expect(waiting).toContain('A trilha obrigatória começa em 6 de janeiro de 2027.')
+    expect(waiting).toContain('Obrigatória, começa em 6 de janeiro de 2027')
+    expect(waiting).toContain('href="/me/tracks?track=security"')
+    expect(trackItems({ tracks: [arrival('2027-01-06'), fresh] })).toEqual([])
+    for (const html of [show(arrival(null), fresh), show(arrival('2027-01-06'), security)])
+      expect(html).toContain('Você tem 1 trilha obrigatória para concluir.')
   })
 
   it('counts a free track the way its bar does, and says the day a track was finished', () => {

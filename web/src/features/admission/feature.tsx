@@ -3,7 +3,7 @@ import { useResource } from '../../api/use-resource.js'
 import type { Feature, RouteHandle } from '../../app/feature.js'
 import { PhoneOnly } from '../../phone/phone-only.js'
 import { usePhone } from '../../phone/use-phone.js'
-import type { Session } from '../../session/session.js'
+import { onJourney } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { loadOwnLinks } from '../quick-links/api.js'
 import { linksIn } from '../quick-links/own-links.js'
@@ -13,9 +13,8 @@ import { AdmissionsPage } from './admissions-page.js'
 import { EmailPage } from './email-page.js'
 import { JourneyPage } from './journey-page.js'
 import { journeyRoute, PhoneCheckinPage, PhoneJourneyPage } from './phone-journey.js'
+import { arrivalToday, checkinsToday } from './today.js'
 import './admission.css'
-
-export const onJourney = (session: Session) => session.journey === true
 
 function useHasJourney(): boolean {
   const session = useSession()
@@ -45,6 +44,7 @@ export const feature: Feature = {
     },
     { path: 'me/integration', element: <Navigate to="/me/journey" replace /> },
   ],
+  today: [checkinsToday, arrivalToday],
   nav: [
     { slot: 'admissions', to: '/admissions', visible: canFollowAdmissions },
     { slot: 'my_journey', to: '/me/journey', useVisible: useHasJourney },

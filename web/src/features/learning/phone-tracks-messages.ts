@@ -7,6 +7,12 @@ export const phoneTracksMessages = {
     time: 'Abrindo o seu tempo',
     people: 'Abrindo quem concluiu',
   },
+  startsOn: '{state}, começa em {date}',
+  requiredStarts: {
+    zero: '',
+    one: 'A trilha obrigatória começa em {date}.',
+    other: 'As trilhas obrigatórias começam em {date}.',
+  },
   streak: 'Sequência de {days}',
   lessonsDone: '{done} de {lessons}',
   lessonStates: { done: 'lição feita', now: 'próxima lição', locked: 'lição bloqueada' },

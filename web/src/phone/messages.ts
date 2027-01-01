@@ -39,9 +39,13 @@ export const phoneMessages = {
       week: 'Esta semana',
       later: 'Pode esperar',
       own: 'Esperam você',
+      to_see: 'Para ver hoje',
+      agenda: 'A sua agenda',
+      arrival: 'A sua entrada',
       office: 'No escritório',
       people_ops: 'Gente e DP',
     },
+    all: 'Ver os {total}',
   },
   ask: { title: 'Do que você precisa?', label: 'Pedir', newTab: '(abre em outra aba)' },
   destinations: {

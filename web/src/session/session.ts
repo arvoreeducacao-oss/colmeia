@@ -26,6 +26,8 @@ export const followsHiring = (session: Session) =>
 
 export const leadsSomeone = (session: Session) => session.leads === true
 
+export const onJourney = (session: Session) => session.journey === true
+
 export const usesTimeClock = (session: Session) => session.clock === true
 
 export function displayName(session: Session): string {

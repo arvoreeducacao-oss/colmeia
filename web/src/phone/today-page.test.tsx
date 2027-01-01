@@ -89,6 +89,46 @@ describe('Hoje', () => {
     expect(html).toContain('time abaixo do mínimo')
   })
 
+  it('has the arrival of who is new, with a meeting that opens nothing and a long list cut short', () => {
+    const contents = [1, 2, 3, 4, 5].map(
+      (n): TodayItem => ({
+        id: `content-${n}`,
+        section: 'to_see',
+        icon: <Tray />,
+        title: `Conteúdo ${n}`,
+        detail: 'Vídeo',
+        to: `/me/tracks/${n}`,
+      }),
+    )
+    const html = show([
+      {
+        section: 'arrival',
+        read: {
+          status: 'ready',
+          greeting: { text: 'Oi, Nina. Este é o seu ', strong: 'terceiro dia' },
+          items: [
+            { id: 'journey', title: 'Minha jornada', detail: '1 de 5 conteúdos vistos', to: '/me/journey' },
+            ...contents,
+            {
+              id: 'meeting',
+              section: 'agenda',
+              title: 'Café com o time',
+              detail: '',
+              at: { label: '16:00' },
+            },
+          ],
+        },
+      },
+    ])
+    expect(html).toContain('Oi, Nina. Este é o seu <b>terceiro dia</b>.')
+    expect(html).toContain('Para ver hoje<span class="phn-group-count">5</span>')
+    expect(html).toContain('Conteúdo 3')
+    expect(html).not.toContain('Conteúdo 4')
+    expect(html).toMatch(/<button[^>]*aria-expanded="false"[^>]*>Ver os 5<\/button>/)
+    expect(html).toMatch(/<div class="phn-row"><span class="phn-row-at">16:00<\/span>/)
+    expect(html.indexOf('A sua agenda')).toBeLessThan(html.indexOf('A sua entrada'))
+  })
+
   it('has the shape of the day while it loads and one way out when it fails', () => {
     const loading = show([{ section: 'own', read: { status: 'loading' } }])
     expect(loading).toContain('aria-busy="true"><span class="e-visually-hidden">Abrindo Hoje</span>')
