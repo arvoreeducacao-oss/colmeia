@@ -6,7 +6,7 @@ import { referralMessages } from './messages.js'
 
 const t = referralMessages.application
 
-const safeUrl = (value: string) => {
+export const safeUrl = (value: string) => {
   const url = /^https?:\/\//i.test(value) ? value : `https://${value}`
   try {
     const parsed = new URL(url)

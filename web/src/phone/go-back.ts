@@ -6,6 +6,10 @@ export function hasScreenBelow(state: unknown = globalThis.window?.history.state
   return (entry?.idx ?? 0) > 0
 }
 
+export function parentOfPage(pathname: string, above: string, own?: string): string {
+  return above === pathname ? above : (own ?? above)
+}
+
 export function useGoBack(parent: string): () => void {
   const navigate = useNavigate()
   return useCallback(() => {

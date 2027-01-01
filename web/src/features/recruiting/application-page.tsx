@@ -44,6 +44,7 @@ import type {
   TimelineItem,
   TranscriptLine,
 } from './api/schemas.js'
+import { lineAt } from './application-model.js'
 import { codingAttemptsPath } from './coding.js'
 import { CodingPlanSection, type PlanClient } from './coding-plan.js'
 import { ContactOfferNotice } from './contact-offer.js'
@@ -230,7 +231,11 @@ export function closureFeedback(closure: Closure): string | null {
   return closure.undoId ? text.closure.feedbackPendingUndo : text.closure.feedbackPending
 }
 
-const closureDot: Record<Closure['status'], Status> = { rejected: 'risk', hired: 'ok', withdrawn: 'idle' }
+export const closureDot: Record<Closure['status'], Status> = {
+  rejected: 'risk',
+  hired: 'ok',
+  withdrawn: 'idle',
+}
 
 export function flushOnLeave(
   target: Pick<EventTarget, 'addEventListener' | 'removeEventListener'>,
@@ -867,14 +872,6 @@ function Moment({ seconds, onSeek }: { seconds: number | null; onSeek: ((seconds
       {time}
     </button>
   )
-}
-
-export function lineAt(lines: readonly TranscriptLine[], seconds: number): number {
-  let found = 0
-  lines.forEach((line, index) => {
-    if (line.atSeconds <= seconds) found = index
-  })
-  return found
 }
 
 function Transcript({

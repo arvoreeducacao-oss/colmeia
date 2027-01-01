@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hasScreenBelow } from './go-back.js'
+import { hasScreenBelow, parentOfPage } from './go-back.js'
 
 describe('going back', () => {
   it('knows whether there is a screen of ours below this one', () => {
@@ -11,5 +11,15 @@ describe('going back', () => {
     expect(hasScreenBelow(null)).toBe(false)
     expect(hasScreenBelow({})).toBe(false)
     expect(hasScreenBelow()).toBe(false)
+  })
+
+  it('closes an open part of the page before leaving to the page above it', () => {
+    expect(parentOfPage('/me/openings/1/applications/2', '/me/openings', '/me/openings/1')).toBe(
+      '/me/openings/1',
+    )
+    expect(
+      parentOfPage('/me/openings/1/applications/2', '/me/openings/1/applications/2', '/me/openings/1'),
+    ).toBe('/me/openings/1/applications/2')
+    expect(parentOfPage('/me/openings/1', '/me/openings')).toBe('/me/openings')
   })
 })

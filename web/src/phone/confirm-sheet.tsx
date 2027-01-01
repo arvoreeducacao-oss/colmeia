@@ -12,6 +12,7 @@ export function ConfirmSheet({
   action,
   working,
   back,
+  blocked = false,
   describe,
   children,
   onClose,
@@ -23,6 +24,7 @@ export function ConfirmSheet({
   action: string
   working: string
   back: string
+  blocked?: boolean
   describe: (error: unknown) => string
   children?: ReactNode
   onClose: () => void
@@ -31,7 +33,7 @@ export function ConfirmSheet({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const confirm = async () => {
-    if (busy) return
+    if (busy || blocked) return
     setBusy(true)
     setError(null)
     try {
@@ -57,7 +59,7 @@ export function ConfirmSheet({
             {error}
           </p>
         ) : null}
-        <Button variant="primary" sends aria-busy={busy} onClick={() => void confirm()}>
+        <Button variant="primary" sends disabled={blocked} aria-busy={busy} onClick={() => void confirm()}>
           {busy ? working : error ? phoneMessages.retry : action}
         </Button>
         <Button disabled={busy} onClick={close}>

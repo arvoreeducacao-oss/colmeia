@@ -29,7 +29,7 @@ import {
 import { useDocumentTitle, useKeyboardOpen, usePhoneDocument } from './document-frame.js'
 import { PhoneFrameContext } from './frame.js'
 import { useFreshVersion } from './fresh-version.js'
-import { useGoBack } from './go-back.js'
+import { parentOfPage, useGoBack } from './go-back.js'
 import { phoneMessages } from './messages.js'
 import { OfflineBand } from './offline.js'
 import { PhoneBar } from './phone-bar.js'
@@ -145,9 +145,10 @@ function InnerHeader({
   slotRef: (slot: HTMLElement | null) => void
 }) {
   const own = useRouteHandle()
+  const { pathname } = useLocation()
   const { closes, quietTitle } = own
   const Title = quietTitle ? 'h2' : 'h1'
-  const goBack = useGoBack(own.parent ?? parent)
+  const goBack = useGoBack(parentOfPage(pathname, parent, own.parent))
   const Icon = closes ? X : CaretLeft
   return (
     <header className="phn-bar">

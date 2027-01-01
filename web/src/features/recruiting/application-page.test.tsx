@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { ApiError } from '../../api/fetch-json.js'
 import { buildExampleData, exampleIds } from './api/example-data.js'
 import type { Application } from './api/schemas.js'
+import { lineAt } from './application-model.js'
 import {
   ApplicationActions,
   ApplicationLoading,
@@ -17,7 +18,6 @@ import {
   flushOnLeave,
   httpsOnly,
   interviewStatus,
-  lineAt,
   type Outcome,
   Reopened,
   TeamQuestions,
