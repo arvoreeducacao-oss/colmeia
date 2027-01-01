@@ -3,7 +3,14 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { features } from '../../app/features.js'
-import { followRoute, leavesNoTrace, openedPath, tellRoute, unmaskAddress } from '../../app/no-trace.js'
+import {
+  followRoute,
+  leavesNoTrace,
+  openedPath,
+  publicPages,
+  tellRoute,
+  unmaskAddress,
+} from '../../app/no-trace.js'
 import { noTraceRoutes } from '../../app/routes.js'
 import { renderSignedIn } from '../../app/test-render.js'
 import { OpenFrame } from '../../phone/open-frame.js'
@@ -82,7 +89,7 @@ describe('what leaves the phone when someone tells something', () => {
 
 describe('the screens that leave no trace', () => {
   it('are only the two of the person who tells', () => {
-    expect([tellRoute, `${followRoute}/`].map(leavesNoTrace)).toEqual([true, true])
+    expect([tellRoute, `${followRoute}/`, '/listening/new'].map(leavesNoTrace)).toEqual([true, true, true])
     expect(['/listening', '/listening/reports/1', '/listening/recovery', '/me'].some(leavesNoTrace)).toBe(
       false,
     )
@@ -103,7 +110,7 @@ describe('the screens that leave no trace', () => {
 
   it('open without the session, and any other address loads the page again', async () => {
     const routes = noTraceRoutes(features)
-    expect(routes.map(({ path }) => path)).toEqual([tellRoute, followRoute, '*'])
+    expect(routes.map(({ path }) => path)).toEqual([tellRoute, followRoute, ...Object.keys(publicPages), '*'])
     const loader = routes.at(-1)?.loader as (args: { request: Request }) => Response
     const response = loader({ request: new Request('https://people.example.com/me?a=1') })
     expect(response.headers.get('location')).toBe('/me?a=1')
@@ -145,7 +152,7 @@ describe('telling something', () => {
     expect(html).toContain('Esta página não pede login e não guarda quem você é.')
     expect(html).toContain('Marta Quintela não deve ler')
     expect(html).toContain('<a href="/me"')
-    expect(html).not.toContain('/listening/')
+    expect(html).not.toMatch(/\/listening\/|\/view\//)
     expect(html).toMatch(/<button type="submit"[^>]*disabled=""[^>]*>Enviar relato/)
   })
 

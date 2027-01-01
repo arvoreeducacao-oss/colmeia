@@ -8,7 +8,7 @@ import { recordThisReload } from '../../app/reload-record.js'
 import { phoneMessages } from '../../phone/messages.js'
 import { fixtureSession } from '../../session/fixture-session.js'
 import type { SessionLoader } from '../../session/session.js'
-import { messages } from '../../shell/messages.js'
+import { pageTitle } from '../../shell/page-header.js'
 import { feature } from './feature.js'
 import { tellMessages } from './tell-messages.js'
 
@@ -17,6 +17,7 @@ vi.mock('../../phone/use-phone.js', () => ({ usePhone: () => true }))
 const told = 'Uma pessoa foi interrompida na reunião.'
 const added = 'Foi na terça.'
 const answer = 'Em que dia foi?'
+const accountTitle = pageTitle(phoneMessages.accountPage.title)
 const codes = { protocol: 'W3PE-8HUS', key: 'AAAA-BBBB-CCCC-DDDD' }
 const report = {
   protocol: codes.protocol,
@@ -97,6 +98,23 @@ async function openTell() {
   await tap(phoneMessages.accountPage.tell)
 }
 
+function show(state: 'visible' | 'hidden') {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => state })
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+}
+
+const pass = (time: number) =>
+  act(async () => {
+    await vi.advanceTimersByTimeAsync(time)
+  })
+
+async function goBack() {
+  act(() => window.history.back())
+  await settle()
+}
+
 async function openReport() {
   type(pageText.protocol, codes.protocol)
   type(pageText.key, codes.key)
@@ -116,12 +134,13 @@ function expectNoTrace() {
     expect(Object.keys(init.headers ?? {})).toEqual(['accept'])
   }
   expect(box.querySelector('img, iframe')).toBeNull()
-  expect(document.title).toBe(messages.brand)
+  expect(document.title).toBe(accountTitle)
   expect(document.querySelector('h1')).toBeNull()
   expect(`${window.location.pathname}${window.location.search}${window.location.hash}`).toBe('/me')
   const spoken = levels.flatMap((level) => vi.mocked(console[level]).mock.calls.flat().map(String))
   const kept = JSON.stringify([stored(localStorage), stored(sessionStorage), window.history.state, spoken])
   for (const secret of [told, added, codes.protocol, codes.key]) expect(kept).not.toContain(secret)
+  expect(kept).not.toMatch(/listening|report|escuta|relat/i)
 }
 
 beforeEach(() => {
@@ -152,6 +171,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
   vi.useRealTimers()
+  Reflect.deleteProperty(document, 'visibilityState')
 })
 
 describe('from the account to the listening channel and back', () => {
@@ -164,9 +184,7 @@ describe('from the account to the listening channel and back', () => {
       document.dispatchEvent(new Event('visibilitychange'))
       for (const name of ['focus', 'online', 'pageshow']) window.dispatchEvent(new Event(name))
     })
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(15 * 60_000)
-    })
+    await pass(15 * 60_000)
     expect(sent.map(({ way }) => way)).toEqual(['GET /public/listening'])
     expect(loadSession).toHaveBeenCalledOnce()
     expectNoTrace()
@@ -211,13 +229,86 @@ describe('from the account to the listening channel and back', () => {
     expectNoTrace()
   })
 
-  it('opens by the address without the session, and hides the address', async () => {
-    window.history.replaceState(null, '', '/listening/follow?open')
+  it.each([
+    ['/listening/new', '/public/listening'],
+    ['/listening/follow?open', '/public/listening/follow'],
+    ['/view/1', '/public/listening'],
+  ])('sends the address %s to the public page, without the session', async (address, page) => {
+    const replace = vi.spyOn(window.location, 'replace').mockImplementation(() => undefined)
+    window.history.replaceState(null, '', address)
     await openApp()
+    expect(new Set(replace.mock.calls.flat())).toEqual(new Set([page]))
+    expect(box.textContent).toBe('')
     expect(loadSession).not.toHaveBeenCalled()
-    expect([field(pageText.protocol).value, field(pageText.key).value]).toEqual(['', ''])
     expect(sent).toEqual([])
+  })
+
+  it('closes with the back of the phone, and asks first when something was written', async () => {
+    await openApp()
+    await openTell()
+    await goBack()
+    expect(box.textContent).toContain(phoneMessages.accountPage.tell)
+    expect(document.title).toBe(accountTitle)
+    await openTell()
+    type(pageText.textLabel, told)
+    await goBack()
+    expect(document.body.textContent).toContain(tellMessages.leaveText.title)
+    expect(field(pageText.textLabel).value).toBe(told)
     expectNoTrace()
+  })
+
+  it('keeps what is being written when the person changes apps, and never reloads over it', async () => {
+    const reload = vi.spyOn(window.location, 'reload').mockImplementation(() => undefined)
+    await openApp()
+    await openTell()
+    type(pageText.textLabel, told)
+    show('hidden')
+    await pass(15 * 60_000)
+    show('visible')
+    await settle()
+    expect(field(pageText.textLabel).value).toBe(told)
+    expect(reload).not.toHaveBeenCalled()
+    expect(sent.map(({ way }) => way)).toEqual(['GET /public/listening'])
+    expectNoTrace()
+  })
+
+  it('keeps the codes that are shown once until the person has kept them', async () => {
+    await openApp()
+    await openTell()
+    type(pageText.textLabel, told)
+    await tap(pageText.send)
+    show('hidden')
+    show('visible')
+    await settle()
+    expect(box.textContent).toContain(codes.key)
+    await tap(tellMessages.kept)
+    expect(box.textContent).not.toContain(codes.key)
+  })
+
+  it('forgets an open report when the app goes to the background, unless an answer is being written', async () => {
+    await openApp()
+    await openTell()
+    await tap(pageText.follow)
+    type(pageText.protocol, codes.protocol)
+    show('hidden')
+    show('visible')
+    expect(field(pageText.protocol).value).toBe(codes.protocol)
+    await openReport()
+    type(pageText.addLabel, added)
+    show('hidden')
+    show('visible')
+    expect(field(pageText.addLabel).value).toBe(added)
+    expect(box.textContent).toContain(told)
+    type(pageText.addLabel, '')
+    show('hidden')
+    expect(box.textContent).not.toContain(told)
+    expect(box.textContent).not.toContain(codes.protocol)
+    show('visible')
+    await settle()
+    expect([field(pageText.protocol).value, field(pageText.key).value]).toEqual(['', ''])
+    expectNoTrace()
+    await tap(phoneMessages.back)
+    expect(field(pageText.textLabel).value).toBe('')
   })
 
   it('forgets what was written when the browser keeps the page to go back to it', async () => {

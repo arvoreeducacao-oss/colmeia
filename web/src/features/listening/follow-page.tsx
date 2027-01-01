@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { findCodes, MAX_MESSAGE_LENGTH, pageText, statusLabel } from '../../../../src/listening/public.js'
 import { followRoute, shownAddress, tellRoute } from '../../app/no-trace.js'
@@ -14,6 +14,7 @@ import { Said } from './said.js'
 import { addToReport, type Codes, type FollowedReport, openReport, TellError } from './tell-api.js'
 import { LeaveGuard, useLeaveGuard } from './tell-guard.js'
 import { tellMessages } from './tell-messages.js'
+import { useForgetInBackground } from './tell-routes.js'
 import { dayOf } from './view.js'
 import './tell.css'
 
@@ -157,10 +158,13 @@ function AddMessage({
 }
 
 function AskAgain() {
-  const navigate = useNavigate()
+  const goBack = useGoBack(followRoute, shownAddress)
+  const asked = useRef(false)
   useEffect(() => {
-    navigate(followRoute, { replace: true, mask: shownAddress })
-  }, [navigate])
+    if (asked.current) return
+    asked.current = true
+    goBack()
+  }, [goBack])
   return null
 }
 
@@ -193,12 +197,15 @@ export function FollowPage() {
     }
   }
 
-  useEffect(() => {
-    if (opened) return
+  const forget = useCallback(() => {
     setReport(null)
     setCodes(noCodes)
     setText('')
-  }, [opened])
+  }, [])
+  useEffect(() => {
+    if (!opened) forget()
+  }, [forget, opened])
+  useForgetInBackground(opened && report !== null && text.trim() === '', forget)
 
   if (opened && !report) return <AskAgain />
   return (

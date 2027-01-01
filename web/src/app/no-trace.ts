@@ -1,8 +1,13 @@
-export const tellRoute = '/listening/new'
-export const followRoute = '/listening/follow'
+export const tellRoute = '/view/1'
+export const followRoute = '/view/2'
 export const shownAddress = '/me'
 
-const routes: readonly string[] = [tellRoute, followRoute]
+export const publicPages = {
+  '/listening/new': '/public/listening',
+  '/listening/follow': '/public/listening/follow',
+} as const
+
+const routes: readonly string[] = [tellRoute, followRoute, ...Object.keys(publicPages)]
 
 export const leavesNoTrace = (pathname: string): boolean => routes.includes(pathname.replace(/\/+$/, ''))
 
