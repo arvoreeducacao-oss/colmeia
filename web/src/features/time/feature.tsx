@@ -13,6 +13,7 @@ import { MyTimeOffPage, TeamTimeOffPage } from './my-time-off-page.js'
 import { canSeeCompanyBoard, PeopleTimeOffPage } from './people-time-off-page.js'
 import { phoneTimeOffMessages } from './phone-messages.js'
 import { TeamCalendarPage } from './phone-team-calendar.js'
+import { requestParam, teamTimeOffRoute } from './team-routes.js'
 import { TimeClockPage } from './time-clock-page.js'
 import { askTimeOff, teamRequestsToday } from './today.js'
 import './time.css'
@@ -56,8 +57,9 @@ export const feature: Feature = {
     { slot: 'my_time_off', to: '/me/time-off' },
     {
       slot: 'team_time_off',
-      to: '/me/team/time-off',
+      to: teamTimeOffRoute,
       visible: leadsSomeone,
+      opens: requestParam,
       useBadge: useTeamTimeOffBadge,
       useSummary: useTeamTimeOffSummary,
     },

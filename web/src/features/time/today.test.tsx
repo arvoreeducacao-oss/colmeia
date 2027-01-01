@@ -3,9 +3,10 @@ import { describe, expect, it, vi } from 'vitest'
 import type { PhoneNotice } from '../../phone/frame.js'
 import { decideRequest } from './decide-request.js'
 import { boardExample, fittingCard, mineExample, shortCard } from './example-data.js'
+import { DeclineForm } from './request-actions.js'
 import { RequestCalendarView, requestDays } from './request-calendar.js'
 import { daysToTake, requestItems } from './today.js'
-import { DeclineForm, TodayRequest } from './today-request.js'
+import { TodayRequest } from './today-request.js'
 
 type Sent = { path: string; body: unknown }
 

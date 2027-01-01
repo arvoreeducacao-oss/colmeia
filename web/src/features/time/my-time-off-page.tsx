@@ -1,7 +1,7 @@
 import { Plus } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Navigate } from 'react-router'
-import { interpolate, plural } from '../../i18n/format.js'
+import { plural } from '../../i18n/format.js'
 import { usePhone } from '../../phone/use-phone.js'
 import { leadsSomeone, type Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
@@ -19,7 +19,9 @@ import { balanceHelp, hasEstimatedDays, periodNote } from './balance.js'
 import { rangeLabel, todayIn } from './format.js'
 import { messages } from './messages.js'
 import { canSeeCompanyBoard } from './people-time-off-page.js'
+import { PhoneLedTimeOffPage } from './phone-led-time-off.js'
 import { PhoneTimeOffPage } from './phone-time-off.js'
+import { teamStatus } from './team-status.js'
 import {
   BalancesDue,
   BoardPanel,
@@ -109,19 +111,6 @@ export function MyRequests({ mine, onChanged }: { mine: MyTimeOff; onChanged: ()
       </section>
     </div>
   )
-}
-
-export function teamStatus(board: Board): string {
-  const waiting = board.pending.filter((card) => card.canDecide).length
-  const due = unscheduledBalances(board).length
-  if (due > 0) {
-    if (waiting === 0 && board.pending.length === 0) return plural(due, t.dueOnly)
-    const requests = waiting > 0 ? plural(waiting, t.requests) : plural(board.pending.length, t.teamRequests)
-    return interpolate(t.requestsAndDue, { requests, due: plural(due, t.dueShort) })
-  }
-  if (waiting > 0) return plural(waiting, t.waiting)
-  if (board.pending.length > 0) return plural(board.pending.length, t.teamPending)
-  return plural(0, t.waiting)
 }
 
 export function MyTeam({
@@ -236,8 +225,9 @@ export const timeOffOutsideTeam = (session: Session) =>
 
 export function TeamTimeOffPage() {
   const session = useSession()
+  const phone = usePhone()
   if (!leadsSomeone(session)) return <Navigate to={timeOffOutsideTeam(session)} replace />
-  return <LedTimeOff />
+  return phone ? <PhoneLedTimeOffPage /> : <LedTimeOff />
 }
 
 function LedTimeOff() {

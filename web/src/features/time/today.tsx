@@ -8,6 +8,7 @@ import { askTimeOffRoute } from './asking.js'
 import { useDecidedRequests } from './decided-requests.js'
 import { dayMonth, rangeLabel, todayIn } from './format.js'
 import { messages } from './messages.js'
+import { teamRequestRoute } from './team-routes.js'
 import { TodayRequest } from './today-request.js'
 
 const t = messages.timeOff.today
@@ -27,7 +28,7 @@ export function requestItems(board: Board, decided: ReadonlySet<string> = new Se
       id: `time-off-${card.id}`,
       title: interpolate(t.title[card.kind], { name: card.name }),
       detail: detailOf(card),
-      to: '/me/team/time-off',
+      to: teamRequestRoute(card.id),
       due: card.startDate,
       warn: card.check.shortDays.length > 0,
       person: { id: card.personId, name: card.name },
