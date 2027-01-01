@@ -35,7 +35,7 @@ describe('my referrals on the phone', () => {
 
   it('writes where each person is with the day in words', () => {
     expect(data.referrals.map(phoneStateLine)).toEqual([
-      'Na etapa dinâmica com Gente',
+      'Na etapa dinâmica com Gente desde 18 de dez',
       'Ainda não se candidatou, link mandado em 16 de dez',
       'Contratação em 4 de nov',
       'Parou na etapa prova de IA em 20 de nov',

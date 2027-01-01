@@ -47,9 +47,11 @@ const dayOf = (at: string) => formatCalendarDate(localDate(at))
 
 export function phoneStateLine(referral: Referral): string {
   const state = stateLine(referral, dayOf)
-  return referral.state === 'invited' && referral.linkSentAt
-    ? interpolate(t.phone.linkSent, { state, date: dayOf(referral.linkSentAt) })
-    : state
+  if (referral.state === 'invited' && referral.linkSentAt)
+    return interpolate(t.phone.linkSent, { state, date: dayOf(referral.linkSentAt) })
+  if (referral.state === 'active' && referral.at)
+    return interpolate(t.phone.since, { state, date: dayOf(referral.at) })
+  return state
 }
 
 type Resend = (referral: Referral) => Promise<void>

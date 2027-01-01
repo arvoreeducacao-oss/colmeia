@@ -173,5 +173,8 @@
   margin-block: 0 -10px;
   padding: 0;
   border: 0;
+}
+
+.phn-row .e-btn.rf-resend:not(:disabled) {
   background: none;
 }

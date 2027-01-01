@@ -51,6 +51,7 @@ export const referralMessages = {
   phone: {
     referredOn: '{title}, {date}',
     linkSent: '{state}, link mandado em {date}',
+    since: '{state} desde {date}',
     noOpeningsText: 'Quando uma vaga abrir, você indica por aqui.',
   },
   form: {
