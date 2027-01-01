@@ -16,16 +16,15 @@ export function Button({
   className: extra,
   type = 'button',
   sends = false,
-  disabled,
   ...props
 }: Look & ButtonHTMLAttributes<HTMLButtonElement> & { sends?: boolean; children: ReactNode }) {
-  const held = useHold() !== null
+  const waits = useHold() !== null && sends
   return (
     <button
       type={type}
       className={className({ variant, size }, extra)}
-      disabled={disabled || (sends && held)}
       {...props}
+      {...(waits ? { disabled: true } : {})}
     />
   )
 }
