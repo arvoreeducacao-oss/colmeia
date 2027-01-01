@@ -77,7 +77,7 @@ export function statusParts(survey: SurveyDetail) {
   ].filter((part) => part.count > 0)
 }
 
-function stateLabel(row: ParticipationRow): string {
+export function stateLabel(row: ParticipationRow): string {
   const p = text.progress
   if (row.state === 'shown') return p.shown
   if (row.state === 'left_out') return p.leftOut
@@ -236,7 +236,8 @@ export function planSteps(survey: SurveyDetail, results: SurveyResults | null, t
   return steps
 }
 
-const dayLabel = (day: string, today: string) => (day === today ? text.plan.today : formatCalendarDate(day))
+export const dayLabel = (day: string, today: string) =>
+  day === today ? text.plan.today : formatCalendarDate(day)
 
 export function AgentPlan({
   survey,

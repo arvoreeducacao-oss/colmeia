@@ -1,0 +1,71 @@
+.tlk-weeks {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: var(--cera-text-12);
+}
+
+.tlk-points {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.tlk-points > li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 0;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.tlk-points > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.tlk-points b {
+  color: var(--ink-2);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.tlk-alerts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 16px 0;
+  list-style: none;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.tlk-alerts > li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tlk-alerts .e-dot {
+  position: relative;
+  top: -2px;
+}
+
+.tlk-state {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.tlk-none > b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tlk-sources {
+  margin-top: 20px;
+}

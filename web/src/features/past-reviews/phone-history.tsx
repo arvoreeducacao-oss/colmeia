@@ -2,12 +2,14 @@ import { ClockCounterClockwise } from '@phosphor-icons/react'
 import { type ReactNode, useMemo } from 'react'
 import { useParams } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
-import { isMissing } from '../../app/team-scope.js'
+import { isMissing, OutsideTeam } from '../../app/team-scope.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { PhoneEmpty } from '../../phone/empty.js'
+import { PhoneLoading } from '../../phone/loading.js'
 import { PhonePick } from '../../phone/pick.js'
 import { PhoneRow } from '../../phone/rows.js'
+import { PhoneSearch } from '../../phone/search.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
@@ -15,11 +17,14 @@ import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
 import { useUrlFilters } from '../../ui/list-link.js'
+import { matches } from '../../ui/listbox.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { withKeys } from '../hiring-history/format.js'
+import { followsAllCycles } from '../reviews/performance-api.js'
 import {
   loadFeedback,
   loadReview,
+  type PastArea,
   type PastFeedback,
   type PastFeedbackDetail,
   type PastOverview,
@@ -28,26 +33,26 @@ import {
 } from './api.js'
 import { feedbacksSummary, ownFeedbackTitle, reviewsSummary, reviewWhen, tabsOf } from './history-page.js'
 import { messages } from './messages.js'
-import { areas, formatRange, isEmpty, oneDecimal, useOverview } from './parts.js'
+import { areas, formatRange, isEmpty, oneDecimal, reviewState, useOverview } from './parts.js'
 
 const own = messages.phone
 const route = areas.mine.path
+const teamRoute = areas.team.path
+const byNewest = (a: PastReview, b: PastReview) => reviewWhen(b).localeCompare(reviewWhen(a))
 
 function ReviewRows({ reviews }: { reviews: readonly PastReview[] }) {
   return (
     <ul className="phn-rows">
-      {reviews
-        .toSorted((a, b) => reviewWhen(b).localeCompare(reviewWhen(a)))
-        .map(({ id, cycle }) => (
-          <li key={id}>
-            <PhoneRow
-              whole
-              title={cycle.name}
-              detail={formatRange(cycle.startsOn, cycle.endsOn)}
-              to={`${route}/reviews/${id}`}
-            />
-          </li>
-        ))}
+      {reviews.toSorted(byNewest).map(({ id, cycle }) => (
+        <li key={id}>
+          <PhoneRow
+            whole
+            title={cycle.name}
+            detail={formatRange(cycle.startsOn, cycle.endsOn)}
+            to={`${route}/reviews/${id}`}
+          />
+        </li>
+      ))}
     </ul>
   )
 }
@@ -121,19 +126,70 @@ export function HistoryView({ data, readerId }: { data: PastOverview; readerId: 
   )
 }
 
-function ListBones() {
+export function TeamHistoryView({ reviews }: { reviews: readonly PastReview[] }) {
+  const [filters, change] = useUrlFilters({ q: '', cycle: '' })
+  const sorted = reviews.toSorted(byNewest)
+  const cycles = [...new Map(sorted.map(({ cycle }) => [String(cycle.id), cycle.name]))]
+  const cycle = cycles.find(([id]) => id === filters.cycle)?.[0] ?? ''
+  const shown = sorted.filter(
+    (review) => (!cycle || String(review.cycle.id) === cycle) && matches(review.person.name, filters.q),
+  )
   return (
-    <div role="status" aria-live="polite" aria-busy="true">
-      <span className="e-visually-hidden">{messages.loading}</span>
+    <>
+      <p className="phn-summary">{reviewsSummary(reviews)}</p>
+      <div className="hy-bar">
+        <PhoneSearch label={messages.filters.person} value={filters.q} onChange={(q) => change({ q })} />
+        {cycles.length > 1 ? (
+          <PhonePick
+            label={messages.filters.cycle}
+            options={[
+              { value: '', label: messages.filters.allCycles },
+              ...cycles.map(([value, label]) => ({ value, label })),
+            ]}
+            value={cycle}
+            onChange={(next) => change({ cycle: next })}
+          />
+        ) : null}
+      </div>
+      {shown.length === 0 ? (
+        <p className="mbr-none" role="status">
+          {messages.empty.noMatch}
+        </p>
+      ) : null}
+      <ul className="phn-rows with-photos">
+        {shown.map((review) => (
+          <li key={review.id}>
+            <PhoneRow
+              whole
+              leading={<Avatar name={review.person.name} personId={review.person.id} />}
+              title={review.person.name}
+              detail={interpolate(own.cycleState, {
+                cycle: review.cycle.name,
+                state: reviewState(review).toLowerCase(),
+              })}
+              to={`${teamRoute}/reviews/${review.id}`}
+            />
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
+function ListBones({ people = false }: { people?: boolean }) {
+  return (
+    <PhoneLoading label={messages.loading}>
       <div className="phn-bones" aria-hidden="true">
         <p className="phn-summary">
           <Bone width="62%" height={13} />
         </p>
         <div className="hy-bar">
-          <Bone width="100%" height={44} />
+          <Bone width="100%" height={people ? 48 : 44} />
+          {people ? <Bone width="100%" height={48} /> : null}
         </div>
         {['54%', '48%', '60%'].map((width) => (
           <div key={width} className="phn-row">
+            {people ? <Bone className="phn-bone-photo" /> : null}
             <span className="phn-row-text">
               <Bone width={width} height={15} />
               <Bone width="66%" height={11} />
@@ -141,7 +197,7 @@ function ListBones() {
           </div>
         ))}
       </div>
-    </div>
+    </PhoneLoading>
   )
 }
 
@@ -160,6 +216,26 @@ export function PhoneHistoryPage() {
           <PhoneEmpty icon={ClockCounterClockwise} {...messages.empty.mine} />
         ) : (
           <HistoryView data={resource.data} readerId={readerId} />
+        )
+      ) : null}
+    </>
+  )
+}
+
+export function PhoneTeamHistoryPage() {
+  const resource = useOverview('team')
+  return (
+    <>
+      <PageHeader title={messages.title} />
+      {resource.status === 'loading' ? <ListBones people /> : null}
+      {resource.status === 'error' ? (
+        <PhoneTrouble {...messages.error} onRetry={() => resource.retry?.()} />
+      ) : null}
+      {resource.status === 'ready' ? (
+        resource.data.reviews.length === 0 ? (
+          <PhoneEmpty icon={ClockCounterClockwise} {...messages.empty.team} />
+        ) : (
+          <TeamHistoryView reviews={resource.data.reviews} />
         )
       ) : null}
     </>
@@ -262,8 +338,7 @@ export function PastFeedbackView({ feedback, readerId }: { feedback: PastFeedbac
 
 function DetailBones() {
   return (
-    <div role="status" aria-live="polite" aria-busy="true">
-      <span className="e-visually-hidden">{messages.loading}</span>
+    <PhoneLoading label={messages.loading}>
       <div className="phn-bones" aria-hidden="true">
         <div className="mbr-hero">
           <Bone className="mbr-bone-photo" />
@@ -278,15 +353,33 @@ function DetailBones() {
           <Bone width="58%" height={13} />
         </div>
       </div>
-    </div>
+    </PhoneLoading>
+  )
+}
+
+function Missing({ area }: { area: PastArea }) {
+  const { id = '' } = useParams()
+  return (
+    <OutsideTeam
+      follows={(viewer) => area === 'team' && followsAllCycles(viewer)}
+      to={`${areas.all.path}/reviews/${encodeURIComponent(id)}`}
+    >
+      <PhoneEmpty
+        icon={ClockCounterClockwise}
+        {...messages.missing}
+        action={<ButtonLink to={areas[area].path}>{messages.back}</ButtonLink>}
+      />
+    </OutsideTeam>
   )
 }
 
 function Detail<T>({
+  area = 'mine',
   resource,
   title,
   children,
 }: {
+  area?: PastArea
   resource: Resource<T>
   title: string
   children: (data: T) => ReactNode
@@ -297,11 +390,7 @@ function Detail<T>({
       {resource.status === 'loading' ? <DetailBones /> : null}
       {resource.status === 'ready' ? children(resource.data) : null}
       {resource.status !== 'error' ? null : isMissing(resource) ? (
-        <PhoneEmpty
-          icon={ClockCounterClockwise}
-          {...messages.missing}
-          action={<ButtonLink to={route}>{messages.back}</ButtonLink>}
-        />
+        <Missing area={area} />
       ) : (
         <PhoneTrouble {...messages.error} onRetry={() => resource.retry?.()} />
       )}
@@ -309,11 +398,12 @@ function Detail<T>({
   )
 }
 
-export function PhonePastReviewPage() {
+export function PhonePastReviewPage({ area }: { area: 'mine' | 'team' }) {
   const { id = '' } = useParams()
-  const resource = useResource(useMemo(() => loadReview(id, 'mine'), [id]))
+  const resource = useResource(useMemo(() => loadReview(id, area), [id, area]))
   return (
     <Detail
+      area={area}
       resource={resource}
       title={resource.status === 'ready' ? resource.data.cycle.name : messages.title}
     >

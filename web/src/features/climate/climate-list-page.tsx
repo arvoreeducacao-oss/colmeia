@@ -29,7 +29,7 @@ import { audienceNames } from './climate-survey-page.js'
 
 const text = climateMessages.list
 const groups: SurveyStatus[] = ['open', 'draft', 'closed']
-const dot: Record<SurveyStatus, Status> = { open: 'agent', draft: 'idle', closed: 'ok' }
+export const surveyDot: Record<SurveyStatus, Status> = { open: 'agent', draft: 'idle', closed: 'ok' }
 
 export function groupSurveys(surveys: readonly SurveySummary[]) {
   return groups
@@ -149,7 +149,7 @@ function surveyColumns(audience: (survey: SurveySummary) => string) {
       meta: { label: c.situation },
       cell: ({ row }) => (
         <span className="cl-name cl-nowrap">
-          <StatusDot status={dot[row.original.status]} />
+          <StatusDot status={surveyDot[row.original.status]} />
           {situationOf(row.original)}
         </span>
       ),
@@ -204,7 +204,7 @@ export function SurveyList({
   )
 }
 
-function surveysSummary(surveys: readonly SurveySummary[]): string {
+export function surveysSummary(surveys: readonly SurveySummary[]): string {
   const open = surveys.filter((survey) => survey.status === 'open').length
   return interpolate(text.summary.line, {
     open: plural(open, text.summary.open),

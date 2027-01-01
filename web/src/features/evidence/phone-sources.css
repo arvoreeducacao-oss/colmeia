@@ -1,0 +1,52 @@
+.evp-choice {
+  padding: 0 16px;
+}
+
+.evp-problem {
+  padding-top: 8px;
+  color: var(--st-risk-ink);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
+.evp-sources {
+  margin: 20px 0 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.evp-sources > li {
+  padding: 10px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.evp-name {
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.evp-check.e-check {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: -8px;
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+}
+
+.evp-text {
+  display: block;
+  max-width: 88%;
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
+.evp-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}

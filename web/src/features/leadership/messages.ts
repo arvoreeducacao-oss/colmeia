@@ -218,6 +218,21 @@ export const messages = {
       publish: 'Revisar e publicar a régua',
     },
   },
+  ledPhone: {
+    loading: 'Abrindo as conversas do time',
+    numbersHelp: 'O que cada número conta',
+    noScore: 'sem nota',
+    weeks: '12 semanas',
+    without: '{days} sem conversa',
+    offCalendar: 'fora da agenda',
+    points: {
+      zero: 'sem ponto da régua',
+      one: '{met} de 1 ponto da régua',
+      other: '{met} de {count} pontos da régua',
+    },
+    givenTo: 'Para {name}',
+    where: { one_on_one: 'no 1:1', results_meeting: 'na reunião de resultado' },
+  },
   mine: {
     title: 'Minhas conversas',
     loading: 'Carregando suas conversas',

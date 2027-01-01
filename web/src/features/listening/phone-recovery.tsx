@@ -117,7 +117,7 @@ export function RequestView({
         </div>
       </div>
       <p className="lst-confirm">{interpolate(text.card.confirmWith, { name })}</p>
-      <dl className="lst-facts">
+      <dl className="phn-facts">
         {request.device ? (
           <div>
             <dt>{own.device}</dt>

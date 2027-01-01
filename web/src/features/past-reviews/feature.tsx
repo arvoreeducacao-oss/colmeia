@@ -1,11 +1,16 @@
-import type { Feature } from '../../app/feature.js'
+import type { Feature, RouteHandle } from '../../app/feature.js'
 import { TeamRedirect, TeamScope } from '../../app/team-scope.js'
 import { usePhone } from '../../phone/use-phone.js'
 import { canFollowReviews } from '../reviews/feature.js'
 import { PastFeedbackPage, PastReviewPage, PastSurveyPage } from './detail-pages.js'
 import { PastReviewsPage } from './history-page.js'
 import { areas } from './parts.js'
-import { PhoneHistoryPage, PhonePastFeedbackPage, PhonePastReviewPage } from './phone-history.js'
+import {
+  PhoneHistoryPage,
+  PhonePastFeedbackPage,
+  PhonePastReviewPage,
+  PhoneTeamHistoryPage,
+} from './phone-history.js'
 import './past-reviews.css'
 import './phone-history.css'
 
@@ -16,11 +21,19 @@ function OwnHistoryPage() {
 }
 
 function OwnReviewPage() {
-  return usePhone() ? <PhonePastReviewPage /> : <PastReviewPage area="mine" />
+  return usePhone() ? <PhonePastReviewPage area="mine" /> : <PastReviewPage area="mine" />
 }
 
 function OwnFeedbackPage() {
   return usePhone() ? <PhonePastFeedbackPage /> : <PastFeedbackPage area="mine" />
+}
+
+function TeamHistoryPage() {
+  return usePhone() ? <PhoneTeamHistoryPage /> : <PastReviewsPage area="team" />
+}
+
+function TeamReviewPage() {
+  return usePhone() ? <PhonePastReviewPage area="team" /> : <PastReviewPage area="team" />
 }
 
 export const feature: Feature = {
@@ -65,15 +78,16 @@ export const feature: Feature = {
       path: 'me/team/reviews/history',
       element: (
         <TeamScope>
-          <PastReviewsPage area="team" />
+          <TeamHistoryPage />
         </TeamScope>
       ),
     },
     {
       path: 'me/team/reviews/history/reviews/:id',
+      handle: { parentOf: () => areas.team.path } satisfies RouteHandle,
       element: (
         <TeamScope>
-          <PastReviewPage area="team" />
+          <TeamReviewPage />
         </TeamScope>
       ),
     },

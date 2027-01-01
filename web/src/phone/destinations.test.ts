@@ -115,6 +115,7 @@ describe('the place of an address', () => {
       kind: 'inner',
       parent: '/me/team/time-off',
     })
+    expect(at('/me/leadership', '?sources')).toEqual({ kind: 'inner', parent: '/me/leadership' })
     expect(at('/nowhere')).toEqual({ kind: 'inner', parent: '/' })
   })
 })
