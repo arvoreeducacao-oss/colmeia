@@ -105,7 +105,11 @@ function Numbers({ view }: { view: LeaderView }) {
 function Alerts({ summary }: { summary: LeaderSummary }) {
   if (summary.alerts.length === 0) return null
   return (
-    <PhoneGroup id="tlk-alerts" title={t.alertsTitle}>
+    <PhoneGroup
+      id="tlk-alerts"
+      title={t.alertsTitle}
+      aside={<HelpSheet label={t.alertsTitle} text={messages.list.columns.alertsHelp} />}
+    >
       <ul className="tlk-alerts">
         {alertsByWeight(summary.alerts).map((alert) => (
           <li key={alert.kind === 'weak_criterion' ? `${alert.part}-${alert.key}` : alert.kind}>
