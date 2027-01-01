@@ -1267,6 +1267,50 @@ nav > .phn-menu:first-child {
   border-top: 1px solid var(--line);
 }
 
+.phn-ai {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mark);
+  font-size: var(--cera-text-13);
+  font-weight: 550;
+  line-height: 18px;
+}
+
+.phn-chips,
+.e-radios.phn-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 14px 0 6px;
+  padding: 2px 16px;
+  scrollbar-width: none;
+}
+
+.phn-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.phn-chips > .e-toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--cera-radius);
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--cera-text-14);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.phn-chips > .e-toggle.is-on {
+  border-color: var(--person);
+  background: var(--person);
+  color: var(--person-ink);
+}
+
 .e-btn.phn-link {
   align-self: flex-start;
   min-height: 44px;

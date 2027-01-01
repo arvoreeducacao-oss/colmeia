@@ -11,6 +11,7 @@ import type { Resource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { useBarTitle } from '../../phone/bar-title.js'
+import { ByAi } from '../../phone/by-ai.js'
 import { PhoneEmpty } from '../../phone/empty.js'
 import { usePhoneNotice } from '../../phone/frame.js'
 import { useGoBack } from '../../phone/go-back.js'
@@ -46,7 +47,7 @@ import {
   startingContent,
   useDraftFields,
 } from './performance-review.js'
-import { ByAi, EvidenceSheet, levelName, ReadClosing, ReadCriteria } from './phone-read-review.js'
+import { EvidenceSheet, levelName, ReadClosing, ReadCriteria } from './phone-read-review.js'
 import { teamCycleRoute } from './review-routes.js'
 import { type Closing, closings, criterionValue, evidenceOf, withCriterion } from './self-review-draft.js'
 import { SignSheet } from './sign-sheet.js'

@@ -3,7 +3,6 @@ import type { Level } from '../../../../src/reviews/performance/model.js'
 import { formatCalendarDate, interpolate, type PluralForms, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { PhoneRow } from '../../phone/rows.js'
-import { AiMark } from '../../ui/ai.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -12,15 +11,6 @@ import { performanceMessages } from './performance-messages.js'
 
 const own = performanceMessages.phone
 const reviewText = performanceMessages.review
-
-export function ByAi({ children }: { children: ReactNode }) {
-  return (
-    <span className="rv-ai">
-      <AiMark />
-      {children}
-    </span>
-  )
-}
 
 export function EvidenceRows({ items }: { items: readonly Evidence[] }) {
   return (

@@ -2,6 +2,7 @@ export const phoneMessages = {
   bar: 'Menu principal',
   back: 'Voltar',
   close: 'Fechar',
+  retry: 'Tentar de novo',
   clearSearch: 'Limpar busca',
   opening: 'Abrindo a Colmeia',
   offline: {

@@ -137,7 +137,7 @@ export function PhoneTraining({
         {track.dueOn ? <p>{dueText(track.dueOn)}</p> : null}
       </header>
       <RadioGroup
-        className="tk-chips"
+        className="phn-chips"
         look="plain"
         label={t.filters.label}
         hideLabel
@@ -194,7 +194,7 @@ export function PhoneTrainingPage() {
           <Bone width="42%" height={20} />
           <Bone width="70%" height={14} />
         </div>
-        <div className="tk-chips">
+        <div className="phn-chips">
           {['82px', '118px', '134px'].map((width) => (
             <Bone key={width} width={width} height={44} />
           ))}
