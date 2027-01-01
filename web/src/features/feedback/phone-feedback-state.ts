@@ -75,6 +75,10 @@ export function finalReaders(item: Pick<FeedbackItem, 'receiver' | 'leader'>): s
   return capitalized(interpolate(item.leader ? t.phone.final : t.phone.finalAlone, { receiver }))
 }
 
+export function arrival(item: Pick<FeedbackItem, 'receiver' | 'source'>): string {
+  return interpolate(t.phone.arrives[item.source], { receiver: firstName(item.receiver.name) })
+}
+
 export function startNotice(
   mine: Pick<Mine, 'open'>,
   mode: StartMode,

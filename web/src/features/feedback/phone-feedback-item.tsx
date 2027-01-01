@@ -21,7 +21,7 @@ import { editOf } from './feedback-item-page.js'
 import { adjustRoute, feedbackRoute, itemRoute } from './feedback-routes.js'
 import { feedbackMessages } from './messages.js'
 import { type Answer, useDecision } from './phone-decision.js'
-import { finalReaders, isLate, originLine } from './phone-feedback-state.js'
+import { arrival, finalReaders, isLate, originLine } from './phone-feedback-state.js'
 import { findItem, readByText, type Tab, tabIds, whenText } from './view.js'
 
 const t = feedbackMessages.item
@@ -109,7 +109,7 @@ export function AdjustForm({
         </section>
       ) : null}
       <p className="phn-form-note">
-        {[offers ? t.onlyYou : '', finalReaders(item)].filter(Boolean).join(' ')}
+        {[offers ? t.onlyYou : '', finalReaders(item), arrival(item)].filter(Boolean).join(' ')}
       </p>
       <Button
         variant="tertiary"

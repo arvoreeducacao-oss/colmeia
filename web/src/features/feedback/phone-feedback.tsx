@@ -23,7 +23,7 @@ import { type FeedbackItem, loadMine, type Mine, type PersonBrief } from './api.
 import { adjustRoute, itemRoute, startRoutes } from './feedback-routes.js'
 import { feedbackMessages as t } from './messages.js'
 import { type Answer, useDecision } from './phone-decision.js'
-import { isLate, itemLine, openLine } from './phone-feedback-state.js'
+import { arrival, isLate, itemLine, openLine } from './phone-feedback-state.js'
 import { capitalized, excerpt, shownItems, type Tab, tabIds, whenText } from './view.js'
 
 const own = t.phone
@@ -55,6 +55,7 @@ export function WaitingCard({
         <blockquote className="e-copyable">{`“${excerpt(item)}”`}</blockquote>
         <figcaption>{capitalized(whenText(item))}</figcaption>
       </figure>
+      <p className="fk-arrival">{arrival(item)}</p>
       <div className="fk-answers">
         <Button variant="primary" sends aria-busy={busy === 'confirm'} onClick={() => void run('confirm')}>
           {busy === 'confirm' ? t.item.busy : t.item.confirm}
