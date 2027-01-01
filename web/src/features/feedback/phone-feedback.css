@@ -1,0 +1,321 @@
+.fk-quote {
+  margin: 8px 0 14px;
+  padding: 12px 16px 14px;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--card);
+}
+
+.fk-quote > blockquote {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+}
+
+.fk-quote > figcaption {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.fk-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fk-answers > .e-btn {
+  padding-inline: 8px;
+}
+
+.fk-answers > .e-btn-primary {
+  grid-column: 1 / -1;
+}
+
+.fk-bar {
+  display: grid;
+  gap: 10px;
+  padding: 4px 16px 6px;
+}
+
+.phn-lead ~ .fk-bar {
+  padding-top: 18px;
+}
+
+.phn-seg.fk-three > .e-toggle {
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.fk-rows .phn-row {
+  align-items: flex-start;
+}
+
+.fk-rows .phn-row > .e-ini {
+  margin-top: 2px;
+}
+
+.fk-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.phn-row-detail + .fk-excerpt {
+  color: var(--ink);
+}
+
+.fk-day {
+  flex: none;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 22px;
+}
+
+.phn-row-detail.fk-state {
+  align-items: baseline;
+}
+
+.fk-none {
+  padding: 14px 16px 4px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.fk-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--cera-radius);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--cera-text-16);
+  text-align: left;
+  cursor: pointer;
+}
+
+.fk-pick > .phn-cut {
+  flex: 1;
+}
+
+.fk-pick > .is-empty {
+  color: var(--ink-2);
+}
+
+.fk-pick > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+}
+
+.fk-pick[data-missing] {
+  border-color: var(--st-risk);
+}
+
+.fk-options {
+  display: grid;
+  gap: 0;
+}
+
+.fk-options > .e-radio {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  font-size: var(--cera-text-16);
+  text-align: left;
+}
+
+.fk-options > .e-radio + .e-radio {
+  border-top: 1px solid var(--line);
+}
+
+:root[data-frame="phone"] .fk-sheet .e-dialog-body {
+  padding: 0 0 16px;
+}
+
+:root[data-frame="phone"] .fk-sheet {
+  height: calc(100dvh - var(--inset-top) - 10px - var(--phone-keyboard, 0px));
+}
+
+.fk-people-find {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 2px 16px 8px;
+  background: var(--sheet);
+}
+
+.fk-people-find + section > .phn-group-title {
+  padding-top: 10px;
+}
+
+.fk-on {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--mark);
+}
+
+.fk-origin {
+  margin: -8px 0 -4px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.phn-form .e-label > small {
+  color: var(--ink-2);
+  font-size: inherit;
+  font-weight: 450;
+}
+
+.phn-form.fk-adjust .e-textarea {
+  overflow: hidden;
+  line-height: 24px;
+}
+
+.e-btn.fk-link {
+  align-self: flex-start;
+  min-height: 44px;
+  margin: -10px 0;
+  padding: 0;
+  color: var(--mark);
+  font-size: var(--cera-text-15);
+}
+
+.fk-clearer > h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mark);
+  font-size: var(--cera-text-14);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.fk-clearer > p {
+  margin: 10px 0;
+  padding: 13px 16px 14px;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--canvas);
+  font-size: var(--cera-text-16);
+  line-height: 23px;
+  overflow-wrap: anywhere;
+}
+
+.fk-clearer > .e-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: var(--cera-text-15);
+}
+
+.fk-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 16px 14px;
+}
+
+.fk-head > .e-ini {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  background: var(--tile);
+  font-size: var(--cera-text-16);
+}
+
+.fk-head > div {
+  min-width: 0;
+}
+
+.fk-head h2 {
+  overflow-wrap: anywhere;
+  font-size: var(--cera-text-20);
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+.fk-head p {
+  margin-top: 1px;
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
+.fk-text {
+  padding: 0 16px;
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.phn-bones .fk-text,
+.phn-bones .fk-head > div {
+  display: grid;
+  gap: 11px;
+}
+
+.phn-bones .fk-bone-photo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+
+.fk-parts {
+  display: grid;
+  gap: 14px;
+  margin: 0 16px;
+}
+
+.fk-parts dt {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.fk-parts dd {
+  margin: 2px 0 0;
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.fk-readers {
+  display: flex;
+  gap: 12px;
+  padding: 6px 16px 10px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.fk-readers > svg,
+.fk-talk > svg:first-child {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 350px) {
+  .fk-answers {
+    grid-template-columns: repeat(2, auto);
+  }
+}

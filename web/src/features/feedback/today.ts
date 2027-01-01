@@ -3,10 +3,10 @@ import { useResource } from '../../api/use-resource.js'
 import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../../app/phone-entries.js'
 import { plural } from '../../i18n/format.js'
 import { loadWaiting } from './api.js'
+import { feedbackRoute, startRoutes } from './feedback-routes.js'
 import { feedbackMessages } from './messages.js'
 
 const t = feedbackMessages.today
-const route = '/me/feedback'
 
 export function feedbackItems({ count }: { count: number }): TodayItem[] {
   if (count === 0) return []
@@ -16,7 +16,7 @@ export function feedbackItems({ count }: { count: number }): TodayItem[] {
       id: 'feedback',
       title,
       detail: t.detail,
-      to: route,
+      to: feedbackRoute,
       lead: { topic: t.topic, tone: 'warn', title, text: t.detail, action: t.action },
     },
   ]
@@ -34,5 +34,5 @@ export const askFeedback: AskEntry = {
   order: 4,
   icon: ChatCircleText,
   label: t.ask,
-  useTarget: () => ({ to: route, detail: t.askDetail }),
+  useTarget: () => ({ to: startRoutes.ask, detail: t.askDetail }),
 }
