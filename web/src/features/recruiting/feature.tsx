@@ -1,9 +1,10 @@
 import './recruiting.css'
 import { useCallback } from 'react'
-import type { Feature } from '../../app/feature.js'
+import type { Feature, RouteHandle } from '../../app/feature.js'
 import { plural } from '../../i18n/format.js'
 import { usePhone } from '../../phone/use-phone.js'
 import { followsHiring, leadsSomeone } from '../../session/session.js'
+import { openingRoute, seeParam } from './application-model.js'
 import { ApplicationPage } from './application-page.js'
 import { askOpening } from './ask-opening.js'
 import { AssessmentsPage } from './assessments-page.js'
@@ -28,6 +29,7 @@ import { OpeningPage } from './opening-page.js'
 import { OpeningRequestPage } from './opening-request.js'
 import { OpeningTextPage } from './opening-text-page.js'
 import { OpeningsPage } from './openings-page.js'
+import { PhoneApplicationPage } from './phone-application.js'
 import { PhoneAskOpeningPage } from './phone-ask-opening.js'
 import { PhoneOpeningPage } from './phone-opening.js'
 import { openingsRoute, PhoneOpeningsPage } from './phone-openings.js'
@@ -74,6 +76,10 @@ function OwnOpening() {
   return usePhone() ? <PhoneOpeningPage /> : <MyOpeningPage />
 }
 
+function OwnApplication() {
+  return usePhone() ? <PhoneApplicationPage /> : <ApplicationPage mine />
+}
+
 function AskOpening() {
   return usePhone() ? <PhoneAskOpeningPage /> : <OpeningRequestPage back={openingsRoute} />
 }
@@ -104,7 +110,11 @@ export const feature: Feature = {
     { path: 'me/openings', element: <OwnOpenings /> },
     { path: 'me/openings/new', element: <AskOpening /> },
     { path: 'me/openings/:openingId', element: <OwnOpening /> },
-    { path: 'me/openings/:openingId/applications/:applicationId', element: <ApplicationPage mine /> },
+    {
+      path: 'me/openings/:openingId/applications/:applicationId',
+      handle: { parentOf: ({ openingId = '' }) => openingRoute(openingId) } satisfies RouteHandle,
+      element: <OwnApplication />,
+    },
     {
       path: 'me/openings/:openingId/applications/:applicationId/calls/:trialId',
       element: <SalesCallPage mine />,
@@ -141,6 +151,7 @@ export const feature: Feature = {
     {
       slot: 'team_openings',
       to: '/me/openings',
+      opens: seeParam,
       visible: leadsSomeone,
       useBadge: useNewReadingsBadge,
       useSummary: useMyOpeningsSummary,

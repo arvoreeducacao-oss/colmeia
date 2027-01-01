@@ -223,7 +223,7 @@ export type RecruitingClient = {
   askAboutApplication(applicationId: string, text: string): Promise<void>
   answerTeamQuestion(applicationId: string, questionId: string, answer: string): Promise<void>
   approveForOffer(applicationId: string): Promise<void>
-  rejectWithFeedback(applicationId: string): Promise<void>
+  rejectWithFeedback(applicationId: string, reason?: string): Promise<void>
   getConversationHold(openingId: string, applicationId: string): Promise<ConversationHold>
   takeOverConversation(applicationId: string): Promise<ConversationHold>
   handBackConversation(applicationId: string): Promise<ConversationHold>
@@ -485,8 +485,8 @@ export function createHttpRecruitingClient(
     settleContact: (applicationId, decision) =>
       send(`/applications/${id(applicationId)}/contact-offer`, decision),
     approveForOffer: (applicationId) => send(`/applications/${id(applicationId)}/approve-for-offer`),
-    rejectWithFeedback: (applicationId) =>
-      send(`/applications/${id(applicationId)}/reject`, { feedback: true }),
+    rejectWithFeedback: (applicationId, reason) =>
+      send(`/applications/${id(applicationId)}/reject`, { feedback: true, ...(reason ? { reason } : {}) }),
     getConversationHold: async (openingId, applicationId) => {
       const path = `/openings/${id(openingId)}/applications`
       const { applications } = await read(path, applicationCardsSchema)

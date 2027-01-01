@@ -16,6 +16,7 @@ const alwaysTheSame: Record<string, string[]> = {
     '#ffffff',
   ],
   'features/learning/learning.css': ['#000', '#23786d', '#2b6ea6', '#2f7a4f'],
+  'features/recruiting/phone-application.css': ['#000'],
   'features/recruiting/recruiting.css': ['#000', '#121314'],
   'features/settings/settings.css': ['#1a1b1e', '#3a3c44'],
 }

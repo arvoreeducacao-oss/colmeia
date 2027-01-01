@@ -1,0 +1,270 @@
+.cdt-hero > div > p {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.cdt-hero {
+  align-items: flex-start;
+  padding-bottom: 0;
+}
+
+.cdt-hero + .phn-rows {
+  margin-top: 8px;
+}
+
+.cdt-foot > .e-btn {
+  height: auto;
+  padding-block: 8px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+.cdt-text {
+  padding: 0 16px;
+}
+
+.cdt-text .opn-suggests {
+  margin-bottom: 0;
+}
+
+.cdt-text > .opn-when:first-child {
+  margin-top: 0;
+}
+
+.cdt-lead {
+  margin: 16px 16px 0;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+}
+
+.cdt-closed {
+  display: grid;
+  gap: 4px;
+  margin: 16px 16px 0;
+  padding: 14px;
+  border-radius: var(--cera-radius-sheet);
+  background: var(--canvas);
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.cdt-closed-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cdt-closed-title > b {
+  font-weight: 600;
+}
+
+.cdt-closed .opn-when {
+  margin: 0;
+}
+
+.with-icons .phn-row > svg.cdt-mark {
+  align-self: flex-start;
+  margin-top: 1px;
+}
+
+.with-icons .phn-row > svg.cdt-mark:is(.is-shown, .is-strength) {
+  color: var(--st-ok);
+}
+
+.with-icons .phn-row > svg.cdt-mark.is-not_shown {
+  color: var(--st-risk);
+}
+
+.with-icons .phn-row > svg.cdt-mark.is-concern {
+  color: var(--st-warn);
+}
+
+:is(.cdt-signals, .cdt-questions) .phn-row-title {
+  font-weight: 450;
+}
+
+.cdt-watch {
+  margin-top: 4px;
+}
+
+.cdt-none {
+  padding-top: 14px;
+}
+
+.cdt-facts {
+  margin-top: 8px;
+}
+
+.cdt-facts dt {
+  overflow-wrap: anywhere;
+}
+
+.cdt-quiet {
+  color: var(--ink-2);
+}
+
+.phn-facts dd > .e-dot {
+  margin-right: 8px;
+}
+
+.cdt-answers {
+  display: grid;
+  gap: 14px;
+  margin: 8px 0 0;
+  padding: 0 16px;
+  font-size: var(--cera-text-15);
+  line-height: 21px;
+}
+
+.cdt-answers dt {
+  color: var(--ink-2);
+  font-size: var(--cera-text-14);
+  line-height: 20px;
+}
+
+.cdt-answers dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cdt-answer {
+  font-size: var(--cera-text-16);
+  line-height: 24px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.cdt-more {
+  margin-top: 16px;
+}
+
+.cdt-who {
+  font-size: var(--cera-text-16);
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.cdt-thread {
+  gap: 16px;
+  padding: 16px 16px 0;
+}
+
+.cdt-thread.is-short {
+  padding-block: 4px 8px;
+}
+
+.cdt-by {
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+}
+
+.cdt-bubble {
+  white-space: normal;
+}
+
+.phn-said.is-mine .rc-msg-link {
+  color: inherit;
+}
+
+.cdt-video {
+  position: sticky;
+  top: calc(var(--inset-top) + 56px);
+  z-index: 3;
+  margin-top: 12px;
+  background: #000;
+}
+
+.cdt-video::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0 auto;
+  height: 16px;
+  background: var(--card);
+}
+
+.cdt-video > video {
+  display: block;
+  width: 100%;
+  max-height: 42dvh;
+  aspect-ratio: 16 / 9;
+}
+
+.cdt-lines {
+  margin: 12px 0 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.cdt-line {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  scroll-margin-top: 72px;
+}
+
+.cdt-line.is-marked {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  border-radius: var(--cera-radius);
+  background: var(--st-warn-wash);
+}
+
+.cdt-line > p {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 0;
+  font-size: var(--cera-text-15);
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.cdt-line b {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--cera-text-13);
+  font-weight: 550;
+  line-height: 18px;
+}
+
+.cdt-time {
+  flex: none;
+  align-self: flex-start;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 11px 0 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: var(--cera-text-13);
+  line-height: 18px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+button.cdt-time {
+  color: var(--mark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.cdt-time:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.cdt-bones {
+  display: grid;
+  gap: 10px;
+}
+
+span.cdt-bones {
+  flex: 1;
+  padding-top: 11px;
+}
+
+:root:has(.cdt-foot > .e-btn + .e-btn) .phn-notice-region {
+  bottom: calc(max(var(--phn-foot), var(--phone-keyboard, 0px)) + 134px);
+}

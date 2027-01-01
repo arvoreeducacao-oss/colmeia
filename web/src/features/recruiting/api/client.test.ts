@@ -124,6 +124,24 @@ describe('http recruiting client', () => {
     expect(JSON.parse(String(init.body))).toEqual({ answer: 'Uma por mês.' })
   })
 
+  it('sends what was missing to the feedback only when the person wrote it', async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 204 }))
+    const client = createHttpRecruitingClient(fetchFn, '/base')
+    await client.rejectWithFeedback('a/b')
+    await client.rejectWithFeedback('a/b', 'Faltou mostrar a rotina.')
+    const sent = (fetchFn.mock.calls as unknown as [string, RequestInit][]).map(([path, init]) => ({
+      path,
+      body: JSON.parse(String(init.body)),
+    }))
+    expect(sent).toEqual([
+      { path: '/base/applications/a%2Fb/reject', body: { feedback: true } },
+      {
+        path: '/base/applications/a%2Fb/reject',
+        body: { feedback: true, reason: 'Faltou mostrar a rotina.' },
+      },
+    ])
+  })
+
   it('sends decisions and requests as json posts with encoded ids', async () => {
     const fetchFn = vi.fn(async () => new Response(null, { status: 204 }))
     const client = createHttpRecruitingClient(fetchFn, '/base')
@@ -427,6 +445,18 @@ describe('mock recruiting client', () => {
     expect(approved.allowedActions).toEqual([])
     await mock.rejectWithFeedback(exampleIds.igorApplication)
     expect((await mock.getApplication(exampleIds.igorApplication)).steps.at(-1)?.status).toBe('failed')
+  })
+
+  it('settles the decision of a stage once', async () => {
+    const mock = client()
+    const before = await mock.getApplication(exampleIds.marinaApplication)
+    const decisionId = before.stageDecision?.id ?? ''
+    await mock.decide(decisionId, 'advance')
+    const after = await mock.getApplication(exampleIds.marinaApplication)
+    expect(after.stageDecision).toBeNull()
+    expect(after.allowedActions).toEqual([])
+    expect(after.steps.find((step) => step.status === 'current')?.name).toBe(before.stageDecision?.next)
+    await expect(mock.decide(decisionId, 'advance')).rejects.toMatchObject({ status: 404 })
   })
 
   it('holds a conversation for the viewer, writes in the thread and hands it back', async () => {
