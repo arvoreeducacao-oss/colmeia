@@ -4,7 +4,6 @@ import {
   CheckCircle,
   CloudArrowUp,
   Eye,
-  MapTrifold,
   PencilSimple,
   Plus,
   WarningCircle,
@@ -17,6 +16,7 @@ import { useResource } from '../../api/use-resource.js'
 import { interpolate } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { OfficeIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -307,7 +307,7 @@ export function PlanEditor({
         {banner}
         <div className="e-body">
           <EmptyState
-            icon={MapTrifold}
+            icon={OfficeIcon}
             title={text.noFloors.title}
             text={text.noFloors.text}
             action={
@@ -561,7 +561,7 @@ export function PlanEditorPage() {
         <PageHeader title={text.title} />
         <div className="e-body">
           <EmptyState
-            icon={MapTrifold}
+            icon={OfficeIcon}
             title={text.noAccess.title}
             text={text.noAccess.text}
             action={<ButtonLink to="/office">{text.back}</ButtonLink>}

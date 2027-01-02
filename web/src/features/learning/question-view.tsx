@@ -1,17 +1,16 @@
 import {
   ArrowBendUpLeft,
-  ChatsCircle,
   ChatText,
   CheckCircle,
   EnvelopeSimple,
   type Icon,
   Lightning,
   ListChecks,
-  MagnifyingGlass,
   Phone,
   XCircle,
 } from '@phosphor-icons/react'
 import { interpolate, plural } from '../../i18n/format.js'
+import { ChatsIcon, SearchIcon } from '../../ui/bar-icons.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import type { Answer, Framing, InboxItem, Question } from './api.js'
@@ -33,7 +32,7 @@ export const channelIcons: Record<string, Icon> = {
   email: EnvelopeSimple,
   call: Phone,
   sms: ChatText,
-  whatsapp: ChatsCircle,
+  whatsapp: ChatsIcon,
 }
 
 export function eyebrow(
@@ -51,9 +50,9 @@ export function eyebrow(
     case 'choice':
       return { icon: ListChecks, label: labels.choice, challenge: false }
     case 'spot':
-      return { icon: MagnifyingGlass, label: labels.spot, challenge: false }
+      return { icon: SearchIcon, label: labels.spot, challenge: false }
     case 'chat':
-      return { icon: ChatsCircle, label: labels.chat, challenge: false }
+      return { icon: ChatsIcon, label: labels.chat, challenge: false }
     case 'challenge':
       return { icon: Lightning, label: labels.challenge, challenge: true }
   }

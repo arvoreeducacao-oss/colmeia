@@ -11,7 +11,6 @@ import {
   Headset,
   Lightning,
   LockSimple,
-  Path,
   Play,
   SealCheck,
   Trophy,
@@ -21,6 +20,7 @@ import { Link, useSearchParams } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { PageHeader, pageTitle } from '../../shell/page-header.js'
+import { TracksIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
@@ -348,7 +348,7 @@ export function MyTracksHome({ mine, team = [] }: { mine: MyLearning; team?: rea
       <div className="lr-types">
         <Resume mine={mine} />
         {mine.tracks.length === 0 ? (
-          <EmptyState icon={Path} title={messages.mine.empty.title} text={messages.mine.empty.text} />
+          <EmptyState icon={TracksIcon} title={messages.mine.empty.title} text={messages.mine.empty.text} />
         ) : null}
         {groupByType(mine.tracks, mine.types).map((group) => (
           <section key={group.type.id} className="mo-group" aria-labelledby={`lr-mine-${group.type.id}`}>
@@ -477,7 +477,7 @@ export function SecurityTabs({ trackId, on }: { trackId: string; on: 'path' | 'a
   return (
     <nav className="lr-parts" aria-label={tabs.label}>
       <Link to={trackRoute(trackId)} aria-current={on === 'path' ? 'page' : undefined}>
-        <Path aria-hidden="true" />
+        <TracksIcon aria-hidden="true" />
         {tabs.path}
       </Link>
       <Link to={assistantRoute(trackId)} aria-current={on === 'assistant' ? 'page' : undefined}>
@@ -519,7 +519,7 @@ export function MyTracksView({
   if (!track) {
     return (
       <>
-        <EmptyState icon={Path} title={messages.mine.empty.title} text={messages.mine.empty.text} />
+        <EmptyState icon={TracksIcon} title={messages.mine.empty.title} text={messages.mine.empty.text} />
         <TeamBox team={team} />
       </>
     )

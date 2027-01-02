@@ -1,14 +1,4 @@
-import {
-  CaretRight,
-  ChatsCircle,
-  EnvelopeSimple,
-  FishSimple,
-  ListChecks,
-  Path,
-  PencilSimple,
-  Plus,
-  UsersThree,
-} from '@phosphor-icons/react'
+import { CaretRight, EnvelopeSimple, FishSimple, ListChecks, PencilSimple, Plus } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -16,6 +6,7 @@ import { interpolate, normalize, plural } from '../../i18n/format.js'
 import type { Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { ChatsIcon, TeamIcon, TracksIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -59,7 +50,7 @@ function Completion({ track }: { track: TrackOverview }) {
   return (
     <div className="lr-proof-strip">
       <p className="lr-proof-strip-text">
-        <UsersThree aria-hidden="true" />
+        <TeamIcon aria-hidden="true" />
         {interpolate(messages.proof.summary, {
           done,
           total: track.people,
@@ -238,7 +229,11 @@ export function TracksOverview({
   ).filter((group) => current === allTypes || group.type.id === current)
   if (tracks.length === 0) {
     return (
-      <EmptyState icon={Path} title={messages.overview.empty.title} text={messages.overview.empty.text} />
+      <EmptyState
+        icon={TracksIcon}
+        title={messages.overview.empty.title}
+        text={messages.overview.empty.text}
+      />
     )
   }
   return (
@@ -437,7 +432,7 @@ export function TrackView({
             {track.id === securityTrackId ? (
               <>
                 <ButtonLink to={`${trackPageRoute(track.id)}/questions`}>
-                  <ChatsCircle aria-hidden="true" />
+                  <ChatsIcon aria-hidden="true" />
                   {assistantMessages.questions.open}
                 </ButtonLink>
                 <ButtonLink to={`${trackPageRoute(track.id)}/content`}>
@@ -517,7 +512,7 @@ function ManagedTrackPage({ trackId }: { trackId: string }) {
               />
             ) : (
               <EmptyState
-                icon={Path}
+                icon={TracksIcon}
                 title={messages.overview.notFound.title}
                 text={messages.overview.notFound.text}
               />

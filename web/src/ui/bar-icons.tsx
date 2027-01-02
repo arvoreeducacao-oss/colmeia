@@ -1,3 +1,6 @@
+import { type Icon, IconContext } from '@phosphor-icons/react'
+import { forwardRef, useContext } from 'react'
+
 type Mark =
   | { d: string; width: number }
   | { d: string; solid: 'nonzero' | 'evenodd' }
@@ -60,6 +63,46 @@ export const barIcons = {
     line('M16.2 4.7a3.8 3.8 0 0 1 0 6.6M19.1 14.9c1.3.9 2.1 2.5 2.4 4.3', 2.2),
   ],
   ask: [line('M12 5v14M5 12h14', 2.3)],
+  inbox: [
+    line('M9 4h6a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z'),
+    line(
+      'M4.2 13.4h2.9c.75 0 1.4.4 1.75 1.05l.15.3c.35.65 1 1.05 1.75 1.05h2.5c.75 0 1.4-.4 1.75-1.05l.15-.3c.35-.65 1-1.05 1.75-1.05h2.9',
+    ),
+  ],
+  chats: [
+    line(
+      'M9.4 8.4A6.1 6.1 0 1 1 6.69 19.96L4.57 20.56A.76.76 0 0 1 3.64 19.63L3.94 17.21A6.1 6.1 0 0 1 9.4 8.4z',
+    ),
+    line('M11.28 5.39A5.1 5.1 0 1 1 18.48 12.47'),
+  ],
+  chatsOn: [
+    solid(
+      'M9.4 7.4A7.1 7.1 0 1 1 6.24 20.86L3.78 21.55A.89.89 0 0 1 2.69 20.47L3.04 17.66A7.1 7.1 0 0 1 9.4 7.4z',
+    ),
+    solid('M9.97 5.62A6.1 6.1 0 1 1 18.27 13.78A8.9 8.9 0 0 0 9.97 5.62z'),
+  ],
+  search: [ring(10.9, 10.9, 6.9), line('M16.2 16.2l4 4', 2.4)],
+  settings: [line('M4 8h4.2M14.6 8H20M4 16h5.4M15.8 16H20'), ring(11.4, 8, 2.6), ring(12.6, 16, 2.6)],
+  apps: [
+    line(
+      'M6.3 4h1.8a2.3 2.3 0 0 1 2.3 2.3v1.8a2.3 2.3 0 0 1-2.3 2.3H6.3A2.3 2.3 0 0 1 4 8.1V6.3A2.3 2.3 0 0 1 6.3 4z',
+    ),
+    line(
+      'M15.9 4h1.8A2.3 2.3 0 0 1 20 6.3v1.8a2.3 2.3 0 0 1-2.3 2.3h-1.8a2.3 2.3 0 0 1-2.3-2.3V6.3A2.3 2.3 0 0 1 15.9 4z',
+    ),
+    line(
+      'M6.3 13.6h1.8a2.3 2.3 0 0 1 2.3 2.3v1.8A2.3 2.3 0 0 1 8.1 20H6.3A2.3 2.3 0 0 1 4 17.7v-1.8a2.3 2.3 0 0 1 2.3-2.3z',
+    ),
+    line(
+      'M15.9 13.6h1.8a2.3 2.3 0 0 1 2.3 2.3v1.8a2.3 2.3 0 0 1-2.3 2.3h-1.8a2.3 2.3 0 0 1-2.3-2.3v-1.8a2.3 2.3 0 0 1 2.3-2.3z',
+    ),
+  ],
+  compose: [
+    line('M12.2 4H9a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5v-3.2'),
+    solid(
+      'M18.4 3.2a1.7 1.7 0 0 1 2.4 2.4l-7.9 7.9a2 2 0 0 1-.9.5l-2.3.6a.25.25 0 0 1-.3-.3l.6-2.3a2 2 0 0 1 .5-.9z',
+    ),
+  ],
 } as const satisfies Record<string, BarIcon>
 
 type Attributes = Record<string, string | number>
@@ -88,26 +131,56 @@ export function iconText(icon: BarIcon): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">${marks.join('')}</svg>`
 }
 
+function Marks({ icon }: { icon: BarIcon }) {
+  return icon.map((mark) => {
+    const paint =
+      'width' in mark
+        ? {
+            fill: 'none',
+            stroke: 'currentColor',
+            strokeWidth: mark.width,
+            strokeLinecap: 'round' as const,
+            strokeLinejoin: 'round' as const,
+          }
+        : { fill: 'currentColor', fillRule: mark.solid }
+    return 'd' in mark ? (
+      <path key={mark.d} d={mark.d} {...paint} />
+    ) : (
+      <circle key={`${mark.cx}-${mark.cy}`} cx={mark.cx} cy={mark.cy} r={mark.r} {...paint} />
+    )
+  })
+}
+
 export function BarGlyph({ icon }: { icon: BarIcon }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {icon.map((mark) => {
-        const paint =
-          'width' in mark
-            ? {
-                fill: 'none',
-                stroke: 'currentColor',
-                strokeWidth: mark.width,
-                strokeLinecap: 'round' as const,
-                strokeLinejoin: 'round' as const,
-              }
-            : { fill: 'currentColor', fillRule: mark.solid }
-        return 'd' in mark ? (
-          <path key={mark.d} d={mark.d} {...paint} />
-        ) : (
-          <circle key={`${mark.cx}-${mark.cy}`} cx={mark.cx} cy={mark.cy} r={mark.r} {...paint} />
-        )
-      })}
+      <Marks icon={icon} />
     </svg>
   )
 }
+
+const besideText = '1 1 22 22'
+
+function drawn(name: string, resting: BarIcon, filled: BarIcon = resting): Icon {
+  const shape: Icon = forwardRef(({ size = '1em', weight, ...rest }, ref) => {
+    const around = useContext(IconContext)
+    return (
+      <svg ref={ref} width={size} height={size} viewBox={besideText} aria-hidden="true" {...rest}>
+        <Marks icon={(weight ?? around.weight) === 'fill' ? filled : resting} />
+      </svg>
+    )
+  })
+  shape.displayName = name
+  return shape
+}
+
+export const AppsIcon = drawn('AppsIcon', barIcons.apps)
+export const ChatsIcon = drawn('ChatsIcon', barIcons.chats, barIcons.chatsOn)
+export const ComposeIcon = drawn('ComposeIcon', barIcons.compose)
+export const InboxIcon = drawn('InboxIcon', barIcons.inbox)
+export const OfficeIcon = drawn('OfficeIcon', barIcons.office, barIcons.officeOn)
+export const SearchIcon = drawn('SearchIcon', barIcons.search)
+export const SettingsIcon = drawn('SettingsIcon', barIcons.settings)
+export const TeamIcon = drawn('TeamIcon', barIcons.team, barIcons.teamOn)
+export const TimeOffIcon = drawn('TimeOffIcon', barIcons.timeOff, barIcons.timeOffOn)
+export const TracksIcon = drawn('TracksIcon', barIcons.tracks, barIcons.tracksOn)

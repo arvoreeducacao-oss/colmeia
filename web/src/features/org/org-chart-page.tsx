@@ -1,9 +1,9 @@
-import { MagnifyingGlass } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import type { OrgChart } from '../../../../src/org/chart.js'
 import { useResource } from '../../api/use-resource.js'
 import { plural } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -67,7 +67,7 @@ export function OrgChartContent({ chart, initialView }: { chart: OrgChart; initi
         tools={
           <>
             <label className="org-search">
-              <MagnifyingGlass aria-hidden="true" />
+              <SearchIcon aria-hidden="true" />
               <span className="e-visually-hidden">{text.search}</span>
               <input
                 type="search"
@@ -91,7 +91,7 @@ export function OrgChartContent({ chart, initialView }: { chart: OrgChart; initi
       </p>
       {empty ? (
         <div className="e-body">
-          <EmptyState icon={MagnifyingGlass} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={SearchIcon} title={text.empty.title} text={text.empty.text} />
         </div>
       ) : view === 'areas' ? (
         <ChartView chart={chart} query={query} expanded={expanded} onToggle={toggle} />

@@ -1,9 +1,10 @@
-import { ArrowSquareOut, Folder, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowSquareOut, Folder } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { driveFolderId } from '../../../../src/offboarding/model.js'
 import { ApiError } from '../../api/fetch-json.js'
 import { formatCalendarDate, interpolate, normalize, plural } from '../../i18n/format.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -161,7 +162,7 @@ export function LeaverFilesView({
             ]}
           />
           <span className="of-files-search">
-            <MagnifyingGlass aria-hidden="true" />
+            <SearchIcon aria-hidden="true" />
             <Input
               type="search"
               aria-label={text.search}

@@ -1,12 +1,9 @@
 import {
   CheckCircle,
   CircleNotch,
-  GearSix,
   type Icon,
-  MagnifyingGlass,
   MinusCircle,
   PlusCircle,
-  SquaresFour,
   UserPlus,
   WarningCircle,
 } from '@phosphor-icons/react'
@@ -17,6 +14,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { prefersReducedMotion } from '../../ui/ai.js'
 import { Avatar } from '../../ui/avatar.js'
+import { AppsIcon, SearchIcon, SettingsIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { byNumber, byText, DataTable, dataColumns, TableEmpty } from '../../ui/data-table.js'
@@ -224,7 +222,7 @@ function TodoItem({
   if (todo.kind === 'systems')
     return (
       <TodoRow
-        icon={SquaresFour}
+        icon={AppsIcon}
         tone="setup"
         title={messages.todo.systems.title}
         detail={messages.todo.systems.detail}
@@ -243,7 +241,7 @@ function TodoItem({
   const t = messages.todo.packages
   return (
     <TodoRow
-      icon={SquaresFour}
+      icon={AppsIcon}
       tone="setup"
       title={plural(todo.positions.length, t.title)}
       detail={first ? interpolate(plural(first.people, t.detail), { position: first.title }) : undefined}
@@ -452,7 +450,7 @@ export function accessColumns(board: AccessBoard, onDone: () => void) {
 export function PeopleSearch({ query, onQuery }: { query: string; onQuery: (query: string) => void }) {
   return (
     <label className="ac-search">
-      <MagnifyingGlass aria-hidden="true" />
+      <SearchIcon aria-hidden="true" />
       <span className="e-visually-hidden">{messages.filters.search}</span>
       <input
         type="search"
@@ -775,7 +773,7 @@ export function AccessPage() {
             ) : null}
             {board ? (
               <Button onClick={() => setSetup({ tab: 'systems' })}>
-                <GearSix aria-hidden="true" />
+                <SettingsIcon aria-hidden="true" />
                 {messages.setup.open}
               </Button>
             ) : null}

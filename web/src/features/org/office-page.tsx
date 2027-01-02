@@ -1,4 +1,4 @@
-import { CaretRight, Door, MagnifyingGlass, MapTrifold, PencilSimple } from '@phosphor-icons/react'
+import { CaretRight, Door, PencilSimple } from '@phosphor-icons/react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type { MapFloor, OfficeMap, Room } from '../../../../src/org/office.js'
@@ -8,6 +8,7 @@ import { useSession } from '../../session/session-context.js'
 import { WorkingLine } from '../../shell/brand-mark.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { OfficeIcon, SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -187,7 +188,7 @@ export function OfficeContent({
         <PageHeader title={text.title} actions={canEdit ? <EditPlanLink /> : null} />
         <div className="e-body">
           <EmptyState
-            icon={MapTrifold}
+            icon={OfficeIcon}
             title={text.empty.title}
             text={canEdit ? text.empty.editorText : text.empty.text}
             action={canEdit ? <EditPlanLink /> : undefined}
@@ -358,7 +359,7 @@ export function OfficeContent({
         </div>
         <aside className="office-side">
           <label className="org-search office-search">
-            <MagnifyingGlass aria-hidden="true" />
+            <SearchIcon aria-hidden="true" />
             <span className="e-visually-hidden">{text.search}</span>
             <input
               type="search"

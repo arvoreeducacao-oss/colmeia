@@ -1,4 +1,4 @@
-import { Ear, LockKey, MagnifyingGlass } from '@phosphor-icons/react'
+import { Ear, LockKey } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { formatCalendarDate, plural } from '../../i18n/format.js'
@@ -9,6 +9,7 @@ import { LineField } from '../../phone/line-field.js'
 import { PhoneLoading } from '../../phone/loading.js'
 import { PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -100,7 +101,7 @@ function FindReport({ reports }: { reports: readonly ReportSummary[] }) {
             setOpen(true)
           }}
         >
-          <MagnifyingGlass weight="bold" aria-hidden="true" />
+          <SearchIcon weight="bold" aria-hidden="true" />
         </button>
       </BarSlot>
       <Dialog open={open} onClose={() => setOpen(false)} title={own.find.title}>

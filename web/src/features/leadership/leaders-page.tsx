@@ -1,9 +1,10 @@
-import { ChatsCircle, NotePencil, Ruler, X } from '@phosphor-icons/react'
+import { Ruler, X } from '@phosphor-icons/react'
 import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
+import { ChatsIcon, ComposeIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { byNumber, byText, compareText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -264,7 +265,7 @@ export function LeadersTable({
   if (data.leaders.length === 0) {
     return (
       <EmptyState
-        icon={ChatsCircle}
+        icon={ChatsIcon}
         title={t.empty.title}
         text={t.empty.text}
         action={data.rubric === null ? undefined : <RubricLink />}
@@ -314,7 +315,7 @@ export function LeadersPage() {
                   setSaved(false)
                 }}
               >
-                <NotePencil aria-hidden="true" />
+                <ComposeIcon aria-hidden="true" />
                 {t.note}
               </Button>
             ) : null}

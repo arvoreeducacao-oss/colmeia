@@ -8,12 +8,10 @@ import {
   FileText,
   Handshake,
   type Icon,
-  MagnifyingGlass,
   PhoneCall,
   Play,
   Plus,
   Trash,
-  Users,
   XCircle,
 } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
@@ -23,6 +21,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { AllSaved } from '../../ui/all-saved.js'
+import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
@@ -68,7 +67,7 @@ const useIcons: Record<Exclude<Use['kind'], 'note'>, Icon> = {
 
 const approvalIcons: Record<Approval['kind'], Icon> = {
   reject_with_feedback: XCircle,
-  internal_candidate: Users,
+  internal_candidate: TeamIcon,
   pay_outside_range: CurrencyCircleDollar,
   offer: Handshake,
   other: CheckCircle,
@@ -960,7 +959,7 @@ function NotFoundSetup() {
   return (
     <div className="e-body">
       <EmptyState
-        icon={MagnifyingGlass}
+        icon={SearchIcon}
         title={messages.opening.notFound.title}
         text={messages.opening.notFound.text}
         action={<ButtonLink to="/openings">{messages.opening.backToOpenings}</ButtonLink>}

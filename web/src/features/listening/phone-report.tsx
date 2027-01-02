@@ -5,7 +5,6 @@ import {
   DotsThree,
   type Icon,
   LockKey,
-  MagnifyingGlass,
   Plus,
   X,
 } from '@phosphor-icons/react'
@@ -23,6 +22,7 @@ import { PhoneLoading } from '../../phone/loading.js'
 import { PhoneGroup } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -434,7 +434,7 @@ function Report({
     if (status !== 404) return <PhoneTrouble {...text.failure} onRetry={reload} />
     return (
       <PhoneEmpty
-        icon={MagnifyingGlass}
+        icon={SearchIcon}
         {...text.notFound}
         action={
           <ButtonLink to={inboxRoute} replace>

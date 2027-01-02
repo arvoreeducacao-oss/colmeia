@@ -1,4 +1,4 @@
-import { FilePdf, LinkedinLogo, MagnifyingGlass } from '@phosphor-icons/react'
+import { FilePdf, LinkedinLogo } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -21,6 +21,7 @@ import { useSession } from '../../session/session-context.js'
 import { messages as shellMessages } from '../../shell/messages.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { HoldNote } from '../../ui/hold.js'
@@ -609,7 +610,7 @@ export function PhoneApplicationPage() {
       <OutsideTeam follows={followsHiring} to={companyRoute(openingId, applicationId)}>
         <PageHeader title={t.title} />
         <PhoneEmpty
-          icon={MagnifyingGlass}
+          icon={SearchIcon}
           {...text.notFound}
           action={
             <ButtonLink to={openingId ? openingRoute(openingId) : openingsRoute}>

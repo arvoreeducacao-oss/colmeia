@@ -1,10 +1,11 @@
-import { ArrowLeft, ChatsCircle, SidebarSimple } from '@phosphor-icons/react'
+import { ArrowLeft, SidebarSimple } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
@@ -668,7 +669,7 @@ function PickState({ counts }: { counts: string | null }) {
   return (
     <div className="ib-pick">
       <EmptyState
-        icon={ChatsCircle}
+        icon={ChatsIcon}
         title={text.pick}
         text={text.pickHint}
         action={
@@ -778,7 +779,7 @@ export function InboxView({
   if (data.conversations.length === 0) {
     return (
       <div className="e-body">
-        <EmptyState icon={ChatsCircle} title={text.empty.all} text={text.empty.hint} />
+        <EmptyState icon={ChatsIcon} title={text.empty.all} text={text.empty.hint} />
       </div>
     )
   }

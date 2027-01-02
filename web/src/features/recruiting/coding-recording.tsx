@@ -1,8 +1,9 @@
-import { ChatCircleText, ClipboardText, NotePencil, WarningCircle } from '@phosphor-icons/react'
+import { ChatCircleText, ClipboardText, WarningCircle } from '@phosphor-icons/react'
 import type { Player as AsciinemaPlayer } from 'asciinema-player'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
+import { ComposeIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { HelpTip } from '../../ui/help-tip.js'
@@ -56,7 +57,7 @@ export function RemarksSection({
       <ol>
         {remarks.map((remark) => {
           const time = secondsClock(remark.atSeconds)
-          const Icon = remark.kind === 'note' ? NotePencil : ChatCircleText
+          const Icon = remark.kind === 'note' ? ComposeIcon : ChatCircleText
           return (
             <li key={remark.id} aria-current={active === remark.id ? 'true' : undefined}>
               {onSeek ? (

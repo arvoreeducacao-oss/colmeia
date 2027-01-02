@@ -1,10 +1,11 @@
-import { PaperPlaneRight, UsersThree } from '@phosphor-icons/react'
+import { PaperPlaneRight } from '@phosphor-icons/react'
 import { type FormEvent, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { AiMark } from '../../ui/ai.js'
 import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Avatar } from '../../ui/avatar.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { Textarea } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -211,7 +212,7 @@ function TalkMark({ talk }: { talk: Talk }) {
   if (talk.name) return <Avatar name={talk.name} />
   return (
     <span className="rc-talk-mark">
-      <UsersThree aria-hidden="true" />
+      <TeamIcon aria-hidden="true" />
     </span>
   )
 }

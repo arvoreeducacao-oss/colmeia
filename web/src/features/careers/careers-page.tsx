@@ -9,7 +9,6 @@ import {
   Gift,
   Heartbeat,
   HouseLine,
-  MagnifyingGlass,
   Tooth,
 } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId } from 'react'
@@ -21,14 +20,13 @@ import type {
   OpeningCard,
 } from '../../../../src/careers/types.js'
 import { plural } from '../../i18n/format.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { Select } from '../../ui/select.js'
 import { formatPay } from '../recruiting/format.js'
 import { useLoader } from '../recruiting/use-loader.js'
 import { PublicFrame, PublicLoadError, useCareers } from './careers-context.js'
-import { CustomPublicPage } from './page-frame.js'
-import { careersTemplateData, renderPageDocument } from './page-templates.js'
 import {
   filterOpenings,
   formatQuoteMonth,
@@ -42,6 +40,8 @@ import {
   workplaceLabel,
 } from './format.js'
 import { messages } from './messages.js'
+import { CustomPublicPage } from './page-frame.js'
+import { careersTemplateData, renderPageDocument } from './page-templates.js'
 
 const benefitIcons: Record<Benefit['kind'], Icon> = {
   meal: ForkKnife,
@@ -101,7 +101,7 @@ function Filters({
         {messages.filters.search}
       </label>
       <span className="cp-search">
-        <MagnifyingGlass aria-hidden="true" />
+        <SearchIcon aria-hidden="true" />
         <input
           id={searchId}
           type="search"
@@ -233,7 +233,7 @@ export function CareersView({
           ) : null}
           {page.openings.length === 0 ? (
             <EmptyState
-              icon={MagnifyingGlass}
+              icon={SearchIcon}
               title={messages.empty.title}
               text={talentPoolUrl ? messages.empty.text : messages.empty.textWithoutTalentPool}
               action={talentPoolUrl ? <TalentPoolLink content={content} /> : undefined}
@@ -247,7 +247,7 @@ export function CareersView({
               </p>
               {shown.length === 0 && filtered ? (
                 <EmptyState
-                  icon={MagnifyingGlass}
+                  icon={SearchIcon}
                   title={messages.emptyFiltered.title}
                   text={messages.emptyFiltered.text}
                   action={<ButtonLink to="/careers">{messages.emptyFiltered.clear}</ButtonLink>}

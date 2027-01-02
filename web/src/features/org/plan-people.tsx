@@ -1,9 +1,9 @@
-import { MagnifyingGlass } from '@phosphor-icons/react'
 import { type DragEvent, useId, useState } from 'react'
 import type { OfficePlan } from '../../../../src/org/plan.js'
 import type { PeopleRow } from '../../../../src/profile/profile.js'
 import { interpolate, normalize, plural } from '../../i18n/format.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { messages } from './messages.js'
 import { type DeskPlace, seatOf } from './plan-edit.js'
@@ -78,7 +78,7 @@ export function PeoplePanel({
         {deskLabel ? interpolate(text.hintDesk, { label: deskLabel }) : text.hint}
       </p>
       <label className="pln-search" htmlFor={`${id}-search`}>
-        <MagnifyingGlass aria-hidden="true" />
+        <SearchIcon aria-hidden="true" />
         <span className="e-visually-hidden">{text.search}</span>
         <input
           id={`${id}-search`}

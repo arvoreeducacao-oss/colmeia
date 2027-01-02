@@ -1,10 +1,11 @@
-import { CaretRight, LockKey, MagnifyingGlass, ShieldWarning, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight, LockKey, ShieldWarning, WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect, useId, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { usePhone } from '../../phone/use-phone.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
@@ -430,7 +431,7 @@ function ReportScreen({ reportId }: { reportId: string }) {
           <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
         ) : status === 404 ? (
           <EmptyState
-            icon={MagnifyingGlass}
+            icon={SearchIcon}
             title={text.notFound.title}
             text={text.notFound.text}
             action={<ButtonLink to="/listening">{text.back}</ButtonLink>}

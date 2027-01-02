@@ -1,4 +1,4 @@
-import { Ear, LockKey, MagnifyingGlass } from '@phosphor-icons/react'
+import { Ear, LockKey } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
@@ -6,6 +6,7 @@ import { formatCalendarDate, plural } from '../../i18n/format.js'
 import { usePhone } from '../../phone/use-phone.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
@@ -208,7 +209,7 @@ function DeskInboxPage() {
         actions={
           forbidden(resource) ? undefined : (
             <label className="ls-search">
-              <MagnifyingGlass aria-hidden="true" />
+              <SearchIcon aria-hidden="true" />
               <span className="e-visually-hidden">{text.search}</span>
               <input
                 type="search"

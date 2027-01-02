@@ -1,10 +1,11 @@
-import { CaretRight, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { CaretRight, X } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import type { OfficeMap } from '../../../../src/org/office.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { messages } from './messages.js'
 import { type OfficeResult, searchOffice } from './office-search.js'
@@ -80,7 +81,7 @@ export function SearchResults({ map, states, query }: { map: OfficeMap; states: 
       </p>
       {results.length === 0 ? (
         <section className="phn-trouble">
-          <MagnifyingGlass weight="bold" aria-hidden="true" />
+          <SearchIcon weight="bold" aria-hidden="true" />
           <h2>{interpolate(t.none, { query: wanted })}</h2>
           <p>{t.noneHint}</p>
         </section>
@@ -121,7 +122,7 @@ export function PhoneOfficeSearchPage() {
     <div className="pho-search">
       <PageHeader title={t.title} />
       <search className="pho-field">
-        <MagnifyingGlass weight="bold" aria-hidden="true" />
+        <SearchIcon weight="bold" aria-hidden="true" />
         <input
           ref={field}
           type="search"

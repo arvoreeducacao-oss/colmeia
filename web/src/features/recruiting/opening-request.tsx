@@ -1,10 +1,11 @@
 import './opening-request.css'
-import { CaretRight, Check, CheckCircle, PencilSimple, UsersThree } from '@phosphor-icons/react'
+import { CaretRight, Check, CheckCircle, PencilSimple } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { AiMark, AiTag, AiWork, StreamText } from '../../ui/ai.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Composer } from '../../ui/composer.js'
 import {
@@ -263,7 +264,7 @@ export function DraftCard({
         </section>
       ) : null}
       <footer className="orq-draft-foot">
-        <UsersThree aria-hidden="true" />
+        <TeamIcon aria-hidden="true" />
         {text.draft.approver}
       </footer>
     </article>

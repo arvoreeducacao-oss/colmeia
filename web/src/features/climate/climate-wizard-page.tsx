@@ -11,7 +11,6 @@ import {
   LockSimple,
   PencilSimple,
   SlackLogo,
-  UsersThree,
   X,
 } from '@phosphor-icons/react'
 import {
@@ -35,6 +34,7 @@ import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
 import { useAutoGrow } from '../../ui/auto-grow.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
@@ -802,7 +802,7 @@ function ReviewStep({
       <div className="cw-review">
         <ul className="cw-facts">
           <li>
-            <UsersThree aria-hidden="true" />
+            <TeamIcon aria-hidden="true" />
             <span>
               {rich(
                 text.review.who,

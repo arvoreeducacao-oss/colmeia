@@ -1,4 +1,4 @@
-import { ArrowSquareOut, Tray } from '@phosphor-icons/react'
+import { ArrowSquareOut } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { PhoneEmpty } from '../../phone/empty.js'
@@ -6,6 +6,7 @@ import { PhoneLoading } from '../../phone/loading.js'
 import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { InboxIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { localDate } from '../admission/view.js'
 import type { OwnDoor } from '../own-exit/api.js'
@@ -99,7 +100,7 @@ export function PhoneRequestsView({
   if (!board && !benefits) {
     return (
       <>
-        <PhoneEmpty icon={Tray} title={t.off} text={t.phone.offText} />
+        <PhoneEmpty icon={InboxIcon} title={t.off} text={t.phone.offText} />
         {exit}
       </>
     )
@@ -107,7 +108,7 @@ export function PhoneRequestsView({
   return (
     <div className="phn-page">
       {board && requests.length === 0 && !benefits ? (
-        <PhoneEmpty icon={Tray} title={t.empty} text={t.phone.emptyText} />
+        <PhoneEmpty icon={InboxIcon} title={t.empty} text={t.phone.emptyText} />
       ) : null}
       {board && (requests.length > 0 || benefits) ? (
         <p className="phn-summary">

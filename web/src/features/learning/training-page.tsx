@@ -1,4 +1,4 @@
-import { ArrowLeft, DownloadSimple, MagnifyingGlass, UsersThree } from '@phosphor-icons/react'
+import { ArrowLeft, DownloadSimple } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -6,6 +6,7 @@ import { formatCalendarDate, interpolate, normalize, plural } from '../../i18n/f
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
@@ -267,7 +268,7 @@ export function TrainingProof({
         actions={
           <>
             <label className="lr-search">
-              <MagnifyingGlass aria-hidden="true" />
+              <SearchIcon aria-hidden="true" />
               <span className="e-visually-hidden">{messages.proof.search}</span>
               <input
                 type="search"
@@ -320,7 +321,7 @@ export function TrainingProof({
           {searching ? plural(rows.length, messages.proof.results) : ''}
         </p>
         {people.length === 0 ? (
-          <EmptyState icon={UsersThree} title={messages.proof.emptyFilter} text={messages.proof.help} />
+          <EmptyState icon={TeamIcon} title={messages.proof.emptyFilter} text={messages.proof.help} />
         ) : rows.length === 0 ? (
           <ListEmpty
             title={

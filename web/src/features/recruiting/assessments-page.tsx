@@ -1,10 +1,11 @@
-import { ChartBar, Exam, NotePencil, Phone, Question, TerminalWindow, Wrench } from '@phosphor-icons/react'
+import { ChartBar, Exam, Phone, Question, TerminalWindow, Wrench } from '@phosphor-icons/react'
 import { type ComponentType, useCallback, useMemo, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { AiMarkIcon } from '../../ui/ai.js'
+import { ComposeIcon } from '../../ui/bar-icons.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
@@ -30,7 +31,7 @@ export const assessmentsPageSize = 25
 
 const kindIcons: Record<AssessmentRow['kind'], ComponentType<{ className?: string }>> = {
   ai_writing: AiMarkIcon,
-  library_writing: NotePencil,
+  library_writing: ComposeIcon,
   simulated_call: Phone,
   ai_instructions: Wrench,
   code: TerminalWindow,

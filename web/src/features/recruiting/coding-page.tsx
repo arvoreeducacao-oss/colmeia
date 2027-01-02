@@ -1,4 +1,4 @@
-import { CaretRight, Check, Code, LockKey, MagnifyingGlass, WarningCircle, X } from '@phosphor-icons/react'
+import { CaretRight, Check, Code, LockKey, WarningCircle, X } from '@phosphor-icons/react'
 import { Fragment, useCallback, useEffect, useId, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -7,6 +7,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { followsHiring } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -569,7 +570,7 @@ function Blocked({ kind, back }: { kind: 'notFound' | 'forbidden'; back: string 
   return (
     <div className="e-body">
       <EmptyState
-        icon={kind === 'forbidden' ? LockKey : MagnifyingGlass}
+        icon={kind === 'forbidden' ? LockKey : SearchIcon}
         title={text[kind].title}
         text={text[kind].text}
         action={<ButtonLink to={back}>{text.backToApplication}</ButtonLink>}

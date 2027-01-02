@@ -1,4 +1,4 @@
-import { ArrowSquareOut, ChatsCircle, Check, LockSimple, WarningCircle, X } from '@phosphor-icons/react'
+import { ArrowSquareOut, Check, LockSimple, WarningCircle, X } from '@phosphor-icons/react'
 import { useCallback } from 'react'
 import { useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -17,6 +17,7 @@ import { messages as shellMessages } from '../../shell/messages.js'
 import { useOpensInPeopleOps } from '../../shell/nav-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
+import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import {
@@ -87,7 +88,7 @@ function ConversationRow({ item, now }: { item: Mine['conversations'][number]; n
 
 export function ConversationList({ data, now }: { data: Mine; now?: Date }) {
   if (data.conversations.length === 0)
-    return <PhoneEmpty icon={ChatsCircle} title={m.empty.title} text={m.empty.text} />
+    return <PhoneEmpty icon={ChatsIcon} title={m.empty.title} text={m.empty.text} />
   return (
     <>
       <PhoneGroup

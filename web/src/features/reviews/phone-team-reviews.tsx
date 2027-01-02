@@ -1,4 +1,4 @@
-import { MagnifyingGlass, Target, UsersThree } from '@phosphor-icons/react'
+import { Target } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -16,6 +16,7 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
 import { useUrlFilters } from '../../ui/list-link.js'
@@ -292,7 +293,7 @@ export function PhoneCycle({ cycle, today = localToday() }: { cycle: CycleDetail
         </section>
       ) : null}
       <Dates cycle={cycle} today={today} />
-      {empty ? <PhoneEmpty icon={UsersThree} {...empty} /> : <People cycle={cycle} />}
+      {empty ? <PhoneEmpty icon={TeamIcon} {...empty} /> : <People cycle={cycle} />}
     </>
   )
 }
@@ -335,7 +336,7 @@ function MissingCycle({ companyPath }: { companyPath: string }) {
   return (
     <OutsideTeam follows={(viewer) => scope === 'team' && followsAllCycles(viewer)} to={companyPath}>
       <PhoneEmpty
-        icon={MagnifyingGlass}
+        icon={SearchIcon}
         {...text.missing}
         action={<ButtonLink to={cyclesBase(scope)}>{text.backToCycles}</ButtonLink>}
       />

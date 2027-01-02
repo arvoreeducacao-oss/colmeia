@@ -1,4 +1,4 @@
-import { CaretRight, MapTrifold } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { lazy, type ReactNode, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { localClock } from '../../../../src/admission/time.js'
 import { isFreeDesk, type MapFloor, type OfficeMap, type Room } from '../../../../src/org/office.js'
@@ -6,6 +6,7 @@ import type { RoomBooking } from '../../../../src/org/room-booking.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { OfficeIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -410,7 +411,7 @@ export function PhoneOfficeScreen({ map, viewer, desk, rooms, memory }: PhoneOff
   const kept = useKept(current)
 
   if (!floor) {
-    return <EmptyState icon={MapTrifold} title={text.empty.title} text={text.empty.text} />
+    return <EmptyState icon={OfficeIcon} title={text.empty.title} text={text.empty.text} />
   }
 
   const selection = target?.selection ?? (marked?.floorId === floor.id ? marked.selection : null)
