@@ -5,7 +5,7 @@ import type { Feature } from '../app/feature.js'
 import { destinationsOf } from '../phone/destinations.js'
 import { fixtureSession } from '../session/fixture-session.js'
 import { buildNav } from '../shell/nav.js'
-import { barIcons, iconText, TeamIcon } from './bar-icons.js'
+import { AppsIcon, barIcons, iconText, TeamIcon } from './bar-icons.js'
 
 const shapesIn = (markup: string) => [...markup.matchAll(/\s(?:d|cx|cy|r)="[^"]+"/g)].map(([shape]) => shape)
 
@@ -36,6 +36,9 @@ describe('drawn icons', () => {
   it('fills the drawing when the weight asks for it, on the icon or around it', () => {
     const filled = shapesIn(iconText(barIcons.teamOn))
     expect(shapesIn(renderToStaticMarkup(<TeamIcon weight="fill" />))).toEqual(filled)
+    expect(shapesIn(renderToStaticMarkup(<AppsIcon weight="fill" />))).toEqual(
+      shapesIn(iconText(barIcons.appsOn)),
+    )
     expect(
       shapesIn(
         renderToStaticMarkup(
