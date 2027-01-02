@@ -1,10 +1,11 @@
-import { CaretRight, GearSix, Scales } from '@phosphor-icons/react'
+import { CaretRight, Scales } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useCallback, useEffect, useId, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
 import type { Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { SettingsIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Textarea } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -387,7 +388,7 @@ export function SettingsPage() {
 export function SettingsLink() {
   return (
     <ButtonLink to={settingsPath} size="sm">
-      <GearSix aria-hidden="true" />
+      <SettingsIcon aria-hidden="true" />
       {messages.settings.action}
     </ButtonLink>
   )

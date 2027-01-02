@@ -3,7 +3,6 @@ import {
   CaretRight,
   Check,
   CheckCircle,
-  MagnifyingGlass,
   Megaphone,
   PencilSimple,
   ProhibitInset,
@@ -28,6 +27,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { AiMark, AiTag, RollNumber, StreamText, useElapsed } from '../../ui/ai.js'
 import { AlertDialog } from '../../ui/alert-dialog.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import type {
@@ -645,7 +645,7 @@ export function AgentRail({
         <h2 id={headingId}>{text.agentFeed}</h2>
         {search && !searching ? (
           <Button size="sm" disabled={busy} onClick={onSearch}>
-            <MagnifyingGlass aria-hidden="true" />
+            <SearchIcon aria-hidden="true" />
             {text.rail.search}
           </Button>
         ) : (
@@ -955,7 +955,7 @@ function NotFoundOpening() {
   return (
     <div className="e-body">
       <EmptyState
-        icon={MagnifyingGlass}
+        icon={SearchIcon}
         title={text.notFound.title}
         text={text.notFound.text}
         action={<ButtonLink to="/openings">{text.backToOpenings}</ButtonLink>}

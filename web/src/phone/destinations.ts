@@ -7,8 +7,8 @@ import {
   type NavSlot,
   navItems,
 } from '../shell/nav.js'
+import { type BarIcon, barIcons, iconText } from '../ui/bar-icons.js'
 import type { AppBarContent } from './app-bridge.js'
-import { type BarIcon, barIcons, iconText } from './bar-icons.js'
 import { phoneMessages } from './messages.js'
 
 export type DestinationId = keyof typeof phoneMessages.destinations

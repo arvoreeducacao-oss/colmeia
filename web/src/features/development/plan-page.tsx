@@ -1,10 +1,11 @@
-import { CaretRight, MagnifyingGlass } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { isMissing, OutsideTeam, useViewScope } from '../../app/team-scope.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { useArrival } from '../../ui/ai-building.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -60,7 +61,7 @@ function PlanScreen({ planId }: { planId: string }) {
             to={`${plansBase('all')}/plans/${encodeURIComponent(planId)}`}
           >
             <EmptyState
-              icon={MagnifyingGlass}
+              icon={SearchIcon}
               {...text.missing}
               action={<ButtonLink to={plansBase(scope)}>{text.backToPlans}</ButtonLink>}
             />

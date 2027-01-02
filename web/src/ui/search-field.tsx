@@ -1,4 +1,4 @@
-import { MagnifyingGlass } from '@phosphor-icons/react'
+import { SearchIcon } from './bar-icons.js'
 
 export function SearchField({
   label,
@@ -13,7 +13,7 @@ export function SearchField({
 }) {
   return (
     <label className={className ? `e-search ${className}` : 'e-search'}>
-      <MagnifyingGlass aria-hidden="true" />
+      <SearchIcon aria-hidden="true" />
       <span className="e-visually-hidden">{label}</span>
       <input
         type="search"

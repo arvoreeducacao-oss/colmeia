@@ -1,9 +1,10 @@
-import { Briefcase, CurrencyCircleDollar, MagnifyingGlass, MapPin } from '@phosphor-icons/react'
+import { Briefcase, CurrencyCircleDollar, MapPin } from '@phosphor-icons/react'
 import { useCallback, useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import type { CareersPage } from '../../../../src/careers/types.js'
 import { ApiError } from '../../api/fetch-json.js'
 import { plural } from '../../i18n/format.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { formatPay } from '../recruiting/format.js'
@@ -125,7 +126,7 @@ export function NotFoundOpening({ companyName, example }: { companyName: string 
   return (
     <PublicFrame companyName={companyName} example={example}>
       <EmptyState
-        icon={MagnifyingGlass}
+        icon={SearchIcon}
         title={text.notFound.title}
         text={text.notFound.text}
         action={<ButtonLink to="/careers">{text.notFound.back}</ButtonLink>}

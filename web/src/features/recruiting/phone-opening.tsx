@@ -1,4 +1,3 @@
-import { MagnifyingGlass } from '@phosphor-icons/react'
 import { useCallback } from 'react'
 import { useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -12,6 +11,7 @@ import { followsHiring } from '../../session/session.js'
 import { useMaybeSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -265,7 +265,7 @@ export function PhoneOpeningPage() {
       <OutsideTeam follows={followsHiring} to={`/openings/${encodeURIComponent(openingId)}`}>
         <PageHeader title={text.crumb} />
         <PhoneEmpty
-          icon={MagnifyingGlass}
+          icon={SearchIcon}
           {...messages.opening.notFound}
           action={<ButtonLink to={openingsRoute}>{messages.opening.backToOpenings}</ButtonLink>}
         />

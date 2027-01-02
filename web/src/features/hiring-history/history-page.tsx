@@ -1,8 +1,9 @@
-import { ClockCounterClockwise, MagnifyingGlass } from '@phosphor-icons/react'
+import { ClockCounterClockwise } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { plural } from '../../i18n/format.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
@@ -202,7 +203,7 @@ export function PeopleTab() {
         />
       </fieldset>
       {settled.length < shortestSearch ? (
-        <EmptyState icon={MagnifyingGlass} {...messages.empty.start} />
+        <EmptyState icon={SearchIcon} {...messages.empty.start} />
       ) : (
         <FoundPeople
           key={settled}

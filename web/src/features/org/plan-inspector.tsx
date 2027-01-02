@@ -1,15 +1,4 @@
-import {
-  Armchair,
-  ArrowDown,
-  ArrowLeft,
-  ArrowUp,
-  Door,
-  MagnifyingGlass,
-  Plus,
-  SquaresFour,
-  Trash,
-  UserMinus,
-} from '@phosphor-icons/react'
+import { Armchair, ArrowDown, ArrowLeft, ArrowUp, Door, Plus, Trash, UserMinus } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useState } from 'react'
 import { type ZoneKind, zoneKinds } from '../../../../src/org/office.js'
 import {
@@ -26,6 +15,7 @@ import {
 import type { PeopleRow } from '../../../../src/profile/profile.js'
 import { interpolate, normalize, plural } from '../../i18n/format.js'
 import { Avatar } from '../../ui/avatar.js'
+import { AppsIcon, SearchIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { Input } from '../../ui/input.js'
@@ -280,7 +270,7 @@ function FloorPanel({
       <Section title={text.add.heading}>
         <div className="pln-add">
           <Button size="sm" onClick={() => actions.addIsland({ rows: 2, columns: 5, headDesk: false })}>
-            <SquaresFour aria-hidden="true" />
+            <AppsIcon aria-hidden="true" />
             {text.add.bench}
           </Button>
           <Button size="sm" onClick={() => actions.addIsland({ rows: 3, columns: 2, headDesk: true })}>
@@ -542,7 +532,7 @@ function PersonPicker({
   return (
     <div className="pln-picker">
       <label className="pln-search" htmlFor={id}>
-        <MagnifyingGlass aria-hidden="true" />
+        <SearchIcon aria-hidden="true" />
         <span className="e-visually-hidden">{text.desk.search}</span>
         <input
           id={id}

@@ -1,4 +1,4 @@
-import { DotsThree, Swap, UserMinus, UserPlus, Users } from '@phosphor-icons/react'
+import { DotsThree, Swap, UserMinus, UserPlus } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import type { MyTeam, TeamMember, TeamSection } from '../../../../src/profile/team.js'
@@ -13,6 +13,7 @@ import { useSession } from '../../session/session-context.js'
 import type { NavItem } from '../../shell/nav.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -308,7 +309,7 @@ export function TeamView({
         </p>
       ) : (
         <EmptyState
-          icon={Users}
+          icon={TeamIcon}
           title={text.empty.title}
           text={text.empty.text}
           action={<ButtonLink to="/me/data">{text.empty.action}</ButtonLink>}

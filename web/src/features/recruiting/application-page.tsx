@@ -8,10 +8,8 @@ import {
   Exam,
   FilePdf,
   LinkedinLogo,
-  MagnifyingGlass,
   PhoneCall,
   Question,
-  UsersThree,
   VideoCamera,
   Warning,
   X,
@@ -27,6 +25,7 @@ import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
@@ -815,7 +814,7 @@ function GroupCard({ session }: { session: NonNullable<Evidence['groupSession']>
   return (
     <article className="rc-card">
       <h3 className="rc-card-head">
-        <UsersThree aria-hidden="true" />
+        <TeamIcon aria-hidden="true" />
         <span className="rc-card-title">{text.evidenceTabs.group}</span>
       </h3>
       <p className="rc-actor">
@@ -1481,7 +1480,7 @@ function NotFoundApplication({ openingId, base }: { openingId: string; base: str
   return (
     <div className="e-body">
       <EmptyState
-        icon={MagnifyingGlass}
+        icon={SearchIcon}
         title={text.notFound.title}
         text={text.notFound.text}
         action={

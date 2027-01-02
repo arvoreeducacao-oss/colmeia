@@ -1,5 +1,5 @@
 import './my-openings.css'
-import { Briefcase, CaretRight, MagnifyingGlass, Plus } from '@phosphor-icons/react'
+import { Briefcase, CaretRight, Plus } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -8,6 +8,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { followsHiring } from '../../session/session.js'
 import { useMaybeSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -632,7 +633,7 @@ export function MyOpeningPage() {
         {isMissing(resource) ? (
           <OutsideTeam follows={followsHiring} to={`/openings/${encodeURIComponent(openingId)}`}>
             <EmptyState
-              icon={MagnifyingGlass}
+              icon={SearchIcon}
               {...messages.opening.notFound}
               action={<ButtonLink to={base}>{messages.opening.backToOpenings}</ButtonLink>}
             />

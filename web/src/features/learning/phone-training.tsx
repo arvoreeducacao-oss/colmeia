@@ -1,4 +1,4 @@
-import { CaretRight, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { CaretRight, X } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -8,6 +8,7 @@ import { HelpSheet } from '../../phone/help-sheet.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -79,7 +80,7 @@ function Find({ query, onChange }: { query: string | null; onChange: (query: str
             onChange('')
           }}
         >
-          <MagnifyingGlass weight="bold" aria-hidden="true" />
+          <SearchIcon weight="bold" aria-hidden="true" />
         </button>
       </BarSlot>
     )
@@ -87,7 +88,7 @@ function Find({ query, onChange }: { query: string | null; onChange: (query: str
   return (
     <BarSlot>
       <div className="phn-bar-fill tk-find">
-        <MagnifyingGlass weight="bold" aria-hidden="true" />
+        <SearchIcon weight="bold" aria-hidden="true" />
         <input
           ref={focusOnOpen}
           type="search"

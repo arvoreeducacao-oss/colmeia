@@ -1,9 +1,10 @@
-import { CheckCircle, UsersThree, WarningCircle } from '@phosphor-icons/react'
+import { CheckCircle, WarningCircle } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -364,7 +365,7 @@ export function CodingInvitePage() {
               }}
             />
           ) : state.data[0].length === 0 ? (
-            <EmptyState icon={UsersThree} title={text.empty.title} text={text.empty.text} />
+            <EmptyState icon={TeamIcon} title={text.empty.title} text={text.empty.text} />
           ) : (
             <InviteForm
               client={client}

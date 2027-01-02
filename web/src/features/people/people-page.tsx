@@ -1,4 +1,3 @@
-import { MagnifyingGlass, UsersThree } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import {
@@ -10,6 +9,7 @@ import {
 import { useResource } from '../../api/use-resource.js'
 import { interpolate, normalize, plural } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
@@ -190,7 +190,7 @@ export function PeopleContent({
             pending={!list}
             actions={
               <label className="pp-search">
-                <MagnifyingGlass aria-hidden="true" />
+                <SearchIcon aria-hidden="true" />
                 <span className="e-visually-hidden">{text.search}</span>
                 <input
                   type="search"
@@ -235,7 +235,7 @@ export function PeopleContent({
               ) : filtering ? (
                 <ListEmpty title={text.filters.noMatch} onClear={() => onFilters(noFilters)} />
               ) : (
-                <EmptyState icon={UsersThree} title={text.empty.title} text={text.empty.text} />
+                <EmptyState icon={TeamIcon} title={text.empty.title} text={text.empty.text} />
               )
             ) : (
               <PeopleTable rows={rows} extra={extra} />

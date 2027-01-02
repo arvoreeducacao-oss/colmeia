@@ -1,9 +1,10 @@
-import { CaretRight, NotePencil, Plus } from '@phosphor-icons/react'
+import { CaretRight, Plus } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useId, useState } from 'react'
 import { Link } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { ComposeIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
@@ -377,7 +378,7 @@ export function WritingLibraryView({
           />
         ) : null}
         {editing ? null : entries.length === 0 ? (
-          <EmptyState icon={NotePencil} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={ComposeIcon} title={text.empty.title} text={text.empty.text} />
         ) : (
           <ul className="rc-writing-list">
             {entries.map((entry) => (
@@ -417,7 +418,7 @@ function WritingLibraryHeader() {
 export function WritingLibraryLink() {
   return (
     <ButtonLink to={writingLibraryPath} size="sm" variant="tertiary">
-      <NotePencil aria-hidden="true" />
+      <ComposeIcon aria-hidden="true" />
       {text.action}
     </ButtonLink>
   )

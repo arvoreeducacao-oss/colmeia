@@ -1,4 +1,4 @@
-import { CaretLeft, MagnifyingGlass, X } from '@phosphor-icons/react'
+import { CaretLeft, X } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation, useMatches, useNavigationType } from 'react-router'
 import { useOffline } from '../api/network.js'
@@ -11,6 +11,7 @@ import { type Nav, type NavItem, tabLabel } from '../shell/nav.js'
 import { NavCount, NavCountsProvider, useNavCounts } from '../shell/nav-counts.js'
 import { NewVersionNotice, SessionEndedNotice } from '../shell/notices.js'
 import { Avatar } from '../ui/avatar.js'
+import { SearchIcon } from '../ui/bar-icons.js'
 import { CalendarSheetContext } from '../ui/calendar-sheet.js'
 import { type FrameTitle, FrameTitleContext } from '../ui/frame-title.js'
 import { HoldContext } from '../ui/hold.js'
@@ -95,7 +96,7 @@ function FindLink({ item }: { item: NavItem }) {
   return (
     <Link to={item.find.to} className="phn-find" aria-label={item.find.label}>
       <span>
-        <MagnifyingGlass weight="bold" aria-hidden="true" />
+        <SearchIcon weight="bold" aria-hidden="true" />
       </span>
     </Link>
   )

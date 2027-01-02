@@ -1,9 +1,10 @@
-import { ArrowSquareOut, Tray } from '@phosphor-icons/react'
+import { ArrowSquareOut } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { InboxIcon } from '../../ui/bar-icons.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -99,7 +100,7 @@ export function PeopleRequestsView({
 }) {
   const { board, requests } = data
   const benefits = linksIn(links, 'benefits').length > 0
-  if (!board && !benefits) return <EmptyState icon={Tray} title={t.off} />
+  if (!board && !benefits) return <EmptyState icon={InboxIcon} title={t.off} />
   const waiting = waitingOnYou(requests)
   return (
     <div className="mo">
@@ -118,7 +119,7 @@ export function PeopleRequestsView({
       </header>
       {board && requests.length === 0 && !benefits ? (
         <div className="mo-empty">
-          <EmptyState icon={Tray} title={t.empty} action={<AskLink url={board.newRequestUrl} />} />
+          <EmptyState icon={InboxIcon} title={t.empty} action={<AskLink url={board.newRequestUrl} />} />
           {exit ? <OwnExitLink /> : null}
         </div>
       ) : (

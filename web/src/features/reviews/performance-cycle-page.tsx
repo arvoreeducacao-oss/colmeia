@@ -1,4 +1,4 @@
-import { CaretRight, Check, MagnifyingGlass, UsersThree, X } from '@phosphor-icons/react'
+import { CaretRight, Check, X } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -9,6 +9,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
 import { useArrival } from '../../ui/ai-building.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { matches } from '../../ui/listbox.js'
@@ -468,9 +469,9 @@ export function CycleView({
           />
         ) : null}
         {cycle.status === 'draft' ? (
-          <EmptyState icon={UsersThree} title={text.draft.title} text={text.draft.text} />
+          <EmptyState icon={TeamIcon} title={text.draft.title} text={text.draft.text} />
         ) : cycle.reviews.length === 0 ? (
-          <EmptyState icon={UsersThree} title={text.noReviews.title} text={text.noReviews.text} />
+          <EmptyState icon={TeamIcon} title={text.noReviews.title} text={text.noReviews.text} />
         ) : (
           <div className="pf-layout">
             <ReviewList
@@ -531,7 +532,7 @@ export function CyclePage() {
         {isMissing(resource) ? (
           <OutsideTeam follows={(viewer) => scope === 'team' && followsAllCycles(viewer)} to={companyPath}>
             <EmptyState
-              icon={MagnifyingGlass}
+              icon={SearchIcon}
               {...text.missing}
               action={<ButtonLink to={cyclesBase(scope)}>{text.backToCycles}</ButtonLink>}
             />

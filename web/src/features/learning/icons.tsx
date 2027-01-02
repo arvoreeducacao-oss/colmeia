@@ -1,7 +1,6 @@
 import {
   Cards,
   ChatCircleDots,
-  ChatsCircle,
   ClipboardText,
   Ear,
   EnvelopeSimple,
@@ -10,32 +9,31 @@ import {
   type Icon,
   Lightning,
   ListChecks,
-  MagnifyingGlass,
   MonitorPlay,
   Password,
-  Path,
   Siren,
   Student,
   Trophy,
 } from '@phosphor-icons/react'
+import { ChatsIcon, SearchIcon, TracksIcon } from '../../ui/bar-icons.js'
 import type { LessonKind } from './api.js'
 
 const kindIcons: Record<LessonKind, Icon> = {
   judge: Cards,
-  spot: MagnifyingGlass,
+  spot: SearchIcon,
   choice: ListChecks,
-  chat: ChatsCircle,
+  chat: ChatsIcon,
   challenge: Lightning,
   trophy: Trophy,
   video: MonitorPlay,
   material: FileText,
-  track: Path,
+  track: TracksIcon,
   survey: ClipboardText,
 }
 
 const unitIcons: Record<string, Icon> = {
   'chat-circle-dots': ChatCircleDots,
-  'chats-circle': ChatsCircle,
+  'chats-circle': ChatsIcon,
   ear: Ear,
   'envelope-simple': EnvelopeSimple,
   'hand-heart': HandHeart,
@@ -51,6 +49,6 @@ export function KindIcon({ kind, className }: { kind: LessonKind; className?: st
 }
 
 export function UnitIcon({ icon, className }: { icon: string | null; className?: string }) {
-  const IconComponent = (icon ? unitIcons[icon] : undefined) ?? Path
+  const IconComponent = (icon ? unitIcons[icon] : undefined) ?? TracksIcon
   return <IconComponent aria-hidden="true" className={className} />
 }

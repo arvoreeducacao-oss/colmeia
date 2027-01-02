@@ -1,11 +1,4 @@
-import {
-  CaretRight,
-  ChatsCircle,
-  CheckCircle,
-  Handshake,
-  IconContext,
-  LockSimple,
-} from '@phosphor-icons/react'
+import { CaretRight, CheckCircle, Handshake, IconContext, LockSimple } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import type { Profile } from '../../../../src/profile/profile.js'
@@ -22,6 +15,7 @@ import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -190,7 +184,7 @@ function Talks({ own }: { own: OwnJourney }) {
   return own.conversations.map(({ day, dueOn, answered }) => (
     <li key={day}>
       <div className="phn-row">
-        <ChatsCircle aria-hidden="true" />
+        <ChatsIcon aria-hidden="true" />
         <span className="phn-row-text is-whole">
           <span className="phn-row-title">{interpolate(mine.conversation, { day })}</span>
           <span className="phn-row-detail">

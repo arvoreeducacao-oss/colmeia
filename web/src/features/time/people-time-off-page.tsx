@@ -1,4 +1,4 @@
-import { Export, LockSimple, MagnifyingGlass } from '@phosphor-icons/react'
+import { Export, LockSimple } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import type { ChartArea, OrgChart } from '../../../../src/org/chart.js'
@@ -6,6 +6,7 @@ import { useResource } from '../../api/use-resource.js'
 import type { Session } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { compareText } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -91,7 +92,7 @@ function CompanyBoard({ session }: { session: Session }) {
   const filters = (
     <>
       <label className="tf-search">
-        <MagnifyingGlass aria-hidden="true" />
+        <SearchIcon aria-hidden="true" />
         <span className="e-visually-hidden">{t.search}</span>
         <input
           type="search"

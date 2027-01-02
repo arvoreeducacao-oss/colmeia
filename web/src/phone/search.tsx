@@ -1,5 +1,6 @@
-import { MagnifyingGlass, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useRef } from 'react'
+import { SearchIcon } from '../ui/bar-icons.js'
 import { phoneMessages } from './messages.js'
 
 export function PhoneSearch({
@@ -14,7 +15,7 @@ export function PhoneSearch({
   const field = useRef<HTMLInputElement>(null)
   return (
     <div className="phn-search">
-      <MagnifyingGlass weight="bold" aria-hidden="true" />
+      <SearchIcon weight="bold" aria-hidden="true" />
       <input
         ref={field}
         type="search"

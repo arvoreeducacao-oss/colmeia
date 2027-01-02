@@ -1,8 +1,9 @@
-import { ArrowLeft, ChatsCircle } from '@phosphor-icons/react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
@@ -40,8 +41,7 @@ function QuestionText({ text }: { text: string }) {
 
 export function SecurityQuestionsView({ questions }: { questions: SecurityQuestions }) {
   const [filter, setFilter] = useState<AssistantVerdict | 'all'>('all')
-  if (questions.length === 0)
-    return <EmptyState icon={ChatsCircle} title={t.empty.title} text={t.empty.text} />
+  if (questions.length === 0) return <EmptyState icon={ChatsIcon} title={t.empty.title} text={t.empty.text} />
   const rows = questions.filter((item) => filter === 'all' || item.verdict === filter)
   return (
     <>

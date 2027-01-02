@@ -1,7 +1,7 @@
-import { Tray } from '@phosphor-icons/react'
 import { useResource } from '../../api/use-resource.js'
 import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../../app/phone-entries.js'
 import { interpolate } from '../../i18n/format.js'
+import { InboxIcon } from '../../ui/bar-icons.js'
 import { loadPeopleRequests, type PeopleRequests } from './api.js'
 import { peopleRequestsMessages } from './messages.js'
 import { waitingOnYou } from './people-requests-page.js'
@@ -35,7 +35,7 @@ export const peopleRequestsToday: TodayEntry = {
 export const askPeopleTeam: AskEntry = {
   id: 'people-requests',
   order: 3,
-  icon: Tray,
+  icon: InboxIcon,
   label: t.ask,
   useTarget: () => {
     const resource = useResource(loadPeopleRequests)

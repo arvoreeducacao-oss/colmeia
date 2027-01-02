@@ -4,8 +4,6 @@ import {
   CaretRight,
   ChatCircleText,
   LockKey,
-  MagnifyingGlass,
-  NotePencil,
   TerminalWindow,
 } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
@@ -15,6 +13,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { followsHiring } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
+import { ComposeIcon, SearchIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
@@ -512,7 +511,7 @@ function RemarkItem({
   attempt: LiveAttempt
 }) {
   const who = remark.authorId === viewerId ? text.timeline.you : (remark.authorName ?? text.timeline.someone)
-  const Icon = remark.kind === 'note' ? NotePencil : ChatCircleText
+  const Icon = remark.kind === 'note' ? ComposeIcon : ChatCircleText
   return (
     <li className="rc-live-remark">
       <p className="rc-live-remark-kind">
@@ -901,7 +900,7 @@ function Blocked({ kind }: { kind: 'notFound' | 'forbidden' }) {
       <Crumbs name={text.title} plain={!team} />
       <div className="e-body">
         <EmptyState
-          icon={kind === 'forbidden' ? LockKey : MagnifyingGlass}
+          icon={kind === 'forbidden' ? LockKey : SearchIcon}
           title={text[kind].title}
           text={text[kind].text}
           action={team ? <ButtonLink to={codingPath}>{text.backToList}</ButtonLink> : undefined}

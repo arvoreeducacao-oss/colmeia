@@ -1,4 +1,4 @@
-import { CaretRight, Check, Users } from '@phosphor-icons/react'
+import { CaretRight, Check } from '@phosphor-icons/react'
 import { useCallback, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import type { MyTeam, TeamMember, TeamSection } from '../../../../src/profile/team.js'
@@ -9,6 +9,7 @@ import { messages as shellMessages } from '../../shell/messages.js'
 import { useOpensInPeopleOps } from '../../shell/nav-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
@@ -291,7 +292,7 @@ export function MyTeamContent({
   if (team.sections.length === 0) {
     return (
       <EmptyState
-        icon={Users}
+        icon={TeamIcon}
         title={text.empty.title}
         text={text.empty.text}
         action={<ButtonLink to="/me/data">{text.empty.action}</ButtonLink>}

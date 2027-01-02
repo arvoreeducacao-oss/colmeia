@@ -2,19 +2,18 @@ import type { Icon } from '@phosphor-icons/react'
 import {
   Briefcase,
   ChartLineUp,
-  ChatsCircle,
   Clock,
   DoorOpen,
   Ear,
   HourglassMedium,
   Medal,
   Scroll,
-  SunHorizon,
   Target,
   Thermometer,
   TrendUp,
 } from '@phosphor-icons/react'
 import { interpolate, plural } from '../../i18n/format.js'
+import { ChatsIcon, TimeOffIcon } from '../../ui/bar-icons.js'
 import { emailRoute, isEmail } from '../admission/emails.js'
 import { nameInTitle } from '../admission/view.js'
 import { findingTitle, findingWhy } from '../indicators/view.js'
@@ -43,9 +42,9 @@ export const areaIcons: Record<DecisionArea, Icon> = {
   promotions: TrendUp,
   probation: HourglassMedium,
   performance: Target,
-  leadership: ChatsCircle,
+  leadership: ChatsIcon,
   climate: Thermometer,
-  time_off: SunHorizon,
+  time_off: TimeOffIcon,
   time_clock: Clock,
   listening: Ear,
   indicators: ChartLineUp,

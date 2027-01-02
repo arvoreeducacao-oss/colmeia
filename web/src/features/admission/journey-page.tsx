@@ -1,4 +1,4 @@
-import { ChatsCircle, Handshake } from '@phosphor-icons/react'
+import { Handshake } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useCallback, useId, useState } from 'react'
 import { Link } from 'react-router'
 import type { Profile } from '../../../../src/profile/profile.js'
@@ -6,6 +6,7 @@ import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
+import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { Textarea } from '../../ui/input.js'
@@ -228,7 +229,7 @@ function OwnGroup({
 function Conversations({ own }: { own: OwnJourney }) {
   return own.conversations.map((item) => (
     <li key={item.day} className="mo-row jo-own">
-      <ChatsCircle aria-hidden="true" className="lr-content-icon" />
+      <ChatsIcon aria-hidden="true" className="lr-content-icon" />
       <span className="mo-text">
         <span className="mo-title">{interpolate(mine.conversation, { day: item.day })}</span>
         <span className="mo-muted">

@@ -1,12 +1,4 @@
-import {
-  CaretRight,
-  Check,
-  LockSimple,
-  MagnifyingGlass,
-  ProhibitInset,
-  Warning,
-  X,
-} from '@phosphor-icons/react'
+import { CaretRight, Check, LockSimple, ProhibitInset, Warning, X } from '@phosphor-icons/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -14,6 +6,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import type { Session } from '../../session/session.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -452,7 +445,7 @@ function NotFound() {
   return (
     <div className="e-body">
       <EmptyState
-        icon={MagnifyingGlass}
+        icon={SearchIcon}
         title={messages.opening.notFound.title}
         text={messages.opening.notFound.text}
         action={<ButtonLink to="/openings">{messages.opening.backToOpenings}</ButtonLink>}

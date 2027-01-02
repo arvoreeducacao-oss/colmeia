@@ -1,4 +1,4 @@
-import { ArrowSquareOut, ChatsCircle, Check, LockSimple, WarningCircle, X } from '@phosphor-icons/react'
+import { ArrowSquareOut, Check, LockSimple, WarningCircle, X } from '@phosphor-icons/react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -9,6 +9,7 @@ import { useSession } from '../../session/session-context.js'
 import { messages as shellMessages } from '../../shell/messages.js'
 import { useOpensInPeopleOps } from '../../shell/nav-context.js'
 import { AiMark } from '../../ui/ai.js'
+import { ChatsIcon } from '../../ui/bar-icons.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -31,7 +32,7 @@ const c = messages.conversation
 
 export function ConversationsTable({ data }: { data: Mine }) {
   if (data.conversations.length === 0) {
-    return <EmptyState icon={ChatsCircle} title={m.empty.title} text={m.empty.text} />
+    return <EmptyState icon={ChatsIcon} title={m.empty.title} text={m.empty.text} />
   }
   return (
     <div className="ld-tbl-wrap">

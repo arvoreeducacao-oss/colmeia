@@ -1,8 +1,8 @@
-import { SunHorizon } from '@phosphor-icons/react'
 import { useResource } from '../../api/use-resource.js'
 import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../../app/phone-entries.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { leadsSomeone } from '../../session/session.js'
+import { TimeOffIcon } from '../../ui/bar-icons.js'
 import { type Board, loadBoard, loadMine, type MyTimeOff, type PendingCard } from './api.js'
 import { askTimeOffRoute } from './asking.js'
 import { useDecidedRequests } from './decided-requests.js'
@@ -61,7 +61,7 @@ export function daysToTake(mine: MyTimeOff, today: string): string | undefined {
 export const askTimeOff: AskEntry = {
   id: 'time-off',
   order: 1,
-  icon: SunHorizon,
+  icon: TimeOffIcon,
   label: messages.timeOff.ask,
   useTarget: () => {
     const mine = useResource(loadMine)

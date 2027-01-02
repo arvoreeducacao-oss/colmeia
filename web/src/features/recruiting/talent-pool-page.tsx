@@ -1,4 +1,4 @@
-import { CaretRight, Check, LockSimple, UsersThree } from '@phosphor-icons/react'
+import { CaretRight, Check, LockSimple } from '@phosphor-icons/react'
 import { Command } from 'cmdk'
 import { Popover } from 'radix-ui'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -9,6 +9,7 @@ import { useMaybeSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
 import { Avatar } from '../../ui/avatar.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
@@ -34,7 +35,7 @@ export function TalentPoolLink() {
   if (!session || !canReviewRejections(session.roles)) return null
   return (
     <ButtonLink to={talentPoolPath} size="sm">
-      <UsersThree aria-hidden="true" />
+      <TeamIcon aria-hidden="true" />
       {text.action}
     </ButtonLink>
   )
@@ -337,7 +338,7 @@ export function TalentPoolView({
       {pool.entries.length === 0 ? (
         <div className="e-body">
           <ModelHead eyebrow={text.eyebrow} title={text.title} summary={text.sub} />
-          <EmptyState icon={UsersThree} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={TeamIcon} title={text.empty.title} text={text.empty.text} />
         </div>
       ) : (
         <div className="e-body rc-tp-page">

@@ -5,7 +5,6 @@ import {
   type Icon,
   PhoneCall,
   Question,
-  UsersThree,
   VideoCamera,
   Warning,
   XCircle,
@@ -19,6 +18,7 @@ import { PhoneLoading } from '../../phone/loading.js'
 import { MessageField } from '../../phone/message-field.js'
 import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
+import { TeamIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { HoldNote } from '../../ui/hold.js'
 import { interviewRecordingPath } from './api/client.js'
@@ -499,7 +499,7 @@ export function Proofs({
           <li>
             <PhoneRow
               whole
-              leading={<UsersThree weight="bold" aria-hidden="true" />}
+              leading={<TeamIcon weight="bold" aria-hidden="true" />}
               title={text.evidenceTabs.group}
               detail={
                 <Detail

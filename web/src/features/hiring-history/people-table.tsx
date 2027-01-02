@@ -1,5 +1,5 @@
-import { MagnifyingGlass } from '@phosphor-icons/react'
 import { interpolate } from '../../i18n/format.js'
+import { SearchIcon } from '../../ui/bar-icons.js'
 import { Pager } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { ListLink } from '../../ui/list-link.js'
@@ -35,7 +35,7 @@ export function PeopleTable({
   onPage: (page: number) => void
 }) {
   const canOpen = useCanReadResumes()
-  if (!data.people.length) return <EmptyState icon={MagnifyingGlass} title={empty.title} text={empty.text} />
+  if (!data.people.length) return <EmptyState icon={SearchIcon} title={empty.title} text={empty.text} />
   return (
     <>
       <table className={across ? 'e-tbl e-data hh-people is-across' : 'e-tbl e-data hh-people'}>

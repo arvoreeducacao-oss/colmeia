@@ -5,13 +5,13 @@ import {
   ClipboardText,
   FileText,
   MonitorPlay,
-  Path,
   Plus,
 } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
+import { TracksIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { Dialog } from '../../ui/dialog.js'
@@ -46,7 +46,7 @@ export const buildRoute = (trackId: string) => `/tracks/${encodeURIComponent(tra
 export const previewRoute = (trackId: string) => `/tracks/${encodeURIComponent(trackId)}/preview`
 
 const addKinds: ItemKind[] = ['video', 'material', 'survey', 'track']
-const addIcons = { video: MonitorPlay, material: FileText, survey: ClipboardText, track: Path }
+const addIcons = { video: MonitorPlay, material: FileText, survey: ClipboardText, track: TracksIcon }
 
 export function TrackCrumb({ items }: { items: { label: string; to?: string }[] }) {
   return (
