@@ -1,8 +1,8 @@
-import { Info, WarningCircle } from '@phosphor-icons/react'
 import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
+import { InfoIcon, WarningCircleIcon } from '../../ui/icons.js'
 import type { OverviewStep, TrackOverview } from './api.js'
 import { emailMessages } from './email-messages.js'
 import { planShort, planSummary } from './email-plan.js'
@@ -137,7 +137,7 @@ export function EmailsPanel({
       </p>
       {sending && note ? (
         <p className={sending.enabled ? 'ph-sending' : 'ph-sending ph-sending-off'}>
-          {sending.enabled ? <Info aria-hidden="true" /> : <WarningCircle aria-hidden="true" />}
+          {sending.enabled ? <InfoIcon aria-hidden="true" /> : <WarningCircleIcon aria-hidden="true" />}
           {note}
         </p>
       ) : null}

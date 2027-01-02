@@ -1,12 +1,4 @@
-import {
-  CalendarCheck,
-  CaretRight,
-  Check,
-  ExclamationMark,
-  HourglassMedium,
-  Minus,
-  Warning,
-} from '@phosphor-icons/react'
+import { CaretRight, Check, ExclamationMark, Minus } from '@phosphor-icons/react'
 import { useId } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -14,6 +6,7 @@ import { useSession } from '../../session/session-context.js'
 import { AiMark } from '../../ui/ai.js'
 import { ButtonLink } from '../../ui/button.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { CalendarCheckIcon, HourglassMediumIcon, WarningIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { canRunAdmissions } from './access.js'
@@ -118,8 +111,8 @@ const toneIcons = {
   done: Check,
   skipped: Minus,
   attention: ExclamationMark,
-  agent: HourglassMedium,
-  next: HourglassMedium,
+  agent: HourglassMediumIcon,
+  next: HourglassMediumIcon,
 } as const
 
 function StepCard({
@@ -145,7 +138,7 @@ function StepCard({
   const gap = step.canDecide ? recordGap(step) : null
   const blocked = draft ? draft.needsText || unfinished(draft.draft) : false
   const sent = sentLine(step, recipients)
-  const Icon = blocked ? Warning : toneIcons[tone]
+  const Icon = blocked ? WarningIcon : toneIcons[tone]
   const note = stepNote(step) ?? step.definition.prepares ?? step.definition.detail
   const look = blocked ? 'blocked' : tone === 'agent' ? 'working' : tone
   return (
@@ -229,7 +222,7 @@ function FirstWeek({ data, startDate }: { data: AdmissionData; startDate: string
                   <div>
                     <b>{item.title}</b>
                     <small>
-                      {item.booked ? <CalendarCheck aria-hidden="true" /> : null}
+                      {item.booked ? <CalendarCheckIcon aria-hidden="true" /> : null}
                       {interpolate(messages.week.host, { name: host })}
                     </small>
                     {item.movedFrom ? (

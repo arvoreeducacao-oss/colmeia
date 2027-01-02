@@ -1,13 +1,3 @@
-import {
-  ArrowSquareOut,
-  CheckCircle,
-  ClipboardText,
-  FileText,
-  Heart,
-  LockSimple,
-  MonitorPlay,
-  XCircle,
-} from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -20,6 +10,16 @@ import { pageTitle } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
+import {
+  ArrowSquareOutIcon,
+  CheckCircleIcon,
+  ClipboardTextIcon,
+  FileTextIcon,
+  HeartIcon,
+  LockSimpleIcon,
+  MonitorPlayIcon,
+  XCircleIcon,
+} from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import {
@@ -74,7 +74,7 @@ function LessonBar({ flow }: { flow: LessonFlow }) {
         </span>
         {flow.lives === null ? null : (
           <span className="tk-run-lives" role="img" aria-label={plural(flow.lives, messages.lesson.lives)}>
-            <Heart weight="fill" aria-hidden="true" />
+            <HeartIcon weight="fill" aria-hidden="true" />
             {flow.lives}
           </span>
         )}
@@ -86,7 +86,7 @@ function LessonBar({ flow }: { flow: LessonFlow }) {
 function Verdict({ view, run, question }: { view: LessonView; run: LessonRun; question: Question }) {
   const { correct } = run
   const answer = correct ? null : rightAnswerText(question)
-  const Icon = correct ? CheckCircle : XCircle
+  const Icon = correct ? CheckCircleIcon : XCircleIcon
   return (
     <div className={correct ? 'tk-verdict' : 'tk-verdict is-wrong'}>
       <div className="tk-verdict-text">
@@ -214,12 +214,12 @@ function FinishFoot({
 function Material({ url, title, detail }: { url: string; title: string; detail: string | null }) {
   return (
     <a className="phn-row tk-material" href={url} target="_blank" rel="noreferrer">
-      <FileText weight="bold" aria-hidden="true" />
+      <FileTextIcon weight="bold" aria-hidden="true" />
       <span className="phn-row-text">
         <span className="phn-row-title tk-wrap">{title}</span>
         {detail ? <span className="phn-row-detail tk-anywhere">{detail}</span> : null}
       </span>
-      <ArrowSquareOut className="tk-lock" weight="bold" aria-hidden="true" />
+      <ArrowSquareOutIcon className="tk-lock" weight="bold" aria-hidden="true" />
       <span className="e-visually-hidden">, {buildMessages.lesson.opensTab}</span>
     </a>
   )
@@ -258,7 +258,7 @@ function PhoneVideo({ view, video, run }: { view: LessonView; video: LessonVideo
       </div>
       <TextHead
         view={view}
-        icon={<MonitorPlay weight="bold" aria-hidden="true" />}
+        icon={<MonitorPlayIcon weight="bold" aria-hidden="true" />}
         topic={interpolate(text.eyebrow, { minutes: plural(video.minutes, messages.minutes) })}
       />
       {video.materials.length > 0 ? (
@@ -310,7 +310,7 @@ function PhoneReading({ view, url, onFinish }: { view: LessonView; url: string; 
   const text = buildMessages.lesson
   return (
     <div className="tk-lesson">
-      <TextHead view={view} icon={<FileText weight="bold" aria-hidden="true" />} topic={text.material} />
+      <TextHead view={view} icon={<FileTextIcon weight="bold" aria-hidden="true" />} topic={text.material} />
       <div className="tk-reading">
         <Material url={url} title={text.open} detail={URL.canParse(url) ? new URL(url).hostname : null} />
       </div>
@@ -340,7 +340,7 @@ function PhoneSurvey({
     <form className="tk-lesson" onSubmit={submit}>
       <TextHead
         view={view}
-        icon={<ClipboardText weight="bold" aria-hidden="true" />}
+        icon={<ClipboardTextIcon weight="bold" aria-hidden="true" />}
         topic={surveyMessages.kind}
         note={
           <>
@@ -433,7 +433,7 @@ export function PhoneLessonRunner({
     if (view.done) {
       return (
         <PhoneLessonStop
-          icon={CheckCircle}
+          icon={CheckCircleIcon}
           title={surveyMessages.lesson.answered.title}
           text={surveyMessages.lesson.answered.text}
           trackId={track.id}
@@ -473,7 +473,7 @@ export function PhoneLessonPage() {
     if (resource.error instanceof ApiError && resource.error.status === 409) {
       return (
         <PhoneLessonStop
-          icon={LockSimple}
+          icon={LockSimpleIcon}
           title={messages.lesson.locked.title}
           text={messages.lesson.locked.text}
           trackId={trackId}

@@ -1,8 +1,8 @@
-import { Toolbox } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { ToolboxIcon } from '../../ui/icons.js'
 import type { RecruitingClient } from './api/client.js'
 import type { BroughtSetup, SetupInstall } from './api/schemas.js'
 import { messages } from './messages.js'
@@ -126,7 +126,7 @@ export function BroughtSetupButton({
   return (
     <>
       <Button size="sm" onClick={() => setOpen(true)} aria-haspopup="dialog">
-        <Toolbox aria-hidden="true" />
+        <ToolboxIcon aria-hidden="true" />
         {interpolate(text.brought, { what: broughtSummary(installed) })}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title={text.title} description={text.description}>

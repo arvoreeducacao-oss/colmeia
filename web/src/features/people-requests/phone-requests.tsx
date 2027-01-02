@@ -1,4 +1,3 @@
-import { ArrowSquareOut } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { PhoneEmpty } from '../../phone/empty.js'
@@ -8,6 +7,7 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { InboxIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
+import { ArrowSquareOutIcon } from '../../ui/icons.js'
 import { localDate } from '../admission/view.js'
 import type { OwnDoor } from '../own-exit/api.js'
 import { askExitRoute, exitRoute } from '../own-exit/exit-routes.js'
@@ -137,7 +137,7 @@ export function PhoneRequestsView({
             target="_blank"
             rel="noreferrer noopener"
           >
-            <ArrowSquareOut weight="bold" aria-hidden="true" />
+            <ArrowSquareOutIcon weight="bold" aria-hidden="true" />
             {t.ask}
             <span className="e-visually-hidden">{t.newTab}</span>
           </a>

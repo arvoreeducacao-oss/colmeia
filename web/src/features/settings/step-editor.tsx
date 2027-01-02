@@ -1,9 +1,10 @@
-import { Plus, SealCheck, Trash, User, WarningCircle } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useEffect, useId, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { AiMark } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
+import { SealCheckIcon, TrashIcon, UserIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { Select } from '../../ui/select.js'
 import type { FlowDefinition, FlowStep } from './api.js'
@@ -138,7 +139,7 @@ function StepForm({
       />
       <div className="st-form-foot">
         <Button size="sm" variant="quiet" onClick={onRemove}>
-          <Trash aria-hidden="true" />
+          <TrashIcon aria-hidden="true" />
           {text.remove}
         </Button>
         <Button size="sm" onClick={onClose}>
@@ -212,11 +213,11 @@ export function StepList({
                       }
                     >
                       {invalid ? (
-                        <WarningCircle weight="fill" aria-label={t.invalid} />
+                        <WarningCircleIcon weight="fill" aria-label={t.invalid} />
                       ) : step.owner === 'agent' ? (
                         <AgentMark />
                       ) : (
-                        <User aria-hidden="true" />
+                        <UserIcon aria-hidden="true" />
                       )}
                     </span>
                     <span className="st-body">
@@ -229,7 +230,7 @@ export function StepList({
                       </span>
                       {step.approval ? (
                         <span className="st-approval">
-                          <SealCheck aria-hidden="true" />
+                          <SealCheckIcon aria-hidden="true" />
                           {messages.approvals[step.approval]}
                         </span>
                       ) : null}

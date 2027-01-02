@@ -1,9 +1,9 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useId, useState } from 'react'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import {
@@ -187,7 +187,7 @@ export function LinkForm({
       </fieldset>
       {state === 'failed' ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {t.failed}
         </p>
       ) : null}

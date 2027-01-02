@@ -1,12 +1,4 @@
-import {
-  ArrowLeft,
-  CaretDown,
-  CaretRight,
-  Desktop,
-  DeviceMobile,
-  UploadSimple,
-  WarningCircle,
-} from '@phosphor-icons/react'
+import { ArrowLeft, CaretDown, CaretRight } from '@phosphor-icons/react'
 import {
   type ChangeEvent,
   createContext,
@@ -28,11 +20,12 @@ import {
 import { ApiError } from '../../api/fetch-json.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
-import { Button } from '../../ui/button.js'
 import { AllSaved } from '../../ui/all-saved.js'
+import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { acceptsFile } from '../../ui/file-drop.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { DesktopIcon, DeviceMobileIcon, UploadSimpleIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { LoadError, Loading } from '../recruiting/recruiting-context.js'
 import { useLoader } from '../recruiting/use-loader.js'
 import { messages } from './messages.js'
@@ -468,7 +461,7 @@ export function PageEditor({
             {example ? <span className="e-chip">{messages.exampleData}</span> : null}
             <span className="pg-upload">
               <Button disabled={busy} aria-describedby={uploadId} onClick={() => fileInput.current?.click()}>
-                <UploadSimple aria-hidden="true" />
+                <UploadSimpleIcon aria-hidden="true" />
                 {reading ? text.upload.reading : text.upload.choose}
               </Button>
               <span id={uploadId} className="e-visually-hidden">
@@ -507,7 +500,7 @@ export function PageEditor({
       ) : null}
       {!pages.persistent && !example ? (
         <p className="pg-banner" role="note">
-          <WarningCircle aria-hidden="true" /> {text.notPersistent}
+          <WarningCircleIcon aria-hidden="true" /> {text.notPersistent}
         </p>
       ) : null}
       <div className="pg-notice" aria-live="polite">
@@ -624,7 +617,7 @@ export function PageEditor({
                 aria-label={text.devices.desktop}
                 onClick={() => setDevice('desktop')}
               >
-                <Desktop aria-hidden="true" />
+                <DesktopIcon aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -633,7 +626,7 @@ export function PageEditor({
                 aria-label={text.devices.mobile}
                 onClick={() => setDevice('mobile')}
               >
-                <DeviceMobile aria-hidden="true" />
+                <DeviceMobileIcon aria-hidden="true" />
               </button>
             </fieldset>
           </div>
@@ -649,7 +642,7 @@ export function PageEditor({
             )}
             {dropping ? (
               <p className="pg-drop" aria-hidden="true">
-                <UploadSimple />
+                <UploadSimpleIcon />
                 {text.upload.drop}
               </p>
             ) : null}
@@ -697,7 +690,7 @@ export function PagesEditorPage() {
       <div className="pg">
         <PageHeader title={text.title} />
         <div className="e-body">
-          <EmptyState icon={WarningCircle} title={text.notFound} text={text.notFoundText} />
+          <EmptyState icon={WarningCircleIcon} title={text.notFound} text={text.notFoundText} />
         </div>
       </div>
     )

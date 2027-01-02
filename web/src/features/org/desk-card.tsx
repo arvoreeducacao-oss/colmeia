@@ -1,4 +1,4 @@
-import { ArrowCounterClockwise, MapPin, WarningCircle, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useEffect, useId, useRef } from 'react'
 import { Link } from 'react-router'
 import { isFreeDesk, type MapFloor, type OfficeMap } from '../../../../src/org/office.js'
@@ -6,6 +6,7 @@ import { interpolate } from '../../i18n/format.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
 import { DrawnCheck } from '../../ui/drawn-check.js'
+import { ArrowCounterClockwiseIcon, MapPinIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { messages } from './messages.js'
 import { deskStatus, findDeskPlace, myDeskPlace, type OfficeViewer } from './my-desk.js'
 import type { MyDesk } from './use-my-desk.js'
@@ -139,7 +140,7 @@ export function MyDeskSummary({
       {mine ? (
         <div className="office-mine-box">
           <p className="office-mine-desk">
-            <MapPin aria-hidden="true" />
+            <MapPinIcon aria-hidden="true" />
             {interpolate(text.current, { label: mine.desk.label, floor: mine.floor.name })}
           </p>
           <div className="office-mine-actions">
@@ -229,12 +230,12 @@ export function MyDeskToast({ desk }: { desk: MyDesk }) {
           {notice.tone === 'success' ? (
             <DrawnCheck key={notice.message} />
           ) : (
-            <WarningCircle aria-hidden="true" weight="fill" />
+            <WarningCircleIcon aria-hidden="true" weight="fill" />
           )}
           <p>{notice.message}</p>
           {follow ? (
             <Button size="sm" variant="quiet" onClick={() => desk.choose(follow.deskId)}>
-              {notice.undo ? <ArrowCounterClockwise aria-hidden="true" /> : null}
+              {notice.undo ? <ArrowCounterClockwiseIcon aria-hidden="true" /> : null}
               {notice.undo ? text.done.undo : text.failed.retry}
             </Button>
           ) : null}

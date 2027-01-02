@@ -1,4 +1,4 @@
-import { CaretRight, Check, Lightning, LockSimple, Play, SealCheck, Trophy } from '@phosphor-icons/react'
+import { CaretRight, Check } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { HelpSheet } from '../../phone/help-sheet.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { LightningIcon, LockSimpleIcon, PlayIcon, SealCheckIcon, TrophyIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { MyLearning, PathLesson, PathUnit, SecurityNumbers, TrackPath } from './api.js'
 import { assistantMessages } from './assistant-messages.js'
@@ -51,11 +52,11 @@ export function SecurityTabs({ trackId, on }: { trackId: string; on: 'path' | 'a
   )
 }
 
-const stateIcons = { done: Check, now: Play, open: Play }
+const stateIcons = { done: Check, now: PlayIcon, open: PlayIcon }
 
-const lockedIcons: Partial<Record<PathLesson['kind'], typeof LockSimple>> = {
-  trophy: Trophy,
-  challenge: Lightning,
+const lockedIcons: Partial<Record<PathLesson['kind'], typeof LockSimpleIcon>> = {
+  trophy: TrophyIcon,
+  challenge: LightningIcon,
 }
 
 const lessonFacts = ({ kind, cases }: PathLesson) =>
@@ -65,7 +66,7 @@ const lessonFacts = ({ kind, cases }: PathLesson) =>
 
 function Stop({ trackId, lesson }: { trackId: string; lesson: PathLesson }) {
   const { state } = lesson
-  const Icon = state === 'locked' ? (lockedIcons[lesson.kind] ?? LockSimple) : stateIcons[state]
+  const Icon = state === 'locked' ? (lockedIcons[lesson.kind] ?? LockSimpleIcon) : stateIcons[state]
   const inner = (
     <>
       <span className="tk-stop-disc" aria-hidden="true">
@@ -156,7 +157,7 @@ function MoreUnits({ units, first }: { units: readonly PathUnit[]; first: number
                   })}
                 </span>
               </span>
-              <LockSimple className="tk-lock" weight="fill" aria-hidden="true" />
+              <LockSimpleIcon className="tk-lock" weight="fill" aria-hidden="true" />
             </div>
           </li>
         ))}
@@ -258,7 +259,7 @@ function TrackLinks({ track }: { track: TrackPath }) {
               <span className="phn-row-title">{messages.certificate.title}</span>
               <span className="phn-row-detail">{t.certificatePending}</span>
             </span>
-            <LockSimple className="tk-lock" weight="fill" aria-hidden="true" />
+            <LockSimpleIcon className="tk-lock" weight="fill" aria-hidden="true" />
           </div>
         )}
       </li>
@@ -280,7 +281,7 @@ function PathTrack({ mine, track }: { mine: MyLearning; track: TrackPath }) {
       {security ? <SecurityTabs trackId={track.id} on="path" /> : null}
       {track.completed ? (
         <div className="phn-lead tk-finished">
-          <SealCheck weight="fill" aria-hidden="true" />
+          <SealCheckIcon weight="fill" aria-hidden="true" />
           <div>
             <h2>{security ? messages.mine.finished.title : messages.mine.done}</h2>
             <p>{security ? messages.mine.finished.text : trackStateText(track)}</p>
@@ -328,7 +329,7 @@ function FreeLesson({ trackId, lesson }: { trackId: string; lesson: PathLesson }
     return (
       <div className="phn-row tk-free-locked">
         {inner}
-        <LockSimple className="tk-lock" weight="fill" aria-hidden="true" />
+        <LockSimpleIcon className="tk-lock" weight="fill" aria-hidden="true" />
       </div>
     )
   }

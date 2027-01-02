@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, CaretDown, Pulse } from '@phosphor-icons/react'
+import { ArrowDown, ArrowUp, CaretDown } from '@phosphor-icons/react'
 import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState, ErrorState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { PulseIcon } from '../../ui/icons.js'
 import { BusyBar } from '../../ui/resource-view.js'
 import { Bone } from '../../ui/skeleton.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
@@ -461,15 +462,15 @@ function ReadingBody({ data }: { data: ClimateSignals }) {
   if (!data.enabled)
     return (
       <EmptyState
-        icon={Pulse}
+        icon={PulseIcon}
         title={t.off.title}
         text={t.off.text}
         action={<ButtonLink to="/settings/agents">{t.off.link}</ButtonLink>}
       />
     )
-  if (!data.reading) return <EmptyState icon={Pulse} title={t.waiting.title} text={t.waiting.text} />
+  if (!data.reading) return <EmptyState icon={PulseIcon} title={t.waiting.title} text={t.waiting.text} />
   if (data.reading.groups.length === 0)
-    return <EmptyState icon={Pulse} title={t.empty.title} text={t.empty.text} />
+    return <EmptyState icon={PulseIcon} title={t.empty.title} text={t.empty.text} />
   return <GroupList groups={data.reading.groups} />
 }
 

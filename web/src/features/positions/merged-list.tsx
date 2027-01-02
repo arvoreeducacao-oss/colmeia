@@ -1,10 +1,10 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { byNumber, byText, DataTable, dataColumns, TableEmpty } from '../../ui/data-table.js'
 import { Dialog } from '../../ui/dialog.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { loadUndoPreview, MergeChanged, type MergeRecord, type UndoPreview, undoMerge } from './api.js'
 import { joinNames, memberLabel } from './merge-words.js'
 import { positionsMessages } from './messages.js'
@@ -73,7 +73,7 @@ export function UndoView({
       </section>
       {problem ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {problem}
         </p>
       ) : null}

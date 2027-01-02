@@ -1,9 +1,9 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { type EvidenceSourcesView, evidenceSources, loadEvidenceSources, saveEvidenceSources } from './api.js'
@@ -76,7 +76,7 @@ export function EvidenceSourcesCard({
       </ul>
       {failed ? (
         <p className="ev-sources-problem" role="alert">
-          <WarningCircle aria-hidden="true" />
+          <WarningCircleIcon aria-hidden="true" />
           {t.failed}
         </p>
       ) : null}

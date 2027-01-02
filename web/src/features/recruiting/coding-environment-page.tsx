@@ -1,4 +1,3 @@
-import { LockKey } from '@phosphor-icons/react'
 import { useCallback, useEffect, useMemo } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -8,6 +7,7 @@ import { DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockKeyIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ListLink, useUrlFilters } from '../../ui/list-link.js'
 import { matches } from '../../ui/listbox.js'
@@ -188,7 +188,7 @@ export function CodingEnvironmentPage() {
       ) : forbidden ? (
         <div className="e-body">
           <EmptyState
-            icon={LockKey}
+            icon={LockKeyIcon}
             title={messages.challenges.forbidden.title}
             text={messages.challenges.forbidden.text}
           />

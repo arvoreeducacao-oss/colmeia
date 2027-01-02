@@ -1,9 +1,10 @@
-import { ArrowDown, ArrowUp, Phone, Plus, X } from '@phosphor-icons/react'
+import { ArrowDown, ArrowUp, Plus, X } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useState } from 'react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { PhoneIcon } from '../../ui/icons.js'
 import { useUrlFilters } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { Select } from '../../ui/select.js'
@@ -271,7 +272,7 @@ export function CallPlanView({
       <CallNav place="plan" />
       {!chosen ? (
         <EmptyState
-          icon={Phone}
+          icon={PhoneIcon}
           title={text.empty.title}
           text={text.empty.text}
           action={<ButtonLink to="/openings">{text.empty.action}</ButtonLink>}

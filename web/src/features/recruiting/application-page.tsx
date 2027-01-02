@@ -1,20 +1,5 @@
 import type { Icon } from '@phosphor-icons/react'
-import {
-  CaretRight,
-  Check,
-  CheckCircle,
-  Circle,
-  Code,
-  Exam,
-  FilePdf,
-  LinkedinLogo,
-  PhoneCall,
-  Question,
-  VideoCamera,
-  Warning,
-  X,
-  XCircle,
-} from '@phosphor-icons/react'
+import { CaretRight, Check, Circle, FilePdf, LinkedinLogo, X } from '@phosphor-icons/react'
 import { type SyntheticEvent, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -29,6 +14,16 @@ import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import {
+  CheckCircleIcon,
+  CodeIcon,
+  ExamIcon,
+  PhoneCallIcon,
+  QuestionIcon,
+  VideoCameraIcon,
+  WarningIcon,
+  XCircleIcon,
+} from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import { sectionPath } from '../policies/view.js'
@@ -92,10 +87,10 @@ export type Outcome = 'approved' | 'rejected'
 export type Confirming = 'approve' | 'reject' | null
 
 const stepIcons: Record<Step['status'], Icon> = {
-  done: CheckCircle,
+  done: CheckCircleIcon,
   current: Circle,
   pending: Circle,
-  failed: XCircle,
+  failed: XCircleIcon,
 }
 
 export function evidenceTabs(evidence: Evidence): EvidenceTab[] {
@@ -703,7 +698,7 @@ function CodingCard({ trial, href, live }: { trial: CodingTrial; href: string; l
   return (
     <article className="rc-card">
       <h3 className="rc-card-head">
-        <Code aria-hidden="true" />
+        <CodeIcon aria-hidden="true" />
         <span className="rc-card-title">{trial.name}</span>
         {live ? (
           <Link
@@ -738,7 +733,7 @@ function CallCard({ call, href }: { call: Call; href: string }) {
   return (
     <article className="rc-card">
       <h3 className="rc-card-head">
-        <PhoneCall aria-hidden="true" />
+        <PhoneCallIcon aria-hidden="true" />
         <span className="rc-card-title">{call.scenario}</span>
         <Score value={call.score} />
       </h3>
@@ -779,7 +774,7 @@ function AssessmentCard({
   return (
     <article className="rc-card">
       <h3 className="rc-card-head">
-        <Exam aria-hidden="true" />
+        <ExamIcon aria-hidden="true" />
         <span className="rc-card-title">{assessment.name}</span>
         <Score value={assessment.score} />
       </h3>
@@ -842,9 +837,9 @@ export function interviewStatus(interview: Interview): string {
 }
 
 const signalIcons: Record<Interview['signals'][number]['kind'], Icon> = {
-  strength: CheckCircle,
-  concern: Warning,
-  to_check: Question,
+  strength: CheckCircleIcon,
+  concern: WarningIcon,
+  to_check: QuestionIcon,
 }
 
 const verdictStatus: Record<Interview['criteria'][number]['evidence'], Status> = {
@@ -976,7 +971,7 @@ function InterviewCard({ interview, now }: { interview: Interview; now: Date }) 
   return (
     <article className="rc-card" id={`interview-${interview.id}`} tabIndex={-1}>
       <h3 className="rc-card-head">
-        <VideoCamera aria-hidden="true" />
+        <VideoCameraIcon aria-hidden="true" />
         <span className="rc-card-title">{interview.stage}</span>
       </h3>
       <p className="rc-card-meta">

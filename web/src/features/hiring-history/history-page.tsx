@@ -1,4 +1,3 @@
-import { ClockCounterClockwise } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -8,6 +7,7 @@ import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ClockCounterClockwiseIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ListLink, pageOf, useUrlFilters } from '../../ui/list-link.js'
 import { matches } from '../../ui/listbox.js'
@@ -240,7 +240,7 @@ export function HistoryPage() {
           summary={jobs?.length ? jobsSummary(jobs) : undefined}
         />
         {jobs && !jobs.length ? (
-          <EmptyState icon={ClockCounterClockwise} {...messages.empty.noJobs} />
+          <EmptyState icon={ClockCounterClockwiseIcon} {...messages.empty.noJobs} />
         ) : (
           <div className="hh-list">
             <FilterTabs

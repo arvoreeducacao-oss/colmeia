@@ -1,15 +1,15 @@
-import {
-  Browser,
-  Clock,
-  Ear,
-  FlowArrow,
-  IdentificationBadge,
-  LinkSimple,
-  Medal,
-  Sparkle,
-} from '@phosphor-icons/react'
 import { NavLink, useLocation } from 'react-router'
 import { useSession } from '../../session/session-context.js'
+import {
+  BrowserIcon,
+  ClockIcon,
+  EarIcon,
+  FlowArrowIcon,
+  IdentificationBadgeIcon,
+  LinkIcon,
+  MedalIcon,
+  SparkleIcon,
+} from '../../ui/icons.js'
 import { useStrip } from '../../ui/strip.js'
 import { readsStandout } from '../standout/api.js'
 import { messages } from './messages.js'
@@ -22,37 +22,37 @@ export function SettingsTabs() {
   return (
     <nav ref={strip} className="sg-tabs" aria-label={messages.tabs.label}>
       <NavLink to="/settings/flows" className={tabClass}>
-        <FlowArrow aria-hidden="true" />
+        <FlowArrowIcon aria-hidden="true" />
         {messages.tabs.flows}
       </NavLink>
       <NavLink to="/settings/listening" className={tabClass}>
-        <Ear aria-hidden="true" />
+        <EarIcon aria-hidden="true" />
         {messages.tabs.listening}
       </NavLink>
       <NavLink to="/settings/agents" className={tabClass}>
-        <Sparkle aria-hidden="true" />
+        <SparkleIcon aria-hidden="true" />
         {messages.tabs.agents}
       </NavLink>
       {readsStandout(session) ? (
         <NavLink to="/settings/standout" className={tabClass}>
-          <Medal aria-hidden="true" />
+          <MedalIcon aria-hidden="true" />
           {messages.tabs.standout}
         </NavLink>
       ) : null}
       <NavLink to="/settings/time-clock" className={tabClass}>
-        <Clock aria-hidden="true" />
+        <ClockIcon aria-hidden="true" />
         {messages.tabs.timeClock}
       </NavLink>
       <NavLink to="/settings/positions" className={tabClass}>
-        <IdentificationBadge aria-hidden="true" />
+        <IdentificationBadgeIcon aria-hidden="true" />
         {messages.tabs.positions}
       </NavLink>
       <NavLink to="/settings/links" className={tabClass}>
-        <LinkSimple aria-hidden="true" />
+        <LinkIcon aria-hidden="true" />
         {messages.tabs.links}
       </NavLink>
       <NavLink to="/settings/public-page" className={tabClass}>
-        <Browser aria-hidden="true" />
+        <BrowserIcon aria-hidden="true" />
         {messages.tabs.publicPage}
       </NavLink>
     </nav>

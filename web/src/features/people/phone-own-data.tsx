@@ -1,4 +1,3 @@
-import { Eye, EyeSlash, PencilSimple } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import {
@@ -28,6 +27,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { AlertDialog } from '../../ui/alert-dialog.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
+import { EyeIcon, EyeSlashIcon, PencilSimpleIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs.js'
 import { editsPositions } from '../positions/api.js'
@@ -125,7 +125,7 @@ export function Education({ entries, canEdit }: { entries: readonly EducationEnt
                     <span className="phn-row-title">{name}</span>
                     <span className="phn-row-detail">{detail}</span>
                   </span>
-                  <PencilSimple className="md-pencil" weight="bold" aria-hidden="true" />
+                  <PencilSimpleIcon className="md-pencil" weight="bold" aria-hidden="true" />
                 </Link>
               ) : (
                 <PhoneRow whole title={name} detail={detail} />
@@ -294,7 +294,7 @@ export function PayContent({
   onShow: (shown: boolean) => void
 }) {
   const copy = recordsMessages.pay
-  const Icon = shown ? EyeSlash : Eye
+  const Icon = shown ? EyeSlashIcon : EyeIcon
   return (
     <>
       <PhoneGroup

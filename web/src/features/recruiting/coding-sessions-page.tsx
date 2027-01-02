@@ -1,10 +1,10 @@
-import { Code } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { CodeIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ListLink, useUrlFilters } from '../../ui/list-link.js'
 import { matches } from '../../ui/listbox.js'
@@ -125,7 +125,7 @@ export function CodingSessionsView({
       />
       <CodingNav place="sessions" />
       {board.rows.length === 0 ? (
-        <EmptyState icon={Code} title={text.empty.title} text={text.empty.text} />
+        <EmptyState icon={CodeIcon} title={text.empty.title} text={text.empty.text} />
       ) : (
         <>
           <FilterTabs

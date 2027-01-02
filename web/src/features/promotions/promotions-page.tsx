@@ -1,4 +1,4 @@
-import { Plus, TrendUp } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -6,6 +6,7 @@ import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Button } from '../../ui/button.js'
 import { localToday } from '../../ui/date.js'
+import { TrendUpIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { canRunAdmissions } from '../admission/access.js'
@@ -65,7 +66,7 @@ export function PromotionsPage() {
                 payroll={payroll}
                 copy={text}
                 basePath="/promotions"
-                icon={TrendUp}
+                icon={TrendUpIcon}
                 stateOf={stateOf}
               />
             )}

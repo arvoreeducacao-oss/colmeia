@@ -1,4 +1,3 @@
-import { Info, Target } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import {
   type Level,
@@ -25,6 +24,7 @@ import { AiMark } from '../../ui/ai.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { InfoIcon, TargetIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { localToday, tenure } from '../people/format.js'
@@ -123,7 +123,7 @@ function Opening({ review }: { review: Review }) {
 function Note({ children }: { children: ReactNode }) {
   return (
     <p className="rv-note">
-      <Info weight="bold" aria-hidden="true" />
+      <InfoIcon weight="bold" aria-hidden="true" />
       {children}
     </p>
   )
@@ -502,7 +502,7 @@ export function MissingTeamReview({ cycleId }: { cycleId: string }) {
   const { title, text: why, back } = team.missing
   return (
     <PhoneEmpty
-      icon={Target}
+      icon={TargetIcon}
       title={title}
       text={why}
       action={<ButtonLink to={teamCycleRoute(cycleId)}>{back}</ButtonLink>}

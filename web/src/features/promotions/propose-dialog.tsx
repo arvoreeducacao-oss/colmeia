@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -8,6 +7,7 @@ import { localToday } from '../../ui/date.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { Dialog } from '../../ui/dialog.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { Select } from '../../ui/select.js'
 import type { AdmissionRequest } from '../admission/api.js'
@@ -77,7 +77,7 @@ export function ProposeForm({
   }
   const trouble = problem ? (
     <p className="e-field-error" role="alert">
-      <WarningCircle weight="fill" aria-hidden="true" />
+      <WarningCircleIcon weight="fill" aria-hidden="true" />
       {problem}
     </p>
   ) : null

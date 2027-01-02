@@ -1,4 +1,4 @@
-import { Check, LockKey, WarningCircle } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
@@ -16,6 +16,7 @@ import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
 import { HoldNote } from '../../ui/hold.js'
+import { LockKeyIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import type { Recovery } from './e2e-api.js'
@@ -224,11 +225,11 @@ export function RecoveryView({
   onResolved: (message: string) => void
 }) {
   const { isHolder, key, requests } = recovery
-  if (!isHolder) return <PhoneEmpty icon={LockKey} {...text.forbidden} />
+  if (!isHolder) return <PhoneEmpty icon={LockKeyIcon} {...text.forbidden} />
   if (!key)
     return (
       <PhoneEmpty
-        icon={WarningCircle}
+        icon={WarningCircleIcon}
         title={text.noKey.title}
         text={text.noKey.text}
         action={<ButtonLink to={recoverySetupRoute}>{text.noKey.action}</ButtonLink>}
@@ -269,7 +270,7 @@ export function PhoneRecoveryPage() {
   const toList = useGoBack(recoveryRoute)
   const requestId = params.get('request')
   if (resource.status === 'loading') return <RecoveryBones />
-  if (isForbidden(resource)) return <PhoneEmpty icon={LockKey} {...text.forbidden} />
+  if (isForbidden(resource)) return <PhoneEmpty icon={LockKeyIcon} {...text.forbidden} />
   if (resource.status === 'error') return <PhoneTrouble {...text.failure} onRetry={reload} />
   return (
     <RecoveryView

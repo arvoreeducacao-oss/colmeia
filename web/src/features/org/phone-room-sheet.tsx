@@ -1,4 +1,4 @@
-import { ArrowSquareOut, CaretRight } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Link } from 'react-router'
 import { localClock } from '../../../../src/admission/time.js'
@@ -9,6 +9,7 @@ import { haptic } from '../../phone/app-bridge.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
 import { HoldNote, useHold } from '../../ui/hold.js'
+import { ArrowSquareOutIcon } from '../../ui/icons.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import { messages } from './messages.js'
 import { roomBookingPath } from './office-sheet.js'
@@ -192,7 +193,7 @@ function InUse({
       <Button onClick={onRelease}>{text.card.release}</Button>
       {booking.url ? (
         <OutsideLink className="e-btn e-btn-default" href={booking.url}>
-          <ArrowSquareOut weight="bold" aria-hidden="true" />
+          <ArrowSquareOutIcon weight="bold" aria-hidden="true" />
           {t.invite}
         </OutsideLink>
       ) : null}
@@ -311,7 +312,7 @@ export function RoomSheet({
               <span className="phn-row-title">{t.who}</span>
               <span className="phn-row-detail">{t.whoHint}</span>
             </span>
-            <ArrowSquareOut className="pho-out" weight="bold" aria-hidden="true" />
+            <ArrowSquareOutIcon className="pho-out" weight="bold" aria-hidden="true" />
           </OutsideLink>
         </li>
       </ul>

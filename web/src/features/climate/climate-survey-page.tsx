@@ -1,4 +1,4 @@
-import { CaretRight, LockSimple, Plus } from '@phosphor-icons/react'
+import { CaretRight, Plus } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { MIN_GROUP_SIZE } from '../../../../src/core/groups.js'
@@ -10,6 +10,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { LockSimpleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import {
@@ -251,7 +252,7 @@ function Progress({ survey }: { survey: SurveyDetail }) {
         </div>
         {forbidden ? (
           <EmptyState
-            icon={LockSimple}
+            icon={LockSimpleIcon}
             title={climateMessages.results.forbidden.title}
             text={climateMessages.results.forbidden.text}
           />
@@ -358,7 +359,7 @@ export function ClimateSurveyPage() {
           </nav>
         </header>
         <div className="e-body">
-          <EmptyState icon={LockSimple} title={forbidden.title} text={forbidden.text} />
+          <EmptyState icon={LockSimpleIcon} title={forbidden.title} text={forbidden.text} />
         </div>
       </>
     )

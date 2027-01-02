@@ -1,5 +1,5 @@
 import './my-openings.css'
-import { Briefcase, CaretRight, Plus } from '@phosphor-icons/react'
+import { CaretRight, Plus } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -11,6 +11,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { BriefcaseIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Skeleton } from '../../ui/skeleton.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
@@ -258,7 +259,7 @@ export function MyOpeningsView({ data, now }: { data: LeaderOpenings; now: Date 
       </header>
       {data.openings.length === 0 ? (
         <div className="mo-empty">
-          <EmptyState icon={Briefcase} title={text.empty.title} text={text.empty.text} action={ask} />
+          <EmptyState icon={BriefcaseIcon} title={text.empty.title} text={text.empty.text} action={ask} />
         </div>
       ) : (
         <div className="mo-main">

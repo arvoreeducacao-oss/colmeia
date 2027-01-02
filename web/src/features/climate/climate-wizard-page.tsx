@@ -1,18 +1,4 @@
-import {
-  ArrowLeft,
-  ArrowsClockwise,
-  CaretRight,
-  Check,
-  Command,
-  EnvelopeSimple,
-  Eye,
-  KeyReturn,
-  ListChecks,
-  LockSimple,
-  PencilSimple,
-  SlackLogo,
-  X,
-} from '@phosphor-icons/react'
+import { ArrowLeft, CaretRight, Check, Command, SlackLogo, X } from '@phosphor-icons/react'
 import {
   type CSSProperties,
   type FormEvent,
@@ -40,6 +26,15 @@ import { Checkbox } from '../../ui/checkbox.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import {
+  ArrowsClockwiseIcon,
+  EnvelopeSimpleIcon,
+  EyeIcon,
+  KeyReturnIcon,
+  ListChecksIcon,
+  LockSimpleIcon,
+  PencilSimpleIcon,
+} from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import {
   ClimateRequestError,
@@ -413,7 +408,7 @@ function QuestionRow({
               disabled={busy}
               onClick={() => setEditing(question.text)}
             >
-              <PencilSimple aria-hidden="true" />
+              <PencilSimpleIcon aria-hidden="true" />
               {text.questions.change}
             </Button>
             <Button
@@ -423,7 +418,7 @@ function QuestionRow({
               disabled={busy}
               onClick={onSwap}
             >
-              <ArrowsClockwise aria-hidden="true" />
+              <ArrowsClockwiseIcon aria-hidden="true" />
               {text.questions.swap}
             </Button>
             <Button
@@ -813,7 +808,7 @@ function ReviewStep({
             {change('audience', 'audience')}
           </li>
           <li>
-            <ListChecks aria-hidden="true" />
+            <ListChecksIcon aria-hidden="true" />
             <span>
               {rich(
                 text.review.questions,
@@ -830,7 +825,7 @@ function ReviewStep({
             {change('questions', 'questions')}
           </li>
           <li>
-            <Eye aria-hidden="true" />
+            <EyeIcon aria-hidden="true" />
             <span>
               {interpolate(text.review.groups, { min: MIN_GROUP })}
               {small.length > 0
@@ -843,7 +838,7 @@ function ReviewStep({
             {change('audience', 'groups')}
           </li>
           <li>
-            <EnvelopeSimple aria-hidden="true" />
+            <EnvelopeSimpleIcon aria-hidden="true" />
             <span>{interpolate(text.review.report, { date: dayMonth(state.closesOn) })}</span>
           </li>
         </ul>
@@ -1211,7 +1206,7 @@ export function ClimateWizard({
               {primary}
               <span className="cw-kbd" aria-hidden="true">
                 <Command />
-                <KeyReturn />
+                <KeyReturnIcon />
               </span>
             </Button>
           </footer>
@@ -1259,7 +1254,7 @@ export function ClimateWizardPage() {
   if (resource.status === 'error' && isForbidden(resource.error))
     return (
       <div className="e-body">
-        <EmptyState icon={LockSimple} title={text.forbidden.title} text={text.forbidden.text} />
+        <EmptyState icon={LockSimpleIcon} title={text.forbidden.title} text={text.forbidden.text} />
       </div>
     )
   return (
@@ -1267,7 +1262,7 @@ export function ClimateWizardPage() {
       {({ org, surveys, survey }) =>
         survey && survey.status !== 'draft' ? (
           <div className="e-body">
-            <EmptyState icon={LockSimple} title={text.notDraft} text={survey.name} />
+            <EmptyState icon={LockSimpleIcon} title={text.notDraft} text={survey.name} />
           </div>
         ) : (
           <ClimateWizard

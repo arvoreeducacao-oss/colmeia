@@ -1,4 +1,3 @@
-import { Export, LockSimple } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import type { ChartArea, OrgChart } from '../../../../src/org/chart.js'
@@ -10,6 +9,7 @@ import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { compareText } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ExportIcon, LockSimpleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Select } from '../../ui/select.js'
 import { loadOrgChart } from '../org/load-org-chart.js'
@@ -114,7 +114,7 @@ function CompanyBoard({ session }: { session: Session }) {
             {canExport(session) ? <PayrollHistory /> : null}
             {board && canExport(session) ? (
               <a className="e-btn e-btn-default" href={exportHref(board.from, board.to)} download>
-                <Export aria-hidden="true" />
+                <ExportIcon aria-hidden="true" />
                 {t.toPayroll}
               </a>
             ) : null}
@@ -151,7 +151,7 @@ export function PeopleTimeOffPage() {
       <PageHeader title={t.peopleTitle} />
       <div className="e-body">
         <EmptyState
-          icon={LockSimple}
+          icon={LockSimpleIcon}
           title={t.companyOnly.title}
           text={t.companyOnly.text}
           action={<ButtonLink to="/me/time-off">{t.companyOnly.mine}</ButtonLink>}

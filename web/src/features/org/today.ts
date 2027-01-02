@@ -1,4 +1,3 @@
-import { Door } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { localClock, localDate } from '../../../../src/admission/time.js'
 import { isFreeDesk, type OfficeMap } from '../../../../src/org/office.js'
@@ -8,6 +7,7 @@ import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../..
 import { interpolate, plural } from '../../i18n/format.js'
 import { onJourney } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
+import { DoorIcon } from '../../ui/icons.js'
 import { loadOfficeMap } from './load-office-map.js'
 import { messages } from './messages.js'
 import { myDeskPlace, officeViewer } from './my-desk.js'
@@ -108,7 +108,7 @@ export function freeRooms({ rooms }: Pick<RoomAgendas, 'rooms'>, now = new Date(
 export const askRoom: AskEntry = {
   id: 'room',
   order: 2,
-  icon: Door,
+  icon: DoorIcon,
   label: t.ask,
   useTarget: () => {
     const load = useMemo(() => (signal: AbortSignal) => loadRoomAgendas(signal), [])

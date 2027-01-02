@@ -1,4 +1,4 @@
-import { CaretLeft, CaretRight, Clock } from '@phosphor-icons/react'
+import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ClockIcon } from '../../ui/icons.js'
 import { useListSearch } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -338,7 +339,7 @@ export function MirrorView({
     return (
       <div className="ck-empty">
         <EmptyState
-          icon={Clock}
+          icon={ClockIcon}
           title={data.source === 'external' && !data.sourceRead ? t.waiting.title : t.notRequired.title}
           text={
             data.source === 'external'

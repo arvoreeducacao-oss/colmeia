@@ -1,4 +1,3 @@
-import { Scroll } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { sectionsOf } from '../../../../src/policies/model.js'
@@ -10,6 +9,7 @@ import { AiMark, AiTag } from '../../ui/ai.js'
 import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ScrollIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { type Answer, askPolicies, loadReadable, type ReadablePolicy } from './api.js'
@@ -171,7 +171,7 @@ export function MinePoliciesView({
   useEffect(() => {
     if (focus && section) showSection(anchorOf(focus, section))
   }, [focus, section])
-  if (policies.length === 0) return <EmptyState icon={Scroll} title={t.mine.noPolicies} />
+  if (policies.length === 0) return <EmptyState icon={ScrollIcon} title={t.mine.noPolicies} />
   return (
     <>
       <AskBox

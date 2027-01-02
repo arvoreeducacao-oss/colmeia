@@ -1,4 +1,4 @@
-import { LockKey, Phone, Plus } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useId, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { Button } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { LockKeyIcon, PhoneIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { RadioGroup } from '../../ui/radio-group.js'
@@ -245,7 +246,7 @@ export function ScenarioCard({
   return (
     <li className="rc-card rc-scenario">
       <h3 className="rc-card-head">
-        <Phone aria-hidden="true" />
+        <PhoneIcon aria-hidden="true" />
         <span className="rc-card-title">{scenario.title}</span>
       </h3>
       <p className="rc-scenario-tags">
@@ -359,7 +360,7 @@ export function ScenariosView({
       ) : null}
       {scenarios.length === 0 ? (
         adding ? null : (
-          <EmptyState icon={Phone} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={PhoneIcon} title={text.empty.title} text={text.empty.text} />
         )
       ) : (
         <ul className="rc-scenario-list">
@@ -395,7 +396,7 @@ export function ScenariosPage() {
       if (state.error instanceof ApiError && state.error.status === 403) {
         return (
           <div className="e-body">
-            <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+            <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
           </div>
         )
       }

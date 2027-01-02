@@ -1,4 +1,3 @@
-import { ArrowSquareOut, Folder } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { driveFolderId } from '../../../../src/offboarding/model.js'
@@ -9,6 +8,7 @@ import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ArrowSquareOutIcon, FolderIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -71,7 +71,7 @@ function FileItem({
         rel="noreferrer"
         aria-label={interpolate(text.openFile, { title: row.title })}
       >
-        <ArrowSquareOut aria-hidden="true" />
+        <ArrowSquareOutIcon aria-hidden="true" />
       </a>
     </li>
   )
@@ -121,7 +121,7 @@ export function LeaverFilesView({
       <div className="of-files-empty">
         {title}
         <EmptyState
-          icon={Folder}
+          icon={FolderIcon}
           title={interpolate(text.empty.title, { name })}
           text={interpolate(text.empty.text, { date })}
           action={

@@ -1,8 +1,8 @@
-import { Globe } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { GlobeIcon } from '../../ui/icons.js'
 import type { AttemptBrowser } from './api/client.js'
 import { screenSource } from './live.js'
 import { messages } from './messages.js'
@@ -83,7 +83,7 @@ export function BrowserView({
         </div>
       ) : (
         <EmptyState
-          icon={Globe}
+          icon={GlobeIcon}
           title={open || !state.linked ? text.waiting : text.none[source]}
           text={open || !state.linked ? undefined : text.noneText[source]}
         />

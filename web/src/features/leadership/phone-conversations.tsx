@@ -1,4 +1,4 @@
-import { ArrowSquareOut, Check, LockSimple, WarningCircle, X } from '@phosphor-icons/react'
+import { Check, X } from '@phosphor-icons/react'
 import { useCallback } from 'react'
 import { useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -19,6 +19,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { AiMark } from '../../ui/ai.js'
 import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
+import { ArrowSquareOutIcon, LockSimpleIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import {
   type Conversation,
@@ -327,7 +328,7 @@ export function ConversationView({
             rel="noreferrer noopener"
             aria-label={`${c.original} ${t.newTab}`}
           >
-            <ArrowSquareOut weight="bold" aria-hidden="true" />
+            <ArrowSquareOutIcon weight="bold" aria-hidden="true" />
           </a>
         </BarSlot>
       ) : null}
@@ -410,9 +411,9 @@ export function PhoneConversationPage() {
           <ConversationBones />
         </PhoneLoading>
       ) : status === 403 ? (
-        <PhoneEmpty icon={LockSimple} title={c.forbidden.title} text={c.forbidden.text} />
+        <PhoneEmpty icon={LockSimpleIcon} title={c.forbidden.title} text={c.forbidden.text} />
       ) : status === 404 ? (
-        <PhoneEmpty icon={WarningCircle} title={c.missing.title} text={c.missing.text} />
+        <PhoneEmpty icon={WarningCircleIcon} title={c.missing.title} text={c.missing.text} />
       ) : (
         <PhoneTrouble {...messages.failure} onRetry={() => resource.retry?.()} />
       )}

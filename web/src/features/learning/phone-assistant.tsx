@@ -1,4 +1,4 @@
-import { CaretRight, Headset, SealCheck } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import { useParams } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
@@ -8,6 +8,7 @@ import { displayName } from '../../session/session.js'
 import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
+import { HeadsetIcon, SealCheckIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { loadMine } from './api.js'
@@ -45,7 +46,7 @@ function Answer({ answer }: { answer: AssistantAnswer }) {
       ) : null}
       {answer.reported ? (
         <span className="tk-reported">
-          <SealCheck weight="fill" aria-hidden="true" />
+          <SealCheckIcon weight="fill" aria-hidden="true" />
           {t.reported}
         </span>
       ) : null}
@@ -108,7 +109,7 @@ export function PhoneAssistantPage() {
       <SecurityTabs trackId={trackId} on="assistant" />
       <header className="tk-agent">
         <span aria-hidden="true">
-          <Headset weight="bold" />
+          <HeadsetIcon weight="bold" />
         </span>
         <div>
           <h2>{t.title}</h2>

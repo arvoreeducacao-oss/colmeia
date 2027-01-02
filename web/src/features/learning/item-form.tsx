@@ -1,9 +1,9 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import {
   BuildError,
@@ -274,7 +274,7 @@ export function ItemForm({
       </Checkbox>
       {failure ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {failure}
         </p>
       ) : null}

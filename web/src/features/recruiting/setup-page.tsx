@@ -1,19 +1,4 @@
-import {
-  CaretRight,
-  ChatCircle,
-  Check,
-  CheckCircle,
-  CurrencyCircleDollar,
-  Exam,
-  FileText,
-  Handshake,
-  type Icon,
-  PhoneCall,
-  Play,
-  Plus,
-  Trash,
-  XCircle,
-} from '@phosphor-icons/react'
+import { CaretRight, Check, type Icon, Plus } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -26,6 +11,18 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import {
+  ChatCircleIcon,
+  CheckCircleIcon,
+  CurrencyCircleDollarIcon,
+  ExamIcon,
+  FileTextIcon,
+  HandshakeIcon,
+  PhoneCallIcon,
+  PlayIcon,
+  TrashIcon,
+  XCircleIcon,
+} from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { Select } from '../../ui/select.js'
@@ -59,18 +56,18 @@ type Use = Stage['uses'][number]
 type Approval = OpeningSetup['approvals'][number]
 
 const useIcons: Record<Exclude<Use['kind'], 'note'>, Icon> = {
-  profile: FileText,
-  assessment: Exam,
-  chat: ChatCircle,
-  call: PhoneCall,
+  profile: FileTextIcon,
+  assessment: ExamIcon,
+  chat: ChatCircleIcon,
+  call: PhoneCallIcon,
 }
 
 const approvalIcons: Record<Approval['kind'], Icon> = {
-  reject_with_feedback: XCircle,
+  reject_with_feedback: XCircleIcon,
   internal_candidate: TeamIcon,
-  pay_outside_range: CurrencyCircleDollar,
-  offer: Handshake,
-  other: CheckCircle,
+  pay_outside_range: CurrencyCircleDollarIcon,
+  offer: HandshakeIcon,
+  other: CheckCircleIcon,
 }
 
 export function changeValue(change: OpeningSetup['changes'][number]): string {
@@ -358,7 +355,7 @@ function RemoveTrial({
       disabled={busy}
       onClick={() => onRemove(kind)}
     >
-      <Trash aria-hidden="true" />
+      <TrashIcon aria-hidden="true" />
       {text.trials.remove}
     </Button>
   )
@@ -795,7 +792,7 @@ export function SetupView({
             {hasDraft ? plural(changes, text.draftState) : text.published}
           </span>
           <Button disabled={!hasDraft || busy} onClick={onTest}>
-            <Play aria-hidden="true" />
+            <PlayIcon aria-hidden="true" />
             {interpolate(text.testAction, { count: setupTestSample })}
           </Button>
           <Button variant="primary" disabled={!hasDraft || busy} onClick={() => setConfirming(true)}>
@@ -890,7 +887,7 @@ export function SetupLoading() {
         <div className="e-top-actions">
           <i className="sk-bone rc-bone-draft" aria-hidden="true" />
           <Button disabled>
-            <Play aria-hidden="true" />
+            <PlayIcon aria-hidden="true" />
             {interpolate(text.testAction, { count: setupTestSample })}
           </Button>
           <Button variant="primary" disabled>

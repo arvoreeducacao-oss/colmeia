@@ -1,4 +1,4 @@
-import { ChatCircleText, Check, SlackLogo, X } from '@phosphor-icons/react'
+import { Check, SlackLogo, X } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { haptic } from '../../phone/app-bridge.js'
@@ -12,6 +12,7 @@ import { AlertDialog } from '../../ui/alert-dialog.js'
 import { TeamIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
+import { ChatCircleTextIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { disconnectSlack, loadSlackConnection, type SlackConnection, startSlackConnect } from './api.js'
 import { messages as t } from './messages.js'
@@ -50,7 +51,7 @@ function Facts({
   )
 }
 
-const outputIcons = [TeamIcon, ChatCircleText]
+const outputIcons = [TeamIcon, ChatCircleTextIcon]
 
 export function PhoneSlackReading() {
   const { reads, output, never } = t.reading
@@ -67,7 +68,7 @@ export function PhoneSlackReading() {
         title={output.title}
         items={output.items}
         icon={(index) => {
-          const Icon = outputIcons[index] ?? ChatCircleText
+          const Icon = outputIcons[index] ?? ChatCircleTextIcon
           return <Icon weight="bold" aria-hidden="true" />
         }}
       />

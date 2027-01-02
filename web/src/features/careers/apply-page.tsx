@@ -1,12 +1,4 @@
-import {
-  CheckCircle,
-  Circle,
-  CircleHalf,
-  FileDoc,
-  FilePdf,
-  PaperPlaneTilt,
-  WarningCircle,
-} from '@phosphor-icons/react'
+import { Circle, CircleHalf, FileDoc, FilePdf } from '@phosphor-icons/react'
 import {
   type FormEvent,
   type ReactNode,
@@ -24,6 +16,7 @@ import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { FileDrop } from '../../ui/file-drop.js'
+import { CheckCircleIcon, PaperPlaneTiltIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { Select } from '../../ui/select.js'
@@ -202,7 +195,7 @@ function useElapsedSeconds(startedAt: number | null): number {
 }
 
 function StepIcon({ state }: { state: 'done' | 'current' | 'pending' }) {
-  if (state === 'done') return <CheckCircle aria-hidden="true" />
+  if (state === 'done') return <CheckCircleIcon aria-hidden="true" />
   if (state === 'current') return <CircleHalf aria-hidden="true" />
   return <Circle aria-hidden="true" />
 }
@@ -279,7 +272,7 @@ function Field({
       {children({ id, 'aria-describedby': describedBy, 'aria-invalid': error ? true : undefined })}
       {error ? (
         <span id={errorId} className="e-field-error">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {error}
         </span>
       ) : null}
@@ -678,7 +671,7 @@ export function ApplyView({
                 />
                 {answerMissing ? (
                   <span id={answerErrorId} className="e-field-error">
-                    <WarningCircle weight="fill" aria-hidden="true" />
+                    <WarningCircleIcon weight="fill" aria-hidden="true" />
                     {text.errors.answer}
                   </span>
                 ) : null}
@@ -696,7 +689,7 @@ export function ApplyView({
                   {text.case.back}
                 </Button>
                 <Button type="submit" variant="primary" disabled={busy}>
-                  <PaperPlaneTilt aria-hidden="true" />
+                  <PaperPlaneTiltIcon aria-hidden="true" />
                   {busy ? text.case.sending : text.case.send}
                 </Button>
               </div>

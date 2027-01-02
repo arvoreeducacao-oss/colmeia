@@ -1,4 +1,4 @@
-import { CaretRight, ClockCounterClockwise } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
@@ -8,6 +8,7 @@ import { messages as shellMessages } from '../../shell/messages.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState, ErrorState } from '../../ui/empty-state.js'
+import { ClockCounterClockwiseIcon } from '../../ui/icons.js'
 import { Skeleton } from '../../ui/skeleton.js'
 import { followsAllCycles } from '../reviews/performance-api.js'
 import { loadOverview, type PastArea, type PastOverview, type PastReview } from './api.js'
@@ -33,7 +34,7 @@ export function PastReviewsLink({ area }: { area: PastArea }) {
   if (resource.status !== 'ready' || isEmpty(resource.data)) return null
   return (
     <ButtonLink to={areas[area].path}>
-      <ClockCounterClockwise aria-hidden="true" />
+      <ClockCounterClockwiseIcon aria-hidden="true" />
       {messages.title}
     </ButtonLink>
   )
@@ -93,7 +94,7 @@ export function PastDetail<T>({
             to={`${areas.all.path}/reviews/${encodeURIComponent(id)}`}
           >
             <EmptyState
-              icon={ClockCounterClockwise}
+              icon={ClockCounterClockwiseIcon}
               {...messages.missing}
               action={
                 <ButtonLink to={areas[area].path} size="sm">

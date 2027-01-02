@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -6,6 +5,7 @@ import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { EvidenceSources } from '../evidence/evidence-sources.js'
 import { type Launch, type LaunchKey, loadLaunches, setLaunch } from './launches-api.js'
@@ -70,7 +70,7 @@ export function LaunchRow({
         ) : null}
         {state === 'failed' ? (
           <p className="sg-agent-problem" role="alert">
-            <WarningCircle aria-hidden="true" />
+            <WarningCircleIcon aria-hidden="true" />
             {t.failed}
           </p>
         ) : null}

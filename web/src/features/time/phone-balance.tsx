@@ -1,10 +1,10 @@
-import { Question } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
 import { Button } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
 import { Dialog } from '../../ui/dialog.js'
+import { QuestionIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { MyTimeOff } from './api.js'
 import {
@@ -123,7 +123,7 @@ export function BalanceCard({
               setExplaining(true)
             }}
           >
-            <Question weight="bold" aria-hidden="true" />
+            <QuestionIcon weight="bold" aria-hidden="true" />
           </button>
         </div>
       ) : null}

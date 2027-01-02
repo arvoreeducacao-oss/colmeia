@@ -1,4 +1,4 @@
-import { Buildings, CaretRight, SignOut } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router'
 import type { Feature } from '../app/feature.js'
@@ -14,6 +14,7 @@ import { pageTitle } from '../shell/page-header.js'
 import { Avatar } from '../ui/avatar.js'
 import { Button } from '../ui/button.js'
 import { Dialog } from '../ui/dialog.js'
+import { BuildingsIcon, SignOutIcon } from '../ui/icons.js'
 import { StatusDot } from '../ui/status-dot.js'
 import { accountGroupsOf } from './destinations.js'
 import { usePhoneFrame, useToday } from './frame.js'
@@ -74,7 +75,7 @@ function PeopleOpsCard() {
   if (!home) return null
   return (
     <Link className="phn-people-ops" to={home}>
-      <Buildings weight="bold" aria-hidden="true" />
+      <BuildingsIcon weight="bold" aria-hidden="true" />
       <span className="phn-row-text">
         <span className="phn-row-title">{text.peopleOps}</span>
         {work ? <span className="phn-row-detail">{work.title}</span> : null}
@@ -135,7 +136,7 @@ export function AccountView() {
         </nav>
         <div className="phn-menu">
           <button type="button" className="phn-menu-row" onClick={() => setLeaving(true)}>
-            <SignOut weight="bold" aria-hidden="true" />
+            <SignOutIcon weight="bold" aria-hidden="true" />
             <span className="phn-cut">{text.signOut}</span>
           </button>
         </div>

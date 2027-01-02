@@ -1,4 +1,3 @@
-import { ClockCounterClockwise } from '@phosphor-icons/react'
 import { type ReactNode, useMemo } from 'react'
 import { useParams } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
@@ -16,6 +15,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
+import { ClockCounterClockwiseIcon } from '../../ui/icons.js'
 import { useUrlFilters } from '../../ui/list-link.js'
 import { matches } from '../../ui/listbox.js'
 import { RadioGroup } from '../../ui/radio-group.js'
@@ -213,7 +213,7 @@ export function PhoneHistoryPage() {
       ) : null}
       {resource.status === 'ready' ? (
         isEmpty(resource.data) ? (
-          <PhoneEmpty icon={ClockCounterClockwise} {...messages.empty.mine} />
+          <PhoneEmpty icon={ClockCounterClockwiseIcon} {...messages.empty.mine} />
         ) : (
           <HistoryView data={resource.data} readerId={readerId} />
         )
@@ -233,7 +233,7 @@ export function PhoneTeamHistoryPage() {
       ) : null}
       {resource.status === 'ready' ? (
         resource.data.reviews.length === 0 ? (
-          <PhoneEmpty icon={ClockCounterClockwise} {...messages.empty.team} />
+          <PhoneEmpty icon={ClockCounterClockwiseIcon} {...messages.empty.team} />
         ) : (
           <TeamHistoryView reviews={resource.data.reviews} />
         )
@@ -365,7 +365,7 @@ function Missing({ area }: { area: PastArea }) {
       to={`${areas.all.path}/reviews/${encodeURIComponent(id)}`}
     >
       <PhoneEmpty
-        icon={ClockCounterClockwise}
+        icon={ClockCounterClockwiseIcon}
         {...messages.missing}
         action={<ButtonLink to={areas[area].path}>{messages.back}</ButtonLink>}
       />

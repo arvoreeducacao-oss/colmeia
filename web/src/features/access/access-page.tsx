@@ -1,12 +1,4 @@
-import {
-  CheckCircle,
-  CircleNotch,
-  type Icon,
-  MinusCircle,
-  PlusCircle,
-  UserPlus,
-  WarningCircle,
-} from '@phosphor-icons/react'
+import { CircleNotch, type Icon } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -21,6 +13,13 @@ import { byNumber, byText, DataTable, dataColumns, TableEmpty } from '../../ui/d
 import { Dialog } from '../../ui/dialog.js'
 import { FilterBar } from '../../ui/filter-bar.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import {
+  CheckCircleIcon,
+  MinusCircleIcon,
+  PlusCircleIcon,
+  UserPlusIcon,
+  WarningCircleIcon,
+} from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -143,7 +142,7 @@ function LeftoversRow({
   }
   return (
     <TodoRow
-      icon={MinusCircle}
+      icon={MinusCircleIcon}
       tone="remove"
       title={plural(todo.count, t.title)}
       detail={todo.reasons}
@@ -192,7 +191,7 @@ function TodoItem({
   if (todo.kind === 'grants')
     return (
       <TodoRow
-        icon={PlusCircle}
+        icon={PlusCircleIcon}
         tone="add"
         title={plural(todo.count, messages.todo.grants.title)}
         detail={todo.reasons}
@@ -208,7 +207,7 @@ function TodoItem({
   if (todo.kind === 'unregistered')
     return (
       <TodoRow
-        icon={UserPlus}
+        icon={UserPlusIcon}
         tone="add"
         title={plural(todo.count, messages.unregistered.todo.title)}
         detail={messages.unregistered.todo.detail}
@@ -280,10 +279,10 @@ function TaskButton({
   const ButtonIcon = running
     ? CircleNotch
     : errored
-      ? WarningCircle
+      ? WarningCircleIcon
       : state === 'add'
-        ? PlusCircle
-        : MinusCircle
+        ? PlusCircleIcon
+        : MinusCircleIcon
   const params = { system: system.name, name: row.name }
   const label = interpolate(
     running
@@ -684,7 +683,7 @@ function DoneRow() {
   return (
     <ul className="ac-todo-list">
       <TodoRow
-        icon={CheckCircle}
+        icon={CheckCircleIcon}
         tone="done"
         title={messages.todo.done.title}
         detail={messages.todo.done.detail}

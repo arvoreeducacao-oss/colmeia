@@ -1,10 +1,11 @@
-import { ArrowSquareOut, CaretRight, CheckCircle, Clock, Receipt as ReceiptIcon } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ArrowSquareOutIcon, CheckCircleIcon, ClockIcon, ReceiptIcon } from '../../ui/icons.js'
 import { ClockRequestError, type Me, type PunchResult, punch, type Receipt } from './clock-api.js'
 import { clockText } from './clock-messages.js'
 import {
@@ -27,7 +28,7 @@ export function ClockOff({ me }: { me: Me }) {
     return (
       <div className="ck-empty">
         <EmptyState
-          icon={Clock}
+          icon={ClockIcon}
           title={waiting ? t.off.waitingTitle : t.off.notRequiredTitle}
           text={
             waiting ? t.off.waitingText : external ? t.off.notRequiredTextExternal : t.off.notRequiredText
@@ -44,7 +45,7 @@ export function ClockOff({ me }: { me: Me }) {
   return (
     <div className="ck-empty">
       <EmptyState
-        icon={Clock}
+        icon={ClockIcon}
         title={starts ? interpolate(t.off.startsTitle, { date: dayAndMonth(starts) }) : off.title}
         text={starts ? (external ? t.off.startsTextExternal : t.off.startsText) : off.text}
       />
@@ -159,7 +160,7 @@ export function TimeClockPanel({ me, worker, onChanged }: { me: Me; worker: stri
                   rel="noreferrer"
                 >
                   {t.external.open}
-                  <ArrowSquareOut weight="bold" aria-hidden="true" />
+                  <ArrowSquareOutIcon weight="bold" aria-hidden="true" />
                 </a>
               </div>
             ) : null}
@@ -174,7 +175,7 @@ export function TimeClockPanel({ me, worker, onChanged }: { me: Me; worker: stri
         <div role="status" className="ck-done">
           {done ? (
             <>
-              <CheckCircle weight="bold" aria-hidden="true" />
+              <CheckCircleIcon weight="bold" aria-hidden="true" />
               <span>{interpolate(t.registered[done.result.kind], { time: done.time })}</span>
               {done.result.receipt ? (
                 <Button variant="tertiary" size="sm" onClick={() => setReceipt(done.result.receipt)}>

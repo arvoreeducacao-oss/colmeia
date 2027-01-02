@@ -1,4 +1,4 @@
-import { ArrowLeft, SidebarSimple } from '@phosphor-icons/react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -9,6 +9,7 @@ import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { SidebarSimpleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { SearchField } from '../../ui/search-field.js'
 import { Sheet } from '../../ui/sheet.js'
@@ -332,7 +333,7 @@ function ConversationHead({
         aria-label={panelName(row)}
         onClick={onPanel}
       >
-        <SidebarSimple aria-hidden="true" />
+        <SidebarSimpleIcon aria-hidden="true" />
         <span aria-hidden="true">{panelShort(row)}</span>
       </Button>
       {hold ? (

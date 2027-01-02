@@ -1,4 +1,4 @@
-import { CaretRight, ChatCircleText, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useEffect, useId, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { announceChange, useResource } from '../../api/use-resource.js'
@@ -7,6 +7,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ChatCircleTextIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { useListSearch } from '../../ui/list-link.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -136,7 +137,7 @@ export function ReviewItem({
           </div>
           {problem ? (
             <p className="fb-problem" role="alert">
-              <WarningCircle aria-hidden="true" />
+              <WarningCircleIcon aria-hidden="true" />
               {problem}
             </p>
           ) : null}
@@ -224,7 +225,7 @@ export function FeedbackItemPage() {
           {() =>
             !found ? (
               <EmptyState
-                icon={ChatCircleText}
+                icon={ChatCircleTextIcon}
                 title={t.missingTitle}
                 text={t.missingText}
                 action={<ButtonLink to="/me/feedback">{t.back}</ButtonLink>}

@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import {
   type ChangeEvent,
   type ReactNode,
@@ -9,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { WarningCircleIcon } from './icons.js'
 
 export type FieldProps = {
   id?: string
@@ -89,7 +89,7 @@ export function FieldNotes({ ids, hint, error }: { ids: FieldIds; hint?: ReactNo
       ) : null}
       {error ? (
         <span id={ids.errorId} className="e-field-error">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {error}
         </span>
       ) : null}

@@ -1,20 +1,4 @@
-import {
-  ArrowLeft,
-  BookOpen,
-  CaretRight,
-  Check,
-  Clock,
-  Diamond,
-  Fire,
-  FishSimple,
-  Flag,
-  Headset,
-  Lightning,
-  LockSimple,
-  Play,
-  SealCheck,
-  Trophy,
-} from '@phosphor-icons/react'
+import { ArrowLeft, CaretRight, Check } from '@phosphor-icons/react'
 import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
@@ -24,6 +8,20 @@ import { TracksIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import {
+  BookOpenIcon,
+  ClockIcon,
+  DiamondIcon,
+  FireIcon,
+  FishIcon,
+  FlagIcon,
+  HeadsetIcon,
+  LightningIcon,
+  LockSimpleIcon,
+  PlayIcon,
+  SealCheckIcon,
+  TrophyIcon,
+} from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -105,9 +103,9 @@ export function MyTrackCrumb({ track, page }: { track: { id: string; title: stri
 
 const shift = (offset: number) => ({ '--x': `${offset}px` }) as CSSProperties
 
-const lockedIcons: Partial<Record<PathLesson['kind'], typeof LockSimple>> = {
-  trophy: Trophy,
-  challenge: Lightning,
+const lockedIcons: Partial<Record<PathLesson['kind'], typeof LockSimpleIcon>> = {
+  trophy: TrophyIcon,
+  challenge: LightningIcon,
 }
 
 function Tips({ unit }: { unit: PathUnit }) {
@@ -132,7 +130,7 @@ function LessonNode({ track, lesson }: { track: TrackPath; lesson: PathLesson })
         aria-label={interpolate(messages.mine.lessonNow, { title: lesson.title })}
       >
         <span className="lr-node lr-node-now">
-          <Play weight="fill" aria-hidden="true" />
+          <PlayIcon weight="fill" aria-hidden="true" />
         </span>
         <span className="lr-node-label">{lesson.title}</span>
       </Link>
@@ -149,7 +147,7 @@ function LessonNode({ track, lesson }: { track: TrackPath; lesson: PathLesson })
       </Link>
     )
   }
-  const LockedIcon = lockedIcons[lesson.kind] ?? LockSimple
+  const LockedIcon = lockedIcons[lesson.kind] ?? LockSimpleIcon
   return (
     <span
       className="lr-node lr-node-locked"
@@ -172,7 +170,7 @@ function Step({ track, step }: { track: TrackPath; step: PathStep }) {
             <span className="lr-step-summary">
               {title}
               <span className="lr-step-tips">
-                <BookOpen aria-hidden="true" />
+                <BookOpenIcon aria-hidden="true" />
                 {messages.mine.tips.unit}
               </span>
             </span>
@@ -190,7 +188,7 @@ function Step({ track, step }: { track: TrackPath; step: PathStep }) {
           role="img"
           aria-label={messages.mine.trophy}
         >
-          <Trophy weight="fill" aria-hidden="true" />
+          <TrophyIcon weight="fill" aria-hidden="true" />
         </span>
       </li>
     )
@@ -227,7 +225,7 @@ function Band({ track }: { track: TrackPath }) {
       </div>
       {track.completed ? (
         <Link className="lr-band-link" to={`/me/tracks/${encodeURIComponent(track.id)}/certificate`}>
-          <SealCheck weight="fill" aria-hidden="true" />
+          <SealCheckIcon weight="fill" aria-hidden="true" />
           {messages.certificate.open}
         </Link>
       ) : null}
@@ -239,7 +237,7 @@ function Band({ track }: { track: TrackPath }) {
           aria-controls={tipsId}
           onClick={() => setOpen((current) => !current)}
         >
-          <BookOpen aria-hidden="true" />
+          <BookOpenIcon aria-hidden="true" />
           {messages.mine.tips.band}
         </button>
       ) : null}
@@ -396,10 +394,10 @@ export const reportPoints = 50
 function NumbersBox({ days, numbers }: { days: number; numbers: SecurityNumbers }) {
   const words = messages.mine.numbers
   const rows = [
-    { key: 'streak', Icon: Fire, value: days, forms: words.streak },
-    { key: 'points', Icon: Diamond, value: numbers.points, forms: words.points },
-    { key: 'reported', Icon: Flag, value: numbers.reported, forms: words.reported },
-    { key: 'bitten', Icon: FishSimple, value: numbers.bitten, forms: words.bitten },
+    { key: 'streak', Icon: FireIcon, value: days, forms: words.streak },
+    { key: 'points', Icon: DiamondIcon, value: numbers.points, forms: words.points },
+    { key: 'reported', Icon: FlagIcon, value: numbers.reported, forms: words.reported },
+    { key: 'bitten', Icon: FishIcon, value: numbers.bitten, forms: words.bitten },
   ]
   return (
     <div className="lr-box">
@@ -424,7 +422,7 @@ function SurpriseBox() {
   return (
     <div className="lr-box">
       <h2 className="lr-box-title">
-        <Clock aria-hidden="true" />
+        <ClockIcon aria-hidden="true" />
         {messages.mine.surprise.title}
       </h2>
       <p className="lr-box-text">{messages.mine.surprise.text}</p>
@@ -481,7 +479,7 @@ export function SecurityTabs({ trackId, on }: { trackId: string; on: 'path' | 'a
         {tabs.path}
       </Link>
       <Link to={assistantRoute(trackId)} aria-current={on === 'assistant' ? 'page' : undefined}>
-        <Headset aria-hidden="true" />
+        <HeadsetIcon aria-hidden="true" />
         {tabs.assistant}
       </Link>
     </nav>
@@ -581,7 +579,7 @@ export function MyTracksView({
         </ol>
         {security && track.completed ? (
           <div className="lr-path-note">
-            <SealCheck weight="fill" aria-hidden="true" />
+            <SealCheckIcon weight="fill" aria-hidden="true" />
             <div>
               <b>{messages.mine.finished.title}</b>
               <p>{messages.mine.finished.text}</p>

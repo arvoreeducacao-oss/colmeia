@@ -1,8 +1,8 @@
-import { Eye } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { ButtonLink } from '../../ui/button.js'
+import { EyeIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { loadPreview, loadPreviewLesson } from './build-api.js'
 import { buildMessages } from './build-messages.js'
@@ -18,7 +18,7 @@ const t = buildMessages.preview
 function PreviewNote() {
   return (
     <p className="lr-preview-note" role="note">
-      <Eye aria-hidden="true" />
+      <EyeIcon aria-hidden="true" />
       {t.note}
     </p>
   )

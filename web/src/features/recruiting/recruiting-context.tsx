@@ -1,9 +1,10 @@
-import { CaretRight, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { createContext, Fragment, type ReactNode, useContext } from 'react'
 import { AiMark } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { Skeleton, type SkeletonOptions, type SkeletonShape } from '../../ui/skeleton.js'
 import { createHttpRecruitingClient, type RecruitingClient } from './api/client.js'
@@ -143,7 +144,7 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="e-body">
       <EmptyState
-        icon={WarningCircle}
+        icon={WarningCircleIcon}
         title={messages.loadError.title}
         text={messages.loadError.text}
         action={<Button onClick={onRetry}>{messages.loadError.retry}</Button>}

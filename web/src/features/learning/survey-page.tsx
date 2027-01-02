@@ -1,4 +1,3 @@
-import { ClipboardText, DownloadSimple } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -7,6 +6,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ClipboardTextIcon, DownloadSimpleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -194,7 +194,7 @@ export function SurveyReportView({
                 )
               }
             >
-              <DownloadSimple aria-hidden="true" />
+              <DownloadSimpleIcon aria-hidden="true" />
               {t.download}
             </Button>
           }
@@ -269,7 +269,7 @@ export function SurveyPage() {
       />
       <div className="e-body">
         {forbidden ? (
-          <EmptyState icon={ClipboardText} title={t.forbidden.title} text={t.forbidden.text} />
+          <EmptyState icon={ClipboardTextIcon} title={t.forbidden.title} text={t.forbidden.text} />
         ) : (
           <ResourceView
             resource={resource}

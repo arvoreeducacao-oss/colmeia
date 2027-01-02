@@ -1,4 +1,4 @@
-import { Plus, Trash } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type FormEvent, useEffect, useId, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { AiMark } from '../../ui/ai.js'
 import { AiBuilding, type AiBuildingSection } from '../../ui/ai-building.js'
 import { fitHeight, useAutoGrow } from '../../ui/auto-grow.js'
 import { Button } from '../../ui/button.js'
+import { TrashIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { useReloadable } from '../time/use-reloadable.js'
@@ -186,7 +187,7 @@ function PartEditor({
                 aria-label={interpolate(t.remove, { name: criterion.name || t.name })}
                 onClick={() => onChange(removeCriterion(definition, part, index))}
               >
-                <Trash aria-hidden="true" />
+                <TrashIcon aria-hidden="true" />
               </Button>
             ) : null}
           </li>

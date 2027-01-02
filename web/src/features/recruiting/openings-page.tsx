@@ -1,4 +1,4 @@
-import { Briefcase, Plus, WarningCircle } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -10,6 +10,7 @@ import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { BriefcaseIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { matches } from '../../ui/listbox.js'
 import { BusyBar } from '../../ui/resource-view.js'
@@ -107,7 +108,7 @@ function Due({ row, now }: { row: OpeningRow; now: Date }) {
   if (late > 0) {
     return (
       <span className="rc-due rc-late">
-        <WarningCircle weight="fill" aria-hidden="true" />
+        <WarningCircleIcon weight="fill" aria-hidden="true" />
         {plural(late, text.late)}
       </span>
     )
@@ -518,7 +519,7 @@ export function OpeningsView({
       <StatusTabs status={status} counts={counts} onChange={onStatusChange} />
       <div className="e-body e-busy" aria-busy={busy || undefined}>
         {list.openings.length === 0 ? (
-          <EmptyState icon={Briefcase} title={text.empty[status].title} text={text.empty[status].text} />
+          <EmptyState icon={BriefcaseIcon} title={text.empty[status].title} text={text.empty[status].text} />
         ) : (
           <>
             <FilterBar
@@ -539,7 +540,7 @@ export function OpeningsView({
               />
             </FilterBar>
             {rows.length === 0 ? (
-              <EmptyState icon={Briefcase} title={empty.title} text={empty.text} />
+              <EmptyState icon={BriefcaseIcon} title={empty.title} text={empty.text} />
             ) : shown.length === 0 ? (
               <ListEmpty title={text.searchNone} onClear={clearFilters} />
             ) : (

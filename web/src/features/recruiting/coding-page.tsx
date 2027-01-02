@@ -1,4 +1,4 @@
-import { CaretRight, Check, Code, LockKey, WarningCircle, X } from '@phosphor-icons/react'
+import { CaretRight, Check, X } from '@phosphor-icons/react'
 import { Fragment, useCallback, useEffect, useId, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -13,6 +13,7 @@ import { Chip } from '../../ui/chip.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { CodeIcon, LockKeyIcon, WarningCircleIcon } from '../../ui/icons.js'
 import type { RecruitingClient } from './api/client.js'
 import type {
   Application,
@@ -468,7 +469,7 @@ export function CodingAttemptsView({
             <h2 className="rc-call-title">{tab.attempt.challengeTitle ?? text.untitled}</h2>
             {text.status[tab.attempt.status] ? (
               <p className="rc-call-status" role="status">
-                {tab.attempt.status === 'failed' ? <WarningCircle aria-hidden="true" /> : null}
+                {tab.attempt.status === 'failed' ? <WarningCircleIcon aria-hidden="true" /> : null}
                 {text.status[tab.attempt.status]}
                 {isOpenAttempt(tab.attempt) ? (
                   <ButtonLink size="sm" to={liveRoomPath(tab.attempt.id)}>
@@ -536,7 +537,7 @@ export function CodingAttemptsView({
         </div>
       ) : (
         <div className="e-body">
-          <EmptyState icon={Code} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={CodeIcon} title={text.empty.title} text={text.empty.text} />
         </div>
       )}
     </>
@@ -570,7 +571,7 @@ function Blocked({ kind, back }: { kind: 'notFound' | 'forbidden'; back: string 
   return (
     <div className="e-body">
       <EmptyState
-        icon={kind === 'forbidden' ? LockKey : SearchIcon}
+        icon={kind === 'forbidden' ? LockKeyIcon : SearchIcon}
         title={text[kind].title}
         text={text[kind].text}
         action={<ButtonLink to={back}>{text.backToApplication}</ButtonLink>}

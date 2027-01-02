@@ -1,4 +1,4 @@
-import { ArrowsIn, ArrowsOut, ArrowsOutLineHorizontal, Minus, Plus } from '@phosphor-icons/react'
+import { ArrowsOutLineHorizontal, Minus, Plus } from '@phosphor-icons/react'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -11,6 +11,7 @@ import {
   useState,
 } from 'react'
 import { interpolate } from '../../i18n/format.js'
+import { ArrowsInSimpleIcon, ArrowsOutSimpleIcon } from '../../ui/icons.js'
 import { messages } from './messages.js'
 import { phoneOfficeMessages } from './phone-office-messages.js'
 
@@ -401,7 +402,7 @@ function ZoomSwitch({
   if (least === fitZoom && zoom === fitZoom) return null
   const whole = zoom <= least
   const label = whole ? phoneOfficeMessages.near : phoneOfficeMessages.whole
-  const Icon = whole ? ArrowsOut : ArrowsIn
+  const Icon = whole ? ArrowsOutSimpleIcon : ArrowsInSimpleIcon
   return (
     <button
       type="button"

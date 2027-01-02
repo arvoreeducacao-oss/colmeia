@@ -1,8 +1,8 @@
-import { Compass } from '@phosphor-icons/react'
 import { PhoneEmpty } from '../phone/empty.js'
 import { useInPhoneFrame } from '../phone/frame.js'
 import { ButtonLink } from '../ui/button.js'
 import { EmptyState } from '../ui/empty-state.js'
+import { CompassIcon } from '../ui/icons.js'
 import { messages } from './messages.js'
 import { PageHeader } from './page-header.js'
 
@@ -11,7 +11,7 @@ function PhoneNotFound() {
     <>
       <PageHeader title={messages.brand} />
       <PhoneEmpty
-        icon={Compass}
+        icon={CompassIcon}
         title={messages.notFound.title}
         text={messages.notFound.text}
         action={<ButtonLink to="/">{messages.notFound.today}</ButtonLink>}
@@ -28,7 +28,7 @@ export function NotFound() {
       <PageHeader title={messages.notFound.title} />
       <div className="e-body">
         <EmptyState
-          icon={Compass}
+          icon={CompassIcon}
           title={messages.notFound.text}
           action={<ButtonLink to="/">{messages.notFound.back}</ButtonLink>}
         />

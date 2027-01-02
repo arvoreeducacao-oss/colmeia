@@ -1,4 +1,3 @@
-import { EnvelopeSimple, ShieldCheck } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { joinNames, MAX_REPORT_LENGTH, pageText } from '../../../../src/listening/public.js'
@@ -17,6 +16,7 @@ import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { CopyButton } from '../../ui/copy-button.js'
+import { EnvelopeSimpleIcon, ShieldCheckIcon } from '../../ui/icons.js'
 import { type Codes, loadReaders, type Reader, sendReport, TellError } from './tell-api.js'
 import { LeaveGuard, useLeaveGuard } from './tell-guard.js'
 import { tellMessages } from './tell-messages.js'
@@ -88,7 +88,7 @@ export function TellForm({
         }}
       >
         <p className="rpt-open">
-          <ShieldCheck weight="bold" aria-hidden="true" />
+          <ShieldCheckIcon weight="bold" aria-hidden="true" />
           <span>{pageText.anonymous}</span>
         </p>
         <div className="rpt-text">
@@ -224,7 +224,7 @@ export function TellPage() {
         <PhoneTrouble {...t.failure} onRetry={() => readers.retry?.()} />
       ) : readers.data.length === 0 ? (
         <>
-          <PhoneEmpty icon={EnvelopeSimple} title={pageText.title} text={pageText.noRecipients} />
+          <PhoneEmpty icon={EnvelopeSimpleIcon} title={pageText.title} text={pageText.noRecipients} />
           <FollowLink />
         </>
       ) : (

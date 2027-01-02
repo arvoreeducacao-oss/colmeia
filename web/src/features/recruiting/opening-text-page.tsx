@@ -1,4 +1,4 @@
-import { ArrowSquareOut, CaretRight, LockKey, Plus, X } from '@phosphor-icons/react'
+import { CaretRight, Plus, X } from '@phosphor-icons/react'
 import {
   type ClipboardEvent,
   type KeyboardEvent,
@@ -20,6 +20,7 @@ import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldNotes, useFieldIds } from '../../ui/field.js'
+import { ArrowSquareOutIcon, LockKeyIcon } from '../../ui/icons.js'
 import type { OpeningText, OpeningTextDetail } from './api/schemas.js'
 import { formatPay } from './format.js'
 import { messages } from './messages.js'
@@ -405,7 +406,7 @@ export function OpeningTextView({
             target="_blank"
             rel="noreferrer"
           >
-            <ArrowSquareOut aria-hidden="true" />
+            <ArrowSquareOutIcon aria-hidden="true" />
             {messages.opening.publicPage}
           </a>
         ) : null}
@@ -509,7 +510,7 @@ export function OpeningTextPage() {
         <Top openingId={openingId} title={opening?.title ?? null} />
         <div className="e-body">
           <EmptyState
-            icon={LockKey}
+            icon={LockKeyIcon}
             title={reason.title}
             text={reason.text}
             action={

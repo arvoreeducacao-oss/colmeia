@@ -1,4 +1,4 @@
-import { LockKey, Plus, WarningCircle } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type FormEvent, useMemo, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { useResource } from '../../api/use-resource.js'
@@ -9,6 +9,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockKeyIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Select } from '../../ui/select.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -83,7 +84,7 @@ function Problem({ state, notFound = text.notFound }: { state: SaveState; notFou
   if (state.kind !== 'failed') return null
   return (
     <p className="ls-problem" role="alert">
-      <WarningCircle aria-hidden="true" />
+      <WarningCircleIcon aria-hidden="true" />
       {state.status === 404 || state.status === 409 ? notFound : text.failed}
     </p>
   )
@@ -368,7 +369,7 @@ function ChangeHolder({
           />
           {state === 'failed' ? (
             <p className="ls-problem" role="alert">
-              <WarningCircle aria-hidden="true" />
+              <WarningCircleIcon aria-hidden="true" />
               {text.recovery.failed}
             </p>
           ) : null}
@@ -536,7 +537,7 @@ export function RecipientsBody({
         )}
         {people.length === 0 ? (
           <div className="ls-empty-warning" role="status">
-            <WarningCircle aria-hidden="true" />
+            <WarningCircleIcon aria-hidden="true" />
             <span>
               <b>{text.empty.title}</b>
               {text.empty.text}
@@ -616,7 +617,7 @@ export function RecipientsPage() {
       <SettingsTabs />
       <div className="e-body ls-body">
         {forbidden ? (
-          <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+          <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
         ) : (
           <ResourceView
             resource={resource}

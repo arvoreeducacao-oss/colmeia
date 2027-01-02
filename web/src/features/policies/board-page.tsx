@@ -1,4 +1,3 @@
-import { Scroll } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -11,6 +10,7 @@ import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { ScrollIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -440,7 +440,7 @@ export function BoardView({ board }: { board: Board }) {
       ) : null}
       {board.policies.length === 0 ? (
         <EmptyState
-          icon={Scroll}
+          icon={ScrollIcon}
           title={t.board.empty.title}
           text={t.board.empty.text}
           action={

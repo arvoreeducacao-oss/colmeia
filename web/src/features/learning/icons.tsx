@@ -1,46 +1,46 @@
-import {
-  Cards,
-  ChatCircleDots,
-  ClipboardText,
-  Ear,
-  EnvelopeSimple,
-  FileText,
-  HandHeart,
-  type Icon,
-  Lightning,
-  ListChecks,
-  MonitorPlay,
-  Password,
-  Siren,
-  Student,
-  Trophy,
-} from '@phosphor-icons/react'
+import type { Icon } from '@phosphor-icons/react'
 import { ChatsIcon, SearchIcon, TracksIcon } from '../../ui/bar-icons.js'
+import {
+  CardsIcon,
+  ChatCircleDotsIcon,
+  ClipboardTextIcon,
+  EarIcon,
+  EnvelopeSimpleIcon,
+  FileTextIcon,
+  HandHeartIcon,
+  LightningIcon,
+  ListChecksIcon,
+  MonitorPlayIcon,
+  PasswordIcon,
+  SirenIcon,
+  StudentIcon,
+  TrophyIcon,
+} from '../../ui/icons.js'
 import type { LessonKind } from './api.js'
 
 const kindIcons: Record<LessonKind, Icon> = {
-  judge: Cards,
+  judge: CardsIcon,
   spot: SearchIcon,
-  choice: ListChecks,
+  choice: ListChecksIcon,
   chat: ChatsIcon,
-  challenge: Lightning,
-  trophy: Trophy,
-  video: MonitorPlay,
-  material: FileText,
+  challenge: LightningIcon,
+  trophy: TrophyIcon,
+  video: MonitorPlayIcon,
+  material: FileTextIcon,
   track: TracksIcon,
-  survey: ClipboardText,
+  survey: ClipboardTextIcon,
 }
 
 const unitIcons: Record<string, Icon> = {
-  'chat-circle-dots': ChatCircleDots,
+  'chat-circle-dots': ChatCircleDotsIcon,
   'chats-circle': ChatsIcon,
-  ear: Ear,
-  'envelope-simple': EnvelopeSimple,
-  'hand-heart': HandHeart,
-  password: Password,
-  siren: Siren,
-  student: Student,
-  trophy: Trophy,
+  ear: EarIcon,
+  'envelope-simple': EnvelopeSimpleIcon,
+  'hand-heart': HandHeartIcon,
+  password: PasswordIcon,
+  siren: SirenIcon,
+  student: StudentIcon,
+  trophy: TrophyIcon,
 }
 
 export function KindIcon({ kind, className }: { kind: LessonKind; className?: string }) {

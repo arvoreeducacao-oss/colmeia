@@ -1,4 +1,3 @@
-import { Trash } from '@phosphor-icons/react'
 import { type ReactNode, useId, useState } from 'react'
 import type { PlanContent } from '../../../../src/development/model.js'
 import { useResource } from '../../api/use-resource.js'
@@ -10,6 +9,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { DatePicker } from '../../ui/date-picker.js'
+import { TrashIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import { Select } from '../../ui/select.js'
 import { localToday } from '../people/format.js'
@@ -163,7 +163,7 @@ function ActionRow({
             />
             {onRemove ? (
               <Button variant="quiet" size="sm" aria-label={text.removeAction} onClick={onRemove}>
-                <Trash aria-hidden="true" />
+                <TrashIcon aria-hidden="true" />
               </Button>
             ) : null}
           </div>

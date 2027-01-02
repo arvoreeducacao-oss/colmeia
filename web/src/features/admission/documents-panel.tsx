@@ -1,6 +1,6 @@
-import { Copy, FileText, LockSimple } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { Button } from '../../ui/button.js'
+import { CopyIcon, FileTextIcon, LockSimpleIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { type DocumentRow, newLink, openDocument } from './api.js'
 import { messages } from './messages.js'
@@ -17,7 +17,7 @@ function DocumentFileButton({ requestId, document }: { requestId: string; docume
   if (state === 'payroll_only') {
     return (
       <span className="adm-doc-locked" title={text.payrollOnlyHint}>
-        <LockSimple aria-hidden="true" />
+        <LockSimpleIcon aria-hidden="true" />
         {text.payrollOnly}
         <span className="e-visually-hidden">. {text.payrollOnlyHint}</span>
       </span>
@@ -38,7 +38,7 @@ function DocumentFileButton({ requestId, document }: { requestId: string; docume
   return (
     <span className="adm-doc-open">
       <Button size="sm" disabled={state === 'opening'} onClick={() => void open()}>
-        <FileText aria-hidden="true" />
+        <FileTextIcon aria-hidden="true" />
         {state === 'opening' ? text.opening : text.open}
         <span className="e-visually-hidden"> {document.name}</span>
       </Button>
@@ -84,7 +84,7 @@ function NewLink({ requestId }: { requestId: string }) {
           <div className="adm-link-row">
             <code aria-describedby={`${id}-lead`}>{link}</code>
             <Button size="sm" variant="quiet" onClick={() => void copy()}>
-              <Copy aria-hidden="true" />
+              <CopyIcon aria-hidden="true" />
               {copied ? text.link.copied : text.link.copy}
             </Button>
           </div>

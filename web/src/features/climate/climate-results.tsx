@@ -1,4 +1,3 @@
-import { LockSimple } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -6,6 +5,7 @@ import { AiMark } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
 import { TableEmpty } from '../../ui/data-table.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockSimpleIcon } from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import type {
@@ -142,7 +142,7 @@ function QuestionResult({ question, min }: { question: GroupQuestion; min: numbe
           <SplitBar question={question} stats={stats} />
         ) : (
           <p className="e-muted cl-hidden-note">
-            <LockSimple aria-hidden="true" />
+            <LockSimpleIcon aria-hidden="true" />
             {interpolate(text.tooFew, { min })}
           </p>
         )}
@@ -427,7 +427,7 @@ export function SurveyResultsView({
   const note =
     results.hiddenGroups > 0 ? (
       <p className="e-muted cl-hidden-note">
-        <LockSimple aria-hidden="true" />
+        <LockSimpleIcon aria-hidden="true" />
         <span>
           {plural(results.hiddenGroups, text.hidden)}
           <HelpTip label={text.anonymityLabel} text={interpolate(text.anonymity, { min })} align="end" />

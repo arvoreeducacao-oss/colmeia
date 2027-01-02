@@ -1,8 +1,8 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import {
   type CatalogOptions,
   type CorrectionReview,
@@ -101,7 +101,7 @@ export function CorrectForm({
       ) : null}
       {problem ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {problem}
         </p>
       ) : null}

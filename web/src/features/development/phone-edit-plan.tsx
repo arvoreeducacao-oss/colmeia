@@ -1,4 +1,3 @@
-import { Trash } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import type { PlanContent } from '../../../../src/development/model.js'
 import { interpolate } from '../../i18n/format.js'
@@ -10,6 +9,7 @@ import { GrowingField } from '../../phone/growing-field.js'
 import { Button } from '../../ui/button.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { HoldNote } from '../../ui/hold.js'
+import { TrashIcon } from '../../ui/icons.js'
 import { LeaveGuard, useLeaveGuard } from '../listening/tell-guard.js'
 import { changedMeanwhile, contentOf, type Plan, savePlan, teamPlanRoute } from './api.js'
 import { developmentMessages } from './messages.js'
@@ -171,7 +171,7 @@ export function PhonePlanForm({
                           })
                         }}
                       >
-                        <Trash weight="bold" aria-hidden="true" />
+                        <TrashIcon weight="bold" aria-hidden="true" />
                       </Button>
                     ) : null}
                   </div>

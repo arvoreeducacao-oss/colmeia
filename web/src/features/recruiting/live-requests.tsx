@@ -1,8 +1,8 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { BriefText } from '../../../../candidate/src/brief.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import type { CodingAiCall } from './api/schemas.js'
 import { elapsedClock, formatDollars } from './coding.js'
 import { messages } from './messages.js'
@@ -53,7 +53,7 @@ export function TurnItem({
         <p className="rc-ai-request-meta">
           {turn.failed > 0 ? (
             <span className="rc-ai-request-failed">
-              <WarningCircle aria-hidden="true" />
+              <WarningCircleIcon aria-hidden="true" />
               {plural(turn.failed, text.failed)}
             </span>
           ) : null}

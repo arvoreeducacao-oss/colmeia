@@ -1,4 +1,3 @@
-import { CalendarBlank } from '@phosphor-icons/react'
 import { type CSSProperties, useState } from 'react'
 import { interpolate, normalize, plural } from '../../i18n/format.js'
 import { Avatar } from '../../ui/avatar.js'
@@ -7,6 +6,7 @@ import { Chip } from '../../ui/chip.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { CalendarBlankIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { approveTimeOff, type Board, declineTimeOff, notPending, type PendingCard } from './api.js'
@@ -148,7 +148,7 @@ export function EmptyCalendar({ board, vacationOnly }: { board: Board; vacationO
   const nobody = vacationOnly ? t.calendar.nobodyOnVacation : t.calendar.nobodyAway
   return (
     <div className="tf-empty">
-      <CalendarBlank aria-hidden="true" className="tf-empty-icon" />
+      <CalendarBlankIcon aria-hidden="true" className="tf-empty-icon" />
       <div className="tf-empty-text">
         <b>{interpolate(nobody, { date: dayMonth(board.to) })}</b>
         <span className="e-muted">

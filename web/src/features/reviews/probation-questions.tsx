@@ -1,4 +1,4 @@
-import { CaretRight, ClipboardText } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useBlocker } from 'react-router'
 import { probationText } from '../../../../src/reviews/probation/slack.js'
@@ -13,6 +13,7 @@ import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ClipboardTextIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -454,7 +455,7 @@ export function ProbationQuestionsPage() {
         {session.roles.includes('people_team') ? (
           <LoadedQuestions />
         ) : (
-          <EmptyState icon={ClipboardText} title={t.forbidden.title} text={t.forbidden.text} />
+          <EmptyState icon={ClipboardTextIcon} title={t.forbidden.title} text={t.forbidden.text} />
         )}
       </div>
     </>

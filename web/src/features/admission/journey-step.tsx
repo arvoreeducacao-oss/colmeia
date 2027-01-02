@@ -1,10 +1,10 @@
-import { Warning } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { z } from 'zod'
 import { interpolate } from '../../i18n/format.js'
 import { AiMark, AiTag } from '../../ui/ai.js'
 import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { WarningIcon } from '../../ui/icons.js'
 import { approveJourneyStep, type StepView } from './api.js'
 import { messages } from './messages.js'
 
@@ -185,7 +185,7 @@ export function JourneyApproval({
       {open && value.includes('{remuneracao}') ? <p className="adm-hint">{text.payHint}</p> : null}
       {open && missing ? (
         <p className="adm-hint" role={tried ? 'alert' : undefined}>
-          <Warning aria-hidden="true" weight="bold" />
+          <WarningIcon aria-hidden="true" weight="bold" />
           {text.missing}
         </p>
       ) : null}

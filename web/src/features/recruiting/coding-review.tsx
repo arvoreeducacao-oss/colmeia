@@ -1,9 +1,9 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useId, useRef, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import type { RecruitingClient } from './api/client.js'
 import type {
@@ -286,7 +286,7 @@ export function CodingReviewForm({
                   </div>
                   {wrong ? (
                     <p id={errorId} className="e-field-error">
-                      <WarningCircle aria-hidden="true" />
+                      <WarningCircleIcon aria-hidden="true" />
                       {text.scoreInvalid}
                     </p>
                   ) : null}
@@ -352,7 +352,9 @@ export function CodingReviewForm({
           className={notice === 'saved' ? 'rc-review-notice' : 'rc-review-notice bad'}
           role={notice === 'saved' ? 'status' : 'alert'}
         >
-          {notice === 'saved' ? null : <WarningCircle className="rc-review-notice-icon" aria-hidden="true" />}
+          {notice === 'saved' ? null : (
+            <WarningCircleIcon className="rc-review-notice-icon" aria-hidden="true" />
+          )}
           {text[notice]}
         </p>
       ) : null}

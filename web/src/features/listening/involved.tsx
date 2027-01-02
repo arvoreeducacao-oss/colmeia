@@ -1,7 +1,8 @@
-import { WarningCircle, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useId } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import type { PersonBrief } from './api.js'
 import { listeningMessages } from './messages.js'
@@ -53,7 +54,7 @@ export function InvolvedBox({ reportId, initial }: { reportId: string; initial: 
       />
       {problem ? (
         <p className="ls-problem" role="alert">
-          <WarningCircle aria-hidden="true" />
+          <WarningCircleIcon aria-hidden="true" />
           {problem}
         </p>
       ) : null}

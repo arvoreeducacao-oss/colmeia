@@ -1,19 +1,19 @@
 import type { Icon } from '@phosphor-icons/react'
-import {
-  Briefcase,
-  ChartLineUp,
-  Clock,
-  DoorOpen,
-  Ear,
-  HourglassMedium,
-  Medal,
-  Scroll,
-  Target,
-  Thermometer,
-  TrendUp,
-} from '@phosphor-icons/react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { ChatsIcon, TimeOffIcon } from '../../ui/bar-icons.js'
+import {
+  BriefcaseIcon,
+  ChartLineUpIcon,
+  ClockIcon,
+  DoorOpenIcon,
+  EarIcon,
+  HourglassMediumIcon,
+  MedalIcon,
+  ScrollIcon,
+  TargetIcon,
+  ThermometerIcon,
+  TrendUpIcon,
+} from '../../ui/icons.js'
 import { emailRoute, isEmail } from '../admission/emails.js'
 import { nameInTitle } from '../admission/view.js'
 import { findingTitle, findingWhy } from '../indicators/view.js'
@@ -37,19 +37,19 @@ export type DecisionView = {
 }
 
 export const areaIcons: Record<DecisionArea, Icon> = {
-  openings: Briefcase,
-  enter_and_leave: DoorOpen,
-  promotions: TrendUp,
-  probation: HourglassMedium,
-  performance: Target,
+  openings: BriefcaseIcon,
+  enter_and_leave: DoorOpenIcon,
+  promotions: TrendUpIcon,
+  probation: HourglassMediumIcon,
+  performance: TargetIcon,
   leadership: ChatsIcon,
-  climate: Thermometer,
+  climate: ThermometerIcon,
   time_off: TimeOffIcon,
-  time_clock: Clock,
-  listening: Ear,
-  indicators: ChartLineUp,
-  policies: Scroll,
-  standout: Medal,
+  time_clock: ClockIcon,
+  listening: EarIcon,
+  indicators: ChartLineUpIcon,
+  policies: ScrollIcon,
+  standout: MedalIcon,
 }
 
 const dayMonthFormat = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' })

@@ -1,5 +1,5 @@
-import { ArrowSquareOut } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
+import { ArrowSquareOutIcon } from '../../ui/icons.js'
 import { messages } from './messages.js'
 
 const text = messages.inbox.links
@@ -104,7 +104,7 @@ function Inline({ value }: { value: string }) {
             title={part.href}
           >
             {part.label}
-            <ArrowSquareOut aria-hidden="true" />
+            <ArrowSquareOutIcon aria-hidden="true" />
             <span className="e-visually-hidden">{text.newTab}</span>
           </a>
         ),

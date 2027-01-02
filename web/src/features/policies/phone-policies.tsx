@@ -1,4 +1,4 @@
-import { ArrowUp, Scroll } from '@phosphor-icons/react'
+import { ArrowUp } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { sectionsOf } from '../../../../src/policies/model.js'
@@ -14,6 +14,7 @@ import { AiMark, AiTag } from '../../ui/ai.js'
 import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { ScrollIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { localDate } from '../admission/view.js'
 import { type Answer, askPolicies, type Citation, loadReadable, type ReadablePolicy } from './api.js'
@@ -319,7 +320,7 @@ export function PhonePoliciesPage() {
         <PolicyReading policy={policy} section={params.get('section')} />
       ) : chosen ? (
         <PhoneEmpty
-          icon={Scroll}
+          icon={ScrollIcon}
           title={t.phone.missing.title}
           text={t.phone.missing.text}
           action={
@@ -329,7 +330,7 @@ export function PhonePoliciesPage() {
           }
         />
       ) : policies.length === 0 ? (
-        <PhoneEmpty icon={Scroll} title={t.noPolicies} text={t.phone.noPoliciesText} />
+        <PhoneEmpty icon={ScrollIcon} title={t.noPolicies} text={t.phone.noPoliciesText} />
       ) : asked ? (
         <PolicyThread exchanges={exchanges} onSend={send} onRetry={retry} />
       ) : (

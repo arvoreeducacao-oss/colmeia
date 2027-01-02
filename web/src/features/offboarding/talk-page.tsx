@@ -1,4 +1,3 @@
-import { ChatText, WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { useParams } from 'react-router'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
@@ -7,6 +6,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { ChatCircleTextIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -170,7 +170,7 @@ export function TalkForm({
       </div>
       {failed ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {t.errors.failed}
         </p>
       ) : null}
@@ -224,7 +224,7 @@ export function ExitTalkView({
   if (!page.voluntary)
     return (
       <EmptyState
-        icon={ChatText}
+        icon={ChatCircleTextIcon}
         title={t.notVoluntary.title}
         text={t.notVoluntary.text}
         action={<ButtonLink to={`/offboardings/${requestId}`}>{t.notVoluntary.back}</ButtonLink>}

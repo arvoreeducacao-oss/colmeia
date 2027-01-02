@@ -1,4 +1,3 @@
-import { Code, File, LockKey } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useId, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { BriefText } from '../../../../candidate/src/brief.js'
@@ -11,6 +10,7 @@ import { ChoiceGroup } from '../../ui/choice-group.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { CodeIcon, FileIcon, LockKeyIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { Select } from '../../ui/select.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -298,7 +298,7 @@ export function ChallengeReader({ challenge }: { challenge: FullChallenge }) {
                   setTab('file')
                 }}
               >
-                <File aria-hidden="true" />
+                <FileIcon aria-hidden="true" />
                 <code>{item.path}</code>
                 <Chip outlined={item.role === 'starter'}>{page.roles[item.role]}</Chip>
               </button>
@@ -520,12 +520,12 @@ export function ChallengePage() {
         <BoardLoading eyebrow={messages.codingBoard.nav.title} title={text.title} shape="split" tabs />
       ) : status === 403 ? (
         <div className="e-body">
-          <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+          <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
         </div>
       ) : status === 404 || status === 400 ? (
         <div className="e-body">
           <EmptyState
-            icon={Code}
+            icon={CodeIcon}
             title={page.missing}
             action={<ButtonLink to={challengesPath}>{page.back}</ButtonLink>}
           />

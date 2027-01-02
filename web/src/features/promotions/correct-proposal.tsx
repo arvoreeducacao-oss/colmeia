@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { useResource } from '../../api/use-resource.js'
@@ -7,6 +6,7 @@ import { Checkbox } from '../../ui/checkbox.js'
 import { localToday } from '../../ui/date.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { Dialog } from '../../ui/dialog.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import { type Directory, loadDirectory } from '../admission/directory.js'
 import { PositionField, pickProblem, SeniorityField, settlePick } from '../positions/pick-fields.js'
@@ -127,7 +127,7 @@ export function CorrectForm({
       </Checkbox>
       {problem ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {problem}
         </p>
       ) : null}

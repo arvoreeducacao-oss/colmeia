@@ -1,9 +1,9 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { useViewScope } from '../../app/team-scope.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import { DevelopmentRequestError, loadCandidates, type PlanCandidate, requestPlan } from './api.js'
 import { developmentMessages } from './messages.js'
@@ -65,7 +65,7 @@ export function NewPlanForm({
       />
       {error ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {error}
         </p>
       ) : null}

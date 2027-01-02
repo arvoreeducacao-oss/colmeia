@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import {
   type Level,
@@ -16,6 +15,7 @@ import { Button } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { tenure } from '../people/format.js'
 import {
   type Cell,
@@ -139,7 +139,7 @@ export function showMissingLevel(reviewId: string, key: string) {
 export function LevelMissing() {
   return (
     <p className="e-field-error pf-level-missing" role="alert">
-      <WarningCircle weight="fill" aria-hidden="true" />
+      <WarningCircleIcon weight="fill" aria-hidden="true" />
       {text.pickLevel}
     </p>
   )

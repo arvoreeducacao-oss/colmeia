@@ -1,4 +1,3 @@
-import { ChatCircleText, WarningCircle } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { announceChange, useResource } from '../../api/use-resource.js'
@@ -9,6 +8,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ChatCircleTextIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ListLink, useUrlChoice, useUrlValue } from '../../ui/list-link.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -58,7 +58,7 @@ function WaitingRow({
         <p className="e-copyable">{excerpt(item)}</p>
         {problem ? (
           <p className="fb-problem" role="alert">
-            <WarningCircle aria-hidden="true" />
+            <WarningCircleIcon aria-hidden="true" />
             {problem}
           </p>
         ) : null}
@@ -230,7 +230,7 @@ export function FeedbackBody({ data, onSaved }: { data: Mine; onSaved: (mine: Mi
       <div className="e-body fb-body">
         {nothing ? (
           <EmptyState
-            icon={ChatCircleText}
+            icon={ChatCircleTextIcon}
             title={t.empty.title}
             text={t.empty.text}
             action={

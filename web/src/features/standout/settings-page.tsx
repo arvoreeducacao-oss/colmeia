@@ -1,4 +1,4 @@
-import { Plus, Trash, WarningCircle } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { criteriaLimit } from '../../../../src/standout/model.js'
 import { ApiError } from '../../api/fetch-json.js'
@@ -9,6 +9,7 @@ import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button } from '../../ui/button.js'
 import { FormSection } from '../../ui/form-section.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { TrashIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Select } from '../../ui/select.js'
 import { keyFor } from '../leadership/rubric-edit.js'
@@ -83,7 +84,7 @@ function CriterionRow({
         disabled={!removable}
         onClick={onRemove}
       >
-        <Trash aria-hidden="true" />
+        <TrashIcon aria-hidden="true" />
       </Button>
     </li>
   )
@@ -194,7 +195,7 @@ export function StandoutSettingsForm({
       />
       {problem ? (
         <p className="so-problem" role="alert">
-          <WarningCircle aria-hidden="true" />
+          <WarningCircleIcon aria-hidden="true" />
           {problem}
         </p>
       ) : null}

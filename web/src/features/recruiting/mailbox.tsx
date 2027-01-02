@@ -1,9 +1,10 @@
-import { CheckCircle, EnvelopeSimple, WarningCircle, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { Button } from '../../ui/button.js'
+import { CheckCircleIcon, EnvelopeSimpleIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { AccountRow, AccountRowLoading } from './account-row.js'
 import type { RecruitingClient } from './api/client.js'
 import { type Mailbox, type MailboxResult, mailboxResults, type OpeningDetail } from './api/schemas.js'
@@ -73,9 +74,9 @@ export function MailboxNoticeView({
   return (
     <div className={ok ? 'rc-notice' : 'rc-notice warn'} role={ok ? 'status' : 'alert'}>
       {ok ? (
-        <CheckCircle className="rc-notice-icon" weight="fill" aria-hidden="true" />
+        <CheckCircleIcon className="rc-notice-icon" weight="fill" aria-hidden="true" />
       ) : (
-        <WarningCircle className="rc-notice-icon" weight="fill" aria-hidden="true" />
+        <WarningCircleIcon className="rc-notice-icon" weight="fill" aria-hidden="true" />
       )}
       <p>{ok ? connected : text.results[outcome]}</p>
       <Button size="sm" variant="quiet" aria-label={text.close} onClick={onClose}>
@@ -167,7 +168,7 @@ export function MailboxCardView({
 
   return (
     <AccountRow
-      icon={<EnvelopeSimple />}
+      icon={<EnvelopeSimpleIcon />}
       title={text.title}
       what={text.what}
       status={row.dot}
@@ -198,7 +199,7 @@ export function MailboxCardLoading() {
   return (
     <div role="status" aria-busy="true">
       <span className="e-visually-hidden">{messages.loading}</span>
-      <AccountRowLoading icon={<EnvelopeSimple />} title={text.title} what={text.what} />
+      <AccountRowLoading icon={<EnvelopeSimpleIcon />} title={text.title} what={text.what} />
     </div>
   )
 }
@@ -244,7 +245,7 @@ export function MailboxPromptView({ mailbox, onConnect }: { mailbox: Mailbox; on
   if (!needsConnect(mailbox)) return null
   return (
     <aside className="rc-mailbox-prompt" aria-label={text.title}>
-      <EnvelopeSimple className="rc-mailbox-prompt-icon" aria-hidden="true" />
+      <EnvelopeSimpleIcon className="rc-mailbox-prompt-icon" aria-hidden="true" />
       <p>
         <b>{text.prompt.title}</b>
         <span className="rc-mailbox-prompt-text">

@@ -1,4 +1,4 @@
-import { CaretRight, Check, ExclamationMark, HourglassMedium, Minus } from '@phosphor-icons/react'
+import { CaretRight, Check, ExclamationMark, Minus } from '@phosphor-icons/react'
 import { useEffect } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { z } from 'zod'
@@ -7,6 +7,7 @@ import { interpolate } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { AiMark } from '../../ui/ai.js'
 import { ButtonLink } from '../../ui/button.js'
+import { HourglassMediumIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { canRunAdmissions } from '../admission/access.js'
 import { loadAdmission, type RequestView, type StepView } from '../admission/api.js'
@@ -104,8 +105,8 @@ const toneIcons = {
   done: Check,
   skipped: Minus,
   attention: ExclamationMark,
-  agent: HourglassMedium,
-  next: HourglassMedium,
+  agent: HourglassMediumIcon,
+  next: HourglassMediumIcon,
 } as const
 
 const techBotOutput = z.object({

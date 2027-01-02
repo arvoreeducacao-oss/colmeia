@@ -1,10 +1,10 @@
-import { Plant } from '@phosphor-icons/react'
 import { Navigate, useLocation } from 'react-router'
 import type { Feature } from '../app/feature.js'
 import { TodayPage } from '../phone/today-page.js'
 import { usePhone } from '../phone/use-phone.js'
 import { useSession } from '../session/session-context.js'
 import { EmptyState } from '../ui/empty-state.js'
+import { PlantIcon } from '../ui/icons.js'
 import { messages } from './messages.js'
 import { homePath } from './nav.js'
 import { useNav } from './nav-context.js'
@@ -32,7 +32,7 @@ export function Home({ features = [] }: { features?: readonly Feature[] }) {
     <>
       <PageHeader title={messages.brand} />
       <div className="e-body">
-        <EmptyState icon={Plant} title={messages.empty.title} text={messages.empty.text} />
+        <EmptyState icon={PlantIcon} title={messages.empty.title} text={messages.empty.text} />
       </div>
     </>
   )

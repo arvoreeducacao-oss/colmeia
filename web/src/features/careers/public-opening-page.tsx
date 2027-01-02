@@ -1,4 +1,3 @@
-import { Briefcase, CurrencyCircleDollar, MapPin } from '@phosphor-icons/react'
 import { useCallback, useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import type { CareersPage } from '../../../../src/careers/types.js'
@@ -7,6 +6,7 @@ import { plural } from '../../i18n/format.js'
 import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { BriefcaseIcon, CurrencyCircleDollarIcon, MapPinIcon } from '../../ui/icons.js'
 import { formatPay } from '../recruiting/format.js'
 import { useLoader } from '../recruiting/use-loader.js'
 import { applicationSource } from './application-source.js'
@@ -64,17 +64,17 @@ export function PublicOpeningView({
           </h1>
           <ul className="cp-facts" aria-label={text.details}>
             <li>
-              <MapPin aria-hidden="true" />
+              <MapPinIcon aria-hidden="true" />
               {workplaceLabel(opening.workplace)}
             </li>
             {opening.contract ? (
               <li>
-                <Briefcase aria-hidden="true" />
+                <BriefcaseIcon aria-hidden="true" />
                 {messages.contract[opening.contract]}
               </li>
             ) : null}
             <li>
-              <CurrencyCircleDollar aria-hidden="true" />
+              <CurrencyCircleDollarIcon aria-hidden="true" />
               {opening.pay ? formatPay(opening.pay) : messages.payUnknown}
             </li>
           </ul>

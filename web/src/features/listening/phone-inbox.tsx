@@ -1,4 +1,3 @@
-import { Ear, LockKey } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { formatCalendarDate, plural } from '../../i18n/format.js'
@@ -13,6 +12,7 @@ import { SearchIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { EarIcon, LockKeyIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { loadReports, type ReportSummary } from './api.js'
@@ -168,7 +168,7 @@ export function ReportsView({
       {shown.length > 0 ? (
         <ReportRows reports={shown} now={now} />
       ) : (
-        <PhoneEmpty icon={Ear} {...text.empty[filter]} />
+        <PhoneEmpty icon={EarIcon} {...text.empty[filter]} />
       )}
     </>
   )
@@ -210,7 +210,7 @@ function LockNow() {
           lockSession()
         }}
       >
-        <LockKey weight="bold" aria-hidden="true" />
+        <LockKeyIcon weight="bold" aria-hidden="true" />
         {listeningMessages.vault.bar.lockNow}
       </Button>
       <p className="phn-form-note">{own.unlocked}</p>
@@ -227,7 +227,7 @@ function Reports({ recovery }: { recovery: Recovery | null }) {
     return (
       <div className="lst-stack">
         <HolderLink recovery={recovery} />
-        <PhoneEmpty icon={LockKey} {...text.forbidden} />
+        <PhoneEmpty icon={LockKeyIcon} {...text.forbidden} />
       </div>
     )
   }

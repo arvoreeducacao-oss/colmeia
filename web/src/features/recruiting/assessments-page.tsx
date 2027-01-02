@@ -1,4 +1,3 @@
-import { ChartBar, Exam, Phone, Question, TerminalWindow, Wrench } from '@phosphor-icons/react'
 import { type ComponentType, useCallback, useMemo, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -9,6 +8,14 @@ import { ComposeIcon } from '../../ui/bar-icons.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
+import {
+  ChartBarIcon,
+  ExamIcon,
+  PhoneIcon,
+  QuestionIcon,
+  TerminalWindowIcon,
+  WrenchIcon,
+} from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { matches } from '../../ui/listbox.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -32,10 +39,10 @@ export const assessmentsPageSize = 25
 const kindIcons: Record<AssessmentRow['kind'], ComponentType<{ className?: string }>> = {
   ai_writing: AiMarkIcon,
   library_writing: ComposeIcon,
-  simulated_call: Phone,
-  ai_instructions: Wrench,
-  code: TerminalWindow,
-  data: ChartBar,
+  simulated_call: PhoneIcon,
+  ai_instructions: WrenchIcon,
+  code: TerminalWindowIcon,
+  data: ChartBarIcon,
 }
 
 const checkStatus: Record<NonNullable<AssessmentRow['check']>, Status> = {
@@ -216,7 +223,7 @@ export function AssessmentsTableBones() {
                       {text.columns.check}
                       <span className="e-help">
                         <span className="e-help-button">
-                          <Question />
+                          <QuestionIcon />
                         </span>
                       </span>
                     </span>
@@ -304,7 +311,7 @@ export function AssessmentsView({
           })}
         />
         {rows.length === 0 ? (
-          <EmptyState icon={Exam} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={ExamIcon} title={text.empty.title} text={text.empty.text} />
         ) : (
           <>
             <AssessmentsToolbar rows={rows} filter={filter} onFilter={setFilter} count={shown.length} />

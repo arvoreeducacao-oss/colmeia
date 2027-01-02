@@ -1,8 +1,9 @@
-import { CheckCircle, ClipboardText, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { FieldLabel, useFieldIds } from '../../ui/field.js'
+import { CheckCircleIcon, ClipboardTextIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import type { LessonView, SurveyQuestion, SurveyValues } from './api.js'
@@ -71,7 +72,7 @@ export function SurveyLesson({
       </div>
       <div className="lr-stage">
         <p className="lr-eyebrow">
-          <ClipboardText aria-hidden="true" />
+          <ClipboardTextIcon aria-hidden="true" />
           {surveyMessages.kind}
         </p>
         <h1 className="lr-prompt">{view.lesson.title}</h1>
@@ -138,7 +139,7 @@ export function SurveyAnswered({ backTo }: { backTo: string }) {
   return (
     <div className="lr-finished">
       <span className="lr-finished-mark">
-        <CheckCircle weight="fill" aria-hidden="true" />
+        <CheckCircleIcon weight="fill" aria-hidden="true" />
       </span>
       <h1 className="lr-finished-title">{t.answered.title}</h1>
       <p className="lr-finished-text">{t.answered.text}</p>

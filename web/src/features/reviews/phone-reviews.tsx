@@ -1,4 +1,3 @@
-import { Target } from '@phosphor-icons/react'
 import { useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
@@ -8,6 +7,7 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
+import { TargetIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { messages as pastMessages } from '../past-reviews/messages.js'
 import { areas, formatRange, isEmpty, useOverview } from '../past-reviews/parts.js'
@@ -92,7 +92,7 @@ export function ReviewsView({
   const { pending, signed, missed } = sortReviews(self, closed)
   const [first, ...more] = pending
   if (!first && signed.length + missed.length + closed.length === 0 && !history)
-    return <PhoneEmpty icon={Target} title={text.empty.title} text={text.empty.text} />
+    return <PhoneEmpty icon={TargetIcon} title={text.empty.title} text={text.empty.text} />
   return (
     <>
       {first ? <ToSign review={first} /> : null}
@@ -177,7 +177,7 @@ export function PhoneReviewsPage() {
 export function MissingReview() {
   return (
     <PhoneEmpty
-      icon={Target}
+      icon={TargetIcon}
       title={own.missing.title}
       text={own.missing.text}
       action={<ButtonLink to={myReviewsRoute}>{own.missing.back}</ButtonLink>}

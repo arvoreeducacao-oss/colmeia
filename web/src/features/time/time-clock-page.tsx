@@ -1,8 +1,8 @@
-import { CalendarBlank } from '@phosphor-icons/react'
 import { useSession } from '../../session/session-context.js'
 import { messages as shellMessages } from '../../shell/messages.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { ButtonLink } from '../../ui/button.js'
+import { CalendarBlankIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { loadMe } from './clock-api.js'
@@ -22,7 +22,7 @@ export function TimeClockPage() {
         title={t.pageTitle}
         actions={
           <ButtonLink to="/me/time-clock/month">
-            <CalendarBlank aria-hidden="true" />
+            <CalendarBlankIcon aria-hidden="true" />
             {t.mirror}
           </ButtonLink>
         }

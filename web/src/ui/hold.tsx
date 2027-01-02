@@ -1,5 +1,5 @@
-import { WifiSlash } from '@phosphor-icons/react'
 import { createContext, useContext } from 'react'
+import { WifiSlashIcon } from './icons.js'
 
 export const HoldContext = createContext<string | null>(null)
 
@@ -10,7 +10,7 @@ export function HoldNote() {
   if (!reason) return null
   return (
     <p className="e-hold" role="status">
-      <WifiSlash weight="bold" aria-hidden="true" />
+      <WifiSlashIcon weight="bold" aria-hidden="true" />
       {reason}
     </p>
   )

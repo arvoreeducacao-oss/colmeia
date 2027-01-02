@@ -1,6 +1,7 @@
-import { type Icon, WarningCircle } from '@phosphor-icons/react'
+import type { Icon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Button } from './button.js'
+import { WarningCircleIcon } from './icons.js'
 
 export function EmptyState({
   icon: IconComponent,
@@ -41,7 +42,7 @@ export function ErrorState({
   return (
     <section className={compact ? 'e-empty e-error is-compact' : 'e-empty e-error'} role="alert">
       <span className="e-empty-icon e-error-icon" aria-hidden="true">
-        <WarningCircle weight="fill" />
+        <WarningCircleIcon weight="fill" />
       </span>
       <h2 className="e-empty-title">{title}</h2>
       {text ? <p className="e-empty-text">{text}</p> : null}

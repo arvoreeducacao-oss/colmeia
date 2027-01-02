@@ -1,4 +1,4 @@
-import { CaretRight, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { byText, DataTable, dataColumns, TableEmpty } from '../../ui/data-table.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
 import { FormSection } from '../../ui/form-section.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { RadioGroup } from '../../ui/radio-group.js'
@@ -317,7 +318,7 @@ export function MergeForm({
         ) : null}
         {problems.general ? (
           <p className="e-field-error" role="alert">
-            <WarningCircle weight="fill" aria-hidden="true" />
+            <WarningCircleIcon weight="fill" aria-hidden="true" />
             {problems.general}
           </p>
         ) : null}
@@ -367,7 +368,7 @@ export function MergePage() {
       <div className="e-body">
         {stale ? (
           <p className="e-field-error" role="alert">
-            <WarningCircle weight="fill" aria-hidden="true" />
+            <WarningCircleIcon weight="fill" aria-hidden="true" />
             {t.changed}
           </p>
         ) : null}

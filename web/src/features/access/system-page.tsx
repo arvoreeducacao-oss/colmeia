@@ -1,4 +1,4 @@
-import { CaretRight, PlugsConnected } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
@@ -6,6 +6,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { PlugIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { useListSearch } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -271,7 +272,7 @@ export function SystemView({
   if (!row)
     return (
       <EmptyState
-        icon={PlugsConnected}
+        icon={PlugIcon}
         title={t.missing.title}
         text={t.missing.text}
         action={<ButtonLink to={backTo}>{t.missing.action}</ButtonLink>}

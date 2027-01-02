@@ -1,4 +1,4 @@
-import { ArrowSquareOut, CaretRight } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Feature } from '../app/feature.js'
@@ -7,6 +7,7 @@ import type { Session } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
 import { Bone } from '../ui/bone.js'
 import { Dialog } from '../ui/dialog.js'
+import { ArrowSquareOutIcon } from '../ui/icons.js'
 import { usePhoneFrame } from './frame.js'
 import { phoneMessages } from './messages.js'
 
@@ -54,7 +55,7 @@ export function AskRowView({
         <a className="phn-row" href={target.href} target="_blank" rel="noreferrer" onClick={onGo}>
           <AskText entry={entry} detail={target.detail} />
           <span className="e-visually-hidden">{phoneMessages.ask.newTab}</span>
-          <ArrowSquareOut className="phn-row-go" weight="bold" aria-hidden="true" />
+          <ArrowSquareOutIcon className="phn-row-go" weight="bold" aria-hidden="true" />
         </a>
       </li>
     )

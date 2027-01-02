@@ -1,9 +1,9 @@
-import { EyeSlash, Info, Key, LockKey, ShieldWarning } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useState } from 'react'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { EyeSlashIcon, InfoIcon, KeyIcon, LockKeyIcon, ShieldWarningIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { Steps } from '../../ui/steps.js'
@@ -72,7 +72,11 @@ function SecretField({
 function Notice({ children, risk = false }: { children: ReactNode; risk?: boolean }) {
   return (
     <p className="vt-notice">
-      {risk ? <ShieldWarning className="vt-notice-risk" aria-hidden="true" /> : <Info aria-hidden="true" />}
+      {risk ? (
+        <ShieldWarningIcon className="vt-notice-risk" aria-hidden="true" />
+      ) : (
+        <InfoIcon aria-hidden="true" />
+      )}
       <span>{children}</span>
     </p>
   )
@@ -88,7 +92,7 @@ export function UnlockedBar({ session }: { session: VaultSession }) {
         {shared > 0 ? <small>{plural(shared, text.unlock.shared)}</small> : null}
       </span>
       <Button size="sm" onClick={lockSession}>
-        <LockKey aria-hidden="true" />
+        <LockKeyIcon aria-hidden="true" />
         {text.bar.lockNow}
       </Button>
     </div>
@@ -118,7 +122,7 @@ export function UnlockCardView({
       <CardContent>
         {problem === 'mismatch' ? (
           <div className="vt-alert" role="alert">
-            <ShieldWarning aria-hidden="true" />
+            <ShieldWarningIcon aria-hidden="true" />
             <span>
               <b>{text.unlock.mismatchTitle}</b>
               {text.unlock.mismatchText}
@@ -127,7 +131,7 @@ export function UnlockCardView({
         ) : null}
         <div className="vt-strip-row">
           <div className="vt-strip-head">
-            <LockKey className="vt-mark" aria-hidden="true" />
+            <LockKeyIcon className="vt-mark" aria-hidden="true" />
             <div>
               <CardTitle>{text.unlock.title}</CardTitle>
               <CardDescription>{way === 'pin' ? text.unlock.lead : text.unlock.phraseLead}</CardDescription>
@@ -190,15 +194,15 @@ function SetupAside({ holder, ready }: { holder: PersonBrief | null; ready: bool
       </h3>
       <ul className="vt-aside-list">
         <li>
-          <LockKey aria-hidden="true" />
+          <LockKeyIcon aria-hidden="true" />
           <span>{text.setup.asideOnlyYou}</span>
         </li>
         <li>
-          <EyeSlash aria-hidden="true" />
+          <EyeSlashIcon aria-hidden="true" />
           <span>{text.setup.asideNobody}</span>
         </li>
         <li>
-          <Key aria-hidden="true" />
+          <KeyIcon aria-hidden="true" />
           <span>{holderAsideOf(holder, ready)}</span>
         </li>
       </ul>

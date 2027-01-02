@@ -1,5 +1,5 @@
 import './share.css'
-import { ArrowSquareOut, CaretRight, LockKey, PencilSimple } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useId } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -9,6 +9,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { ButtonLink } from '../../ui/button.js'
 import { CopyButton } from '../../ui/copy-button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ArrowSquareOutIcon, LockKeyIcon, PencilSimpleIcon } from '../../ui/icons.js'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs.js'
 import { type ShareChannel, shareChannels } from '../careers/application-source.js'
 import type { OpeningSources, OpeningTextDetail } from './api/schemas.js'
@@ -88,7 +89,7 @@ function Channel({
         />
         {url ? (
           <a className="e-btn e-btn-default" href={url} target="_blank" rel="noreferrer">
-            <ArrowSquareOut aria-hidden="true" />
+            <ArrowSquareOutIcon aria-hidden="true" />
             {interpolate(text.open, { channel: text.channels[channel] })}
           </a>
         ) : null}
@@ -156,7 +157,7 @@ export function ShareView({
     <>
       <Top openingId={opening.id} title={opening.title}>
         <ButtonLink to={openingTextPath(opening.id)}>
-          <PencilSimple aria-hidden="true" />
+          <PencilSimpleIcon aria-hidden="true" />
           {messages.opening.editText}
         </ButtonLink>
       </Top>
@@ -236,7 +237,7 @@ export function SharePage() {
         <Top openingId={openingId} title={opening?.title ?? null} />
         <div className="e-body">
           <EmptyState
-            icon={LockKey}
+            icon={LockKeyIcon}
             title={reason.title}
             text={reason.text}
             action={

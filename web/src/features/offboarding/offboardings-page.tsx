@@ -1,10 +1,10 @@
-import { SignOut } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { readsTalks } from '../../../../src/offboarding/talk-model.js'
 import { useResource } from '../../api/use-resource.js'
 import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { ButtonLink } from '../../ui/button.js'
+import { SignOutIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { canRunAdmissions } from '../admission/access.js'
@@ -61,7 +61,7 @@ export function OffboardingsPage() {
                 payroll={payroll}
                 copy={text}
                 basePath="/offboardings"
-                icon={SignOut}
+                icon={SignOutIcon}
                 expectedDay={data.expectedDay}
               />
             )}

@@ -1,4 +1,3 @@
-import { EnvelopeSimple } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { exitEmailSubject } from '../../../../src/offboarding/email-starter.js'
@@ -6,6 +5,7 @@ import { interpolate } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { EnvelopeSimpleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { canRunAdmissions } from '../admission/access.js'
@@ -256,7 +256,7 @@ export function ExitEmailPage() {
         <Crumb />
         <div className="e-body">
           <EmptyState
-            icon={EnvelopeSimple}
+            icon={EnvelopeSimpleIcon}
             title={t.notFound.title}
             text={t.notFound.text}
             action={<ButtonLink to={`/offboardings/${requestId}`}>{t.notFound.back}</ButtonLink>}

@@ -1,8 +1,8 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { AiMark, AiWork } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import type { RecruitingClient } from './api/client.js'
 import type { CodingAttempt, CodingDefense } from './api/schemas.js'
 import { formatRelativeTime } from './format.js'
@@ -104,7 +104,7 @@ export function DefenseSection({
           )}
           {failed ? (
             <p className="rc-defense-failed" role="alert">
-              <WarningCircle aria-hidden="true" />
+              <WarningCircleIcon aria-hidden="true" />
               {text.failed}
             </p>
           ) : null}

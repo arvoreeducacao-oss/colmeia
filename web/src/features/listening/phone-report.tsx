@@ -1,13 +1,4 @@
-import {
-  ArrowCounterClockwise,
-  CheckCircle,
-  Clock,
-  DotsThree,
-  type Icon,
-  LockKey,
-  Plus,
-  X,
-} from '@phosphor-icons/react'
+import { DotsThree, type Icon, Plus, X } from '@phosphor-icons/react'
 import { type ReactNode, useId, useState } from 'react'
 import { useParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -27,6 +18,7 @@ import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { HoldNote } from '../../ui/hold.js'
+import { ArrowCounterClockwiseIcon, CheckCircleIcon, ClockIcon, LockKeyIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { PeopleList } from '../feedback/phone-feedback-start.js'
 import { useReloadable } from '../time/use-reloadable.js'
@@ -232,12 +224,12 @@ function Openings({ report }: { report: ReportDetail }) {
 
 const actionsOf = (report: ReportDetail): { to: NextStatus; label: string; icon: Icon }[] => {
   if (report.status === 'closed')
-    return [{ to: 'in_review', label: text.actions.reopen, icon: ArrowCounterClockwise }]
+    return [{ to: 'in_review', label: text.actions.reopen, icon: ArrowCounterClockwiseIcon }]
   return [
     ...(report.status === 'received'
-      ? [{ to: 'in_review' as const, label: text.actions.review, icon: Clock }]
+      ? [{ to: 'in_review' as const, label: text.actions.review, icon: ClockIcon }]
       : []),
-    { to: 'closed', label: text.actions.close, icon: CheckCircle },
+    { to: 'closed', label: text.actions.close, icon: CheckCircleIcon },
   ]
 }
 
@@ -430,7 +422,7 @@ function Report({
   useBarTitle(report?.protocol ?? null)
   if (!report && resource.status === 'error') {
     const status = errorStatus(resource.error)
-    if (status === 403) return <PhoneEmpty icon={LockKey} {...text.forbidden} />
+    if (status === 403) return <PhoneEmpty icon={LockKeyIcon} {...text.forbidden} />
     if (status !== 404) return <PhoneTrouble {...text.failure} onRetry={reload} />
     return (
       <PhoneEmpty

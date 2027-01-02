@@ -1,4 +1,4 @@
-import { CaretRight, Check, LockSimple, ProhibitInset, Warning, X } from '@phosphor-icons/react'
+import { CaretRight, Check, X } from '@phosphor-icons/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -11,6 +11,7 @@ import { ButtonLink } from '../../ui/button.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockSimpleIcon, ProhibitIcon, WarningIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { matches } from '../../ui/listbox.js'
 import { SearchField } from '../../ui/search-field.js'
@@ -169,7 +170,7 @@ function rejectionColumns(opening: OpeningRef, now: Date) {
           </Link>
           {row.original.citesProtected ? (
             <span className="rc-rj-flag">
-              <Warning aria-hidden="true" />
+              <WarningIcon aria-hidden="true" />
               {text.protected}
               <HelpTip label={text.protected} text={text.protectedHelp} />
             </span>
@@ -372,7 +373,7 @@ export function RejectionsView({
       </h1>
       {review.rejections.length === 0 ? (
         <div className="e-body">
-          <EmptyState icon={ProhibitInset} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={ProhibitIcon} title={text.empty.title} text={text.empty.text} />
         </div>
       ) : (
         <div className="e-body rc-rj-page">
@@ -432,7 +433,7 @@ function Forbidden({ openingId }: { openingId: string }) {
   return (
     <div className="e-body">
       <EmptyState
-        icon={LockSimple}
+        icon={LockSimpleIcon}
         title={text.forbidden.title}
         text={text.forbidden.text}
         action={<ButtonLink to={`/openings/${openingId}`}>{text.backToOpening}</ButtonLink>}

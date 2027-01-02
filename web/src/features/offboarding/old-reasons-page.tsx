@@ -1,9 +1,9 @@
-import { Stack } from '@phosphor-icons/react'
 import { useState } from 'react'
 import type { MergePair, OldReasons } from '../../../../src/offboarding/old-reasons-model.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { StackIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Select } from '../../ui/select.js'
@@ -138,7 +138,7 @@ export function OldReasonsView({
         </p>
       ) : null}
       {data.pending.length === 0 && data.merged.length === 0 ? (
-        <EmptyState icon={Stack} title={t.empty.title} text={t.empty.text} />
+        <EmptyState icon={StackIcon} title={t.empty.title} text={t.empty.text} />
       ) : null}
       {groups.map(({ id, items }) =>
         items.length > 0 ? (

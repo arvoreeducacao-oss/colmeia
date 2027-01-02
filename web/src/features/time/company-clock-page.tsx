@@ -1,4 +1,4 @@
-import { CaretLeft, CaretRight, Clock, DownloadSimple, LockSimple } from '@phosphor-icons/react'
+import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { interpolate, normalize, plural } from '../../i18n/format.js'
@@ -11,6 +11,7 @@ import { byNumber, byText, DataTable, dataColumns, TableEmpty } from '../../ui/d
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ClockIcon, DownloadSimpleIcon, LockSimpleIcon } from '../../ui/icons.js'
 import { ListLink, useUrlChoice, useUrlValue } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -269,7 +270,7 @@ export function NotStarted({
   return (
     <div className="ck-empty">
       <EmptyState
-        icon={Clock}
+        icon={ClockIcon}
         title={
           starts ? interpolate(t.notStarted.startsTitle, { date: dayAndMonth(starts) }) : t.notStarted.title
         }
@@ -312,7 +313,7 @@ export function CompanyView({
     return (
       <div className="ck-empty">
         <EmptyState
-          icon={Clock}
+          icon={ClockIcon}
           title={empty.title}
           text={empty.text}
           action={
@@ -369,7 +370,7 @@ export function CompanyView({
             <>
               <ReopenButton month={data.month} onDone={onChanged} />
               <a className="e-btn e-btn-primary" href={payrollFileHref(data.month)} download>
-                <DownloadSimple weight="bold" aria-hidden="true" />
+                <DownloadSimpleIcon weight="bold" aria-hidden="true" />
                 {t.download}
               </a>
             </>
@@ -378,7 +379,7 @@ export function CompanyView({
               variant={closeIsPrimary(data.month, today) ? 'primary' : 'default'}
               onClick={() => setClosing(true)}
             >
-              <LockSimple weight="bold" aria-hidden="true" />
+              <LockSimpleIcon weight="bold" aria-hidden="true" />
               {interpolate(t.close, { month: label.split(' ')[0]?.toLowerCase() ?? label })}
             </Button>
           ) : null}
@@ -451,7 +452,7 @@ export function CompanyClockPage() {
         <div className="e-body">
           <div className="ck-empty">
             <EmptyState
-              icon={LockSimple}
+              icon={LockSimpleIcon}
               title={t.companyOnly.title}
               text={t.companyOnly.text}
               action={<ButtonLink to="/me/time-clock">{t.companyOnly.mine}</ButtonLink>}

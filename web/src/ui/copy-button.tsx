@@ -1,6 +1,7 @@
-import { Check, Copy } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { type ComponentProps, useEffect, useRef, useState } from 'react'
 import { Button } from './button.js'
+import { CopyIcon } from './icons.js'
 
 const copiedMs = 2000
 
@@ -37,7 +38,7 @@ export function CopyButton({
   return (
     <>
       <Button {...props} onClick={copy}>
-        {state === 'copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+        {state === 'copied' ? <Check aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
         {state === 'copied' ? copiedLabel : label}
       </Button>
       {state === 'failed' ? (

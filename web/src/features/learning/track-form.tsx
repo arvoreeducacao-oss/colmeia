@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
@@ -6,6 +5,7 @@ import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { localToday } from '../../ui/date.js'
 import { DatePicker } from '../../ui/date-picker.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { Select } from '../../ui/select.js'
 import type { TrackType } from './api.js'
@@ -218,7 +218,7 @@ export function TrackForm({
       <DatePicker label={t.due} hint={t.dueHint} value={details.dueOn} onChange={(dueOn) => set({ dueOn })} />
       {state === 'failed' ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {buildMessages.failed}
         </p>
       ) : null}

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, LockKey, Plus, Trash } from '@phosphor-icons/react'
+import { ArrowDown, ArrowUp, Plus } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate } from '../../i18n/format.js'
@@ -9,6 +9,7 @@ import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FileDrop } from '../../ui/file-drop.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockKeyIcon, TrashIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { Select } from '../../ui/select.js'
 import { downloadText } from '../learning/training-csv.js'
@@ -84,7 +85,7 @@ function LinkEditor({
           aria-label={interpolate(text.removeLink, { number: index + 1, section: section + 1 })}
           onClick={onRemove}
         >
-          <Trash aria-hidden="true" />
+          <TrashIcon aria-hidden="true" />
         </Button>
       </div>
       <div className="rc-prep-link-grid">
@@ -179,7 +180,7 @@ function SectionEditor({
             aria-label={interpolate(text.removeSection, { number })}
             onClick={onRemove}
           >
-            <Trash aria-hidden="true" />
+            <TrashIcon aria-hidden="true" />
           </Button>
         </span>
       </div>
@@ -844,7 +845,7 @@ export function PrepKitPage() {
       if (state.error instanceof ApiError && state.error.status === 403)
         return (
           <div className="e-body">
-            <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+            <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
           </div>
         )
       return <LoadError onRetry={reload} />

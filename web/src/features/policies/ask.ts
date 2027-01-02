@@ -1,6 +1,6 @@
-import { Scroll } from '@phosphor-icons/react'
 import { useResource } from '../../api/use-resource.js'
 import type { AskEntry } from '../../app/phone-entries.js'
+import { ScrollIcon } from '../../ui/icons.js'
 import { loadReadable } from './api.js'
 import { policiesMessages } from './messages.js'
 
@@ -9,7 +9,7 @@ const t = policiesMessages.askAnything
 export const askPolicy: AskEntry = {
   id: 'policy',
   order: 6,
-  icon: Scroll,
+  icon: ScrollIcon,
   label: t.label,
   useTarget: () => {
     const resource = useResource(loadReadable)

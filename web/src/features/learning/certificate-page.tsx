@@ -1,4 +1,4 @@
-import { ArrowLeft, Printer, SealCheck } from '@phosphor-icons/react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -7,6 +7,7 @@ import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { PrinterIcon, SealCheckIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { type Certificate, loadCertificate, type TrackPeople } from './api.js'
 import { messages } from './messages.js'
@@ -21,7 +22,7 @@ export function CertificateArticle({ certificate }: { certificate: Certificate }
   return (
     <article className="lr-cert" aria-label={interpolate(text.label, { name: certificate.person.name })}>
       <p className="lr-cert-brand">
-        <SealCheck weight="fill" aria-hidden="true" className="lr-cert-mark" />
+        <SealCheckIcon weight="fill" aria-hidden="true" className="lr-cert-mark" />
         {brand}
       </p>
       <p className="lr-cert-kicker">{text.kicker}</p>
@@ -72,7 +73,7 @@ export function CertificateView({ certificate, backTo }: { certificate: Certific
           {messages.certificate.back}
         </Link>
         <Button variant="primary" onClick={() => window.print()}>
-          <Printer aria-hidden="true" />
+          <PrinterIcon aria-hidden="true" />
           {messages.certificate.print}
         </Button>
       </div>
@@ -85,7 +86,7 @@ export function CertificatePending({ trackId }: { trackId: string }) {
   const { pending } = messages.certificate
   return (
     <EmptyState
-      icon={SealCheck}
+      icon={SealCheckIcon}
       title={pending.title}
       text={pending.text}
       action={<ButtonLink to={trackRoute(trackId)}>{pending.action}</ButtonLink>}

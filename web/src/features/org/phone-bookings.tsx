@@ -1,16 +1,16 @@
-import {
-  ArrowSquareOut,
-  CalendarX,
-  DotsThree,
-  MapPin,
-  PencilSimpleLine,
-  UserPlus,
-} from '@phosphor-icons/react'
+import { DotsThree } from '@phosphor-icons/react'
 import { useNavigate } from 'react-router'
 import type { RoomBooking } from '../../../../src/org/room-booking.js'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { HoldNote } from '../../ui/hold.js'
+import {
+  ArrowSquareOutIcon,
+  CalendarXIcon,
+  MapPinIcon,
+  PencilSimpleIcon,
+  UserPlusIcon,
+} from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { messages } from './messages.js'
 import { changeBookingPath } from './office-sheet.js'
@@ -78,7 +78,7 @@ function RunningRow({
             href={booking.url}
             label={interpolate(text.mine.inviteLabel, { room: booking.roomName, when })}
           >
-            <ArrowSquareOut weight="bold" aria-hidden="true" />
+            <ArrowSquareOutIcon weight="bold" aria-hidden="true" />
             {t.invite}
           </OutsideLink>
         ) : null}
@@ -169,28 +169,28 @@ export function BookingSheet({
             className="phn-menu-row"
             onClick={() => navigate(changeBookingPath(booking.id), { replace: true })}
           >
-            <PencilSimpleLine weight="bold" aria-hidden="true" />
+            <PencilSimpleIcon weight="bold" aria-hidden="true" />
             <span className="phn-cut">{t.change}</span>
           </button>
         </li>
         {booking.url ? (
           <li>
             <OutsideLink className="phn-menu-row" href={booking.url}>
-              <UserPlus weight="bold" aria-hidden="true" />
+              <UserPlusIcon weight="bold" aria-hidden="true" />
               <span className="phn-cut">{t.invite}</span>
-              <ArrowSquareOut className="pho-out" weight="bold" aria-hidden="true" />
+              <ArrowSquareOutIcon className="pho-out" weight="bold" aria-hidden="true" />
             </OutsideLink>
           </li>
         ) : null}
         <li>
           <button type="button" className="phn-menu-row" onClick={onShow}>
-            <MapPin weight="bold" aria-hidden="true" />
+            <MapPinIcon weight="bold" aria-hidden="true" />
             <span className="phn-cut">{t.show}</span>
           </button>
         </li>
         <li>
           <button type="button" className="phn-menu-row is-risk" onClick={onRelease}>
-            <CalendarX weight="bold" aria-hidden="true" />
+            <CalendarXIcon weight="bold" aria-hidden="true" />
             <span className="phn-cut">{running ? text.card.release : t.cancel}</span>
           </button>
         </li>

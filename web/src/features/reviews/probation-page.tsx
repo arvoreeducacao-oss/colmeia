@@ -1,4 +1,3 @@
-import { HourglassMedium } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -11,6 +10,7 @@ import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { HourglassMediumIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import {
@@ -77,7 +77,7 @@ export function ProbationTable({
   if (periods.length === 0) {
     return (
       <div className="pb-empty-area">
-        <EmptyState icon={HourglassMedium} title={empty.title} text={empty.text} />
+        <EmptyState icon={HourglassMediumIcon} title={empty.title} text={empty.text} />
       </div>
     )
   }

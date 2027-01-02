@@ -1,4 +1,4 @@
-import { CaretRight, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { byText, DataTable, dataColumns, TableEmpty } from '../../ui/data-table.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { SearchField } from '../../ui/search-field.js'
@@ -73,7 +74,7 @@ function KeptCell({ group }: { group: CleanupGroup }) {
       </Checkbox>
       {problem ? (
         <span className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {problem}
         </span>
       ) : null}

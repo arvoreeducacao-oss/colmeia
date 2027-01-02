@@ -1,4 +1,3 @@
-import { Printer } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -7,6 +6,7 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { PrinterIcon } from '../../ui/icons.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { type Certificate, loadCertificate } from './api.js'
 import { CertificateArticle } from './certificate-page.js'
@@ -30,7 +30,7 @@ export function PhoneCertificate({
       {canPrint ? (
         <div className="tk-foot">
           <Button variant="primary" onClick={() => window.print()}>
-            <Printer weight="bold" aria-hidden="true" />
+            <PrinterIcon weight="bold" aria-hidden="true" />
             {text.print}
           </Button>
         </div>

@@ -1,4 +1,3 @@
-import { LockSimple } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -15,6 +14,7 @@ import { useSession } from '../../session/session-context.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
+import { LockSimpleIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import { PhoneEvidenceSources, SourcesRow } from '../evidence/phone-sources.js'
@@ -485,7 +485,7 @@ function Led() {
     <>
       <PageHeader title={t.own} />
       {forbidden ? (
-        <PhoneEmpty icon={LockSimple} title={messages.forbidden.title} text={messages.forbidden.text} />
+        <PhoneEmpty icon={LockSimpleIcon} title={messages.forbidden.title} text={messages.forbidden.text} />
       ) : (
         <>
           <Period value={period} onChange={setPeriod} />

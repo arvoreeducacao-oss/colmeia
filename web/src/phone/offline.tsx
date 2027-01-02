@@ -1,8 +1,8 @@
-import { WifiSlash } from '@phosphor-icons/react'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { lastLoadedAt, useOffline } from '../api/network.js'
 import { announceChange } from '../api/use-resource.js'
 import { interpolate } from '../i18n/format.js'
+import { WifiSlashIcon } from '../ui/icons.js'
 import { phoneMessages } from './messages.js'
 
 const clock = new Intl.DateTimeFormat('pt-BR', { hour: 'numeric', minute: '2-digit' })
@@ -39,7 +39,7 @@ export function OfflineBand() {
     <div className="phn-offline" role="status">
       {offline ? (
         <p>
-          <WifiSlash weight="bold" aria-hidden="true" />
+          <WifiSlashIcon weight="bold" aria-hidden="true" />
           {offlineLine(lastLoadedAt())}
         </p>
       ) : null}

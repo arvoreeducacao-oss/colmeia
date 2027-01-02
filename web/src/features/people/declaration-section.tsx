@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import {
   type Declaration,
@@ -12,6 +11,7 @@ import { useResource } from '../../api/use-resource.js'
 import type { Session } from '../../session/session.js'
 import { Button } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import { Part } from './leader-view.js'
 import { loadDeclaration, saveDeclaration } from './records-api.js'
@@ -128,7 +128,7 @@ export function DeclarationForm(props: DeclarationFormProps) {
       </div>
       {failed && !asking ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {messages.failed}
         </p>
       ) : null}

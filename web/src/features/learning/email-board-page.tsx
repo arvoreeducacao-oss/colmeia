@@ -1,4 +1,4 @@
-import { ArrowLeft, EnvelopeSimple, FishSimple, PencilSimple, Play } from '@phosphor-icons/react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -9,6 +9,7 @@ import { Chip } from '../../ui/chip.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { EnvelopeSimpleIcon, FishIcon, PencilSimpleIcon, PlayIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { useReloadable } from '../time/use-reloadable.js'
@@ -120,7 +121,7 @@ function Sequence({ trackId, board }: { trackId: string; board: TrackEmailBoard 
           <HelpTip label={s.helpLabel} text={baits ? s.baitHelp : s.help} />
         </h2>
         <ButtonLink size="sm" to={editRoute(trackId)}>
-          <PencilSimple aria-hidden="true" />
+          <PencilSimpleIcon aria-hidden="true" />
           {s.change}
         </ButtonLink>
       </div>
@@ -341,7 +342,7 @@ export function Letter({ group: { type, preview } }: { group: EmailGroup }) {
     <>
       {type === 'bait' ? (
         <p className="eb-bait-note">
-          <FishSimple aria-hidden="true" />
+          <FishIcon aria-hidden="true" />
           {r.bait}
         </p>
       ) : null}
@@ -419,7 +420,7 @@ export function EmailBoardView({
   if (board.steps.length === 0 && !past)
     return (
       <EmptyState
-        icon={EnvelopeSimple}
+        icon={EnvelopeSimpleIcon}
         title={t.none.title}
         text={t.none.text}
         action={<ButtonLink to={editRoute(trackId)}>{t.none.edit}</ButtonLink>}
@@ -443,7 +444,7 @@ export function EmailBoardView({
             disabled={busy}
             onClick={() => void run(() => changeEmailSettings(trackId, { allPaused: false }))}
           >
-            <Play aria-hidden="true" />
+            <PlayIcon aria-hidden="true" />
             {t.allPaused.resume}
           </Button>
         </section>

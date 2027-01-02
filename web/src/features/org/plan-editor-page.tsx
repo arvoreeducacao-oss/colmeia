@@ -1,13 +1,4 @@
-import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
-  CheckCircle,
-  CloudArrowUp,
-  Eye,
-  PencilSimple,
-  Plus,
-  WarningCircle,
-} from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import type { OfficePlan } from '../../../../src/org/plan.js'
@@ -20,6 +11,15 @@ import { OfficeIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import {
+  ArrowClockwiseIcon,
+  ArrowCounterClockwiseIcon,
+  CheckCircleIcon,
+  CloudArrowUpIcon,
+  EyeIcon,
+  PencilSimpleIcon,
+  WarningCircleIcon,
+} from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { loadPeople } from '../people/load.js'
 import { messages } from './messages.js'
@@ -93,7 +93,7 @@ function SaveIndicator({ state, onRetry }: { state: SaveState; onRetry: () => vo
   if (state.status === 'failed') {
     return (
       <span className="pln-save is-failed">
-        <WarningCircle aria-hidden="true" />
+        <WarningCircleIcon aria-hidden="true" />
         {text.autosave.failed}
         {state.failure === 'stale' || state.failure === 'forbidden' ? null : (
           <Button size="sm" variant="quiet" onClick={onRetry}>
@@ -103,7 +103,7 @@ function SaveIndicator({ state, onRetry }: { state: SaveState; onRetry: () => vo
       </span>
     )
   }
-  const Icon = state.status === 'saved' ? CheckCircle : CloudArrowUp
+  const Icon = state.status === 'saved' ? CheckCircleIcon : CloudArrowUpIcon
   return (
     <span className={`pln-save is-${state.status}`}>
       <Icon aria-hidden="true" />
@@ -239,7 +239,7 @@ export function PlanEditor({
             {text.back}
           </Button>
           <Button onClick={stepBack} disabled={history.past.length === 0} title={`${text.undo} (Ctrl+Z)`}>
-            <ArrowCounterClockwise aria-hidden="true" />
+            <ArrowCounterClockwiseIcon aria-hidden="true" />
             <span className="pln-label">{text.undo}</span>
           </Button>
           <Button
@@ -247,7 +247,7 @@ export function PlanEditor({
             disabled={history.future.length === 0}
             title={`${text.redo} (Ctrl+Shift+Z)`}
           >
-            <ArrowClockwise aria-hidden="true" />
+            <ArrowClockwiseIcon aria-hidden="true" />
             <span className="pln-label">{text.redo}</span>
           </Button>
           <Button
@@ -255,7 +255,7 @@ export function PlanEditor({
             aria-pressed={preview}
             onClick={() => setPreview(!preview)}
           >
-            {preview ? <PencilSimple aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            {preview ? <PencilSimpleIcon aria-hidden="true" /> : <EyeIcon aria-hidden="true" />}
             <span className="pln-label">{preview ? text.edit : text.preview}</span>
           </Button>
         </>

@@ -1,4 +1,4 @@
-import { Check, LockKey } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { haptic, inApp } from '../../phone/app-bridge.js'
 import { PhoneEmpty } from '../../phone/empty.js'
 import { PhoneLoading } from '../../phone/loading.js'
@@ -9,6 +9,7 @@ import { Checkbox } from '../../ui/checkbox.js'
 import { CopyButton } from '../../ui/copy-button.js'
 import { FieldNotes, useFieldIds } from '../../ui/field.js'
 import { HoldNote } from '../../ui/hold.js'
+import { LockKeyIcon } from '../../ui/icons.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import type { Recovery } from './e2e-api.js'
 import { inboxRoute } from './listening-routes.js'
@@ -130,9 +131,9 @@ function SetupBones() {
 export function PhoneRecoverySetupPage() {
   const { resource, reload } = useReloadable(() => loadRecoverySetup)
   if (resource.status === 'loading') return <SetupBones />
-  if (isForbidden(resource)) return <PhoneEmpty icon={LockKey} {...text.forbidden} />
+  if (isForbidden(resource)) return <PhoneEmpty icon={LockKeyIcon} {...text.forbidden} />
   if (resource.status === 'error')
     return <PhoneTrouble {...listeningMessages.recovery.failure} onRetry={reload} />
-  if (!resource.data.isHolder) return <PhoneEmpty icon={LockKey} {...text.forbidden} />
+  if (!resource.data.isHolder) return <PhoneEmpty icon={LockKeyIcon} {...text.forbidden} />
   return <Setup recovery={resource.data} />
 }
