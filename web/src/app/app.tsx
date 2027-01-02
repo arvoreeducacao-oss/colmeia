@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import { useResource } from '../api/use-resource.js'
@@ -10,6 +9,7 @@ import { BrandMark } from '../shell/brand-mark.js'
 import { messages } from '../shell/messages.js'
 import { Button } from '../ui/button.js'
 import { EmptyState } from '../ui/empty-state.js'
+import { WarningCircleIcon } from '../ui/icons.js'
 import { Skeleton } from '../ui/skeleton.js'
 import type { Feature } from './feature.js'
 import { leavesNoTrace, openedPath } from './no-trace.js'
@@ -68,7 +68,7 @@ function WithSession({ features, loadSession }: AppProps) {
     return (
       <main className="app-error">
         <EmptyState
-          icon={WarningCircle}
+          icon={WarningCircleIcon}
           title={messages.loadError.title}
           text={messages.loadError.text}
           action={<Button onClick={() => window.location.reload()}>{messages.loadError.retry}</Button>}

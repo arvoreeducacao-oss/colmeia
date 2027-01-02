@@ -1,4 +1,4 @@
-import { CaretRight, Check, LockKey, ShieldWarning, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight, Check } from '@phosphor-icons/react'
 import { type FormEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../..
 import { Checkbox } from '../../ui/checkbox.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { LockKeyIcon, ShieldWarningIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { useReloadable } from '../time/use-reloadable.js'
@@ -116,7 +117,7 @@ export function RequestCardView({
             <FieldNotes ids={ids} hint={text.card.codeHint} error={errors.field} />
           </div>
           <p className="vt-notice">
-            <ShieldWarning className="vt-notice-risk" aria-hidden="true" />
+            <ShieldWarningIcon className="vt-notice-risk" aria-hidden="true" />
             <span>{text.card.riskNote}</span>
           </p>
           <p className="vt-confirm-with">{interpolate(text.card.confirmWith, { name })}</p>
@@ -189,7 +190,7 @@ function DeskRecoveryPage() {
       <RecoveryTop title={text.title} />
       <div className="e-body ls-body">
         {forbidden ? (
-          <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+          <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
         ) : (
           <ResourceView resource={resource} loading={text.loading} shape="form" rows={2} error={text.failure}>
             {({ recovery, names }) => (
@@ -201,10 +202,10 @@ function DeskRecoveryPage() {
                   </p>
                 ) : null}
                 {!recovery.isHolder ? (
-                  <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+                  <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
                 ) : !recovery.key ? (
                   <EmptyState
-                    icon={WarningCircle}
+                    icon={WarningCircleIcon}
                     title={text.noKey.title}
                     text={text.noKey.text}
                     action={
@@ -351,7 +352,7 @@ function DeskRecoverySetupPage() {
       <RecoveryTop title={setup.title} />
       <div className="e-body ls-body">
         {forbidden ? (
-          <EmptyState icon={LockKey} title={setup.forbidden.title} text={setup.forbidden.text} />
+          <EmptyState icon={LockKeyIcon} title={setup.forbidden.title} text={setup.forbidden.text} />
         ) : (
           <ResourceView
             resource={resource}
@@ -366,7 +367,7 @@ function DeskRecoverySetupPage() {
                   <RecoverySetupScreen recovery={recovery} />
                 </div>
               ) : (
-                <EmptyState icon={LockKey} title={setup.forbidden.title} text={setup.forbidden.text} />
+                <EmptyState icon={LockKeyIcon} title={setup.forbidden.title} text={setup.forbidden.text} />
               )
             }
           </ResourceView>

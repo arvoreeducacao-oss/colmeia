@@ -1,4 +1,3 @@
-import { CalendarBlank, WarningCircle } from '@phosphor-icons/react'
 import {
   type ChangeEvent,
   type KeyboardEvent,
@@ -32,6 +31,7 @@ import {
   useFieldIds,
   useFormReset,
 } from './field.js'
+import { CalendarBlankIcon, WarningCircleIcon } from './icons.js'
 import { messages } from './messages.js'
 import type { ControlSize } from './select.js'
 
@@ -184,7 +184,7 @@ function DateField({
           disabled={disabled}
           onClick={onOpen}
         >
-          <CalendarBlank aria-hidden="true" />
+          <CalendarBlankIcon aria-hidden="true" />
         </button>
       </div>
       <span id={formatId} className="e-visually-hidden">
@@ -192,7 +192,7 @@ function DateField({
       </span>
       {problem ? (
         <span id={problemId} className="e-field-error">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {problem}
         </span>
       ) : null}

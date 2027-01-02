@@ -1,7 +1,7 @@
-import { UploadSimple } from '@phosphor-icons/react'
 import { type ChangeEvent, type DragEvent, type ReactNode, useRef, useState } from 'react'
 import { Button } from './button.js'
 import { FieldNotes, useFieldIds } from './field.js'
+import { UploadSimpleIcon } from './icons.js'
 import { messages } from './messages.js'
 
 export function acceptsFile(file: { name: string; type: string }, accept: string): boolean {
@@ -70,7 +70,7 @@ export function FileDrop({
       onDrop={onDrop}
     >
       <legend className="e-visually-hidden">{prompt}</legend>
-      <UploadSimple className="e-drop-icon" aria-hidden="true" />
+      <UploadSimpleIcon className="e-drop-icon" aria-hidden="true" />
       <p className="e-drop-prompt" aria-hidden="true">
         {prompt}
       </p>

@@ -1,4 +1,4 @@
-import { Columns, Copy, PencilSimple, Plus, Rows, Trash, UserMinus } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import {
   type ButtonHTMLAttributes,
   type ComponentType,
@@ -20,6 +20,14 @@ import {
   placeDesk,
 } from '../../../../src/org/plan.js'
 import { interpolate } from '../../i18n/format.js'
+import {
+  ColumnsIcon,
+  CopyIcon,
+  PencilSimpleIcon,
+  RowsIcon,
+  TrashIcon,
+  UserMinusIcon,
+} from '../../ui/icons.js'
 import { deskTitle, FloorPlan } from './floor-plan.js'
 import { messages } from './messages.js'
 import { type Direction, emptyCells, snapTo } from './plan-edit.js'
@@ -404,23 +412,23 @@ export function PlanCanvas({
           items={[
             {
               label: tools.rename,
-              icon: PencilSimple,
+              icon: PencilSimpleIcon,
               onClick: () => setRenaming({ kind: 'island', id: island.id }),
             },
-            { label: tools.duplicate, icon: Copy, onClick: () => actions.duplicate(island.id) },
+            { label: tools.duplicate, icon: CopyIcon, onClick: () => actions.duplicate(island.id) },
             {
               label: tools.addRow,
-              icon: Rows,
+              icon: RowsIcon,
               onClick: () => actions.grow(island.id, 'row'),
               disabled: island.rows >= maxIslandRows,
             },
             {
               label: tools.addColumn,
-              icon: Columns,
+              icon: ColumnsIcon,
               onClick: () => actions.grow(island.id, 'column'),
               disabled: island.columns >= maxIslandColumns,
             },
-            { label: tools.removeIsland, icon: Trash, onClick: () => actions.remove(selection) },
+            { label: tools.removeIsland, icon: TrashIcon, onClick: () => actions.remove(selection) },
           ]}
         />
       )
@@ -436,9 +444,9 @@ export function PlanCanvas({
           label={tools.deskLabel}
           items={[
             ...(desk.person
-              ? [{ label: tools.release, icon: UserMinus, onClick: () => actions.release(desk.id) }]
+              ? [{ label: tools.release, icon: UserMinusIcon, onClick: () => actions.release(desk.id) }]
               : []),
-            { label: tools.removeDesk, icon: Trash, onClick: () => actions.remove(selection) },
+            { label: tools.removeDesk, icon: TrashIcon, onClick: () => actions.remove(selection) },
           ]}
         />
       )
@@ -458,10 +466,10 @@ export function PlanCanvas({
           items={[
             {
               label: tools.rename,
-              icon: PencilSimple,
+              icon: PencilSimpleIcon,
               onClick: () => setRenaming({ kind: selection.kind, id: box.id }),
             },
-            { label: tools.removeArea, icon: Trash, onClick: () => actions.remove(selection) },
+            { label: tools.removeArea, icon: TrashIcon, onClick: () => actions.remove(selection) },
           ]}
         />
       )

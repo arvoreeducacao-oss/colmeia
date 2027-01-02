@@ -1,4 +1,3 @@
-import { LockSimple } from '@phosphor-icons/react'
 import { type ReactNode, useCallback } from 'react'
 import { Link } from 'react-router'
 import type { TimelineEvent } from '../../../../src/core/types.js'
@@ -10,6 +9,7 @@ import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import type { Session } from '../../session/session.js'
 import { Chip } from '../../ui/chip.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockSimpleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import type { SkeletonShape } from '../../ui/skeleton.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -65,7 +65,7 @@ export function Part<T>({
       </div>
       {forbidden ? (
         <p className="pp-note pp-locked">
-          <LockSimple aria-hidden="true" />
+          <LockSimpleIcon aria-hidden="true" />
           {copy.forbidden}
         </p>
       ) : (

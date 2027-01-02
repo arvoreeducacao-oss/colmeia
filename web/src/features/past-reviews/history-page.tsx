@@ -1,4 +1,3 @@
-import { ClockCounterClockwise } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +6,7 @@ import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterBar } from '../../ui/filter-bar.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ClockCounterClockwiseIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { matches } from '../../ui/listbox.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -361,7 +361,7 @@ export function PastReviewsPage({ area }: { area: PastArea }) {
         >
           {(ready) =>
             isEmpty(ready) ? (
-              <EmptyState icon={ClockCounterClockwise} {...messages.empty[area]} />
+              <EmptyState icon={ClockCounterClockwiseIcon} {...messages.empty[area]} />
             ) : (
               <Tabs data={ready} area={area} />
             )

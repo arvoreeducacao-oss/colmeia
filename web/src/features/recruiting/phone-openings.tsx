@@ -1,4 +1,4 @@
-import { Briefcase, Plus } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useCallback } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -12,6 +12,7 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
+import { BriefcaseIcon } from '../../ui/icons.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import {
   type LeaderActivity,
@@ -124,7 +125,7 @@ export function PhoneOpenings({ data, now }: { data: LeaderOpenings; now: Date }
   if (data.openings.length === 0)
     return (
       <PhoneEmpty
-        icon={Briefcase}
+        icon={BriefcaseIcon}
         {...text.empty}
         action={
           <ButtonLink to={askRoute} variant="primary">

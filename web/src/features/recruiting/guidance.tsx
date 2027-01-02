@@ -1,4 +1,4 @@
-import { CaretRight, Scales } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useCallback, useEffect, useId, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { SettingsIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { ScalesIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { type GuidanceEntry, guidanceMaxLength } from './api/schemas.js'
@@ -37,7 +38,7 @@ export function lastChangeLine(entry: NonNullable<GuidanceEntry>, now: Date): st
 function EmptyGuidance() {
   return (
     <div className="rc-guidance-empty">
-      <Scales aria-hidden="true" />
+      <ScalesIcon aria-hidden="true" />
       <p>
         <b>{text.empty.title}</b>
         <span>{text.empty.reader}</span>

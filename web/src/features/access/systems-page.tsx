@@ -1,10 +1,10 @@
-import { ArrowsClockwise } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Button } from '../../ui/button.js'
 import { byNumber, byText, DataTable, dataColumns, TableEmpty } from '../../ui/data-table.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { ArrowsClockwiseIcon } from '../../ui/icons.js'
 import { ListLink, useUrlChoice, useUrlValue } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -180,7 +180,7 @@ export function SystemsPage() {
         title={t.title}
         actions={
           <Button disabled={readState === 'busy'} onClick={read}>
-            <ArrowsClockwise aria-hidden="true" />
+            <ArrowsClockwiseIcon aria-hidden="true" />
             {readState === 'busy' ? t.reading : t.readNow}
           </Button>
         }

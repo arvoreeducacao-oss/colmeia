@@ -1,4 +1,3 @@
-import { PencilSimple, Plant } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { announceChange, useResource } from '../../api/use-resource.js'
@@ -23,6 +22,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { HoldNote } from '../../ui/hold.js'
+import { PencilSimpleIcon, PlantIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { PeopleList } from '../feedback/phone-feedback-start.js'
 import { localToday } from '../people/format.js'
@@ -334,7 +334,7 @@ export function TeamPlan({
             to={`${teamPlanRoute(plan.id)}?${editParam}=1`}
             onClick={() => haptic('tap')}
           >
-            <PencilSimple weight="bold" aria-hidden="true" />
+            <PencilSimpleIcon weight="bold" aria-hidden="true" />
           </Link>
         </BarSlot>
       ) : null}
@@ -375,7 +375,7 @@ export function TeamPlan({
 export function MissingPlan() {
   return (
     <PhoneEmpty
-      icon={Plant}
+      icon={PlantIcon}
       {...shared.missing}
       action={<ButtonLink to={teamPlansPath}>{shared.backToPlans}</ButtonLink>}
     />

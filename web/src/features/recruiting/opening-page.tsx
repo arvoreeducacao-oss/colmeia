@@ -1,13 +1,4 @@
-import {
-  ArrowSquareOut,
-  CaretRight,
-  Check,
-  CheckCircle,
-  Megaphone,
-  PencilSimple,
-  ProhibitInset,
-  SlidersHorizontal,
-} from '@phosphor-icons/react'
+import { CaretRight, Check } from '@phosphor-icons/react'
 import {
   type CSSProperties,
   type ReactNode,
@@ -30,6 +21,14 @@ import { Avatar } from '../../ui/avatar.js'
 import { SearchIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import {
+  ArrowSquareOutIcon,
+  CheckCircleIcon,
+  MegaphoneIcon,
+  PencilSimpleIcon,
+  ProhibitIcon,
+  SlidersHorizontalIcon,
+} from '../../ui/icons.js'
 import type {
   Activity,
   Decision,
@@ -811,7 +810,7 @@ export function OpeningView({
       ) : null}
       {decisions.length === 0 ? (
         <div className="rc-with-you-empty">
-          <CheckCircle aria-hidden="true" />
+          <CheckCircleIcon aria-hidden="true" />
           <p>
             <b>{text.withYouEmpty}</b>
             <span className="e-muted">{text.withYouEmptyText}</span>
@@ -855,30 +854,30 @@ export function OpeningView({
               target="_blank"
               rel="noreferrer"
             >
-              <ArrowSquareOut aria-hidden="true" />
+              <ArrowSquareOutIcon aria-hidden="true" />
               {text.publicPage}
             </a>
           ) : null}
           {canEditText && opening.status === 'open' ? (
             <ButtonLink to={openingTextPath(opening.id)}>
-              <PencilSimple aria-hidden="true" />
+              <PencilSimpleIcon aria-hidden="true" />
               {text.editText}
             </ButtonLink>
           ) : null}
           {canEditText && opening.publicSlug ? (
             <ButtonLink to={sharePath(opening.id)}>
-              <Megaphone aria-hidden="true" />
+              <MegaphoneIcon aria-hidden="true" />
               {messages.share.action}
             </ButtonLink>
           ) : null}
           {showRejections ? (
             <ButtonLink to={rejectionsPath(opening.id)}>
-              <ProhibitInset aria-hidden="true" />
+              <ProhibitIcon aria-hidden="true" />
               {messages.rejections.action}
             </ButtonLink>
           ) : null}
           <ButtonLink to={`/openings/${opening.id}/setup`}>
-            <SlidersHorizontal aria-hidden="true" />
+            <SlidersHorizontalIcon aria-hidden="true" />
             {text.howItRuns}
           </ButtonLink>
         </div>

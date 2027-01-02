@@ -1,4 +1,4 @@
-import { Ruler, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -9,6 +9,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { byNumber, byText, compareText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { RulerIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { matches } from '../../ui/listbox.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -243,7 +244,7 @@ function LeadersToolbar({
 function RubricLink() {
   return (
     <Link className="ld-foot-link" to="/leadership/rubric">
-      <Ruler aria-hidden="true" />
+      <RulerIcon aria-hidden="true" />
       {t.rubric}
     </Link>
   )

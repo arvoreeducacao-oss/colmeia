@@ -1,7 +1,7 @@
-import { DownloadSimple } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { DownloadSimpleIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { markSentToPayroll, type PayrollList, payrollCsvHref } from './api.js'
 import { messages } from './messages.js'
@@ -96,7 +96,7 @@ export function PayrollPanel({
         ) : (
           <>
             <a className="e-btn e-btn-default e-btn-sm" href={payrollCsvHref} download>
-              <DownloadSimple aria-hidden="true" />
+              <DownloadSimpleIcon aria-hidden="true" />
               {t.download}
             </a>
             <Button variant="primary" size="sm" onClick={() => setConfirming(true)}>

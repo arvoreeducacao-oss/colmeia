@@ -1,4 +1,4 @@
-import { CaretRight, ChartBar, LockSimple } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type ReactNode, useCallback } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -19,6 +19,7 @@ import { AiMark } from '../../ui/ai.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
 import { localToday } from '../../ui/date.js'
+import { ChartBarIcon, LockSimpleIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import {
   type GroupQuestion,
@@ -97,7 +98,7 @@ function SurveyRow({ survey }: { survey: SurveySummary }) {
 export function PhoneSurveyList({ surveys }: { surveys: readonly SurveySummary[] }) {
   const opened = surveys.filter(({ status }) => status !== 'draft')
   const groups = groupSurveys(opened)
-  if (groups.length === 0) return <PhoneEmpty icon={ChartBar} {...list.leaderEmpty} />
+  if (groups.length === 0) return <PhoneEmpty icon={ChartBarIcon} {...list.leaderEmpty} />
   return (
     <>
       <div className="phn-summary clm-summary">
@@ -215,7 +216,7 @@ function Question({ question, min }: { question: GroupQuestion; min: number }) {
           <SplitBar question={question} stats={stats} />
         ) : (
           <p className="clm-locked">
-            <LockSimple weight="bold" aria-hidden="true" />
+            <LockSimpleIcon weight="bold" aria-hidden="true" />
             {interpolate(results.tooFew, { min })}
           </p>
         )}
@@ -317,7 +318,7 @@ function LeftOut({ data }: { data: SurveyResults }) {
   if (data.hiddenGroups === 0) return null
   return (
     <div className="clm-note clm-locked">
-      <LockSimple weight="bold" aria-hidden="true" />
+      <LockSimpleIcon weight="bold" aria-hidden="true" />
       <p>{plural(data.hiddenGroups, results.hidden)}</p>
       <HelpSheet
         label={results.anonymityLabel}
@@ -387,7 +388,7 @@ export function PhoneSurveyResults({ data }: { data: SurveyResults }) {
         }
     return (
       <>
-        <PhoneEmpty icon={LockSimple} {...none} />
+        <PhoneEmpty icon={LockSimpleIcon} {...none} />
         <LeftOut data={data} />
         <ByGroup data={data} />
       </>
@@ -535,7 +536,7 @@ function ResultBones() {
 }
 
 function Locked() {
-  return <PhoneEmpty icon={LockSimple} {...results.forbidden} />
+  return <PhoneEmpty icon={LockSimpleIcon} {...results.forbidden} />
 }
 
 function Survey({ survey }: { survey: SurveyDetail }) {
@@ -611,7 +612,7 @@ export function PhoneClimateSurveyPage() {
     return page(
       list.leaderTitle,
       <PhoneEmpty
-        icon={ChartBar}
+        icon={ChartBarIcon}
         title={own.missing.title}
         text={own.missing.text}
         action={<ButtonLink to={teamClimatePath}>{own.missing.back}</ButtonLink>}

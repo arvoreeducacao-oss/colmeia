@@ -1,10 +1,10 @@
-import { Target } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { messages as shellMessages } from '../../shell/messages.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { TargetIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { PastReviewsLink } from '../past-reviews/parts.js'
@@ -93,7 +93,7 @@ export function MyReviewsPage() {
         >
           {({ self, closed }) =>
             self.length === 0 && closed.length === 0 ? (
-              <EmptyState icon={Target} title={text.empty.title} text={text.empty.text} />
+              <EmptyState icon={TargetIcon} title={text.empty.title} text={text.empty.text} />
             ) : (
               <>
                 <SelfReviews initial={self} />

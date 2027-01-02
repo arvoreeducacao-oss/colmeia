@@ -1,4 +1,4 @@
-import { CaretRight, Fire } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -8,6 +8,7 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
+import { FireIcon } from '../../ui/icons.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { loadMine, loadTeam, type MyLearning, type TeamTrack, type TrackPath } from './api.js'
 import { freeSummary } from './free-track.js'
@@ -50,7 +51,7 @@ function Streak({ days }: { days: number }) {
   if (days === 0) return null
   return (
     <p className="tk-streak">
-      <Fire weight="fill" aria-hidden="true" />
+      <FireIcon weight="fill" aria-hidden="true" />
       <b>{interpolate(t.streak, { days: plural(days, messages.mine.days) })}</b>
       <HelpSheet label={messages.mine.streakHelpLabel} text={messages.mine.streakHelp} />
     </p>

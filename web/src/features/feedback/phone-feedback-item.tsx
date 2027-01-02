@@ -1,4 +1,4 @@
-import { CaretRight, ChatCircleText, Eye, Microphone } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import { announceChange, useResource } from '../../api/use-resource.js'
@@ -16,6 +16,7 @@ import { AiMark } from '../../ui/ai.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { ChatCircleTextIcon, EyeIcon, MicrophoneIcon } from '../../ui/icons.js'
 import { type Edit, type FeedbackItem, loadMine } from './api.js'
 import { editOf } from './feedback-item-page.js'
 import { adjustRoute, feedbackRoute, itemRoute } from './feedback-routes.js'
@@ -160,12 +161,12 @@ export function ReadFeedback({ item, tab, viewerId }: { item: FeedbackItem; tab:
       )}
       <PhoneGroup id="fk-readers" title={t.readers}>
         <p className="fk-readers">
-          <Eye weight="bold" aria-hidden="true" />
+          <EyeIcon weight="bold" aria-hidden="true" />
           {readByText(item, tab)}
         </p>
         {item.conversationId ? (
           <Link className="phn-row fk-talk" to={`/me/conversations/${item.conversationId}`}>
-            <Microphone weight="bold" aria-hidden="true" />
+            <MicrophoneIcon weight="bold" aria-hidden="true" />
             <span className="phn-row-text">
               <span className="phn-row-title">{t.conversation}</span>
               <span className="phn-row-detail">{own.talk}</span>
@@ -203,7 +204,7 @@ function ItemBones() {
 function Missing() {
   return (
     <PhoneEmpty
-      icon={ChatCircleText}
+      icon={ChatCircleTextIcon}
       title={t.missingTitle}
       text={t.missingText}
       action={<ButtonLink to={feedbackRoute}>{t.back}</ButtonLink>}

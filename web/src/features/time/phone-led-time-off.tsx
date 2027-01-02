@@ -1,4 +1,3 @@
-import { CalendarCheck } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -17,6 +16,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
 import { HoldNote } from '../../ui/hold.js'
+import { CalendarCheckIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import { type Board, loadBoard, type PendingCard } from './api.js'
@@ -239,7 +239,7 @@ function TeamRequest({ board, today, id }: { board: Board; today: string; id: st
       <>
         <PageHeader title={t.request.vacation} />
         <PhoneEmpty
-          icon={CalendarCheck}
+          icon={CalendarCheckIcon}
           title={t.answered.title}
           text={t.answered.text}
           action={

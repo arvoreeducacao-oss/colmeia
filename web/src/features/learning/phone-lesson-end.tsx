@@ -1,4 +1,4 @@
-import { Check, HeartBreak, Trophy } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -6,6 +6,7 @@ import { haptic } from '../../phone/app-bridge.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { HeartBreakIcon, TrophyIcon } from '../../ui/icons.js'
 import type { LessonDone, LessonView, Question } from './api.js'
 import { myCertificateRoute } from './certificate-page.js'
 import { endText, toneOf } from './feedback.js'
@@ -117,7 +118,7 @@ export function PhoneLessonDone({
   const { state } = useLocation()
   const back = useBackToTrack(view.track.id)
   const trophy = view.lesson.kind === 'trophy' || done.trackCompleted
-  const Icon = trophy ? Trophy : Check
+  const Icon = trophy ? TrophyIcon : Check
   const note = endNote(view, done)
   const reviewed = view.lesson.questions
     .map((question) => flow.revealed[question.id])
@@ -162,7 +163,7 @@ export function PhoneOutOfLives({ trackId, onRetry }: { trackId: string; onRetry
   return (
     <div className="tk-lesson">
       <div className="tk-end">
-        <HeartBreak className="tk-end-heart" weight="fill" aria-hidden="true" />
+        <HeartBreakIcon className="tk-end-heart" weight="fill" aria-hidden="true" />
         <h2 className="tk-end-title phn-own-title" ref={title} tabIndex={-1}>
           {messages.lesson.out.title}
         </h2>

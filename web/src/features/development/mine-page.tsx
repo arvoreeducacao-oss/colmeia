@@ -1,9 +1,9 @@
-import { Plant } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { messages as shellMessages } from '../../shell/messages.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { PlantIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { loadMine, type Plan } from './api.js'
@@ -14,7 +14,8 @@ const text = developmentMessages.mine
 
 function MinePlans({ plans }: { plans: Plan[] }) {
   const [shown, setShown] = useState(plans)
-  if (shown.length === 0) return <EmptyState icon={Plant} title={text.empty.title} text={text.empty.text} />
+  if (shown.length === 0)
+    return <EmptyState icon={PlantIcon} title={text.empty.title} text={text.empty.text} />
   return (
     <>
       {shown.map((plan) => (

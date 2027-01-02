@@ -1,4 +1,3 @@
-import { SignOut } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -17,6 +16,7 @@ import { AlertDialog } from '../../ui/alert-dialog.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { DatePicker } from '../../ui/date-picker.js'
+import { SignOutIcon } from '../../ui/icons.js'
 import { FormBones } from '../people/phone-team-form.js'
 import { cancelOwnExit, loadOwnExit, type OwnAskInput, type OwnExit, sendOwnExit } from './api.js'
 import { askExitRoute, exitParent, exitRoute } from './exit-routes.js'
@@ -183,7 +183,7 @@ export function PhoneExitPage() {
         />
       ) : (
         <PhoneEmpty
-          icon={SignOut}
+          icon={SignOutIcon}
           title={t.closed.title}
           text={t.closed.text}
           action={<ButtonLink to={exitParent}>{t.closed.back}</ButtonLink>}

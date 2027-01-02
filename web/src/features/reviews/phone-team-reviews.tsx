@@ -1,4 +1,3 @@
-import { Target } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -19,6 +18,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { SearchIcon, TeamIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
+import { TargetIcon } from '../../ui/icons.js'
 import { useUrlFilters } from '../../ui/list-link.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
 import { messages as pastMessages } from '../past-reviews/messages.js'
@@ -86,7 +86,7 @@ export function PhoneCycleList({
   if (cycles.length === 0)
     return (
       <>
-        <PhoneEmpty icon={Target} {...list.leaderEmpty} />
+        <PhoneEmpty icon={TargetIcon} {...list.leaderEmpty} />
         {past}
       </>
     )

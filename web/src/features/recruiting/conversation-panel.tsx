@@ -1,4 +1,3 @@
-import { PaperPlaneRight } from '@phosphor-icons/react'
 import { type FormEvent, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -7,6 +6,7 @@ import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Avatar } from '../../ui/avatar.js'
 import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
+import { PaperPlaneTiltIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { Application, ConversationHold } from './api/schemas.js'
@@ -283,7 +283,7 @@ export function WriteToCandidate({
           </span>
         ) : null}
         <Button type="submit" variant="primary" size="sm" disabled={state === 'sending' || !value.trim()}>
-          <PaperPlaneRight aria-hidden="true" />
+          <PaperPlaneTiltIcon aria-hidden="true" />
           {state === 'sending' ? text.sending : text.send}
         </Button>
       </div>

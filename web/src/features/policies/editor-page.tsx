@@ -1,4 +1,4 @@
-import { ArrowLeft, Plus, Trash, WarningCircle } from '@phosphor-icons/react'
+import { ArrowLeft, Plus } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { gapsOf } from '../../../../src/policies/model.js'
@@ -10,6 +10,7 @@ import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { TrashIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import {
   type Audience,
@@ -59,7 +60,7 @@ export function GapTags({ text }: { text: string }) {
     <ul className="po-gaps" aria-label={t.editor.gapLabel}>
       {gaps.map((gap, index) => (
         <li key={`${gap}:${gaps.indexOf(gap, index)}`} className="po-gap">
-          <WarningCircle aria-hidden="true" weight="fill" />
+          <WarningCircleIcon aria-hidden="true" weight="fill" />
           {gap}
         </li>
       ))}
@@ -90,7 +91,7 @@ function SectionField({
           onChange={(event) => onChange({ heading: event.target.value })}
         />
         <Button variant="quiet" size="sm" aria-label={t.editor.removeSection} onClick={onRemove}>
-          <Trash aria-hidden="true" />
+          <TrashIcon aria-hidden="true" />
         </Button>
       </div>
       <AutoText
@@ -298,7 +299,7 @@ export function PolicyEditor({ initial, policyId }: { initial: Editable | null; 
           </p>
         ) : gaps > 0 ? (
           <p className="po-line po-gap-line">
-            <WarningCircle aria-hidden="true" weight="fill" />
+            <WarningCircleIcon aria-hidden="true" weight="fill" />
             {plural(gaps, t.editor.gaps)}
           </p>
         ) : !canPublish && ready ? (

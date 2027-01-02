@@ -1,7 +1,7 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useCallback, useId, useState } from 'react'
 import { AllSaved } from '../../ui/all-saved.js'
 import { Button } from '../../ui/button.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { Select } from '../../ui/select.js'
 import type { ApprovalDelivery, ApprovalDeliveryMode, ApprovalDeliveryView } from './api/schemas.js'
@@ -86,7 +86,7 @@ export function ApprovalDeliveryForm({
       <div className="rc-approval-actions">
         {state === 'failed' ? (
           <p className="rc-error" role="alert">
-            <WarningCircle aria-hidden="true" />
+            <WarningCircleIcon aria-hidden="true" />
             {text.failed}
           </p>
         ) : null}

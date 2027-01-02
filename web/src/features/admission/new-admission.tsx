@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate } from '../../i18n/format.js'
@@ -6,6 +5,7 @@ import { Button } from '../../ui/button.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { Dialog } from '../../ui/dialog.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { Select } from '../../ui/select.js'
 import { pickProblem, SeniorityField, settlePick } from '../positions/pick-fields.js'
@@ -240,7 +240,7 @@ export function NewAdmissionForm({
       <p className="e-muted adm-new-next">{text.next}</p>
       {failed ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {failed}
         </p>
       ) : null}

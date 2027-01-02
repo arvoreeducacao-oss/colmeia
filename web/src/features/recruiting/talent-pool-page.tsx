@@ -1,4 +1,4 @@
-import { CaretRight, Check, LockSimple } from '@phosphor-icons/react'
+import { CaretRight, Check } from '@phosphor-icons/react'
 import { Command } from 'cmdk'
 import { Popover } from 'radix-ui'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -14,6 +14,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockSimpleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { SearchField } from '../../ui/search-field.js'
@@ -404,7 +405,7 @@ export function TalentPoolPage() {
         <Header />
         {forbidden ? (
           <div className="e-body">
-            <EmptyState icon={LockSimple} title={text.forbidden.title} text={text.forbidden.text} />
+            <EmptyState icon={LockSimpleIcon} title={text.forbidden.title} text={text.forbidden.text} />
           </div>
         ) : (
           <LoadError onRetry={reload} />

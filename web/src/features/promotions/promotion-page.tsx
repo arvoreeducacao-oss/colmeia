@@ -1,4 +1,4 @@
-import { ArrowRight, CaretRight, Check, Minus, TrendUp } from '@phosphor-icons/react'
+import { ArrowRight, CaretRight, Check, Minus } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -11,6 +11,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { TrendUpIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -658,7 +659,7 @@ function PromotionLoader({ requestId }: { requestId: string }) {
       <div className="e-body">
         {resource.status === 'error' && hidden(resource.error) ? (
           <EmptyState
-            icon={TrendUp}
+            icon={TrendUpIcon}
             title={text.notFound.title}
             text={text.notFound.text}
             action={<ButtonLink to={follows ? '/promotions' : '/me/team'}>{text.notFound.back}</ButtonLink>}

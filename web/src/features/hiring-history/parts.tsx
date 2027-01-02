@@ -1,4 +1,4 @@
-import { CaretRight, ClockCounterClockwise, LockSimple } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { Fragment, type ReactNode, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import type { Role } from '../../../../src/core/types.js'
@@ -7,6 +7,7 @@ import { useMaybeSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState, ErrorState } from '../../ui/empty-state.js'
+import { ClockCounterClockwiseIcon, LockSimpleIcon } from '../../ui/icons.js'
 import type { HistoryPerson } from './api.js'
 import { resultLabel } from './format.js'
 import { messages } from './messages.js'
@@ -33,7 +34,7 @@ export function HiringHistoryLink() {
   if (!session || !canReadHistory(session.roles)) return null
   return (
     <ButtonLink to={historyPath} size="sm">
-      <ClockCounterClockwise aria-hidden="true" />
+      <ClockCounterClockwiseIcon aria-hidden="true" />
       {messages.title}
     </ButtonLink>
   )
@@ -86,11 +87,13 @@ export function HistoryFailure({
 }) {
   const status = error instanceof ApiError ? error.status : null
   if (status === 403)
-    return <EmptyState icon={LockSimple} title={messages.forbidden.title} text={messages.forbidden.text} />
+    return (
+      <EmptyState icon={LockSimpleIcon} title={messages.forbidden.title} text={messages.forbidden.text} />
+    )
   if (status === 404)
     return (
       <EmptyState
-        icon={ClockCounterClockwise}
+        icon={ClockCounterClockwiseIcon}
         title={text.missing.title}
         text={text.missing.text}
         action={

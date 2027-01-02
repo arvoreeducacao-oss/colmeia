@@ -1,4 +1,4 @@
-import { DotsThree, Swap, UserMinus, UserPlus } from '@phosphor-icons/react'
+import { DotsThree, Swap } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import type { MyTeam, TeamMember, TeamSection } from '../../../../src/profile/team.js'
@@ -18,6 +18,7 @@ import { Bone } from '../../ui/bone.js'
 import { ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { UserMinusIcon, UserPlusIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { OpenRequest } from '../admission/api.js'
 import { nameInTitle } from '../admission/view.js'
@@ -239,9 +240,9 @@ function TeamMenu({ staffed }: { staffed: boolean }) {
           {staffed
             ? row(changeRoute, <Swap weight="bold" aria-hidden="true" />, promotionMessages.propose.title)
             : null}
-          {row('/me/openings/new', <UserPlus weight="bold" aria-hidden="true" />, t.menu.opening)}
+          {row('/me/openings/new', <UserPlusIcon weight="bold" aria-hidden="true" />, t.menu.opening)}
           {staffed
-            ? row(offboardingRoute, <UserMinus weight="bold" aria-hidden="true" />, text.offboard.start)
+            ? row(offboardingRoute, <UserMinusIcon weight="bold" aria-hidden="true" />, text.offboard.start)
             : null}
         </div>
       </Dialog>

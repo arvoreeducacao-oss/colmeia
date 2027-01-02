@@ -1,5 +1,5 @@
-import { ArrowSquareOut } from '@phosphor-icons/react'
 import { interpolate } from '../../i18n/format.js'
+import { ArrowSquareOutIcon } from '../../ui/icons.js'
 import type { LinkContract, LinkPlace, OwnLinks } from './api.js'
 import { quickLinksMessages as t } from './messages.js'
 
@@ -37,7 +37,7 @@ export function OwnLinksGroup({ own, place }: { own: OwnLinks | null; place: Lin
             </div>
             <span className="e-btn e-btn-tertiary mo-action" aria-hidden="true">
               {t.open}
-              <ArrowSquareOut />
+              <ArrowSquareOutIcon />
             </span>
           </li>
         ))}

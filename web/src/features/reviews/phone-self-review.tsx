@@ -1,4 +1,3 @@
-import { Info } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { type Level, levels, type ReviewContent } from '../../../../src/reviews/performance/model.js'
@@ -13,6 +12,7 @@ import { PhoneGroup, PhoneRow } from '../../phone/rows.js'
 import { PhoneTrouble } from '../../phone/trouble.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Button } from '../../ui/button.js'
+import { InfoIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { loadSelfReviews, type SelfReview, saveSelfReview, signSelfReview } from './performance-api.js'
@@ -252,7 +252,7 @@ export function CriterionPart({
       />
       {examplesAsked(review.suggestion, key) ? (
         <p className="rv-note">
-          <Info weight="bold" aria-hidden="true" />
+          <InfoIcon weight="bold" aria-hidden="true" />
           {own.noRecordNote}
         </p>
       ) : null}

@@ -1,4 +1,4 @@
-import { CaretRight, Check, LockKey, PhoneSlash, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight, Check } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -11,6 +11,7 @@ import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
+import { LockKeyIcon, PhoneDisconnectIcon, WarningCircleIcon } from '../../ui/icons.js'
 import type {
   Application,
   CallBoardRow,
@@ -167,7 +168,7 @@ function Grade({ call, coaching }: { call: TrialCall; coaching: Coaching | null 
             {coaching.objective.outcome === 'met' ? (
               <Check aria-hidden="true" />
             ) : (
-              <WarningCircle aria-hidden="true" />
+              <WarningCircleIcon aria-hidden="true" />
             )}
             {text.outcome[coaching.objective.outcome]}
           </p>
@@ -264,7 +265,7 @@ export function SalesCallView({
             <h2 className="rc-call-title">{tabs.length > 1 ? tab.title : `${tab.label} · ${tab.title}`}</h2>
             {text.status[tab.call.status] ? (
               <p className="rc-call-status" role="status">
-                {tab.call.status === 'failed' ? <PhoneSlash aria-hidden="true" /> : null}
+                {tab.call.status === 'failed' ? <PhoneDisconnectIcon aria-hidden="true" /> : null}
                 {text.status[tab.call.status]}
               </p>
             ) : null}
@@ -293,7 +294,7 @@ export function SalesCallView({
         </div>
       ) : (
         <div className="e-body">
-          <EmptyState icon={PhoneSlash} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={PhoneDisconnectIcon} title={text.empty.title} text={text.empty.text} />
         </div>
       )}
     </>
@@ -308,7 +309,7 @@ function Blocked({ kind, back }: { kind: 'notFound' | 'forbidden'; back: string 
   return (
     <div className="e-body">
       <EmptyState
-        icon={kind === 'forbidden' ? LockKey : SearchIcon}
+        icon={kind === 'forbidden' ? LockKeyIcon : SearchIcon}
         title={text[kind].title}
         text={text[kind].text}
         action={<ButtonLink to={back}>{text.backToApplication}</ButtonLink>}

@@ -1,4 +1,3 @@
-import { EnvelopeSimple } from '@phosphor-icons/react'
 import { useParams } from 'react-router'
 import { emailSubject } from '../../../../src/admission/email-starter.js'
 import { scheduledEmail } from '../../../../src/flows/model.js'
@@ -6,6 +5,7 @@ import { interpolate } from '../../i18n/format.js'
 import { useSession } from '../../session/session-context.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { EnvelopeSimpleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { canRunAdmissions } from './access.js'
@@ -154,7 +154,7 @@ export function EmailPage() {
         <Crumb />
         <div className="e-body">
           <EmptyState
-            icon={EnvelopeSimple}
+            icon={EnvelopeSimpleIcon}
             title={text.notFound.title}
             text={text.notFound.text}
             action={<ButtonLink to={`/admissions/${requestId}`}>{text.back}</ButtonLink>}

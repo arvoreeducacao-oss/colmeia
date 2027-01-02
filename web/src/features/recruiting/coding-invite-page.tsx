@@ -1,4 +1,3 @@
-import { CheckCircle, WarningCircle } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -8,6 +7,7 @@ import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { CheckCircleIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { matches } from '../../ui/listbox.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { SearchField } from '../../ui/search-field.js'
@@ -130,7 +130,11 @@ export function InviteResults({
       <ul className="rc-invite-results">
         {results.map(({ applicationId, outcome }) => (
           <li key={applicationId}>
-            {outcome === 'sent' ? <CheckCircle aria-hidden="true" /> : <WarningCircle aria-hidden="true" />}
+            {outcome === 'sent' ? (
+              <CheckCircleIcon aria-hidden="true" />
+            ) : (
+              <WarningCircleIcon aria-hidden="true" />
+            )}
             <span className="rc-board-who">
               <b>{people.find((person) => person.applicationId === applicationId)?.candidateName}</b>
               <small>{text.outcomes[outcome]}</small>

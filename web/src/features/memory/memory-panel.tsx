@@ -1,8 +1,8 @@
-import { Trash, WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useId, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { AiMark } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
+import { TrashIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { Select } from '../../ui/select.js'
 import { tenure } from '../people/format.js'
@@ -118,7 +118,7 @@ export function MemoryPanel({ memory, today }: { memory: Memory; today: string }
           aria-label={interpolate(messages.removeLabel[side], { text: note.text })}
           onClick={() => remove(note)}
         >
-          <Trash aria-hidden="true" />
+          <TrashIcon aria-hidden="true" />
           {messages.remove[side]}
         </Button>
       </li>
@@ -159,7 +159,7 @@ export function MemoryPanel({ memory, today }: { memory: Memory; today: string }
       </div>
       {problem ? (
         <p className="mm-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {problem}
         </p>
       ) : null}
@@ -246,7 +246,7 @@ function Composer({
         />
         {error ? (
           <p className="mm-error" id={`${id}-error`}>
-            <WarningCircle weight="fill" aria-hidden="true" />
+            <WarningCircleIcon weight="fill" aria-hidden="true" />
             {error}
           </p>
         ) : null}

@@ -1,9 +1,9 @@
-import { Books, Lightbulb, Play } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useState } from 'react'
 import { flowAnchors } from '../../../../src/flows/model.js'
 import { isScriptGuide, scriptDeciders } from '../../../../src/offboarding/script-guide.js'
 import { interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { BooksIcon, LightbulbIcon, PlayIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Select } from '../../ui/select.js'
@@ -134,7 +134,7 @@ function Suggestions({
   const drop = (suggestion: Suggestion) => setList((current) => current.filter((item) => item !== suggestion))
   return (
     <section className="tp-suggestion" aria-label={messages.suggestions.from}>
-      <Lightbulb aria-hidden="true" />
+      <LightbulbIcon aria-hidden="true" />
       <p>
         <b>{messages.suggestions.from}</b> {first.text}
       </p>
@@ -350,11 +350,11 @@ export function TemplateEditorView({
           aria-expanded={showDocuments}
           onClick={() => setShowDocuments((value) => !value)}
         >
-          <Books aria-hidden="true" />
+          <BooksIcon aria-hidden="true" />
           {plural(read + (hasGuides ? scriptDeciders.length : 0), text.documents)}
         </Button>
         <Button size="sm" aria-busy={busy === 'test' || undefined} onClick={() => void run('test')}>
-          <Play aria-hidden="true" />
+          <PlayIcon aria-hidden="true" />
           {busy === 'test' ? text.testing : interpolate(text.test, { count: testLimit })}
         </Button>
         {dirty ? (

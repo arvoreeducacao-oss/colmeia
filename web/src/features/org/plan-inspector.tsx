@@ -1,4 +1,4 @@
-import { Armchair, ArrowDown, ArrowLeft, ArrowUp, Door, Plus, Trash, UserMinus } from '@phosphor-icons/react'
+import { ArrowDown, ArrowLeft, ArrowUp, Plus } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useState } from 'react'
 import { type ZoneKind, zoneKinds } from '../../../../src/org/office.js'
 import {
@@ -18,6 +18,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { AppsIcon, SearchIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
+import { ArmchairIcon, DoorIcon, TrashIcon, UserMinusIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { Select } from '../../ui/select.js'
 import { messages } from './messages.js'
@@ -203,7 +204,7 @@ function RemoveButton({
       className="pln-remove"
       onClick={() => (confirmMessage ? setAsking(true) : onRemove())}
     >
-      <Trash aria-hidden="true" />
+      <TrashIcon aria-hidden="true" />
       {label}
     </Button>
   )
@@ -274,11 +275,11 @@ function FloorPanel({
             {text.add.bench}
           </Button>
           <Button size="sm" onClick={() => actions.addIsland({ rows: 3, columns: 2, headDesk: true })}>
-            <Armchair aria-hidden="true" />
+            <ArmchairIcon aria-hidden="true" />
             {text.add.island}
           </Button>
           <Button size="sm" onClick={actions.addRoom}>
-            <Door aria-hidden="true" />
+            <DoorIcon aria-hidden="true" />
             {text.add.room}
           </Button>
         </div>
@@ -634,7 +635,7 @@ function DeskPanel({
               </small>
             </span>
             <Button size="sm" onClick={() => actions.seat(desk.id, null)}>
-              <UserMinus aria-hidden="true" />
+              <UserMinusIcon aria-hidden="true" />
               {text.desk.release}
             </Button>
           </div>

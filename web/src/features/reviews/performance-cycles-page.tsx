@@ -1,4 +1,4 @@
-import { Plus, Target } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useCallback, useId, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import type { CycleInput, ReviewModel } from '../../../../src/reviews/performance/model.js'
@@ -13,6 +13,7 @@ import { DatePicker } from '../../ui/date-picker.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FormSection } from '../../ui/form-section.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { TargetIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
@@ -83,7 +84,7 @@ export function CycleList({
 }) {
   if (cycles.length === 0) {
     const empty = leader ? text.leaderEmpty : text.empty
-    return <EmptyState icon={Target} title={empty.title} text={empty.text} />
+    return <EmptyState icon={TargetIcon} title={empty.title} text={empty.text} />
   }
   return (
     <div className="pf-cycles">

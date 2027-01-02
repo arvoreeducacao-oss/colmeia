@@ -1,7 +1,7 @@
-import { ChatCircleText } from '@phosphor-icons/react'
 import { useResource } from '../../api/use-resource.js'
 import { type AskEntry, readItems, type TodayEntry, type TodayItem } from '../../app/phone-entries.js'
 import { plural } from '../../i18n/format.js'
+import { ChatCircleTextIcon } from '../../ui/icons.js'
 import { loadWaiting } from './api.js'
 import { feedbackRoute, startRoutes } from './feedback-routes.js'
 import { feedbackMessages } from './messages.js'
@@ -32,7 +32,7 @@ export const feedbackToday: TodayEntry = {
 export const askFeedback: AskEntry = {
   id: 'feedback',
   order: 4,
-  icon: ChatCircleText,
+  icon: ChatCircleTextIcon,
   label: t.ask,
   useTarget: () => ({ to: startRoutes.ask, detail: t.askDetail }),
 }

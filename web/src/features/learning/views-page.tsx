@@ -1,10 +1,10 @@
-import { Clock } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { ClockIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { useReloadable } from '../time/use-reloadable.js'
@@ -142,7 +142,7 @@ export function PersonViewsPage({ own = false }: { own?: boolean }) {
       )}
       <div className="e-body">
         {forbidden ? (
-          <EmptyState icon={Clock} title={t.person.forbidden.title} text={t.person.forbidden.text} />
+          <EmptyState icon={ClockIcon} title={t.person.forbidden.title} text={t.person.forbidden.text} />
         ) : (
           <ResourceView
             resource={resource}

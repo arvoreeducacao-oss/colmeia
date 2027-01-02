@@ -1,4 +1,3 @@
-import { ArrowSquareOut } from '@phosphor-icons/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -6,6 +5,7 @@ import { interpolate, plural } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { InboxIcon } from '../../ui/bar-icons.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ArrowSquareOutIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { loadOwnDoor } from '../own-exit/api.js'
@@ -24,7 +24,7 @@ function AskLink({ url }: { url: string }) {
   return (
     <a className="e-btn e-btn-primary" href={url} target="_blank" rel="noreferrer noopener">
       {t.ask}
-      <ArrowSquareOut aria-hidden="true" />
+      <ArrowSquareOutIcon aria-hidden="true" />
       <span className="e-visually-hidden">{t.newTab}</span>
     </a>
   )

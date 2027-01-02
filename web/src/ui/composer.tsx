@@ -1,5 +1,6 @@
-import { ArrowUp, Command, KeyReturn } from '@phosphor-icons/react'
+import { ArrowUp, Command } from '@phosphor-icons/react'
 import { type FormEvent, type KeyboardEvent, useEffect, useId, useLayoutEffect, useRef } from 'react'
+import { KeyReturnIcon } from './icons.js'
 import { messages } from './messages.js'
 
 const growsByItself = () => typeof CSS !== 'undefined' && CSS.supports?.('field-sizing', 'content') === true
@@ -79,7 +80,7 @@ export function Composer({
           <span id={hintId} className="e-composer-hint">
             <kbd className="e-kbd">
               <Command aria-hidden="true" />
-              <KeyReturn aria-hidden="true" />
+              <KeyReturnIcon aria-hidden="true" />
             </kbd>
             {hint}
           </span>

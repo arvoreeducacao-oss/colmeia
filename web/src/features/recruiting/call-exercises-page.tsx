@@ -1,4 +1,4 @@
-import { Plus, Trash, Wrench } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useId, useState } from 'react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { pageTitle } from '../../shell/page-header.js'
@@ -6,6 +6,7 @@ import { Button } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { TrashIcon, WrenchIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import type { CallExerciseEntry, CallExerciseInput } from './api/schemas.js'
@@ -62,7 +63,7 @@ function CaseEditor({
             aria-label={interpolate(copy.removeCase, { number })}
             onClick={onRemove}
           >
-            <Trash aria-hidden="true" />
+            <TrashIcon aria-hidden="true" />
           </Button>
         ) : null}
       </div>
@@ -193,7 +194,7 @@ function ExerciseCard({
   return (
     <li className="rc-card rc-scenario">
       <h3 className="rc-card-head">
-        <Wrench aria-hidden="true" />
+        <WrenchIcon aria-hidden="true" />
         <span className="rc-card-title">{exercise.title}</span>
       </h3>
       <p className="rc-scenario-tags">
@@ -320,7 +321,7 @@ export function CallExercisesView({
           ))}
         </ul>
       ) : adding ? null : (
-        <EmptyState icon={Wrench} title={text.empty.title} text={text.empty.text} />
+        <EmptyState icon={WrenchIcon} title={text.empty.title} text={text.empty.text} />
       )}
     </div>
   )

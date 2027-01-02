@@ -1,4 +1,4 @@
-import { ArrowUpRight, CaretDown, Megaphone } from '@phosphor-icons/react'
+import { ArrowUpRight, CaretDown } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -9,6 +9,7 @@ import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { MegaphoneIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -227,7 +228,7 @@ export function Recent({ brand, now, busy, act }: { brand: Brand; now: Date; bus
     count: id === 'all' ? items.length : items.filter((item) => item.tab === id).length,
   }))
   if (items.length === 0)
-    return <EmptyState icon={Megaphone} title={t.recent.emptyTitle} text={t.recent.emptyText} />
+    return <EmptyState icon={MegaphoneIcon} title={t.recent.emptyTitle} text={t.recent.emptyText} />
   return (
     <section className="eb-section" aria-labelledby="eb-recent-title">
       <h3 id="eb-recent-title" className="eb-section-title is-open">

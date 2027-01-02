@@ -1,7 +1,8 @@
-import { ArrowRight, LockSimple } from '@phosphor-icons/react'
+import { ArrowRight } from '@phosphor-icons/react'
 import { type FormEvent, useId, useState } from 'react'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { LockSimpleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import type { StepView } from '../admission/api.js'
 import { parseMoney } from '../people/format.js'
@@ -15,7 +16,7 @@ const t = messages.pay
 export function PayLock() {
   return (
     <span className="pr-lock">
-      <LockSimple aria-hidden="true" />
+      <LockSimpleIcon aria-hidden="true" />
       {t.only}
     </span>
   )

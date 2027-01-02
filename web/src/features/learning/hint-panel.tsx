@@ -1,6 +1,7 @@
-import { ArrowUpRight, Lifebuoy, X } from '@phosphor-icons/react'
+import { ArrowUpRight, X } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { Button } from '../../ui/button.js'
+import { LifebuoyIcon } from '../../ui/icons.js'
 import type { Framing, LessonView, Question, Rich } from './api.js'
 import { assistantMessages } from './assistant-messages.js'
 import { followUps } from './feedback.js'
@@ -56,13 +57,13 @@ export function HintPanel({
         aria-controls={panelId}
         onClick={() => setOpen((current) => !current)}
       >
-        {open ? <X aria-hidden="true" /> : <Lifebuoy aria-hidden="true" />}
+        {open ? <X aria-hidden="true" /> : <LifebuoyIcon aria-hidden="true" />}
         {open ? messages.lesson.hint.close : messages.lesson.hint.open}
       </button>
       {open ? (
         <section id={panelId} className="lr-hint-panel" aria-labelledby={titleId}>
           <h2 id={titleId} className="lr-hint-title">
-            <Lifebuoy aria-hidden="true" />
+            <LifebuoyIcon aria-hidden="true" />
             {messages.lesson.hint.title}
           </h2>
           <ol className="lr-hint-thread" aria-live="polite">

@@ -1,4 +1,4 @@
-import { CaretRight, EnvelopeSimple, FishSimple, ListChecks, PencilSimple, Plus } from '@phosphor-icons/react'
+import { CaretRight, Plus } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -12,6 +12,7 @@ import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { EnvelopeSimpleIcon, FishIcon, ListChecksIcon, PencilSimpleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ListLink, useListSearch, useUrlFilters } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -81,7 +82,7 @@ function StepRow({
   board: EmailBoard | null
 }) {
   if (step.kind === 'email') {
-    const Icon = step.email.type === 'bait' ? FishSimple : EnvelopeSimple
+    const Icon = step.email.type === 'bait' ? FishIcon : EnvelopeSimpleIcon
     const detail = emailStepTitle(step, board?.scenarios)
     const title = step.title.trim()
     const blocked = step.email.type === 'plain' && board !== null && !board.sending.plainReady
@@ -426,7 +427,7 @@ export function TrackView({
         actions={
           <>
             <ButtonLink to={`${trackPageRoute(track.id)}/emails`}>
-              <EnvelopeSimple aria-hidden="true" />
+              <EnvelopeSimpleIcon aria-hidden="true" />
               {emailBoardMessages.open}
             </ButtonLink>
             {track.id === securityTrackId ? (
@@ -436,13 +437,13 @@ export function TrackView({
                   {assistantMessages.questions.open}
                 </ButtonLink>
                 <ButtonLink to={`${trackPageRoute(track.id)}/content`}>
-                  <ListChecks aria-hidden="true" />
+                  <ListChecksIcon aria-hidden="true" />
                   {contentMessages.open}
                 </ButtonLink>
               </>
             ) : null}
             <ButtonLink to={track.order === 'free' ? buildRoute(track.id) : editTrackRoute(track.id)}>
-              <PencilSimple aria-hidden="true" />
+              <PencilSimpleIcon aria-hidden="true" />
               {emailMessages.editTrack}
             </ButtonLink>
           </>

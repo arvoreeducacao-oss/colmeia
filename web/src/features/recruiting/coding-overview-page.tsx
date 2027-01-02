@@ -1,4 +1,3 @@
-import { LockKey } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useId } from 'react'
 import { Link } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -9,6 +8,7 @@ import { ButtonLink } from '../../ui/button.js'
 import { Chip } from '../../ui/chip.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockKeyIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
 import type { CodingBoard, CodingBoardRow, CodingBoardSet } from './api/schemas.js'
@@ -351,7 +351,7 @@ export function CodingBoardPage({
       ) : forbidden ? (
         <div className="e-body">
           <EmptyState
-            icon={LockKey}
+            icon={LockKeyIcon}
             title={messages.challenges.forbidden.title}
             text={messages.challenges.forbidden.text}
           />

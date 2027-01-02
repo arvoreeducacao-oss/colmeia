@@ -1,4 +1,4 @@
-import { Check, Plant } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -15,6 +15,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Checkbox } from '../../ui/checkbox.js'
+import { PlantIcon } from '../../ui/icons.js'
 import { localToday } from '../people/format.js'
 import {
   loadMine,
@@ -210,7 +211,8 @@ export function PlansView({
   const picked = plans.filter(({ id }) => id === chosen)
   const shown = picked.length > 0 ? picked : open.length > 0 ? open : plans.slice(0, 1)
   const before = picked.length > 0 ? [] : plans.filter((plan) => !shown.includes(plan))
-  if (shown.length === 0) return <PhoneEmpty icon={Plant} title={text.empty.title} text={text.empty.text} />
+  if (shown.length === 0)
+    return <PhoneEmpty icon={PlantIcon} title={text.empty.title} text={text.empty.text} />
   return (
     <>
       {shown.map((plan) => (

@@ -1,4 +1,4 @@
-import { CaretDown, Headset, SealCheck } from '@phosphor-icons/react'
+import { CaretDown } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import { useParams } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
@@ -7,6 +7,7 @@ import { useSession } from '../../session/session-context.js'
 import { pageTitle } from '../../shell/page-header.js'
 import { Button } from '../../ui/button.js'
 import { Composer } from '../../ui/composer.js'
+import { HeadsetIcon, SealCheckIcon } from '../../ui/icons.js'
 import { useReloadable } from '../time/use-reloadable.js'
 import { loadMine } from './api.js'
 import type { AssistantAnswer } from './assistant-api.js'
@@ -24,7 +25,7 @@ function Answer({ answer }: { answer: AssistantAnswer }) {
       <p className="as-bubble">{answer.reply}</p>
       {answer.reported ? (
         <span className="as-reported">
-          <SealCheck weight="fill" aria-hidden="true" />
+          <SealCheckIcon weight="fill" aria-hidden="true" />
           {t.reported}
         </span>
       ) : null}
@@ -99,7 +100,7 @@ export function AssistantPage() {
           <SecurityTabs trackId={trackId} on="assistant" />
           <header className="as-head">
             <span className="as-mark">
-              <Headset aria-hidden="true" />
+              <HeadsetIcon aria-hidden="true" />
             </span>
             <div>
               <h1 id="as-title">{t.title}</h1>

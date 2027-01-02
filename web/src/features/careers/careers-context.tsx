@@ -1,8 +1,8 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Skeleton, type SkeletonOptions, type SkeletonShape } from '../../ui/skeleton.js'
 import { type CareersSource, careersSource, type PublicBrand } from './careers-client.js'
 import { messages } from './messages.js'
@@ -83,7 +83,7 @@ export function PublicLoading({ shape, ...bones }: SkeletonOptions & { shape: Sk
 export function PublicLoadError({ onRetry }: { onRetry: () => void }) {
   return (
     <EmptyState
-      icon={WarningCircle}
+      icon={WarningCircleIcon}
       title={messages.loadError.title}
       text={messages.loadError.text}
       action={<Button onClick={onRetry}>{messages.loadError.retry}</Button>}

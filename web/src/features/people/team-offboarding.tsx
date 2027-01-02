@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import { z } from 'zod'
 import { ApiError } from '../../api/fetch-json.js'
@@ -7,6 +6,7 @@ import { AlertDialog } from '../../ui/alert-dialog.js'
 import { Button } from '../../ui/button.js'
 import { localToday } from '../../ui/date.js'
 import { DatePicker } from '../../ui/date-picker.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { messages } from './messages.js'
 
@@ -148,7 +148,7 @@ export function OffboardingFields({ request, onPage = false }: { request: Offboa
         />
         {request.missing ? (
           <p id={errorId} className="e-field-error" role="alert">
-            {onPage ? <WarningCircle weight="fill" aria-hidden="true" /> : null}
+            {onPage ? <WarningCircleIcon weight="fill" aria-hidden="true" /> : null}
             {text.dialog.reasonMissing}
           </p>
         ) : null}

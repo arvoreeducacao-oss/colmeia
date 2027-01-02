@@ -1,8 +1,9 @@
-import { CaretRight, Lifebuoy } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { haptic } from '../../phone/app-bridge.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { LifebuoyIcon } from '../../ui/icons.js'
 import type { Framing, LessonView, Question } from './api.js'
 import { assistantMessages } from './assistant-messages.js'
 import { followUps } from './feedback.js'
@@ -66,7 +67,7 @@ export function PhoneHint({
           setOpen(true)
         }}
       >
-        <Lifebuoy weight="bold" aria-hidden="true" />
+        <LifebuoyIcon weight="bold" aria-hidden="true" />
         {t.open}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title={t.title}>

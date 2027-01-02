@@ -1,4 +1,4 @@
-import { ArrowClockwise, Check, Copy } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { AiMark } from '../../ui/ai.js'
@@ -7,6 +7,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { ArrowClockwiseIcon, CopyIcon } from '../../ui/icons.js'
 import type { InternalMatch, InternalMatches } from './api/schemas.js'
 import { messages } from './messages.js'
 import { useRecruiting } from './recruiting-context.js'
@@ -108,7 +109,7 @@ function Invited({ match }: { match: InternalMatch }) {
               )
             }}
           >
-            <Copy aria-hidden="true" />
+            <CopyIcon aria-hidden="true" />
             {copied ? text.copied : text.copy}
           </Button>
         </>
@@ -311,7 +312,7 @@ export function InternalMatchesView({
         </p>
       ) : null}
       <Button size="sm" variant="quiet" disabled={checking || held !== null} onClick={onCheck}>
-        <ArrowClockwise aria-hidden="true" />
+        <ArrowClockwiseIcon aria-hidden="true" />
         {text.checkAgain}
       </Button>
     </section>

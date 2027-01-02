@@ -1,16 +1,5 @@
 import type { Icon } from '@phosphor-icons/react'
-import {
-  Baby,
-  Barbell,
-  Books,
-  CaretRight,
-  ChatCircleDots,
-  ForkKnife,
-  Gift,
-  Heartbeat,
-  HouseLine,
-  Tooth,
-} from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type {
@@ -23,6 +12,17 @@ import { plural } from '../../i18n/format.js'
 import { SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import {
+  BabyIcon,
+  BarbellIcon,
+  BooksIcon,
+  ChatCircleDotsIcon,
+  ForkKnifeIcon,
+  GiftIcon,
+  HeartbeatIcon,
+  HouseIcon,
+  ToothIcon,
+} from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import { formatPay } from '../recruiting/format.js'
 import { useLoader } from '../recruiting/use-loader.js'
@@ -44,14 +44,14 @@ import { CustomPublicPage } from './page-frame.js'
 import { careersTemplateData, renderPageDocument } from './page-templates.js'
 
 const benefitIcons: Record<Benefit['kind'], Icon> = {
-  meal: ForkKnife,
-  health: Heartbeat,
-  dental: Tooth,
-  childcare: Baby,
-  fitness: Barbell,
-  education: Books,
-  remote: HouseLine,
-  other: Gift,
+  meal: ForkKnifeIcon,
+  health: HeartbeatIcon,
+  dental: ToothIcon,
+  childcare: BabyIcon,
+  fitness: BarbellIcon,
+  education: BooksIcon,
+  remote: HouseIcon,
+  other: GiftIcon,
 }
 
 export function TalentPoolLink({ content }: { content: CareersContent }) {
@@ -191,7 +191,7 @@ export function Contact({ content }: { content: CareersContent }) {
   if (!url) return null
   return (
     <a className="cp-contact" href={url} rel="noreferrer">
-      <ChatCircleDots className="cp-contact-icon" aria-hidden="true" />
+      <ChatCircleDotsIcon className="cp-contact-icon" aria-hidden="true" />
       <span>
         <b>{messages.contact.title}</b>
         <span className="cp-muted">{messages.contact.link}</span>

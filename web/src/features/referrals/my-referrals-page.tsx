@@ -1,4 +1,4 @@
-import { Plus, UserPlus } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type FormEvent, useCallback, useEffect, useId, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -9,6 +9,7 @@ import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { UserPlusIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Select } from '../../ui/select.js'
@@ -218,7 +219,7 @@ export function MyReferralsView({
       </header>
       {data.referrals.length === 0 ? (
         <div className="mo-empty">
-          <EmptyState icon={UserPlus} title={t.empty.title} text={t.empty.text} action={ask} />
+          <EmptyState icon={UserPlusIcon} title={t.empty.title} text={t.empty.text} action={ask} />
         </div>
       ) : (
         <div className="mo-main">

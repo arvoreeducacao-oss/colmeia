@@ -1,4 +1,4 @@
-import { Chat, Check, CheckCircle, Lock, WarningCircle, X } from '@phosphor-icons/react'
+import { Check, X } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -7,6 +7,7 @@ import { useSession } from '../../session/session-context.js'
 import { messages as shellMessages } from '../../shell/messages.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Button } from '../../ui/button.js'
+import { ChatCircleIcon, CheckCircleIcon, LockSimpleIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import {
@@ -40,9 +41,9 @@ export function SlackResultNotice({ result, onClose }: { result: SlackResult; on
   return (
     <div className={ok ? 'sl-notice ok' : 'sl-notice err'} role={ok ? 'status' : 'alert'}>
       {ok ? (
-        <CheckCircle className="sl-notice-icon" weight="fill" aria-hidden="true" />
+        <CheckCircleIcon className="sl-notice-icon" weight="fill" aria-hidden="true" />
       ) : (
-        <WarningCircle className="sl-notice-icon" weight="fill" aria-hidden="true" />
+        <WarningCircleIcon className="sl-notice-icon" weight="fill" aria-hidden="true" />
       )}
       <p>
         <b>{text.title}</b>
@@ -79,7 +80,7 @@ export function useSlackResult(): [SlackResult | null, () => void] {
 function Logo() {
   return (
     <span className="sl-logo">
-      <Chat weight="fill" aria-hidden="true" />
+      <ChatCircleIcon weight="fill" aria-hidden="true" />
     </span>
   )
 }
@@ -210,7 +211,9 @@ function ReadingItem({
   return (
     <li className="sl-item">
       {icon === 'ok' ? <Check className="sl-icon ok" weight="bold" aria-hidden="true" /> : null}
-      {icon === 'locked' ? <Lock className="sl-icon locked" weight="fill" aria-hidden="true" /> : null}
+      {icon === 'locked' ? (
+        <LockSimpleIcon className="sl-icon locked" weight="fill" aria-hidden="true" />
+      ) : null}
       {icon === 'never' ? <X className="sl-icon never" weight="bold" aria-hidden="true" /> : null}
       <span>
         {title}

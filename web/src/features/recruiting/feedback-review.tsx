@@ -1,4 +1,4 @@
-import { CaretLeft, CaretRight, CheckCircle, LockSimple } from '@phosphor-icons/react'
+import { CaretLeft, CaretRight } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link, useBlocker, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -10,6 +10,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { CheckCircleIcon, LockSimpleIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { WaitingFeedback, WaitingFeedbackItem } from './api/schemas.js'
 import { formatClock, formatScore } from './format.js'
@@ -274,7 +275,7 @@ export function FeedbackReviewView({
         {bar}
         <div className="e-body rc-fb-empty">
           <EmptyState
-            icon={CheckCircle}
+            icon={CheckCircleIcon}
             title={text.empty.title}
             text={sent > 0 ? plural(sent, text.empty.sent) : text.empty.text}
             action={<ButtonLink to={rejectionsPath(openingId)}>{text.empty.action}</ButtonLink>}
@@ -459,7 +460,7 @@ export function FeedbackReviewPage() {
         {status === 403 ? (
           <div className="e-body">
             <EmptyState
-              icon={LockSimple}
+              icon={LockSimpleIcon}
               title={text.forbidden.title}
               text={text.forbidden.text}
               action={
@@ -470,7 +471,7 @@ export function FeedbackReviewPage() {
         ) : status === 404 ? (
           <div className="e-body">
             <EmptyState
-              icon={LockSimple}
+              icon={LockSimpleIcon}
               title={messages.opening.notFound.title}
               text={messages.opening.notFound.text}
               action={<ButtonLink to="/openings">{messages.opening.backToOpenings}</ButtonLink>}

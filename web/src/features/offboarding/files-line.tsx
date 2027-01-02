@@ -1,8 +1,8 @@
-import { Folder } from '@phosphor-icons/react'
 import { addDays } from '../../../../src/flows/model.js'
 import { DAYS_UNTIL_DELETION, filesAreSettled } from '../../../../src/offboarding/model.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { FolderIcon } from '../../ui/icons.js'
 import { clock, localDate } from '../admission/view.js'
 import { markFilesSaved } from './api.js'
 import type { LeftFiles } from './cutoff.js'
@@ -59,7 +59,7 @@ export function LeaverFilesLine({
   return (
     <div className="of-cuts">
       <div className="of-cut is-open of-mail">
-        <Folder aria-hidden="true" />
+        <FolderIcon aria-hidden="true" />
         <div>
           <b>{title}</b>
           {note ? <p>{note}</p> : null}

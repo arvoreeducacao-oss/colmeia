@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import { announceChange, useResource } from '../../api/use-resource.js'
@@ -7,6 +6,7 @@ import type { Session } from '../../session/session.js'
 import { AiMark } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { localToday, monthsBetween, tenure } from '../people/format.js'
 import {
   type AnswerValue,
@@ -81,7 +81,7 @@ export function StandoutCard({
   const date = day(signal.readAt)
   const problem = failed ? (
     <p className="so-problem" role="alert">
-      <WarningCircle aria-hidden="true" />
+      <WarningCircleIcon aria-hidden="true" />
       {text.failed}
     </p>
   ) : null

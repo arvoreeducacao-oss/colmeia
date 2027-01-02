@@ -1,4 +1,3 @@
-import { Handshake } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useCallback, useId, useState } from 'react'
 import { Link } from 'react-router'
 import type { Profile } from '../../../../src/profile/profile.js'
@@ -9,6 +8,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { HandshakeIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { RadioGroup } from '../../ui/radio-group.js'
@@ -349,7 +349,7 @@ export function JourneyScreen({
   const hasMain =
     sent || hasOwn || settled !== null || journey.checkins.length > 0 || journey.messages.length > 0
   if (!hasMain && !hasSide) {
-    return <EmptyState icon={Handshake} title={text.empty.title} text={text.empty.text} />
+    return <EmptyState icon={HandshakeIcon} title={text.empty.title} text={text.empty.text} />
   }
   if (!hasMain) {
     return (

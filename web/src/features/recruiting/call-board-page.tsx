@@ -1,4 +1,3 @@
-import { LockKey, Phone } from '@phosphor-icons/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -6,6 +5,7 @@ import { pageTitle } from '../../shell/page-header.js'
 import { Button } from '../../ui/button.js'
 import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { LockKeyIcon, PhoneIcon } from '../../ui/icons.js'
 import { ListLink, useUrlFilters } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { Select } from '../../ui/select.js'
@@ -225,7 +225,7 @@ export function CallBoardView({
           ) : null}
         </>
       ) : (
-        <EmptyState icon={Phone} title={text.empty.title} text={text.empty.text} />
+        <EmptyState icon={PhoneIcon} title={text.empty.title} text={text.empty.text} />
       )}
     </div>
   )
@@ -269,7 +269,7 @@ export function CallBoardPage() {
     if (state.error instanceof ApiError && state.error.status === 403)
       return (
         <div className="e-body">
-          <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+          <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
         </div>
       )
     return <LoadError onRetry={reload} />

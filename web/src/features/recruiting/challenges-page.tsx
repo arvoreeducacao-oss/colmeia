@@ -1,4 +1,4 @@
-import { Code, LockKey, Plus, Trash } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -9,6 +9,7 @@ import { Chip } from '../../ui/chip.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { CodeIcon, LockKeyIcon, TrashIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -141,7 +142,7 @@ function FilesEditor({
                 aria-label={interpolate(form.removeFile, { number: index + 1 })}
                 onClick={() => onChange(rows.filter((_, at) => at !== index))}
               >
-                <Trash aria-hidden="true" />
+                <TrashIcon aria-hidden="true" />
               </Button>
             ) : null}
           </div>
@@ -211,7 +212,7 @@ export function ChecksEditor({
                 aria-label={interpolate(form.removeCheck, { number: index + 1 })}
                 onClick={() => onChange(rows.filter((_, at) => at !== index))}
               >
-                <Trash aria-hidden="true" />
+                <TrashIcon aria-hidden="true" />
               </Button>
             ) : null}
           </div>
@@ -398,7 +399,7 @@ export function ChallengesView({
       ) : null}
       {challenges.length === 0 ? (
         adding ? null : (
-          <EmptyState icon={Code} title={text.empty.title} text={text.empty.text} />
+          <EmptyState icon={CodeIcon} title={text.empty.title} text={text.empty.text} />
         )
       ) : (
         <ChallengeList challenges={challenges} />
@@ -557,7 +558,7 @@ export function LiveNowSection() {
 export function ChallengesLink() {
   return (
     <ButtonLink to={codingPath} size="sm" variant="tertiary">
-      <Code aria-hidden="true" />
+      <CodeIcon aria-hidden="true" />
       {messages.codingBoard.nav.title}
     </ButtonLink>
   )
@@ -625,7 +626,7 @@ export function ChallengesPage() {
       if (state.error instanceof ApiError && state.error.status === 403) {
         return (
           <div className="e-body">
-            <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+            <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
           </div>
         )
       }

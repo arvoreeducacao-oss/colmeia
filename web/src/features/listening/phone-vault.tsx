@@ -1,4 +1,4 @@
-import { CaretRight, Check, Clock, type Icon, Key, LockKey, ShieldWarning } from '@phosphor-icons/react'
+import { CaretRight, Check, type Icon } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect } from 'react'
 import { Link } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -13,6 +13,7 @@ import { useSession } from '../../session/session-context.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { HoldNote } from '../../ui/hold.js'
+import { ClockIcon, KeyIcon, LockKeyIcon, ShieldWarningIcon } from '../../ui/icons.js'
 import type { PersonBrief } from './api.js'
 import type { KeyStatus, Recovery } from './e2e-api.js'
 import { inboxRoute, recoverRoute, recoveryRoute, recoverySetupRoute } from './listening-routes.js'
@@ -127,7 +128,7 @@ export function UnlockView({
     >
       {problem === 'mismatch' ? (
         <div className="lst-alert" role="alert">
-          <ShieldWarning weight="bold" aria-hidden="true" />
+          <ShieldWarningIcon weight="bold" aria-hidden="true" />
           <p>
             <b>{text.unlock.mismatchTitle}</b>
             {text.unlock.mismatchText}
@@ -135,7 +136,7 @@ export function UnlockView({
         </div>
       ) : null}
       <Intro
-        icon={LockKey}
+        icon={LockKeyIcon}
         title={text.unlock.title}
         lead={way === 'pin' ? text.unlock.lead : text.unlock.phraseLead}
       />
@@ -157,7 +158,7 @@ export function UnlockView({
       <div className="phn-send">
         <FormError>{errors.form}</FormError>
         <Button type="submit" variant="primary" disabled={busy}>
-          <Key weight="bold" aria-hidden="true" />
+          <KeyIcon weight="bold" aria-hidden="true" />
           {busy ? text.unlock.busy : text.unlock.submit}
         </Button>
       </div>
@@ -223,11 +224,11 @@ function SetupScreen({
   }, [problem])
   const recover = purpose === 'recover'
   if (recover && !holder)
-    return <PhoneEmpty icon={Key} title={text.recover.title} text={text.recover.leadNoName} />
+    return <PhoneEmpty icon={KeyIcon} title={text.recover.title} text={text.recover.leadNoName} />
   if (phase === 'unsupported')
     return (
       <div className="phn-form">
-        <Intro icon={Key} title={text.setup.unsupportedTitle} lead={text.setup.unsupportedLead} />
+        <Intro icon={KeyIcon} title={text.setup.unsupportedTitle} lead={text.setup.unsupportedLead} />
         <p className="phn-form-note" role="status">
           {setup.copied === 'done' ? text.setup.addressCopied : null}
           {setup.copied === 'failed' ? text.setup.addressFailed : null}
@@ -301,7 +302,7 @@ function SetupScreen({
         <FormError>{short || mismatch ? null : problemText}</FormError>
         {phase === 'device' ? (
           <Button type="submit" variant="primary" disabled={setup.busy}>
-            <Key weight="bold" aria-hidden="true" />
+            <KeyIcon weight="bold" aria-hidden="true" />
             {setup.busy ? text.setup.deviceBusy : text.setup.deviceButton}
           </Button>
         ) : (
@@ -338,7 +339,7 @@ export function PendingView({
   return (
     <div className="phn-form">
       <Intro
-        icon={Clock}
+        icon={ClockIcon}
         title={text.pending.title}
         lead={holder ? interpolate(text.pending.text, { name: holder.name }) : text.pending.textNoName}
       />

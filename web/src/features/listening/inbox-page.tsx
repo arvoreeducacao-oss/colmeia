@@ -1,4 +1,3 @@
-import { Ear, LockKey } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
@@ -11,6 +10,7 @@ import { ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { EarIcon, LockKeyIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -84,7 +84,7 @@ export function ReportsTable({
   const rows = sortReports(filterReports(reports, filter, query))
   if (rows.length === 0) {
     const empty = query.trim() ? text.empty.search : text.empty[filter]
-    return <EmptyState icon={Ear} title={empty.title} text={empty.text} />
+    return <EmptyState icon={EarIcon} title={empty.title} text={empty.text} />
   }
   return (
     <div className="ls-table-wrap">
@@ -227,7 +227,7 @@ function DeskInboxPage() {
         {forbidden(resource) ? (
           <>
             <VaultHolderOnly />
-            <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+            <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
           </>
         ) : (
           <>

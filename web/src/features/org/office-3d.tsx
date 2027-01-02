@@ -1,10 +1,4 @@
-import {
-  ArrowClockwise,
-  ArrowCounterClockwise,
-  ArrowsOutLineHorizontal,
-  Minus,
-  Plus,
-} from '@phosphor-icons/react'
+import { ArrowsOutLineHorizontal, Minus, Plus } from '@phosphor-icons/react'
 import {
   type KeyboardEvent,
   type PointerEvent,
@@ -18,6 +12,7 @@ import { createPortal } from 'react-dom'
 import type { MapFloor, Room } from '../../../../src/org/office.js'
 import { interpolate } from '../../i18n/format.js'
 import { Avatar } from '../../ui/avatar.js'
+import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon } from '../../ui/icons.js'
 import { type DeskPicking, deskTitle, planSummary, roomDetails } from './floor-plan.js'
 import { messages } from './messages.js'
 import { officeModel, type SceneLabel, sceneLabel } from './office-scene.js'
@@ -435,7 +430,7 @@ export default function Office3D({
           title={text.turnLeft}
           onClick={() => stage.current?.turnBy({ azimuth: -turnStep, polar: 0 })}
         >
-          <ArrowCounterClockwise aria-hidden="true" />
+          <ArrowCounterClockwiseIcon aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -443,7 +438,7 @@ export default function Office3D({
           title={text.turnRight}
           onClick={() => stage.current?.turnBy({ azimuth: turnStep, polar: 0 })}
         >
-          <ArrowClockwise aria-hidden="true" />
+          <ArrowClockwiseIcon aria-hidden="true" />
         </button>
         <button
           type="button"

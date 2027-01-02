@@ -1,4 +1,4 @@
-import { ChatText, LinkSimple, Paperclip, Phone, User } from '@phosphor-icons/react'
+import { ChatCircleTextIcon, LinkIcon, PaperclipIcon, PhoneIcon, UserIcon } from '../../ui/icons.js'
 import type { CallCard, Card, ChatCard, EmailCard } from './api.js'
 import { messages } from './messages.js'
 import { Pin, plainText, type RichMode, RichText, withKeys } from './rich-text.js'
@@ -26,7 +26,7 @@ function Attachment({ card, mode }: { card: EmailCard; mode: RichMode }) {
     .join(' ')
   const inner = (
     <>
-      <Paperclip aria-hidden="true" className="lr-attach-icon" />
+      <PaperclipIcon aria-hidden="true" className="lr-attach-icon" />
       <span className="e-visually-hidden">{messages.lesson.card.attachment}: </span>
       <span className="lr-attach-name">{attachment.text}</span>
       {tone && attachment.clue !== undefined ? <Pin n={attachment.clue} tone={tone} /> : null}
@@ -75,7 +75,7 @@ function EmailCardView({ card, mode }: { card: EmailCard; mode: RichMode }) {
           <>
             <span className="lr-mail-button">{card.button.label}</span>
             <p className="lr-mail-link">
-              <LinkSimple aria-hidden="true" className="lr-mail-link-icon" />
+              <LinkIcon aria-hidden="true" className="lr-mail-link-icon" />
               <span className="e-visually-hidden">{messages.lesson.card.link}: </span>
               <span className="lr-mail-url">
                 <RichText value={card.button.url} mode={mode} />
@@ -90,7 +90,7 @@ function EmailCardView({ card, mode }: { card: EmailCard; mode: RichMode }) {
 
 function ChatCardView({ card, mode }: { card: ChatCard; mode: RichMode }) {
   const sms = card.channel === 'sms'
-  const Icon = sms ? ChatText : User
+  const Icon = sms ? ChatCircleTextIcon : UserIcon
   return (
     <article className="lr-msgcard">
       <header className="lr-chat-head">
@@ -134,7 +134,7 @@ function CallCardView({ card, mode }: { card: CallCard; mode: RichMode }) {
     <article className="lr-msgcard">
       <header className="lr-chat-head">
         <span className="lr-call-avatar" aria-hidden="true">
-          <Phone weight="fill" />
+          <PhoneIcon weight="fill" />
         </span>
         <div className="lr-mail-who">
           <p className="lr-mail-name">

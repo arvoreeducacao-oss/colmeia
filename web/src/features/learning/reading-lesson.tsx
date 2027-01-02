@@ -1,6 +1,7 @@
-import { ArrowSquareOut, FileText, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { Button } from '../../ui/button.js'
+import { ArrowSquareOutIcon, FileTextIcon } from '../../ui/icons.js'
 import type { LessonView } from './api.js'
 import { buildMessages } from './build-messages.js'
 import { messages } from './messages.js'
@@ -10,12 +11,12 @@ const t = buildMessages.lesson
 export function OutsideLink({ url, label }: { url: string; label: string }) {
   return (
     <a className="lr-material" href={url} target="_blank" rel="noreferrer">
-      <FileText aria-hidden="true" />
+      <FileTextIcon aria-hidden="true" />
       <span className="lr-material-text">
         <span className="lr-material-title">{label}</span>
         <span className="lr-material-detail">{URL.canParse(url) ? new URL(url).hostname : null}</span>
       </span>
-      <ArrowSquareOut aria-hidden="true" />
+      <ArrowSquareOutIcon aria-hidden="true" />
       <span className="e-visually-hidden">, {t.opensTab}</span>
     </a>
   )
@@ -41,7 +42,7 @@ export function ReadingLesson({
       </div>
       <div className="lr-stage lr-stage-video">
         <p className="lr-eyebrow">
-          <FileText aria-hidden="true" />
+          <FileTextIcon aria-hidden="true" />
           {t.material}
         </p>
         <h1 className="lr-prompt">{view.lesson.title}</h1>

@@ -1,7 +1,8 @@
-import { CaretRight, Phone } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { ButtonLink } from '../../ui/button.js'
+import { PhoneIcon } from '../../ui/icons.js'
 import { messages } from './messages.js'
 import { ExampleDataTag } from './recruiting-context.js'
 
@@ -70,7 +71,7 @@ export function CallNav({ place }: { place: CallPlace }) {
 export function CallBoardLink() {
   return (
     <ButtonLink to={callBoardPath} size="sm" variant="tertiary">
-      <Phone aria-hidden="true" />
+      <PhoneIcon aria-hidden="true" />
       {text.action}
     </ButtonLink>
   )

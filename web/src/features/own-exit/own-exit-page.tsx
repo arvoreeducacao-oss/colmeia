@@ -1,4 +1,4 @@
-import { CaretRight, SignOut } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type FormEvent, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { SignOutIcon } from '../../ui/icons.js'
 import { Input, Textarea } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -315,7 +316,7 @@ export function OwnExitSent({
 export function OwnExitClosed({ cancelled = false }: { cancelled?: boolean }) {
   return (
     <EmptyState
-      icon={SignOut}
+      icon={SignOutIcon}
       title={cancelled ? t.closed.cancelled : t.closed.title}
       text={t.closed.text}
       action={<ButtonLink to="/me/requests">{t.closed.back}</ButtonLink>}

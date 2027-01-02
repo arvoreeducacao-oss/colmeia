@@ -1,6 +1,7 @@
-import { Check, CheckCircle, ShieldCheck, ShieldWarning, XCircle } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Checkbox } from '../../ui/checkbox.js'
+import { CheckCircleIcon, ShieldCheckIcon, ShieldWarningIcon, XCircleIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import type { Answer, Framing, Question } from './api.js'
 import { CardView } from './cards.js'
@@ -46,7 +47,11 @@ function Options({ question, selection, onSelect, checked }: Omit<Props, 'framin
           label: (
             <>
               <span className="tk-dot" aria-hidden="true">
-                {right ? <CheckCircle weight="fill" /> : checked && picked ? <XCircle weight="fill" /> : null}
+                {right ? (
+                  <CheckCircleIcon weight="fill" />
+                ) : checked && picked ? (
+                  <XCircleIcon weight="fill" />
+                ) : null}
               </span>
               <span>{option}</span>
             </>
@@ -123,8 +128,8 @@ export function JudgeChoice({
       value={selection.verdict}
       onChange={(verdict) => onSelect({ ...selection, verdict })}
       options={[
-        { verdict: 'safe' as const, label: words.safe, Icon: ShieldCheck },
-        { verdict: 'risky' as const, label: words.risky, Icon: ShieldWarning },
+        { verdict: 'safe' as const, label: words.safe, Icon: ShieldCheckIcon },
+        { verdict: 'risky' as const, label: words.risky, Icon: ShieldWarningIcon },
       ].map(({ verdict, label, Icon }) => ({
         value: verdict,
         className: 'tk-option',

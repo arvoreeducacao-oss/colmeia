@@ -1,8 +1,8 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { formatCalendarDate, interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { localDate } from '../admission/view.js'
@@ -176,7 +176,7 @@ export function ContactLine({
       ) : null}
       {state === 'failed' ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {t.failed}
         </p>
       ) : null}

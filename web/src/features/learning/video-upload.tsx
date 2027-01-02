@@ -1,8 +1,8 @@
-import { CheckCircle } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { FileDrop } from '../../ui/file-drop.js'
+import { CheckCircleIcon } from '../../ui/icons.js'
 import { buildMessages } from './build-messages.js'
 import { maxVideoBytes, minutesOf, readVideo, sendVideo } from './video-upload-api.js'
 
@@ -91,7 +91,7 @@ export function VideoUpload({
     return (
       <div className="lr-upload lr-upload-done">
         <p className="lr-upload-name">
-          <CheckCircle weight="fill" aria-hidden="true" />
+          <CheckCircleIcon weight="fill" aria-hidden="true" />
           {name ?? t.stored}
         </p>
         <Button size="sm" variant="quiet" onClick={() => onFile(null, null)}>

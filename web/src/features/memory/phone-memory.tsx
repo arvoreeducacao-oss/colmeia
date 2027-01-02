@@ -1,4 +1,4 @@
-import { Plus, Trash } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate } from '../../i18n/format.js'
@@ -17,6 +17,7 @@ import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { HoldNote } from '../../ui/hold.js'
+import { TrashIcon } from '../../ui/icons.js'
 import { localToday } from '../people/format.js'
 import {
   loadMemory,
@@ -111,7 +112,7 @@ export function PhoneMemoryView({
                       aria-label={interpolate(t.removeLabel.self, { text: note.text })}
                       onClick={() => onRemove(note)}
                     >
-                      <Trash weight="bold" aria-hidden="true" />
+                      <TrashIcon weight="bold" aria-hidden="true" />
                     </button>
                   }
                 />

@@ -1,4 +1,4 @@
-import { CheckCircle, EnvelopeSimple, SlackLogo } from '@phosphor-icons/react'
+import { SlackLogo } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 import {
@@ -17,6 +17,7 @@ import {
 import { ApiError } from '../../api/fetch-json.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { CheckCircleIcon, EnvelopeSimpleIcon } from '../../ui/icons.js'
 import { runStep, type StepView } from '../admission/api.js'
 import { byAction, clock, localDate } from '../admission/view.js'
 import { askApprovalAgain, type CutCommand, runCut } from './api.js'
@@ -26,7 +27,7 @@ import { firstName } from './view.js'
 const text = messages.cutoff
 const HOUR = 60 * 60 * 1000
 
-const icons = { google: EnvelopeSimple, slack: SlackLogo } as const
+const icons = { google: EnvelopeSimpleIcon, slack: SlackLogo } as const
 
 const panels: Record<CutSystem, string> = {
   google: 'https://admin.google.com/ac/users',
@@ -245,7 +246,7 @@ function ApprovalRow({
   }
   return (
     <li className="of-cut is-open">
-      <CheckCircle aria-hidden="true" />
+      <CheckCircleIcon aria-hidden="true" />
       <div>
         <b>{words[approval.status === 'waiting_ok' ? 'waiting' : approval.status]}</b>
         <p>{approvalText(approval, peopleTeam, mail)}</p>

@@ -1,4 +1,4 @@
-import { CaretRight, CheckCircle, Handshake, IconContext, LockSimple } from '@phosphor-icons/react'
+import { CaretRight, IconContext } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import type { Profile } from '../../../../src/profile/profile.js'
@@ -19,6 +19,7 @@ import { ChatsIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { CheckCircleIcon, HandshakeIcon, LockSimpleIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { loadMine } from '../learning/api.js'
@@ -118,7 +119,7 @@ function ContentRow({ content, today }: { content: JourneyContent; today: string
     return (
       <li>
         <div className="phn-row">
-          <LockSimple aria-hidden="true" />
+          <LockSimpleIcon aria-hidden="true" />
           {body(`${facts}, ${lowered(contentMark(content).label)}`)}
         </div>
       </li>
@@ -134,7 +135,7 @@ function ContentRow({ content, today }: { content: JourneyContent; today: string
     <li>
       <Link className="phn-row" to={lessonHref(content)}>
         {seen ? (
-          <CheckCircle className="jn-seen" weight="fill" aria-hidden="true" />
+          <CheckCircleIcon className="jn-seen" weight="fill" aria-hidden="true" />
         ) : (
           <KindIcon kind={content.kind} />
         )}
@@ -404,7 +405,7 @@ export function JourneyParts({
     journey.checkins.length === 0 &&
     journey.messages.length === 0 &&
     linksIn(links, 'journey').length === 0
-  if (nothing) return <PhoneEmpty icon={Handshake} title={text.empty.title} text={text.empty.text} />
+  if (nothing) return <PhoneEmpty icon={HandshakeIcon} title={text.empty.title} text={text.empty.text} />
   return (
     <IconContext.Provider value={{ weight: 'bold' }}>
       <Head own={own} today={today} startDate={startDate} />

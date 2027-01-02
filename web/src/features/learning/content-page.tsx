@@ -1,10 +1,11 @@
-import { ArrowLeft, ListChecks } from '@phosphor-icons/react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
 import { plural } from '../../i18n/format.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ListChecksIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { loadTrackContent, type TrackContent } from './content-api.js'
 import { contentMessages } from './content-messages.js'
@@ -15,7 +16,8 @@ const t = contentMessages
 
 export function ContentView({ content }: { content: TrackContent }) {
   const { lessons } = content
-  if (lessons.length === 0) return <EmptyState icon={ListChecks} title={t.empty.title} text={t.empty.text} />
+  if (lessons.length === 0)
+    return <EmptyState icon={ListChecksIcon} title={t.empty.title} text={t.empty.text} />
   const total = lessons.reduce((sum, lesson) => sum + lesson.questions.length, 0)
   return (
     <>

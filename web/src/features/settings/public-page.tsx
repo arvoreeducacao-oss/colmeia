@@ -1,4 +1,3 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { useRef, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate } from '../../i18n/format.js'
@@ -8,6 +7,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { AllSaved } from '../../ui/all-saved.js'
 import { Button } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -321,7 +321,7 @@ export function PublicPageBody({
             />
             {problems.name ? (
               <span className="e-field-error">
-                <WarningCircle weight="fill" aria-hidden="true" />
+                <WarningCircleIcon weight="fill" aria-hidden="true" />
                 {t.nameRequired}
               </span>
             ) : null}
@@ -340,7 +340,7 @@ export function PublicPageBody({
           </ul>
           {state === 'image_failed' ? (
             <p className="pp-problem" role="alert">
-              <WarningCircle aria-hidden="true" />
+              <WarningCircleIcon aria-hidden="true" />
               {t.identity.imageFailed}
             </p>
           ) : null}
@@ -383,7 +383,7 @@ export function PublicPageBody({
                   </span>
                   {error ? (
                     <span className="e-field-error">
-                      <WarningCircle weight="fill" aria-hidden="true" />
+                      <WarningCircleIcon weight="fill" aria-hidden="true" />
                       {error}
                     </span>
                   ) : null}
@@ -450,7 +450,7 @@ export function PublicPageBody({
           <div className="pp-actions">
             {state === 'failed' ? (
               <p className="pp-problem" role="alert">
-                <WarningCircle aria-hidden="true" />
+                <WarningCircleIcon aria-hidden="true" />
                 {t.failed}
               </p>
             ) : null}

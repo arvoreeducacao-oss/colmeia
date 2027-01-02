@@ -1,4 +1,3 @@
-import { ArrowCounterClockwise, ClockCounterClockwise, Sparkle } from '@phosphor-icons/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import {
   defaultGuide,
@@ -10,6 +9,7 @@ import {
 } from '../../../../src/offboarding/script-guide.js'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { ArrowCounterClockwiseIcon, ClockCounterClockwiseIcon, SparkleIcon } from '../../ui/icons.js'
 import { Textarea } from '../../ui/input.js'
 import { type FlowDefinition, loadScriptExample, type TemplateVersion } from './api.js'
 import { messages } from './messages.js'
@@ -201,12 +201,12 @@ function Guide({
           aria-busy={state === 'busy' || undefined}
           onClick={() => void show()}
         >
-          <Sparkle aria-hidden="true" />
+          <SparkleIcon aria-hidden="true" />
           {state === 'busy' ? t.writing : t.example}
         </Button>
         {body === defaultGuide(definition, decidedBy) ? null : (
           <Button size="sm" variant="quiet" onClick={() => change(defaultGuide(definition, decidedBy))}>
-            <ArrowCounterClockwise aria-hidden="true" />
+            <ArrowCounterClockwiseIcon aria-hidden="true" />
             {t.restore}
           </Button>
         )}
@@ -217,7 +217,7 @@ function Guide({
             aria-expanded={showPast}
             onClick={() => setShowPast((value) => !value)}
           >
-            <ClockCounterClockwise aria-hidden="true" />
+            <ClockCounterClockwiseIcon aria-hidden="true" />
             {t.history}
           </Button>
         ) : null}

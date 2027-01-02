@@ -32,6 +32,7 @@ Write everything as if anyone could read it.
 - No code comments.
 - Text that people read on screen is Brazilian Portuguese and lives in the web i18n files.
 - The inbox, conversations, people, time off, office, tracks, apps, settings, search and writing have their own drawings in `web/src/ui/bar-icons.tsx`. Use them on the phone and on the computer, never the Phosphor icon for the same thing.
+- Every other icon with a drawing in `web/src/ui/icon-drawings.ts` comes from `web/src/ui/icons.tsx`. Phosphor stays for what has no drawing: arrows, carets, plus, check, close and brand logos.
 - Every pull request has tests for the behavior it adds. Run `pnpm lint` and `pnpm test` before you push.
 - The CI starts the real server with fictional settings and no network (`pnpm boot:check`, needs `TEST_DATABASE_URL`). A new integration gets its fictional setting in `src/boot-check/settings.ts`.
 - Small pull requests. Merge when the CI is green.

@@ -1,4 +1,4 @@
-import { CaretUpDown, SignOut } from '@phosphor-icons/react'
+import { CaretUpDown } from '@phosphor-icons/react'
 import { Link } from 'react-router'
 import { displayName, type Session } from '../session/session.js'
 import { Avatar } from '../ui/avatar.js'
@@ -9,6 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu.js'
+import { SignOutIcon } from '../ui/icons.js'
 import { StatusDot } from '../ui/status-dot.js'
 import { BrandMark } from './brand-mark.js'
 import { messages } from './messages.js'
@@ -105,7 +106,7 @@ function AccountMenu({
         })}
         {items.length > 0 ? <DropdownMenuSeparator /> : null}
         <DropdownMenuItem onSelect={onSignOut}>
-          <SignOut aria-hidden="true" />
+          <SignOutIcon aria-hidden="true" />
           {messages.signOut}
         </DropdownMenuItem>
       </DropdownMenuContent>

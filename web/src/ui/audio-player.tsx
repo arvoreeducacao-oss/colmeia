@@ -1,7 +1,7 @@
-import { Pause, Play } from '@phosphor-icons/react'
 import { type KeyboardEvent, type PointerEvent, type Ref, useImperativeHandle, useRef, useState } from 'react'
 import { interpolate } from '../i18n/format.js'
 import { Button } from './button.js'
+import { PauseIcon, PlayIcon } from './icons.js'
 import { messages } from './messages.js'
 
 const text = messages.audio
@@ -129,7 +129,11 @@ export function AudioPlayer({
         disabled={failed}
         onClick={toggle}
       >
-        {playing ? <Pause weight="fill" aria-hidden="true" /> : <Play weight="fill" aria-hidden="true" />}
+        {playing ? (
+          <PauseIcon weight="fill" aria-hidden="true" />
+        ) : (
+          <PlayIcon weight="fill" aria-hidden="true" />
+        )}
       </Button>
       <div
         className="e-audio-track"

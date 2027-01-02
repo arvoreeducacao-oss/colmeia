@@ -1,17 +1,4 @@
-import {
-  CheckCircle,
-  Diamond,
-  Fire,
-  Heart,
-  HeartBreak,
-  LockSimple,
-  ShieldCheck,
-  ShieldWarning,
-  Target,
-  Trophy,
-  X,
-  XCircle,
-} from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -21,6 +8,19 @@ import { pageTitle } from '../../shell/page-header.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { DrawnCheck } from '../../ui/drawn-check.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import {
+  CheckCircleIcon,
+  DiamondIcon,
+  FireIcon,
+  HeartBreakIcon,
+  HeartIcon,
+  LockSimpleIcon,
+  ShieldCheckIcon,
+  ShieldWarningIcon,
+  TargetIcon,
+  TrophyIcon,
+  XCircleIcon,
+} from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import {
   type Answer,
@@ -69,7 +69,7 @@ function Feedback({
   framing: Framing
   lives: number | null
 }) {
-  const Icon = correct ? CheckCircle : XCircle
+  const Icon = correct ? CheckCircleIcon : XCircleIcon
   const answer = correct ? null : rightAnswerText(question)
   return (
     <div className={correct ? 'lr-verdict lr-verdict-right' : 'lr-verdict lr-verdict-wrong'}>
@@ -99,8 +99,8 @@ function JudgeButtons({
 }) {
   const words = wordsFor(framing)
   const choices = [
-    { verdict: 'safe' as const, label: words.safe, Icon: ShieldCheck },
-    { verdict: 'risky' as const, label: words.risky, Icon: ShieldWarning },
+    { verdict: 'safe' as const, label: words.safe, Icon: ShieldCheckIcon },
+    { verdict: 'risky' as const, label: words.risky, Icon: ShieldWarningIcon },
   ]
   return (
     <fieldset className="lr-judge">
@@ -144,7 +144,7 @@ function Finished({ view, done, flow }: { view: LessonView; done: LessonDone; fl
   return (
     <div className="lr-finished">
       <span className={trophy ? 'lr-finished-mark lr-finished-trophy' : 'lr-finished-mark'}>
-        {trophy ? <Trophy weight="fill" aria-hidden="true" /> : <DrawnCheck />}
+        {trophy ? <TrophyIcon weight="fill" aria-hidden="true" /> : <DrawnCheck />}
       </span>
       <h1 className="lr-finished-title">
         {view.lesson.survey
@@ -158,7 +158,7 @@ function Finished({ view, done, flow }: { view: LessonView; done: LessonDone; fl
         {done.points ? (
           <div className="lr-tile">
             <dt>
-              <Diamond weight="fill" aria-hidden="true" />
+              <DiamondIcon weight="fill" aria-hidden="true" />
               {messages.lesson.done.pointsLabel}
             </dt>
             <dd>{interpolate(messages.lesson.done.pointsGained, { points: done.points.gained })}</dd>
@@ -167,7 +167,7 @@ function Finished({ view, done, flow }: { view: LessonView; done: LessonDone; fl
         {view.lesson.questions.length === 0 ? null : (
           <div className="lr-tile">
             <dt>
-              <Target aria-hidden="true" />
+              <TargetIcon aria-hidden="true" />
               {messages.lesson.done.firstTryLabel}
             </dt>
             <dd>{firstTryPercent(flow)}%</dd>
@@ -175,7 +175,7 @@ function Finished({ view, done, flow }: { view: LessonView; done: LessonDone; fl
         )}
         <div className="lr-tile lr-tile-streak">
           <dt>
-            <Fire weight="fill" aria-hidden="true" />
+            <FireIcon weight="fill" aria-hidden="true" />
             {messages.lesson.done.streakLabel}
           </dt>
           <dd>{plural(done.streakDays, messages.mine.days)}</dd>
@@ -217,7 +217,7 @@ function OutOfLives({ backTo, onRetry }: { backTo: string; onRetry: () => void }
   return (
     <div className="lr-finished">
       <span className="lr-finished-mark lr-finished-out">
-        <HeartBreak weight="fill" aria-hidden="true" />
+        <HeartBreakIcon weight="fill" aria-hidden="true" />
       </span>
       <h1 className="lr-finished-title" ref={title} tabIndex={-1}>
         {messages.lesson.out.title}
@@ -360,7 +360,7 @@ export function LessonRunner({
         </span>
         {flow.lives === null ? null : (
           <span className="lr-lives" role="img" aria-label={plural(flow.lives, messages.lesson.lives)}>
-            <Heart weight="fill" aria-hidden="true" />
+            <HeartIcon weight="fill" aria-hidden="true" />
             {flow.lives}
           </span>
         )}
@@ -424,7 +424,7 @@ export function LessonRunner({
 function Locked({ trackId }: { trackId: string }) {
   return (
     <EmptyState
-      icon={LockSimple}
+      icon={LockSimpleIcon}
       title={messages.lesson.locked.title}
       text={messages.lesson.locked.text}
       action={<ButtonLink to={trackRoute(trackId)}>{messages.lesson.locked.back}</ButtonLink>}

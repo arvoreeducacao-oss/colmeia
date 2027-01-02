@@ -1,11 +1,4 @@
-import {
-  ArrowSquareOut,
-  ChatCircleText,
-  DotsThree,
-  Swap,
-  UserCircleDashed,
-  UserMinus,
-} from '@phosphor-icons/react'
+import { DotsThree, Swap, UserCircleDashed } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import type { HistoryPart } from '../../../../src/profile/history.js'
@@ -29,6 +22,7 @@ import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ArrowSquareOutIcon, ChatCircleTextIcon, UserMinusIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs.js'
 import { loadReceivedBy } from '../feedback/api.js'
@@ -621,7 +615,7 @@ function MemberMenu({ profile, session }: { profile: Profile; session: Session }
                 setOpen('feedback')
               }}
             >
-              <ChatCircleText weight="bold" aria-hidden="true" />
+              <ChatCircleTextIcon weight="bold" aria-hidden="true" />
               <span className="phn-cut">{t.menu.feedback}</span>
             </button>
           ) : null}
@@ -635,14 +629,14 @@ function MemberMenu({ profile, session }: { profile: Profile; session: Session }
           {here
             ? row(
                 offboardingOf(person.id),
-                <UserMinus weight="bold" aria-hidden="true" />,
+                <UserMinusIcon weight="bold" aria-hidden="true" />,
                 messages.myTeam.offboard.start,
               )
             : null}
           {more
             ? row(
                 `/people/${person.id}`,
-                <ArrowSquareOut weight="bold" aria-hidden="true" />,
+                <ArrowSquareOutIcon weight="bold" aria-hidden="true" />,
                 shellMessages.seeInPeopleOps,
               )
             : null}

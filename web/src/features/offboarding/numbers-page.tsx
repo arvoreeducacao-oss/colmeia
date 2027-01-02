@@ -1,4 +1,3 @@
-import { SignOut } from '@phosphor-icons/react'
 import { type ReactNode, useCallback } from 'react'
 import {
   type ExitCounts,
@@ -10,6 +9,7 @@ import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { SignOutIcon } from '../../ui/icons.js'
 import { useUrlFilters } from '../../ui/list-link.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
@@ -237,7 +237,7 @@ export function ExitNumbersView({
         />
       </div>
       {counts.exits === 0 ? (
-        <EmptyState icon={SignOut} title={t.empty.title} text={t.empty.text} />
+        <EmptyState icon={SignOutIcon} title={t.empty.title} text={t.empty.text} />
       ) : (
         <>
           <Summary counts={counts} period={period} />

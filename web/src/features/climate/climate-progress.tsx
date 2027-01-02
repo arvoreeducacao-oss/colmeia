@@ -1,9 +1,10 @@
-import { Check, Clock, WarningCircle } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { MIN_GROUP_SIZE } from '../../../../src/core/groups.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { AiMark } from '../../ui/ai.js'
 import { localToday } from '../../ui/date.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { ClockIcon, WarningCircleIcon } from '../../ui/icons.js'
 import type { GroupParticipation, SurveyDetail, SurveyResults } from './climate-api.js'
 import { climateMessages } from './climate-messages.js'
 import { groupName, orderGroups } from './climate-results.js'
@@ -170,7 +171,7 @@ type Step = {
   day?: string
 }
 
-const stepIcon = { done: Check, next: Clock, warn: WarningCircle }
+const stepIcon = { done: Check, next: ClockIcon, warn: WarningCircleIcon }
 
 export function planSteps(survey: SurveyDetail, results: SurveyResults | null, today: string): Step[] {
   const t = text.plan

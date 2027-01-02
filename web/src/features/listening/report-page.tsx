@@ -1,4 +1,4 @@
-import { CaretRight, LockKey, ShieldWarning, WarningCircle } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect, useId, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
@@ -9,6 +9,7 @@ import { SearchIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { LockKeyIcon, ShieldWarningIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -183,7 +184,7 @@ function ReplyForm({
       />
       {problem ? (
         <p id={`${id}-problem`} className="ls-problem" role="alert">
-          <WarningCircle aria-hidden="true" />
+          <WarningCircleIcon aria-hidden="true" />
           {problem}
         </p>
       ) : null}
@@ -246,7 +247,7 @@ function SituationBox({
       </div>
       {failed ? (
         <p className="ls-problem" role="alert">
-          <WarningCircle aria-hidden="true" />
+          <WarningCircleIcon aria-hidden="true" />
           {text.actions.failed}
         </p>
       ) : null}
@@ -292,7 +293,7 @@ function Openings({ report }: { report: ReportDetail }) {
       <ul className="ls-openings">
         {refused.map((attempt) => (
           <li key={`${attempt.person?.id ?? 'unknown'}-${attempt.at}`} className="ls-refused">
-            <ShieldWarning aria-hidden="true" />
+            <ShieldWarningIcon aria-hidden="true" />
             <span>
               <b>{attempt.person?.name ?? text.unknownPerson}</b>
               <small>
@@ -428,7 +429,7 @@ function ReportScreen({ reportId }: { reportId: string }) {
       <TopBar title={title} />
       <div className="e-body ls-body">
         {status === 403 ? (
-          <EmptyState icon={LockKey} title={text.forbidden.title} text={text.forbidden.text} />
+          <EmptyState icon={LockKeyIcon} title={text.forbidden.title} text={text.forbidden.text} />
         ) : status === 404 ? (
           <EmptyState
             icon={SearchIcon}

@@ -1,8 +1,9 @@
-import { ArrowSquareOut, Check, Copy } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { AiMark, RollNumber } from '../../ui/ai.js'
 import { Button } from '../../ui/button.js'
+import { ArrowSquareOutIcon, CopyIcon } from '../../ui/icons.js'
 import type { OutreachDraft, Prospect, SendRoom } from './api/schemas.js'
 import { messages } from './messages.js'
 
@@ -184,7 +185,7 @@ function Draft({
                 )
             }}
           >
-            {contact === 'copied' ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            {contact === 'copied' ? <Check aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
             {contact === 'copied' ? text.copiedButton : text.copyOpen}
           </Button>
           <Button size="sm" disabled={busy} onClick={onContacted}>
@@ -241,7 +242,7 @@ function Row({
             rel="noreferrer"
             title={sourceName(prospect.profileUrl)}
           >
-            <ArrowSquareOut aria-hidden="true" />
+            <ArrowSquareOutIcon aria-hidden="true" />
             <span className="e-visually-hidden">
               {interpolate(text.sourceLabel, {
                 name: prospect.name,

@@ -1,4 +1,4 @@
-import { Check, Checks, WarningCircle } from '@phosphor-icons/react'
+import { Check, Checks } from '@phosphor-icons/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { type Resource, useResource } from '../../api/use-resource.js'
@@ -8,6 +8,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { AiMark, RollNumber } from '../../ui/ai.js'
 import { ButtonLink } from '../../ui/button.js'
 import { EmptyState, ErrorState } from '../../ui/empty-state.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Select } from '../../ui/select.js'
 import { Bone } from '../../ui/skeleton.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -106,7 +107,7 @@ function Facts({ facts }: { facts: DecisionView['facts'] }) {
     <ul className="dc-facts">
       {facts.map((fact) => (
         <li key={fact.text} className={fact.tone ? `dc-fact is-${fact.tone}` : 'dc-fact'}>
-          {fact.tone === 'risk' ? <WarningCircle aria-hidden="true" /> : null}
+          {fact.tone === 'risk' ? <WarningCircleIcon aria-hidden="true" /> : null}
           {fact.tone === 'ai' ? <AiMark /> : null}
           {fact.text}
         </li>

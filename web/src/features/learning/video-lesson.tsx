@@ -1,9 +1,10 @@
-import { ArrowSquareOut, FileText, MonitorPlay, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
+import { ArrowSquareOutIcon, FileTextIcon, MonitorPlayIcon } from '../../ui/icons.js'
 import { type LessonVideo, type LessonView, lessonFile } from './api.js'
 import { buildMessages } from './build-messages.js'
 import { embedUrl } from './embed.js'
@@ -153,7 +154,7 @@ export function VideoLesson({
       </div>
       <div className="lr-stage lr-stage-video">
         <p className="lr-eyebrow">
-          <MonitorPlay aria-hidden="true" />
+          <MonitorPlayIcon aria-hidden="true" />
           {interpolate(text.eyebrow, { minutes: plural(video.minutes, messages.minutes) })}
         </p>
         <h1 className="lr-prompt">{view.lesson.title}</h1>
@@ -175,12 +176,12 @@ export function VideoLesson({
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <FileText aria-hidden="true" />
+                    <FileTextIcon aria-hidden="true" />
                     <span className="lr-material-text">
                       <span className="lr-material-title">{material.title}</span>
                       {material.detail ? <span className="lr-material-detail">{material.detail}</span> : null}
                     </span>
-                    <ArrowSquareOut aria-hidden="true" />
+                    <ArrowSquareOutIcon aria-hidden="true" />
                     <span className="e-visually-hidden">, {text.opensTab}</span>
                   </a>
                 </li>

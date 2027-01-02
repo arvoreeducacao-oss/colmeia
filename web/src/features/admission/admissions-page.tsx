@@ -1,4 +1,4 @@
-import { CaretRight, DoorOpen, type Icon, Plus, X } from '@phosphor-icons/react'
+import { CaretRight, type Icon, Plus, X } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { requestStatuses } from '../../../../src/flows/model.js'
@@ -12,6 +12,7 @@ import { byNumber, byText, DataTable, dataColumns } from '../../ui/data-table.js
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { DoorOpenIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { matches } from '../../ui/listbox.js'
 import { ModelHead } from '../../ui/model-head.js'
@@ -181,7 +182,7 @@ export function AdmissionsTable({
   initialFilter,
   copy = text,
   basePath = '/admissions',
-  icon = DoorOpen,
+  icon = DoorOpenIcon,
   expectedDay,
   stateOf,
 }: {
@@ -391,7 +392,8 @@ export function JourneyBoardView({
     (row) => inTab(row, tab) && matches(nameInTitle(row.title), query),
   )
   const columns = useMemo(() => admissionColumns(tab === 'payroll', text, '/admissions'), [tab])
-  if (rows.length === 0) return <EmptyState icon={DoorOpen} title={text.empty.title} text={text.empty.text} />
+  if (rows.length === 0)
+    return <EmptyState icon={DoorOpenIcon} title={text.empty.title} text={text.empty.text} />
   const b = journeysMessages.board
   const tabs: BoardTab[] = payroll ? ['payroll', 'journey', 'closed'] : ['journey', 'closed']
   const none =

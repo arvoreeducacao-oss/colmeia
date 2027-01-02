@@ -1,4 +1,4 @@
-import { CaretRight, Door, PencilSimple } from '@phosphor-icons/react'
+import { CaretRight } from '@phosphor-icons/react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import type { MapFloor, OfficeMap, Room } from '../../../../src/org/office.js'
@@ -12,6 +12,7 @@ import { OfficeIcon, SearchIcon } from '../../ui/bar-icons.js'
 import { ButtonLink } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { DoorIcon, PencilSimpleIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { DeskCard, FreeDesks, MyDeskSummary, MyDeskToast } from './desk-card.js'
 import { type DeskPicking, FloorPlan, roomDetails } from './floor-plan.js'
@@ -91,7 +92,7 @@ export function ResultItem({
           <Avatar name={holder.name} personId={holder.id} size="sm" />
         ) : (
           <span className="office-room-icon" aria-hidden="true">
-            <Door />
+            <DoorIcon />
           </span>
         )}
         <span className="office-item-text">
@@ -116,7 +117,7 @@ export function ResultItem({
 function EditPlanLink() {
   return (
     <ButtonLink to={planEditorPath}>
-      <PencilSimple aria-hidden="true" />
+      <PencilSimpleIcon aria-hidden="true" />
       {text.editPlan}
     </ButtonLink>
   )

@@ -1,4 +1,4 @@
-import { ArrowSquareOut, Check, LockSimple, WarningCircle, X } from '@phosphor-icons/react'
+import { Check, X } from '@phosphor-icons/react'
 import { useCallback } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -11,6 +11,7 @@ import { useOpensInPeopleOps } from '../../shell/nav-context.js'
 import { AiMark } from '../../ui/ai.js'
 import { ChatsIcon } from '../../ui/bar-icons.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ArrowSquareOutIcon, LockSimpleIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { type Conversation, loadConversation, loadLeaders, loadMine, type Mine } from './api.js'
@@ -151,7 +152,7 @@ export function ConversationBody({
           <span>{joinNames(names)}</span>
           {conversation.link ? (
             <a className="ld-original" href={conversation.link} target="_blank" rel="noreferrer noopener">
-              <ArrowSquareOut aria-hidden="true" />
+              <ArrowSquareOutIcon aria-hidden="true" />
               {c.original}
             </a>
           ) : null}
@@ -272,16 +273,16 @@ export function ConversationPage() {
         crumb={{ label: c.crumb, to: '/me/conversations' }}
         meta={
           <span className="ld-lock">
-            <LockSimple aria-hidden="true" />
+            <LockSimpleIcon aria-hidden="true" />
             {c.sealed}
           </span>
         }
       />
       <div className="e-body ld-body">
         {status === 403 ? (
-          <EmptyState icon={LockSimple} title={c.forbidden.title} text={c.forbidden.text} />
+          <EmptyState icon={LockSimpleIcon} title={c.forbidden.title} text={c.forbidden.text} />
         ) : status === 404 ? (
-          <EmptyState icon={WarningCircle} title={c.missing.title} text={c.missing.text} />
+          <EmptyState icon={WarningCircleIcon} title={c.missing.title} text={c.missing.text} />
         ) : (
           <ResourceView resource={resource} loading={c.loading} shape="detail" error={messages.failure}>
             {(conversation) => <ConversationBody conversation={conversation} viewerId={session.person.id} />}

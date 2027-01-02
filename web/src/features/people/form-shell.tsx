@@ -1,6 +1,6 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import { Button } from '../../ui/button.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { messages } from './records-messages.js'
 
 export function FormShell({
@@ -30,7 +30,7 @@ export function FormShell({
       {children}
       {problem ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {problem}
         </p>
       ) : null}

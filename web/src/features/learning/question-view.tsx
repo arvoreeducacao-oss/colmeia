@@ -1,17 +1,16 @@
-import {
-  ArrowBendUpLeft,
-  ChatText,
-  CheckCircle,
-  EnvelopeSimple,
-  type Icon,
-  Lightning,
-  ListChecks,
-  Phone,
-  XCircle,
-} from '@phosphor-icons/react'
+import { ArrowBendUpLeft, type Icon } from '@phosphor-icons/react'
 import { interpolate, plural } from '../../i18n/format.js'
 import { ChatsIcon, SearchIcon } from '../../ui/bar-icons.js'
 import { Checkbox } from '../../ui/checkbox.js'
+import {
+  ChatCircleTextIcon,
+  CheckCircleIcon,
+  EnvelopeSimpleIcon,
+  LightningIcon,
+  ListChecksIcon,
+  PhoneIcon,
+  XCircleIcon,
+} from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import type { Answer, Framing, InboxItem, Question } from './api.js'
 import { CardView } from './cards.js'
@@ -29,9 +28,9 @@ type Props = {
 }
 
 export const channelIcons: Record<string, Icon> = {
-  email: EnvelopeSimple,
-  call: Phone,
-  sms: ChatText,
+  email: EnvelopeSimpleIcon,
+  call: PhoneIcon,
+  sms: ChatCircleTextIcon,
   whatsapp: ChatsIcon,
 }
 
@@ -43,18 +42,18 @@ export function eyebrow(
   switch (question.kind) {
     case 'judge':
       return {
-        icon: channelIcons[question.card.channel] ?? EnvelopeSimple,
+        icon: channelIcons[question.card.channel] ?? EnvelopeSimpleIcon,
         label: wordsFor(framing).question,
         challenge: false,
       }
     case 'choice':
-      return { icon: ListChecks, label: labels.choice, challenge: false }
+      return { icon: ListChecksIcon, label: labels.choice, challenge: false }
     case 'spot':
       return { icon: SearchIcon, label: labels.spot, challenge: false }
     case 'chat':
       return { icon: ChatsIcon, label: labels.chat, challenge: false }
     case 'challenge':
-      return { icon: Lightning, label: labels.challenge, challenge: true }
+      return { icon: LightningIcon, label: labels.challenge, challenge: true }
   }
 }
 
@@ -99,7 +98,7 @@ function Options({ question, selection, onSelect, checked }: Omit<Props, 'framin
             )}
             <span className="lr-option-text">{option}</span>
             {checked && index === question.answer ? (
-              <CheckCircle weight="fill" aria-hidden="true" className="lr-option-right-icon" />
+              <CheckCircleIcon weight="fill" aria-hidden="true" className="lr-option-right-icon" />
             ) : null}
           </>
         ),
@@ -127,9 +126,9 @@ function Inbox({ question, selection, onSelect, checked, framing }: Props) {
       <legend className="e-visually-hidden">{messages.lesson.optionsLabel}</legend>
       {question.items.map((item) => {
         const on = selection.items.includes(item.id)
-        const ChannelIcon = channelIcons[item.channel] ?? EnvelopeSimple
+        const ChannelIcon = channelIcons[item.channel] ?? EnvelopeSimpleIcon
         const tone = item.scam ? 'danger' : 'safe'
-        const VerdictIcon = item.scam ? XCircle : CheckCircle
+        const VerdictIcon = item.scam ? XCircleIcon : CheckCircleIcon
         return (
           <Checkbox
             key={item.id}

@@ -1,4 +1,4 @@
-import { ArrowSquareOut, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { localClock } from '../../../../src/admission/time.js'
 import type { MapFloor, Room } from '../../../../src/org/office.js'
@@ -6,6 +6,7 @@ import type { RoomBooking } from '../../../../src/org/room-booking.js'
 import { interpolate } from '../../i18n/format.js'
 import { WorkingLine } from '../../shell/brand-mark.js'
 import { Button } from '../../ui/button.js'
+import { ArrowSquareOutIcon } from '../../ui/icons.js'
 import { roomDetails } from './floor-plan.js'
 import { messages } from './messages.js'
 import { canExtend, holdersFrom, isRunning, type QuickChoice, quickChoices } from './room-agenda.js'
@@ -20,7 +21,7 @@ function OutLink({ href, title, children }: { href: string; title: string; child
   return (
     <a className="desk-card-link room-out" href={href} target="_blank" rel="noreferrer" title={title}>
       {children}
-      <ArrowSquareOut aria-hidden="true" />
+      <ArrowSquareOutIcon aria-hidden="true" />
       <span className="e-visually-hidden">. {title}</span>
     </a>
   )

@@ -1,4 +1,4 @@
-import { Plus, UserPlus } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -18,6 +18,7 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { PageHeader } from '../../shell/page-header.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { UserPlusIcon } from '../../ui/icons.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import { localDate } from '../admission/view.js'
 import { FormBones } from '../people/phone-team-form.js'
@@ -145,7 +146,7 @@ export function PhoneReferralsView({
     return (
       <>
         <PhoneEmpty
-          icon={UserPlus}
+          icon={UserPlusIcon}
           title={t.empty.title}
           text={t.empty.text}
           action={<ButtonLink to={referPath}>{t.refer}</ButtonLink>}
@@ -348,7 +349,7 @@ export function PhoneReferPage() {
         <PhoneTrouble {...t.failure} onRetry={() => resource.retry?.()} />
       ) : null}
       {resource.status === 'ready' && openings.length === 0 ? (
-        <PhoneEmpty icon={UserPlus} title={t.side.noOpenings} text={t.phone.noOpeningsText} />
+        <PhoneEmpty icon={UserPlusIcon} title={t.side.noOpenings} text={t.phone.noOpeningsText} />
       ) : null}
       {openings.length > 0 ? (
         <PhoneReferralForm

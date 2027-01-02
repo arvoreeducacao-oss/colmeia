@@ -1,4 +1,4 @@
-import { Plus, WarningCircle } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useState } from 'react'
 import { guideTitle } from '../../../../src/offboarding/script-guide.js'
 import { interpolate } from '../../i18n/format.js'
@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { Dialog } from '../../ui/dialog.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { RadioGroup } from '../../ui/radio-group.js'
@@ -110,7 +111,7 @@ export function ReasonForm({
       </div>
       {state === 'failed' ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {t.failed}
         </p>
       ) : null}

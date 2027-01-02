@@ -1,5 +1,5 @@
-import { Question } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
+import { QuestionIcon } from './icons.js'
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js'
 
 export type HelpTipAlign = 'center' | 'end'
@@ -33,7 +33,7 @@ export function HelpTip({
           aria-describedby={id}
           onClick={() => setOpen((current) => !current)}
         >
-          <Question aria-hidden="true" />
+          <QuestionIcon aria-hidden="true" />
         </TooltipTrigger>
         <TooltipContent side={placement.side} align={placement.align} aria-hidden="true">
           {text}

@@ -1,9 +1,10 @@
-import { Plus, Trash } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useId } from 'react'
 import { type Axis, axes, type ReviewModel } from '../../../../src/reviews/performance/model.js'
 import { interpolate } from '../../i18n/format.js'
 import { useAutoGrow } from '../../ui/auto-grow.js'
 import { Button } from '../../ui/button.js'
+import { TrashIcon } from '../../ui/icons.js'
 import { keyFor } from '../leadership/rubric-edit.js'
 import { performanceMessages } from './performance-messages.js'
 
@@ -125,7 +126,7 @@ function AxisCriteria({
                 disabled={criteria.length <= 1}
                 onClick={() => onChange(removeCriterion(model, criterion.key))}
               >
-                <Trash aria-hidden="true" />
+                <TrashIcon aria-hidden="true" />
               </Button>
             </li>
           ))}

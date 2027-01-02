@@ -1,4 +1,4 @@
-import { CalendarBlank, Check, LockSimple, Ruler, WarningCircle, X } from '@phosphor-icons/react'
+import { Check, X } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -11,6 +11,7 @@ import { Avatar } from '../../ui/avatar.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { CalendarBlankIcon, LockSimpleIcon, RulerIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { type Status, StatusDot } from '../../ui/status-dot.js'
@@ -401,7 +402,7 @@ export function Quality({
       </h2>
       {view.rubric === null ? (
         <div className="ld-empty">
-          <Ruler aria-hidden="true" />
+          <RulerIcon aria-hidden="true" />
           <div className="ld-empty-text">
             <p>
               <b>{q.noRubricTitle}</b>
@@ -416,7 +417,7 @@ export function Quality({
         </div>
       ) : feedback.length === 0 && oneOnOne.length === 0 && results.length === 0 ? (
         <div className="ld-empty">
-          <Ruler aria-hidden="true" />
+          <RulerIcon aria-hidden="true" />
           <div className="ld-empty-text">
             <p>
               <b>{t.noCriteria}</b>
@@ -450,7 +451,7 @@ export function Quality({
         </div>
       )}
       <p className="ld-sealed">
-        <LockSimple aria-hidden="true" />
+        <LockSimpleIcon aria-hidden="true" />
         {t.sealed}
       </p>
     </section>
@@ -514,7 +515,7 @@ export function OneOnOneCalendar({
       </div>
       {items.length === 0 ? (
         <div className="ld-empty">
-          <CalendarBlank aria-hidden="true" />
+          <CalendarBlankIcon aria-hidden="true" />
           <div className="ld-empty-text">
             <p>
               <b>{c.emptyTitle}</b>
@@ -742,7 +743,11 @@ export function LeaderPage({ leaderId: given, own = false }: { leaderId?: string
           />
         ) : null}
         {forbidden ? (
-          <EmptyState icon={WarningCircle} title={messages.forbidden.title} text={messages.forbidden.text} />
+          <EmptyState
+            icon={WarningCircleIcon}
+            title={messages.forbidden.title}
+            text={messages.forbidden.text}
+          />
         ) : resource.status === 'loading' ? (
           <LeaderLoading own={own} />
         ) : (

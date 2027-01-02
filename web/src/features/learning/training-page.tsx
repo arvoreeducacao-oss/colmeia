@@ -1,4 +1,4 @@
-import { ArrowLeft, DownloadSimple } from '@phosphor-icons/react'
+import { ArrowLeft } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -11,6 +11,7 @@ import { Button } from '../../ui/button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { DownloadSimpleIcon } from '../../ui/icons.js'
 import { ListEmpty } from '../../ui/list-empty.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -283,7 +284,7 @@ export function TrainingProof({
               onClick={download}
               disabled={people.length === 0}
             >
-              <DownloadSimple aria-hidden="true" />
+              <DownloadSimpleIcon aria-hidden="true" />
               {messages.proof.csv}
             </Button>
             {watch && onRemind && waiting > 0 ? (

@@ -1,7 +1,7 @@
-import { Warning } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { WarningIcon } from '../../ui/icons.js'
 import { ModelHead } from '../../ui/model-head.js'
 import { Editor, markedParts, templateLink, unfinished } from './journey-step.js'
 import { messages } from './messages.js'
@@ -185,7 +185,7 @@ export function EmailSheet({
                 )}
                 {editable && letter.missing ? (
                   <p className="adm-hint" role={letter.tried ? 'alert' : undefined}>
-                    <Warning aria-hidden="true" weight="bold" />
+                    <WarningIcon aria-hidden="true" weight="bold" />
                     {messages.journeyStep.missing}
                   </p>
                 ) : null}

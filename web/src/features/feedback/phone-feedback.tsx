@@ -1,4 +1,4 @@
-import { ChatCircleText, Plus } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router'
 import { announceChange, useResource } from '../../api/use-resource.js'
@@ -16,6 +16,7 @@ import { PageHeader } from '../../shell/page-header.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Button, ButtonLink } from '../../ui/button.js'
+import { ChatCircleTextIcon } from '../../ui/icons.js'
 import { useUrlFilters } from '../../ui/list-link.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
@@ -189,7 +190,7 @@ export function FeedbackView({
   if (nothing)
     return (
       <PhoneEmpty
-        icon={ChatCircleText}
+        icon={ChatCircleTextIcon}
         title={t.empty.title}
         text={t.empty.text}
         action={data.enabled ? <ButtonLink to={startRoutes.ask}>{t.start.ask.open}</ButtonLink> : undefined}

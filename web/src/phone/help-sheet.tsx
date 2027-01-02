@@ -1,6 +1,6 @@
-import { Question } from '@phosphor-icons/react'
 import { type ReactNode, useState } from 'react'
 import { Dialog } from '../ui/dialog.js'
+import { QuestionIcon } from '../ui/icons.js'
 import { haptic } from './app-bridge.js'
 
 export function HelpSheet({
@@ -24,7 +24,7 @@ export function HelpSheet({
           setOpen(true)
         }}
       >
-        <Question weight="bold" aria-hidden="true" />
+        <QuestionIcon weight="bold" aria-hidden="true" />
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title={label}>
         {children ?? (

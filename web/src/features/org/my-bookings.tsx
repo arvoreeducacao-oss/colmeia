@@ -1,10 +1,11 @@
-import { WarningCircle, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useId, useState } from 'react'
 import type { RoomBooking } from '../../../../src/org/room-booking.js'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { ConfirmPopover } from '../../ui/confirm-popover.js'
 import { DrawnCheck } from '../../ui/drawn-check.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { messages } from './messages.js'
 import { isRunning, whenLabel } from './room-agenda.js'
 import type { Rooms } from './use-rooms.js'
@@ -137,7 +138,7 @@ export function RoomsToast({ rooms }: { rooms: Rooms }) {
           {notice.tone === 'success' ? (
             <DrawnCheck key={notice.message} />
           ) : (
-            <WarningCircle aria-hidden="true" weight="fill" />
+            <WarningCircleIcon aria-hidden="true" weight="fill" />
           )}
           <p>{notice.message}</p>
           <button

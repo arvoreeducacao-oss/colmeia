@@ -1,8 +1,8 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { FieldLabel, FieldNotes, useFieldIds } from '../../ui/field.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { DuplicateName, type EntryKind } from './api.js'
 import { positionsMessages } from './messages.js'
@@ -76,7 +76,7 @@ export function NameForm({
       </div>
       {state === 'failed' ? (
         <p className="e-field-error" role="alert">
-          <WarningCircle weight="fill" aria-hidden="true" />
+          <WarningCircleIcon weight="fill" aria-hidden="true" />
           {t.failed}
         </p>
       ) : null}

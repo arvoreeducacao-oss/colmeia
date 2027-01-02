@@ -1,11 +1,4 @@
-import {
-  ArrowsInLineHorizontal,
-  ArrowsOutLineHorizontal,
-  CaretRight,
-  ChatCircleText,
-  LockKey,
-  TerminalWindow,
-} from '@phosphor-icons/react'
+import { ArrowsInLineHorizontal, ArrowsOutLineHorizontal, CaretRight } from '@phosphor-icons/react'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApiError } from '../../api/fetch-json.js'
@@ -22,6 +15,7 @@ import { CopyButton } from '../../ui/copy-button.js'
 import { EmptyState } from '../../ui/empty-state.js'
 import { FilterTabs } from '../../ui/filter-tabs.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { ChatCircleTextIcon, LockKeyIcon, TerminalWindowIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { StatusDot } from '../../ui/status-dot.js'
 import type { RecruitingClient } from './api/client.js'
@@ -511,7 +505,7 @@ function RemarkItem({
   attempt: LiveAttempt
 }) {
   const who = remark.authorId === viewerId ? text.timeline.you : (remark.authorName ?? text.timeline.someone)
-  const Icon = remark.kind === 'note' ? ComposeIcon : ChatCircleText
+  const Icon = remark.kind === 'note' ? ComposeIcon : ChatCircleTextIcon
   return (
     <li className="rc-live-remark">
       <p className="rc-live-remark-kind">
@@ -766,11 +760,11 @@ export function LiveRoomView({
             {several ? <AgentCards cards={cards} value={agentKey} onChange={setAgent} /> : null}
             {!running ? (
               <div className="rc-live-pane-empty">
-                <EmptyState icon={TerminalWindow} title={text.closed.title} text={text.closed.text} />
+                <EmptyState icon={TerminalWindowIcon} title={text.closed.title} text={text.closed.text} />
               </div>
             ) : shownAgent?.status === 'closed' ? (
               <div className="rc-live-pane-empty">
-                <EmptyState icon={TerminalWindow} title={shownAgent.name} text={text.agents.closed} />
+                <EmptyState icon={TerminalWindowIcon} title={shownAgent.name} text={text.agents.closed} />
               </div>
             ) : terminal ? (
               <LiveTerminal key={agentKey} source={terminal} name={shownAgent?.name ?? text.agents.main} />
@@ -900,7 +894,7 @@ function Blocked({ kind }: { kind: 'notFound' | 'forbidden' }) {
       <Crumbs name={text.title} plain={!team} />
       <div className="e-body">
         <EmptyState
-          icon={kind === 'forbidden' ? LockKey : SearchIcon}
+          icon={kind === 'forbidden' ? LockKeyIcon : SearchIcon}
           title={text[kind].title}
           text={text[kind].text}
           action={team ? <ButtonLink to={codingPath}>{text.backToList}</ButtonLink> : undefined}

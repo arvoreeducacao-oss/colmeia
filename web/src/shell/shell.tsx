@@ -1,4 +1,4 @@
-import { List, X } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useEffect, useMemo, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import type { Feature } from '../app/feature.js'
@@ -7,6 +7,7 @@ import { PhoneShell } from '../phone/phone-shell.js'
 import { usePhone } from '../phone/use-phone.js'
 import { signOut } from '../session/session.js'
 import { useSession } from '../session/session-context.js'
+import { ListIcon } from '../ui/icons.js'
 import { BrandMark } from './brand-mark.js'
 import { messages } from './messages.js'
 import {
@@ -96,7 +97,7 @@ export function Shell({ features }: { features: readonly Feature[] }) {
               aria-label={menuOpen ? messages.closeMenu : messages.openMenu}
               onClick={() => setMenuOpen((open) => !open)}
             >
-              {menuOpen ? <X aria-hidden="true" /> : <List aria-hidden="true" />}
+              {menuOpen ? <X aria-hidden="true" /> : <ListIcon aria-hidden="true" />}
             </button>
           </header>
           <Sidebar

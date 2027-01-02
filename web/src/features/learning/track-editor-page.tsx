@@ -1,13 +1,4 @@
-import {
-  ArrowDown,
-  ArrowUp,
-  EnvelopeSimple,
-  Fish,
-  LockSimple,
-  PaperPlaneTilt,
-  Plus,
-  Trash,
-} from '@phosphor-icons/react'
+import { ArrowDown, ArrowUp, Plus } from '@phosphor-icons/react'
 import { type ReactNode, useCallback, useId, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useResource } from '../../api/use-resource.js'
@@ -17,6 +8,13 @@ import { Button, ButtonLink } from '../../ui/button.js'
 import { Checkbox } from '../../ui/checkbox.js'
 import { DatePicker } from '../../ui/date-picker.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import {
+  EnvelopeSimpleIcon,
+  FishIcon,
+  LockSimpleIcon,
+  PaperPlaneTiltIcon,
+  TrashIcon,
+} from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { Select } from '../../ui/select.js'
@@ -286,7 +284,7 @@ function TestButton({ scenarioKey }: { scenarioKey: string }) {
   return (
     <span className="pe-test">
       <Button size="sm" disabled={busy} onClick={() => void test()}>
-        <PaperPlaneTilt aria-hidden="true" />
+        <PaperPlaneTiltIcon aria-hidden="true" />
         {busy ? text.step.testing : text.step.test}
       </Button>
       {note ? (
@@ -409,7 +407,7 @@ function EmailStepCard({
   onRemove: () => void
 }) {
   const id = useId()
-  const Icon = step.email.type === 'bait' ? Fish : EnvelopeSimple
+  const Icon = step.email.type === 'bait' ? FishIcon : EnvelopeSimpleIcon
   const name = step.title || (step.email.type === 'bait' ? text.step.baitLabel : text.step.plainLabel)
   return (
     <li className="pe-step pe-step-email">
@@ -444,7 +442,7 @@ function EmailStepCard({
           disabled={disabled}
           onClick={onRemove}
         >
-          <Trash aria-hidden="true" />
+          <TrashIcon aria-hidden="true" />
         </Button>
       </div>
       <label className="pe-rule-name" htmlFor={`${id}-title`}>
@@ -658,7 +656,7 @@ export function TrackEditor({
       </div>
       {locked ? (
         <p className="ph-sending" role="status">
-          <LockSimple aria-hidden="true" />
+          <LockSimpleIcon aria-hidden="true" />
           {text.locked}
         </p>
       ) : null}
@@ -672,7 +670,7 @@ export function TrackEditor({
             .filter((rule) => baited || !rule.bait)
             .map((rule) => (
               <li key={rule.label} className="pe-chip">
-                <LockSimple aria-hidden="true" />
+                <LockSimpleIcon aria-hidden="true" />
                 <span className="e-muted">{rule.label}</span>
                 {rule.value}
               </li>

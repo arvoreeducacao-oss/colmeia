@@ -1,4 +1,3 @@
-import { ChatCircleText, ClipboardText, WarningCircle } from '@phosphor-icons/react'
 import type { Player as AsciinemaPlayer } from 'asciinema-player'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
@@ -7,6 +6,7 @@ import { ComposeIcon } from '../../ui/bar-icons.js'
 import { Button } from '../../ui/button.js'
 import { ChoiceGroup } from '../../ui/choice-group.js'
 import { HelpTip } from '../../ui/help-tip.js'
+import { ChatCircleTextIcon, ClipboardTextIcon, WarningCircleIcon } from '../../ui/icons.js'
 import { RadioGroup } from '../../ui/radio-group.js'
 import type { RecruitingClient } from './api/client.js'
 import type { CodingAttempt, CodingPaste, CodingRemark } from './api/schemas.js'
@@ -57,7 +57,7 @@ export function RemarksSection({
       <ol>
         {remarks.map((remark) => {
           const time = secondsClock(remark.atSeconds)
-          const Icon = remark.kind === 'note' ? ComposeIcon : ChatCircleText
+          const Icon = remark.kind === 'note' ? ComposeIcon : ChatCircleTextIcon
           return (
             <li key={remark.id} aria-current={active === remark.id ? 'true' : undefined}>
               {onSeek ? (
@@ -231,7 +231,7 @@ export function RecordingSection({
         </div>
       ) : (
         <p className="rc-recording-note" role={load.status === 'failed' ? 'alert' : undefined}>
-          <WarningCircle aria-hidden="true" />
+          <WarningCircleIcon aria-hidden="true" />
           {load.status === 'missing' ? text.missing : text.failed}
           {load.status === 'failed' ? (
             <Button size="sm" onClick={reload}>
@@ -274,7 +274,7 @@ export function RecordingSection({
                     onClick={() => seek(index, seconds)}
                   >
                     <span className="rc-recording-time e-num">{time}</span>
-                    <ClipboardText className="rc-recording-icon" aria-hidden="true" />
+                    <ClipboardTextIcon className="rc-recording-icon" aria-hidden="true" />
                     <span>{label}</span>
                   </Button>
                 </li>

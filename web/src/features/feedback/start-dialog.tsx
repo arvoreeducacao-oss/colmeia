@@ -1,7 +1,7 @@
-import { WarningCircle } from '@phosphor-icons/react'
 import { type FormEvent, useId, useState } from 'react'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
+import { WarningCircleIcon } from '../../ui/icons.js'
 import { Input } from '../../ui/input.js'
 import { Select } from '../../ui/select.js'
 import { askFeedback, type Mine, offerFeedback } from './api.js'
@@ -77,7 +77,7 @@ export function StartForm({
       <p className="fb-note">{copy.readers}</p>
       {state === 'failed' ? (
         <p className="fb-problem" role="alert">
-          <WarningCircle aria-hidden="true" />
+          <WarningCircleIcon aria-hidden="true" />
           {t.failed}
         </p>
       ) : null}

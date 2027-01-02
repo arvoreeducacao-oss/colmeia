@@ -1,14 +1,4 @@
-import {
-  CheckCircle,
-  Code,
-  Exam,
-  type Icon,
-  PhoneCall,
-  Question,
-  VideoCamera,
-  Warning,
-  XCircle,
-} from '@phosphor-icons/react'
+import type { Icon } from '@phosphor-icons/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { interpolate, plural } from '../../i18n/format.js'
@@ -21,6 +11,16 @@ import { PhoneTrouble } from '../../phone/trouble.js'
 import { TeamIcon } from '../../ui/bar-icons.js'
 import { Bone } from '../../ui/bone.js'
 import { HoldNote } from '../../ui/hold.js'
+import {
+  CheckCircleIcon,
+  CodeIcon,
+  ExamIcon,
+  PhoneCallIcon,
+  QuestionIcon,
+  VideoCameraIcon,
+  WarningIcon,
+  XCircleIcon,
+} from '../../ui/icons.js'
 import { interviewRecordingPath } from './api/client.js'
 import type { Application, ConversationHold, Interview, TranscriptLine } from './api/schemas.js'
 import {
@@ -97,15 +97,15 @@ export function Reading({
 }
 
 const evidenceIcons: Record<Interview['criteria'][number]['evidence'], Icon> = {
-  shown: CheckCircle,
-  not_shown: XCircle,
-  unclear: Question,
+  shown: CheckCircleIcon,
+  not_shown: XCircleIcon,
+  unclear: QuestionIcon,
 }
 
 const signalIcons: Record<Interview['signals'][number]['kind'], Icon> = {
-  strength: CheckCircle,
-  concern: Warning,
-  to_check: Question,
+  strength: CheckCircleIcon,
+  concern: WarningIcon,
+  to_check: QuestionIcon,
 }
 
 function seekRoute(page: string, interview: Interview, at: number | null): string | undefined {
@@ -412,7 +412,7 @@ export function Proofs({
           <li key={interview.id}>
             <PhoneRow
               whole
-              leading={<VideoCamera weight="bold" aria-hidden="true" />}
+              leading={<VideoCameraIcon weight="bold" aria-hidden="true" />}
               title={interview.stage}
               detail={
                 <Detail
@@ -443,7 +443,7 @@ export function Proofs({
             <li key={call.id}>
               <PhoneRow
                 whole
-                leading={<PhoneCall weight="bold" aria-hidden="true" />}
+                leading={<PhoneCallIcon weight="bold" aria-hidden="true" />}
                 title={call.scenario}
                 detail={
                   <Detail
@@ -465,7 +465,7 @@ export function Proofs({
           <li key={trial.id}>
             <PhoneRow
               whole
-              leading={<Code weight="bold" aria-hidden="true" />}
+              leading={<CodeIcon weight="bold" aria-hidden="true" />}
               title={trial.name}
               detail={
                 <Detail
@@ -484,7 +484,7 @@ export function Proofs({
           <li>
             <PhoneRow
               whole
-              leading={<Exam weight="bold" aria-hidden="true" />}
+              leading={<ExamIcon weight="bold" aria-hidden="true" />}
               title={assessment.name}
               detail={listed(
                 text.evidenceTabs.assessment,

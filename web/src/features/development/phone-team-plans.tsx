@@ -1,4 +1,4 @@
-import { Plant, Plus } from '@phosphor-icons/react'
+import { Plus } from '@phosphor-icons/react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { interpolate } from '../../i18n/format.js'
 import { haptic } from '../../phone/app-bridge.js'
@@ -17,6 +17,7 @@ import { AiMark } from '../../ui/ai.js'
 import { Avatar } from '../../ui/avatar.js'
 import { Bone } from '../../ui/bone.js'
 import { Button } from '../../ui/button.js'
+import { PlantIcon } from '../../ui/icons.js'
 import { useUrlFilters } from '../../ui/list-link.js'
 import { matches } from '../../ui/listbox.js'
 import { RadioGroup } from '../../ui/radio-group.js'
@@ -134,7 +135,7 @@ export function PhoneTeamPlans({
     return (
       <>
         <PhoneEmpty
-          icon={Plant}
+          icon={PlantIcon}
           {...text.empty}
           action={
             <Button variant="primary" onClick={() => onAsk(null)}>

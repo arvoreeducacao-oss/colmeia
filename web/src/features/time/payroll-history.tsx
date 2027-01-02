@@ -1,10 +1,10 @@
-import { ClockCounterClockwise, DownloadSimple, PaperPlaneTilt } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { useResource } from '../../api/use-resource.js'
 import { formatCalendarDate, interpolate, plural } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
 import { Dialog } from '../../ui/dialog.js'
 import { EmptyState } from '../../ui/empty-state.js'
+import { ClockCounterClockwiseIcon, DownloadSimpleIcon, PaperPlaneTiltIcon } from '../../ui/icons.js'
 import { ResourceView } from '../../ui/resource-view.js'
 import { loadPayrollSent, type PayrollBatch, payrollSentCsvHref } from './api.js'
 import { messages } from './messages.js'
@@ -16,7 +16,7 @@ const localDay = (at: string) => new Date(at).toLocaleDateString('en-CA')
 
 export function PayrollHistoryList({ batches }: { batches: readonly PayrollBatch[] }) {
   if (batches.length === 0)
-    return <EmptyState icon={PaperPlaneTilt} title={t.none.title} text={t.none.text} />
+    return <EmptyState icon={PaperPlaneTiltIcon} title={t.none.title} text={t.none.text} />
   return (
     <ol className="tf-sent">
       {batches.map((batch) => {
@@ -40,7 +40,7 @@ export function PayrollHistoryList({ batches }: { batches: readonly PayrollBatch
                 download
                 aria-label={interpolate(t.downloadOf, { when })}
               >
-                <DownloadSimple aria-hidden="true" />
+                <DownloadSimpleIcon aria-hidden="true" />
                 {messages.timeOff.payroll.download}
               </a>
             </div>
@@ -75,7 +75,7 @@ export function PayrollHistory() {
   return (
     <>
       <Button variant="quiet" onClick={() => setOpen(true)}>
-        <ClockCounterClockwise aria-hidden="true" />
+        <ClockCounterClockwiseIcon aria-hidden="true" />
         {t.open}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title={t.title} description={t.description}>

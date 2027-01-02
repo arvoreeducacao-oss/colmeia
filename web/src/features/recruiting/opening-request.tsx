@@ -1,5 +1,5 @@
 import './opening-request.css'
-import { CaretRight, Check, CheckCircle, PencilSimple } from '@phosphor-icons/react'
+import { CaretRight, Check } from '@phosphor-icons/react'
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router'
 import { interpolate } from '../../i18n/format.js'
@@ -8,6 +8,7 @@ import { AiMark, AiTag, AiWork, StreamText } from '../../ui/ai.js'
 import { TeamIcon } from '../../ui/bar-icons.js'
 import { Button, ButtonLink } from '../../ui/button.js'
 import { Composer } from '../../ui/composer.js'
+import { CheckCircleIcon, PencilSimpleIcon } from '../../ui/icons.js'
 import {
   type IntakeQuestion,
   type OpeningDraft,
@@ -170,7 +171,7 @@ export function DraftCard({
     >
       <header className="orq-draft-head e-ai-wash">
         <p className="orq-draft-tag">
-          {sent ? <CheckCircle aria-hidden="true" /> : <AiMark state={complete ? 'asking' : 'working'} />}
+          {sent ? <CheckCircleIcon aria-hidden="true" /> : <AiMark state={complete ? 'asking' : 'working'} />}
           {sent
             ? approves
               ? text.draft.waitingYou
@@ -372,7 +373,7 @@ export function QuestionCard({
             disabled={busy || chosen !== null}
             onClick={() => setWriting(true)}
           >
-            <PencilSimple aria-hidden="true" />
+            <PencilSimpleIcon aria-hidden="true" />
             {text.question.other}
           </Button>
         )}

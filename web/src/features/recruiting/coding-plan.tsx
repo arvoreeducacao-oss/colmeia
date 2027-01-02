@@ -1,8 +1,8 @@
-import { LockKey } from '@phosphor-icons/react'
 import { useCallback, useId, useState } from 'react'
 import { ApiError } from '../../api/fetch-json.js'
 import { interpolate } from '../../i18n/format.js'
 import { Button } from '../../ui/button.js'
+import { LockKeyIcon } from '../../ui/icons.js'
 import type { RecruitingClient } from './api/client.js'
 import {
   type Challenge,
@@ -90,7 +90,7 @@ function LockedPlan({
   return (
     <>
       <p className="rc-plan-note">
-        <LockKey aria-hidden="true" />
+        <LockKeyIcon aria-hidden="true" />
         {expired ? text.expired : text.locked}
       </p>
       <ol className="rc-plan-list" aria-label={text.listLabel}>
