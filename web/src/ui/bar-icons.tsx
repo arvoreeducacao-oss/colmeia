@@ -97,6 +97,20 @@ export const barIcons = {
       'M15.9 13.6h1.8a2.3 2.3 0 0 1 2.3 2.3v1.8a2.3 2.3 0 0 1-2.3 2.3h-1.8a2.3 2.3 0 0 1-2.3-2.3v-1.8a2.3 2.3 0 0 1 2.3-2.3z',
     ),
   ],
+  appsOn: [
+    solid(
+      'M6.3 3h1.8a3.3 3.3 0 0 1 3.3 3.3v1.8a3.3 3.3 0 0 1-3.3 3.3H6.3A3.3 3.3 0 0 1 3 8.1V6.3A3.3 3.3 0 0 1 6.3 3z',
+    ),
+    solid(
+      'M15.9 3h1.8A3.3 3.3 0 0 1 21 6.3v1.8a3.3 3.3 0 0 1-3.3 3.3h-1.8a3.3 3.3 0 0 1-3.3-3.3V6.3A3.3 3.3 0 0 1 15.9 3z',
+    ),
+    solid(
+      'M6.3 12.6h1.8a3.3 3.3 0 0 1 3.3 3.3v1.8A3.3 3.3 0 0 1 8.1 21H6.3A3.3 3.3 0 0 1 3 17.7v-1.8a3.3 3.3 0 0 1 3.3-3.3z',
+    ),
+    solid(
+      'M15.9 12.6h1.8a3.3 3.3 0 0 1 3.3 3.3v1.8a3.3 3.3 0 0 1-3.3 3.3h-1.8a3.3 3.3 0 0 1-3.3-3.3v-1.8a3.3 3.3 0 0 1 3.3-3.3z',
+    ),
+  ],
   compose: [
     line('M12.2 4H9a5 5 0 0 0-5 5v6a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5v-3.2'),
     solid(
@@ -174,7 +188,7 @@ function drawn(name: string, resting: BarIcon, filled: BarIcon = resting): Icon 
   return shape
 }
 
-export const AppsIcon = drawn('AppsIcon', barIcons.apps)
+export const AppsIcon = drawn('AppsIcon', barIcons.apps, barIcons.appsOn)
 export const ChatsIcon = drawn('ChatsIcon', barIcons.chats, barIcons.chatsOn)
 export const ComposeIcon = drawn('ComposeIcon', barIcons.compose)
 export const InboxIcon = drawn('InboxIcon', barIcons.inbox)
